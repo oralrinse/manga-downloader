@@ -13,6 +13,7 @@ import (
 	"github.com/elboletaire/manga-downloader/browser"
 	"github.com/elboletaire/manga-downloader/downloader"
 	"github.com/elboletaire/manga-downloader/grabber"
+	mangahttp "github.com/elboletaire/manga-downloader/http"
 	"github.com/elboletaire/manga-downloader/packer"
 	"github.com/elboletaire/manga-downloader/ranges"
 	"github.com/fatih/color"
@@ -69,6 +70,16 @@ func Run(cmd *cobra.Command, args []string) {
 	// ensure the shared Chrome process (if any) is killed on exit
 	defer browser.Close()
 	browser.SetVisible(settings.BrowserVisible)
+
+	// route every plain-HTTP request (and the shared browser) through a proxy
+	// before anything is fetched; some sites/CDNs are only reachable through one
+	if settings.Proxy != "" {
+		if err := mangahttp.SetProxy(settings.Proxy); err != nil {
+			color.Red("Error: %s", err)
+			exit(1)
+		}
+		browser.SetProxy(settings.Proxy)
+	}
 
 	if settings.Format != packer.FormatCBZ && settings.Format != packer.FormatRaw {
 		color.Red("Error: invalid format %q, must be %q or %q", settings.Format, packer.FormatCBZ, packer.FormatRaw)
@@ -395,6 +406,7 @@ func init() {
 	rootCmd.Flags().StringVarP(&settings.Format, "format", "f", packer.FormatCBZ, "output format: cbz or raw (a folder with the images)")
 	rootCmd.Flags().StringVar(&settings.ConvertImages, "convert-images", grabber.ConvertImagesDefault, `comma-separated source image formats to convert to jpeg for e-reader compatibility: "avif", "webp" or "none"`)
 	rootCmd.Flags().BoolVar(&settings.BrowserVisible, "browser-visible", false, "open the browser window from the start (it opens automatically anyway when a headless attempt hits a challenge)")
+	rootCmd.Flags().StringVarP(&settings.Proxy, "proxy", "x", "", `HTTP/SOCKS5 proxy used for all requests (and the browser), e.g. "socks5h://127.0.0.1:10808"; socks5h resolves hostnames through the proxy`)
 	rootCmd.Flags().Uint8VarP(&settings.Retry, "retry", "r", 1, "number of retries for failed page downloads, hard-limited to 3 (0 disables retrying)")
 	// set as persistent, so version command does not complain about the -o flag set via docker
 	rootCmd.PersistentFlags().StringVarP(&settings.OutputDir, "output-dir", "o", "./", "output directory for the downloaded files")

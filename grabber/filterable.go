@@ -65,10 +65,10 @@ func (f Filterables) SortByNumber() Filterables {
 		}
 
 		// sort.Slice is unstable, so same-numbered chapters (e.g. a baozimh
-		// chapter split into 上/中/下 parts shares a number) would otherwise
+		// chapter split into several parts shares a number) would otherwise
 		// come out in an arbitrary order - one that can even differ between
 		// the fetch-time sort and the post-download re-sort in bundle mode.
-		// Tie-break on the part order when the Filterable carries one.
+		// Tie-break on the site listing order when the Filterable carries one.
 		var oi, oj float64
 		if x, ok := f[i].(ordered); ok {
 			oi = x.GetSortOrder()

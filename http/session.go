@@ -3,16 +3,20 @@
 package http
 
 import (
+	"net/url"
 	"strings"
 	"sync"
 )
 
-// session holds cookies and user agent harvested from the browser package,
-// so plain HTTP requests can reuse the browser session (e.g. cloudflare
-// clearance cookies tied to the browser's user agent)
+// session holds cookies, user agent and proxy harvested from the browser
+// package or set via the --proxy flag, so plain HTTP requests can reuse the
+// browser session (e.g. cloudflare clearance cookies tied to the browser's
+// user agent) and route through a proxy when the site/CDN requires one
 var session = struct {
 	sync.RWMutex
 	userAgent string
+	// proxyURL, when set, routes every request through it (HTTP/SOCKS5)
+	proxyURL *url.URL
 	// cookies per registrable domain: domain -> name -> value
 	cookies map[string]map[string]string
 }{

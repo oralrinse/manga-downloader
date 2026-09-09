@@ -77,8 +77,10 @@ grabber: \
 	grabber/mangitto \
 	grabber/mgeko \
 	grabber/mkissa \
+	grabber/mycomic \
 	grabber/projectsuki \
 	grabber/qimanga \
+	grabber/renrensm \
 	grabber/roliascan \
 	grabber/stonescape \
 	grabber/taiyo \
@@ -88,6 +90,7 @@ grabber: \
 	grabber/utoon \
 	grabber/vortexscans \
 	grabber/weebcentral \
+	grabber/zaimanhua \
 	grabber/html
 
 grabber/inmanga:
@@ -141,6 +144,19 @@ grabber/aurorascans:
 # deduped), so this target also exercises the 下一頁 part-following logic.
 grabber/baozimh:
 	go run . https://www.baozimh.com/comic/zhihuojintiandelunhuiqishi-leehyunminiankanara 100
+# renrensm.org (人人涩漫) needs its own grabber: the Chinese "第N话" chapter
+# numbers aren't parsed by the PlainHTML regexes. Chapter 4 of the test series
+# is a long one (145 pages) and downloads as plain JPEG/WebP with no browser.
+grabber/renrensm:
+	go run . https://renrensm.org/man-hua-yu-edu/656910.html 4
+# mycomic.com (我的漫畫) needs its own grabber: the series page only exposes its
+# own chapter list as a client-side `chapters:[{id,title}]` JSON array (every
+# <a> row is a cross-series widget), and the "第N話" numbers aren't parsed by
+# the PlainHTML regexes. The comic id 55300's own chapter 1 is a long one (64
+# pages on the biccam.com CDN). The site sits behind intermittent Cloudflare
+# challenges, so this can occasionally 403 and need a --retry bump.
+grabber/mycomic:
+	go run . https://mycomic.com/comics/55300 1
 grabber/bluesolo:
 	go run . https://bluesolo.org/comics/frieren 147
 # use a chapter with price 0 (recent chapters are often premium/paywalled)
@@ -384,3 +400,9 @@ grabber/writerscans:
 # release; pick a chapter a few behind the latest one to keep it free
 grabber/mistscans:
 	go run . https://mistscans.com/series/i-was-thrown-into-an-unfamiliar-manga/ 33
+# manhua.zaimanhua.com / www.zaimanhua.com (再漫画) needs its own grabber: the
+# series pages are a Nuxt shell, and the "第N话" numbers come from the open
+# v4api JSON api, not the HTML. Details id 81759 is 女友是触手怪 (32 chapters,
+# ongoing); chapter 27 is a free mid-run chapter.
+grabber/zaimanhua:
+	go run . https://manhua.zaimanhua.com/details/81759 27

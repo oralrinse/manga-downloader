@@ -24,6 +24,13 @@ type RequestParams struct {
 	// Headers are extra headers sent with the request (e.g. a CSRF token
 	// read off a previously fetched page)
 	Headers map[string]string
+	// SkipDefaultAccept, when set, omits the default long Accept header
+	// request() otherwise adds (Accept-Language is still sent). Measured on
+	// mycomic.com: its Cloudflare front passes requests that carry
+	// Accept-Language but no Accept header (or a plainer one) far more often
+	// than the image/avif Accept list - 17/20 vs 5-8/20 from the same IP - so
+	// a site can opt into that profile where it buys a lower challenge rate.
+	SkipDefaultAccept bool
 	// Form, if set, is sent as an application/x-www-form-urlencoded POST
 	// body instead of an empty one
 	Form url.Values
@@ -49,10 +56,7 @@ const userAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/5
 
 // request sends a request to the given URL
 func request(t string, params Params) (body io.ReadCloser, err error) {
-	tr := &http.Transport{
-		DisableCompression: true,
-	}
-	client := &http.Client{Transport: tr}
+	client := &http.Client{Transport: transport()}
 
 	rp, _ := params.(RequestParams)
 
@@ -69,8 +73,10 @@ func request(t string, params Params) (body io.ReadCloser, err error) {
 		req.Header.Set("Cookie", cookies)
 	}
 	// some WAFs (e.g. ddos-guard) reject requests missing these browser headers
-	req.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8")
 	req.Header.Set("Accept-Language", "en-US,en;q=0.9")
+	if !rp.SkipDefaultAccept {
+		req.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8")
+	}
 	if ref := params.GetReferer(); ref != "" {
 		// browsers always send at least the root path in the referer; some
 		// image cdns reject referers without it

@@ -91,34 +91,6 @@ func baozimhChapterNumber(text string) (float64, bool) {
 	return number, true
 }
 
-// baozimhPartRe matches the trailing part marker of a multi-part chapter title
-// ("（上）/（中）/（下）" in either paren style - the site mixes fullwidth and
-// halfwidth parens, e.g. "37 准备行动(上）"). The base part of a split chapter
-// (e.g. "065 资格") carries no such marker.
-var baozimhPartRe = regexp.MustCompile(`[（(]([上中下])[）)]$`)
-
-// baozimhPartOrder returns the reading order of a multi-part chapter entry, so
-// that same-numbered parts sort base → 上 → 中 → 下: "065 资格" before
-// "065 资格（下）", "062 校园（上）" before "062 校园（中）" before "062 校园（下）".
-// It feeds Chapter.SortOrder, which Filterables.SortByNumber uses to break
-// ties between chapters sharing a Number (sort.Slice is unstable, so without
-// it the parts would come out in an arbitrary - and run-varying - order).
-func baozimhPartOrder(title string) float64 {
-	m := baozimhPartRe.FindStringSubmatch(title)
-	if len(m) == 0 {
-		return 0
-	}
-	switch m[1] {
-	case "上":
-		return 1
-	case "中":
-		return 2
-	case "下":
-		return 3
-	}
-	return 0
-}
-
 // Test returns true if the URL points at any of the baozimh domains. The site
 // geo-routes visitors across baozimh.com (both scripts), the cn.bzmgcn.com
 // simplified mirror it redirects mainland-China visitors to, and the
@@ -131,7 +103,7 @@ func (m *Baozimh) Test() (bool, error) {
 		return false, err
 	}
 	switch strings.TrimPrefix(u.Hostname(), "www.") {
-	case "baozimh.com", "bzmgcn.com", "twmanga.com", "cnbzmg.com":
+	case "baozimh.com", "bzmgcn.com", "cn.bzmgcn.com", "twmanga.com", "cnbzmg.com":
 		return true, nil
 	}
 	return false, nil
@@ -190,6 +162,15 @@ func (m *Baozimh) FetchChapters() (chapters Filterables, errs []error) {
 	// re-listed duplicates of the same chapters, so scoping to the containers
 	// (plus deduping by URL as a safety net) yields each chapter exactly once.
 	seen := map[string]bool{}
+	// The site lists a split chapter's parts in reading order - they may be
+	// marked 上/中/下, 一/二/三, 第一部分/第二部分, or carry identical names, so the
+	// title text isn't a reliable key. The position at which each entry appears
+	// in this listing (document order across both containers, which is the site's
+	// own reading order) is authoritative instead, and feeds Chapter.SortOrder:
+	// Filterables.SortByNumber breaks ties between same-numbered chapters on it
+	// (sort.Slice is unstable, so without a deterministic tiebreak the parts of
+	// a split chapter would come out in an arbitrary, run-varying order).
+	order := 0
 	doc.Find(`#chapter-items a.comics-chapters__item, #chapters_other_list a.comics-chapters__item`).Each(func(i int, s *goquery.Selection) {
 		title := sanitizeTitle(s.Find("span").Text())
 
@@ -214,11 +195,12 @@ func (m *Baozimh) FetchChapters() (chapters Filterables, errs []error) {
 		}
 		seen[u] = true
 
+		order++
 		chapters = append(chapters, &BaozimhChapter{
 			Chapter{
 				Number:    number,
 				Title:     title,
-				SortOrder: baozimhPartOrder(title),
+				SortOrder: float64(order),
 			},
 			u,
 		})
@@ -307,11 +289,11 @@ func (m *Baozimh) FetchChapter(f Filterable) (*Chapter, error) {
 	}
 
 	return &Chapter{
-		Title:      f.GetTitle(),
-		Number:     f.GetNumber(),
+		Title:  f.GetTitle(),
+		Number: f.GetNumber(),
 		// the bundle re-sorts the downloaded chapters by number, so the part
-		// order must survive the FetchChapter round-trip or the 上/中/下 parts
-		// of a split chapter get scrambled again
+		// order must survive the FetchChapter round-trip or the split parts of a
+		// chapter (sharing a number) get scrambled again
 		SortOrder:  mchap.GetSortOrder(),
 		PagesCount: int64(len(pages)),
 		Language:   "zh",

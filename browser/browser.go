@@ -41,6 +41,27 @@ func SetVisible(v bool) {
 // that keep populating content after the first elements appear
 var settle time.Duration
 
+// proxyServer, when set, routes the shared browser through it (HTTP/SOCKS5).
+// Must be set before the first page fetch (the allocator reads it at start).
+var proxyServer string
+
+// SetProxy routes the shared browser through the given HTTP/SOCKS5 proxy, so
+// sites reachable only through one still render. Accepts any value Chrome's
+// --proxy-server does; socks5h is normalized to socks5 (Chrome always resolves
+// hostnames through the SOCKS proxy).
+func SetProxy(raw string) {
+	proxyServer = raw
+	if raw == "" {
+		return
+	}
+	if u, err := url.Parse(raw); err == nil && u.Scheme != "" {
+		if u.Scheme == "socks5h" {
+			u.Scheme = "socks5"
+			proxyServer = u.String()
+		}
+	}
+}
+
 // SetSettle sets an extra wait after the wait selector matches
 func SetSettle(d time.Duration) {
 	settle = d
@@ -82,6 +103,10 @@ func start() error {
 	// signal, plus the "Chrome is being controlled" infobar); strict cloudflare
 	// configs (e.g. sakuramangas) loop the challenge forever when they see it
 	opts = append(opts, chromedp.Flag("enable-automation", false))
+	// route the browser through the --proxy proxy when one was set
+	if proxyServer != "" {
+		opts = append(opts, chromedp.Flag("proxy-server", proxyServer))
+	}
 
 	allocCtx, allocCancel = chromedp.NewExecAllocator(context.Background(), opts...)
 	browserCtx, browserStop = chromedp.NewContext(allocCtx)
@@ -569,12 +594,25 @@ func render(url, waitSelector string, timeout time.Duration, preActions []chrome
 	}
 	actions = append(actions,
 		chromedp.ActionFunc(func(ctx context.Context) error {
-			node, err := dom.GetDocument().Do(ctx)
-			if err != nil {
-				return err
+			// GetOuterHTML on a cached document node id races with pages that
+			// replace their document mid-render (challenge pages resolving,
+			// SPAs re-navigating): the node id goes stale and the call fails
+			// with "Could not find node with given id". Re-fetch the document
+			// and retry a few times instead of erroring out on the whole page.
+			for i := 0; i < 4; i++ {
+				node, err := dom.GetDocument().Do(ctx)
+				if err != nil {
+					return err
+				}
+				html, err = dom.GetOuterHTML().WithNodeID(node.NodeID).Do(ctx)
+				if err == nil {
+					return nil
+				}
+				if !strings.Contains(err.Error(), "Could not find node") {
+					return err
+				}
 			}
-			html, err = dom.GetOuterHTML().WithNodeID(node.NodeID).Do(ctx)
-			return err
+			return errors.New("could not read page HTML: document kept changing")
 		}),
 		chromedp.ActionFunc(harvestSession),
 	)

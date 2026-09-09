@@ -31,7 +31,7 @@ the current folder. Everything below is optional refinement.
 ## What you get
 
 - **One self-contained binary.** No runtime, no dependencies, no config file.
-- **[84 supported sites](#supported-sites)**, from big aggregators to small
+- **[85 supported sites](#supported-sites)**, from big aggregators to small
   scanlation groups.
 - **Chapter ranges** like `1,3,5-10` — download exactly what you're missing.
 - **CBZ or plain folders** of images (`--format raw`).
@@ -43,7 +43,7 @@ the current folder. Everything below is optional refinement.
 
 ## Supported sites
 
-Manga Downloader currently supports **84 sites**, from big aggregators like
+Manga Downloader currently supports **87 sites**, from big aggregators like
 MangaDex, MangaFire or MangaPark to individual scanlation groups:
 
 <details>
@@ -102,16 +102,19 @@ MangaDex, MangaFire or MangaPark to individual scanlation groups:
 - [mangasushi.org](https://mangasushi.org)
 - [mangataro.org](https://mangataro.org)
 - [mangtto.com (Mangitto)](https://mangtto.com)
+- [manhua.zaimanhua.com (再漫画, also www.zaimanhua.com)](https://manhua.zaimanhua.com)
 - [manhuaplus.com](https://manhuaplus.com)
 - [manhuatop.org](https://manhuatop.org) \*
 - [manhuaus.com](https://manhuaus.com) \*
 - [mgeko.cc](https://www.mgeko.cc)
 - [mistscans.com](https://mistscans.com)
 - [mkissa.to](https://mkissa.to) \*
+- [mycomic.com (我的漫畫)](https://mycomic.com)
 - [natomanga.com (MangaNato, former manganato.com/manganelo.com)](https://www.natomanga.com) \*
 - [projectsuki.com](https://projectsuki.com)
 - [qimanga.com](https://qimanga.com)
 - [rawkuma.net](https://rawkuma.net)
+- [renrensm.org (人人涩漫)](https://renrensm.org)
 - [ritharscans.com](https://ritharscans.com)
 - [rokaricomics.com](https://rokaricomics.com)
 - [roliascan.com](https://roliascan.com)
@@ -354,6 +357,7 @@ The available variables are `{{.Series}}`, `{{.Number}}`, `{{.Title}}` and
 | `--concurrency-pages` | `-C`  | Concurrent page downloads per chapter (max 10)     | 10             |
 | `--browser-visible`   |       | Open the browser window from the start             | off            |
 | `--retry`             | `-r`  | Retries per failed page (max 3, 0 disables)        | 1              |
+| `--proxy`             | `-x`  | HTTP/SOCKS5 proxy for every request and the shared browser, e.g. `socks5h://127.0.0.1:10808`. Needed from mainland networks to reach overseas sites and image CDNs | none |
 
 Run the `help` command to see them all from your terminal:
 

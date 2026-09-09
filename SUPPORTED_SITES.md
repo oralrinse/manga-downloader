@@ -1,0 +1,114 @@
+# 支持的网站列表
+
+该项目支持的漫画/漫画站汇总，按抓取机制分组。来源：`grabber/` 包（`site.go` 注册顺序、`plainhtml.go` 选择器、`plainhtmlbrowser.go` 浏览器域名表及各站点专属 grabber）。
+
+> 说明：
+> - **🔒 浏览器** = 该站位于 Cloudflare 或其他反爬后，需要本地 Chrome 渲染（通常还需 `--browser-visible`）。
+> - 带「前 xxx」表示站点更名/换域名，旧域名通常已失效，匹配时以新域名为准。
+
+## 站点专属 grabber（独立抓取逻辑）
+
+| 域名 | 对应文件 | 备注 |
+| --- | --- | --- |
+| inmanga.com | `inmanga.go` | 西语站，API 驱动 |
+| mangadex.org | `mangadex.go` | MangaDex，API 驱动，多语言 |
+| mangabats.com | `mangabats.go` | 前 mangabat.com |
+| mangafire.to | `mangafire.go` | 🔒 React SPA，需浏览器截获签名 API |
+| fanfox.net | `fanfox.go` | Manga Fox，P.A.C.K.E.R. JS 反混淆，需 isAdult cookie |
+| baozimh.com / twmanga.com / cn.bzmgcn.com | `baozimh.go` | 包子漫画，按访问 IP 分流简/繁体，同一套选择器 |
+| renrensm.org | `renrensm.go` | 人人涩漫，中文「第N话/第N章」编号，读者页 `img.lazyload[data-original]`，图片在 18senlin.xyz CDN，JPEG/WebP 轮换 |
+| mycomic.com | `mycomic.go` | 我的漫畫，系列页自己的章节表 = 唯一 Alpine `chapters:[{id,title}]` JSON（其余 `<a>` 是跨站「最新更新」噪音）；读者页 `img[x-ref=page-N]`，图在 biccam.com CDN 需 mycomic.com Referer |
+| manhua.zaimanhua.com / www.zaimanhua.com | `zaimanhua.go` | 再漫画，Nuxt 薄壳走开放 JSON API `v4api.zaimanhua.com`（detail 带回整组章节表、chapter/detail 返回 `page_url`），图在 images.zaimanhua.com |
+| weebcentral.com | `weebcentral.go` | HTMX 站点 |
+| leercapitulo.co | `leercapitulo.go` | 西语聚合站，🔒 需浏览器 + localStorage 开关 |
+| mangak.io | `mangak.go` | mangabuddy 更名，Next.js，解析 `__NEXT_DATA__` |
+| mgeko.cc | `mgeko.go` | 列表仅展示最近 ~50 话 |
+| mangapark.page | `mangapark.go` | 同时匹配 mangapark.to（原域名返回 522） |
+| guya.moe / guya.cubari.moe / danke.moe | `guya.go` | Guya/Cubari/Danke 阅读器 |
+| atsu.moe | `atsumaru.go` | Atsumaru，React SPA + 开放 JSON API，AVIF 图片 |
+| vortexscans.org | `vortexscans.go` | |
+| bigsolo.org | `bigsolo.go` | 法文聚合站，章节图在 imgchest.com |
+| fmteam.fr | `fmteam.go` | 法文站，Vue SPA |
+| genzupdates.com | `genztoon.go` | Genz Toon |
+| kaynscan.org | `kaynscan.go` | Astro 站点 |
+| en-hijala.com | `hijala.go` | 开放 JSON API |
+| mangaball.net | `mangaball.go` | JSON chapters API |
+| mangataro.org | `mangataro.go` | |
+| mangtto.com / mangitto.com | `mangitto.go` | |
+| mangalib.me | `mangalib.go` | 俄语站，DDoS-Guard 后，走 api2.mangalib.me |
+| mangadenizi.net | `mangadenizi.go` | 土耳其站，读者图平铺打乱（tiled-v1）需还原 |
+| roliascan.com | `roliascan.go` | WordPress mangapeak 主题 |
+| team-shadowi.com | `teamshadowi.go` | 法文站 |
+| taiyo.moe | `taiyo.go` | 葡萄牙语站，Next.js |
+| stonescape.xyz | `stonescape.go` | Vue SPA |
+| utoon.us | `utoon.go` | WordPress mangaverse 主题（前 utoon.net 已挂） |
+| comix.to | `comix.go` | 🔒 虚拟滚动阅读器，需浏览器滚动加载 |
+| mkissa.to | `mkissa.go` | 🔒 SvelteKit + GraphQL，读者路由需应用内点按 |
+| mangahere.cc | `mangahere.go` | P.A.C.K.E.R. JS 反混淆 |
+| flamecomics.xyz | `flamecomics.go` | Next.js SSR |
+| qimanga.com / qimanhwa.com / aurorascans.com | `qimanga.go` | 三个域名 301 同后端 |
+| bluesolo.org | `bluesolo.go` | Vue SPA，走开放 API |
+| luacomic.org | `luascans.go` | Next.js |
+| projectsuki.com | `projectsuki.go` | |
+| jestful.net | `jestful.go` | |
+| **任意 Madara WordPress 站** | `tcb.go` | 域名无关，自动匹配 `{base}/manga/{slug}/ajax/chapters` + `div.reading-content img`。已知实例：lhtranslation.net、mangalivre.to、mangasushi.org 等 |
+
+## PlainHTML（通用 CSS 选择器抓取，纯 HTTP）
+
+来自 `grabber/plainhtml.go` 的 `SiteSelector` 列表：
+
+- tcbonepiecechapters.com（前 tcbscans.com）
+- asurascans.com（前 asuratoon.com）
+- sanascans.com
+- zonatmo.org（前 zonatmo.com，TuMangaOnline）
+- mangapill.com
+- demonicscans.org
+- mangakatana.com
+- rawkuma.net（日文生肉）
+- dynasty-scans.com
+- mangaread.org
+- manhuaplus.com
+- silentquill.net（Armageddon Scanlation）
+- lagoonscans.com
+- rokaricomics.com
+- violetscans.org
+- witchscans.com
+- hivetoons.org（VoidScans/HiveToons）
+- templetoons.com（Temple Scan）
+- furyosociety.com（法文，FoOlSlide）
+- reader.deathtollscans.net（FoOlSlide 阅读器）
+- elftoon.com
+- asmotoon.com（Asmodeus Scans）
+- madarascans.com / madarascans.org
+- ritharscans.com
+- writerscans.com（Writers' Scans）
+- mistscans.com（前 Arven Scans 成员）
+- en-thunderscans.com
+
+> 注：部分此类站点（mangastream/themesia 主题，如 witchscans、rokari 等）会把最新话放到金币付费墙后，测试时用较早的免费章节。
+
+## PlainHTMLBrowser（浏览器渲染 + 域名匹配）
+
+来自 `grabber/plainhtmlbrowser.go` 的 `BrowserSiteSelector` 列表，🔒 多数在 Cloudflare 后：
+
+- toongod.org
+- dragontea.ink
+- manhuaus.com
+- toonily.com
+- setsuscans.com
+- kappabeast.com
+- sushiscan.net（法文）
+- drakecomic.org（Drake Scans）
+- mangakakalot.gg
+- natomanga.com
+- mangahub.io
+- manhuatop.org
+
+## 曾评估但暂不支持（含证据，避免重复调查）
+
+| 站点 | 阻断原因 |
+| --- | --- |
+| komiic.com / komiic.cc | Vue SPA + GraphQL（`POST /api/query`）。匿名仅能取元数据；页面图片 `/api/image/{kid}` 匿名返回 400 `www-authenticate: JWT realm=prod zone`，需登录 `komiic-access-token` cookie（经 `/auth/refresh` 续期）——登录墙 |
+| m.g-mh.org（G社漫畫） | 章节/章节信息为纯 JSON（`v2.apikk.top/api/v2/...`），但每话图片 URL 藏在**客户端混淆解码器**（`/assets/runtime/chapter-decoder.js`，obfuscator.io + `location.hostname` 白名单防离线复用）里，`images` 字符串须在浏览器内 `window.__cimg.r()` 解码后才得到 `{order,url}` 再拼 `6wm.top` 主机——纯 Go 不可复现，逐话浏览器收割过重 |
+| www.vomicmh.com | 系列页 SSR 可列章节，但读者 `/chapter/...` 是登录墙（实测「请先登录」，10KB 空壳、0 SSR 图） |
+| www.copy3000.com | 拷贝漫画克隆引擎；读者数据 `comic_content_pass` = webpack + 客户端 AES 解密；且境内直连 000、仅代理 200——客户端 AES + 代理双墙 |

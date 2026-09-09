@@ -44,6 +44,10 @@ type Settings struct {
 	// BrowserVisible shows the browser window for sites that need one, so
 	// interactive challenges (e.g. cloudflare) can be solved manually
 	BrowserVisible bool
+	// Proxy, when set, routes every HTTP request (and the shared browser) through
+	// the given HTTP/SOCKS5 proxy, e.g. "socks5h://127.0.0.1:10808". Needed from
+	// mainland networks to reach overseas sites/CDNs
+	Proxy string
 	// Retry is the number of retries for failed page downloads
 	Retry uint8
 }
@@ -94,6 +98,9 @@ func (g *Grabber) IdentifySite() (Site, []error) {
 		// (e.g. mangahere's #chapterlist wrapper vs the themesia theme's).
 		NewPlainHTMLBrowser(g),
 		NewBaozimh(g),
+		NewRenrensm(g),
+		NewMycomic(g),
+		NewZaimanhua(g),
 		NewWeebCentral(g),
 		NewLeerCapitulo(g),
 		NewMangak(g),

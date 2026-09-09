@@ -16,7 +16,8 @@ type Chapter struct {
 	// downloader sorts by Number with an unstable sort.Slice, so without a
 	// deterministic tiebreak those parts' relative order is arbitrary - and can
 	// even differ between the fetch-time sort and the post-download re-sort in
-	// bundle mode. Grabbers set it to the parts' reading order (base, 上, 中, 下).
+	// bundle mode. Grabbers set it to the position each entry appears at in the
+	// site's own chapter listing, which lists split parts in reading order.
 	SortOrder float64
 	// PagesCount is the number of pages in the chapter
 	PagesCount int64
