@@ -49,6 +49,11 @@ func (c Chapter) GetSortOrder() float64 {
 	return c.SortOrder
 }
 
+// GetLanguage returns the chapter language
+func (c Chapter) GetLanguage() string {
+	return c.Language
+}
+
 // GetTitle returns the chapter title removing whitespace and newlines
 func (c Chapter) GetTitle() string {
 	title := strings.TrimSpace(c.Title)

@@ -83,13 +83,14 @@ var browserSelectors = []BrowserSiteSelector{
 		ChaptersWait: `a[href*="/reader/"]`,
 		ImageWait:    `img[alt^="Page"]`,
 	},
-	// sushiscan.net (french) and drakecomic.org (Drake Scans): mangastream/
-	// themesia theme behind a cloudflare challenge, usually needs
-	// --browser-visible. All the reader pages come from the embedded
-	// ts_reader javascript call. drakecomic.org's initial render is an
-	// (almost) empty body — #chapterlist is filled a few seconds later by
-	// an admin-ajax.php call — but WaitVisible already polls for the wait
-	// selector, so no extra settle is needed.
+	// sushiscan.net (french): mangastream/themesia theme behind a
+	// cloudflare challenge, usually needs --browser-visible. All the reader
+	// pages come from the embedded ts_reader javascript call.
+	//
+	// drakecomic.org (Drake Scans) used to share this entry too, but the
+	// site moved wholesale to a plain-HTTP Next.js RSC platform on
+	// drakecomic.net (see drakecomic.go) — #chapterlist et al no longer
+	// exist there.
 	{
 		SiteSelector: SiteSelector{
 			Title:        "h1.entry-title",
@@ -99,25 +100,9 @@ var browserSelectors = []BrowserSiteSelector{
 			Link:         "a",
 			Image:        "#readerarea img",
 		},
-		Domains:      []string{"sushiscan.net", "drakecomic.org"},
+		Domains:      []string{"sushiscan.net"},
 		ChaptersWait: "#chapterlist li",
 		ImageWait:    "#readerarea img",
-	},
-	// mangakakalot.gg (manganelo/manganato family) behind a cloudflare challenge, needs
-	// --browser-visible. Images sit on a CDN that only checks the Referer, so
-	// they still download via plain HTTP (BaseUrl referer is enough).
-	{
-		SiteSelector: SiteSelector{
-			Title:        "h1",
-			Rows:         ".chapter-list .row",
-			Chapter:      "a",
-			ChapterTitle: "a",
-			Link:         "a",
-			Image:        ".container-chapter-reader img",
-		},
-		Domains:      []string{"mangakakalot.gg", "natomanga.com"},
-		ChaptersWait: ".chapter-list .row",
-		ImageWait:    ".container-chapter-reader img",
 	},
 	// mangahub.io: behind a cloudflare managed challenge that a visible
 	// browser clears in a few seconds; images are served from a plain CDN
@@ -125,13 +110,23 @@ var browserSelectors = []BrowserSiteSelector{
 	// referer, no cookies needed. Chapter rows use CSS-module-hashed class
 	// names (subject to change on redeploys), so we key off the stable
 	// Bootstrap "list-group-item" class instead and pull the chapter number
-	// straight out of the whole row's text (it contains "#1188").
+	// straight out of the row's text (it contains "#1188"). Each row
+	// actually holds TWO (sometimes three) anchors pointing at the same
+	// chapter: the real slug-based link, plus one-or-more duplicate
+	// "title=Chapter" links (an internal numeric-id URL, order relative to
+	// the real link isn't stable) that appear to be a hover/prefetch
+	// artifact. Both/all render identical text, so an untargeted Chapter
+	// selector (or none, falling back to the whole row) concatenates them
+	// into a doubled title. The duplicates are the only anchors carrying a
+	// title attribute, so ":not([title])" reliably isolates the real one.
 	{
 		SiteSelector: SiteSelector{
-			Title: "h1",
-			Rows:  "li.list-group-item",
-			Link:  `a[href*="/chapter/"]`,
-			Image: "img.PB0mN",
+			Title:        "h1",
+			Rows:         "li.list-group-item",
+			Chapter:      "a:not([title])",
+			ChapterTitle: "a:not([title])",
+			Link:         "a:not([title])",
+			Image:        "img.PB0mN",
 		},
 		Domains:      []string{"mangahub.io"},
 		ChaptersWait: "li.list-group-item",

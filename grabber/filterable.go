@@ -57,18 +57,20 @@ type ordered interface {
 	GetSortOrder() float64
 }
 
-// SortByNumber sorts Filterables by Number
+// SortByNumber sorts Filterables by Number. The sort is stable so that
+// chapters sharing a number (e.g. one entry per scanlation group, or per
+// language) keep the order the grabber returned them in, which is what
+// decides their bundle folder suffix and their filename version suffix.
+// Same-numbered chapters that carry a SortOrder (a baozimh chapter split
+// into several parts, "065 资格" / "065 资格（下）") are additionally
+// tie-broken by it, since a split part's place in the site's own listing is
+// its reading order.
 func (f Filterables) SortByNumber() Filterables {
-	sort.Slice(f, func(i, j int) bool {
+	sort.SliceStable(f, func(i, j int) bool {
 		if f[i].GetNumber() != f[j].GetNumber() {
 			return f[i].GetNumber() < f[j].GetNumber()
 		}
 
-		// sort.Slice is unstable, so same-numbered chapters (e.g. a baozimh
-		// chapter split into several parts shares a number) would otherwise
-		// come out in an arbitrary order - one that can even differ between
-		// the fetch-time sort and the post-download re-sort in bundle mode.
-		// Tie-break on the site listing order when the Filterable carries one.
 		var oi, oj float64
 		if x, ok := f[i].(ordered); ok {
 			oi = x.GetSortOrder()

@@ -31,7 +31,7 @@ the current folder. Everything below is optional refinement.
 ## What you get
 
 - **One self-contained binary.** No runtime, no dependencies, no config file.
-- **[85 supported sites](#supported-sites)**, from big aggregators to small
+- **[88 supported sites](#supported-sites)**, from big aggregators to small
   scanlation groups.
 - **Chapter ranges** like `1,3,5-10` — download exactly what you're missing.
 - **CBZ or plain folders** of images (`--format raw`).
@@ -43,7 +43,7 @@ the current folder. Everything below is optional refinement.
 
 ## Supported sites
 
-Manga Downloader currently supports **87 sites**, from big aggregators like
+Manga Downloader currently supports **88 sites**, from big aggregators like
 MangaDex, MangaFire or MangaPark to individual scanlation groups:
 
 <details>
@@ -62,7 +62,7 @@ MangaDex, MangaFire or MangaPark to individual scanlation groups:
 - [deathtollscans.net](https://reader.deathtollscans.net)
 - [demonicscans.org (MangaDemon / Demonic Scans)](https://demonicscans.org)
 - [dragontea.ink](https://dragontea.ink) \*
-- [drakecomic.org (Drake Scans)](https://drakecomic.org) \*
+- [drakecomic.net (Drake Scans, former drakecomic.org)](https://drakecomic.net)
 - [dynasty-scans.com (Dynasty Reader)](https://dynasty-scans.com)
 - [elftoon.com](https://elftoon.com)
 - [en-hijala.com (Hijala Translations)](https://en-hijala.com)
@@ -78,7 +78,7 @@ MangaDex, MangaFire or MangaPark to individual scanlation groups:
 - [inmanga.com](https://inmanga.com)
 - [jestful.net](https://jestful.net)
 - [kappabeast.com](https://kappabeast.com) \*
-- [kaynscan.org (Kayn Scan)](https://kaynscan.org)
+- [kaynscans.com (Kayn Scans, former kaynscan.org)](https://kaynscans.com)
 - [lagoonscans.com](https://lagoonscans.com)
 - [leercapitulo.co](https://www.leercapitulo.co) \*
 - [lhtranslation.net (LHTranslation)](https://lhtranslation.net)
@@ -96,7 +96,7 @@ MangaDex, MangaFire or MangaPark to individual scanlation groups:
 - [mangakatana.com](https://mangakatana.com)
 - [mangalib.me (MangaLib)](https://mangalib.me)
 - [mangalivre.to (Manga Livre, former mangalivre.tv/mangalivre.net)](https://mangalivre.to)
-- [mangapark.page (MangaPark, mangapark.to's mirror at the time of writing)](https://mangapark.page)
+- [mangapark.page (MangaPark, the only live host: mangapark.to and the other mirrors are dead)](https://mangapark.page) \*
 - [mangapill.com](https://mangapill.com)
 - [mangaread.org](https://www.mangaread.org)
 - [mangasushi.org](https://mangasushi.org)
@@ -118,6 +118,7 @@ MangaDex, MangaFire or MangaPark to individual scanlation groups:
 - [ritharscans.com](https://ritharscans.com)
 - [rokaricomics.com](https://rokaricomics.com)
 - [roliascan.com](https://roliascan.com)
+- [sacachispa.site](https://sacachispa.site)
 - [sanascans.com (Sana Scans)](https://sanascans.com)
 - [setsuscans.com](https://setsuscans.com) \*
 - [silentquill.net (Armageddon Scanlation)](https://www.silentquill.net)
@@ -134,7 +135,7 @@ MangaDex, MangaFire or MangaPark to individual scanlation groups:
 - [violetscans.org](https://violetscans.org)
 - [vortexscans.org](https://vortexscans.org)
 - [weebcentral.com](https://weebcentral.com)
-- [witchscans.com](https://witchscans.com)
+- [witchtoons.net (WitchToons, former witchscans.com)](https://witchtoons.net)
 - [writerscans.com](https://writerscans.com)
 - [zonatmo.org (TuMangaOnline, former zonatmo.com)](https://zonatmo.org)
 
@@ -241,6 +242,27 @@ pass it explicitly:
 docker run --rm -it -e USER_ID=$(id -u) -e GROUP_ID=$(id -g) -v "$PWD:/downloads" elboletaire/manga-downloader --help
 ~~~
 
+The default image ships no browser, so the sites marked with `*` in the
+supported sites list (those needing a Chromium-based browser) won't work with
+it. For those, use the `:browser` variant, which bundles Chromium and a
+virtual display:
+
+~~~bash
+docker run --rm -it -v $PWD:/downloads elboletaire/manga-downloader:browser [URL] [chapters]
+~~~
+
+Cloudflare-protected sites work out of the box: the virtual display lets the
+app escalate to a headed browser, and "Verify you are human" checkboxes are
+clicked automatically. If a site still doesn't pass (e.g. a challenge needing
+real human interaction), you can put the browser window on your own display,
+which on a Linux desktop can be forwarded with (you may need
+`xhost +local:` first):
+
+~~~bash
+docker run --rm -it -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix \
+    -v $PWD:/downloads elboletaire/manga-downloader:browser --browser-visible [URL] [chapters]
+~~~
+
 </details>
 
 ## Usage
@@ -278,6 +300,22 @@ restricts it to one:
 manga-downloader --language es https://mangadex.org/title/a1c7c817-4e59-43b7-9365-09675a149a6f/one-piece 1-10
 # downloads One Piece chapters 1 to 10 in Spanish
 ~~~
+
+### Choosing a scanlation group
+
+Some sites, like Atsumaru, host several scanlation groups' versions of the same
+chapters. Since only one version can be downloaded per chapter number, the group
+with the most chapters is picked by default, and the ones available are listed
+so you know a choice was made. `--scanlator` overrides it:
+
+~~~bash
+manga-downloader --scanlator alpha https://atsu.moe/manga/exqmE 1-10
+# downloads chapters 1 to 10 as translated by Alpha, rather than the default pick
+~~~
+
+The name is matched case-insensitively. Use `--scanlator all` to download every
+group's version instead of choosing one; the group name is then appended to each
+chapter title, so the files don't overwrite each other.
 
 ### Bundling
 
@@ -349,6 +387,7 @@ The available variables are `{{.Series}}`, `{{.Number}}`, `{{.Title}}` and
 | --------------------- | ----- | -------------------------------------------------- | -------------- |
 | `--bundle`            | `-b`  | Bundle all specified chapters into a single file   | off            |
 | `--language`          | `-l`  | Only download the specified language               | all languages  |
+| `--scanlator`         | `-s`  | Only download the specified scanlation group       | most chapters  |
 | `--output-dir`        | `-o`  | Where to write the downloaded files                | current folder |
 | `--filename-template` | `-t`  | Template for the resulting file names              | see above      |
 | `--format`            | `-f`  | Output format: `cbz` or `raw` (a plain folder)     | `cbz`          |

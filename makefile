@@ -50,6 +50,7 @@ grabber: \
 	grabber/bluesolo \
 	grabber/comix \
 	grabber/danke \
+	grabber/drakecomic \
 	grabber/fanfox \
 	grabber/flamecomics \
 	grabber/fmteam \
@@ -57,6 +58,7 @@ grabber: \
 	grabber/genztoon \
 	grabber/guya \
 	grabber/hijala \
+	grabber/hivetoons \
 	grabber/inmanga \
 	grabber/jestful \
 	grabber/kaynscan \
@@ -71,7 +73,6 @@ grabber: \
 	grabber/mangak \
 	grabber/mangalib \
 	grabber/mangalivre \
-	grabber/mangapark \
 	grabber/mangasushi \
 	grabber/mangataro \
 	grabber/mangitto \
@@ -82,6 +83,7 @@ grabber: \
 	grabber/qimanga \
 	grabber/renrensm \
 	grabber/roliascan \
+	grabber/sacachispa \
 	grabber/stonescape \
 	grabber/taiyo \
 	grabber/tcb \
@@ -90,6 +92,7 @@ grabber: \
 	grabber/utoon \
 	grabber/vortexscans \
 	grabber/weebcentral \
+	grabber/witchtoons \
 	grabber/zaimanhua \
 	grabber/html
 
@@ -110,19 +113,24 @@ grabber/mangabats:
 # download over plain HTTP. No --browser-visible needed, so not in the
 # grabber/browser group, but kept out of the CI smoke matrix like every other
 # browser grabber. Uses an old chapter (stable, not premium-gated like newest).
+# The two runs cover both chapter-list pager shapes (#169): One Piece has the
+# windowed pager with "Next page" arrows; the second series is short enough
+# (3 pages) that the site renders numbered buttons only, and its chapter 1
+# lives on the last page — the run exits 1 unless every page was harvested.
 grabber/mangafire:
 	go run . https://mangafire.to/title/dkw-one-piece 1050
+	go run . https://mangafire.to/title/9062q-itoko-no-onee-chan-ni-amaechau 1
 
 grabber/fanfox:
 	go run . https://fanfox.net/manga/chainsaw_man/ 232
 
+# an old chapter of a long series on purpose: the series page only embeds the
+# 50 newest chapters, so this exercises the full-list API fetch
 grabber/mangak:
-	go run . https://mangak.io/a-baby-cat-who-commands-the-dog-clan 30
+	go run . https://mangak.io/nano-machine 150
 
 grabber/mgeko:
 	go run . https://www.mgeko.cc/manga/solo-leveling-mg1/ 198
-grabber/mangapark:
-	go run . https://mangapark.page/series/rowdy-reunion 41
 grabber/mangaball:
 	go run . https://mangaball.net/title-detail/baki-gaiden-shin-chiharu-6a5ffe5d90273b5b995225d2/ 1
 grabber/mangalib:
@@ -214,6 +222,15 @@ grabber/guya:
 # atsu.moe is a react SPA, but its json api is wide open to plain HTTP
 grabber/atsumaru:
 	go run . https://atsu.moe/manga/2VgNt 97
+# 2VgNt is translated by three groups (Alpha, Gamma and Thunder), all of which
+# have a chapter 97, so these two exercise --scanlator against a real ambiguity.
+# They're deliberately out of the `grabber` aggregate to keep it to one download
+# per site; run them by hand when touching the scanlator selection.
+grabber/atsumaru/scanlator:
+	go run . --scanlator alpha https://atsu.moe/manga/2VgNt 97
+# expect one file per group, each tagged with the group name in its filename
+grabber/atsumaru/all:
+	go run . --scanlator all https://atsu.moe/manga/2VgNt 97
 # use a chapter that's not one of the newest few (those can be paywalled
 # behind coins/early access) so the smoke test doesn't flake as new chapters
 # release
@@ -232,14 +249,29 @@ grabber/fmteam:
 # pick a chapter a bit behind the tip if this starts 404ing on pages
 grabber/genztoon:
 	go run . https://genzupdates.com/series/the-return-of-the-legendary-genius-ranker/ 33
+# drakecomic.org moved wholesale to drakecomic.net (same RSC platform as
+# witchtoons.net/kaynscans.com); the old domain still 301s /manga/{slug}/
+# here and the grabber remaps old URLs in code. No browser needed anymore.
+grabber/drakecomic:
+	go run . https://drakecomic.net/series/comic/beast-evolution 70
+# kaynscan.org moved to kaynscans.com (same RSC platform as witchtoons.net);
+# the old domain still 301s here and the grabber remaps old URLs in code
 grabber/kaynscan:
-	go run . https://kaynscan.org/series/heavenly-demon-cultivation-simulation 191
+	go run . https://kaynscans.com/series/comic/heavenly-demon-cultivation-simulation 191
+# hivetoons only server-renders the ~20 newest chapter anchors ("Load more"
+# does the rest client-side), so the grabber reads the full list out of the
+# astro-island blob; use a chapter well behind that window so the smoke run
+# proves the embedded list is what's being read
+grabber/hivetoons:
+	go run . https://hivetoons.org/series/eleceed 200
 grabber/hijala:
 	go run . https://en-hijala.com/series/double-click 252
 grabber/mangataro:
 	go run . https://mangataro.org/manga/one-piece 1188
 grabber/roliascan:
 	go run . https://roliascan.com/manga/no-marriage/ 77
+grabber/sacachispa:
+	go run . https://sacachispa.site/series/boku-no-seito-wa-otona-gal 14
 grabber/teamshadowi:
 	go run . https://www.team-shadowi.com/series/the-regressed-mercenary-has-a-plan 98
 grabber/taiyo:
@@ -264,10 +296,10 @@ grabber/mkissa:
 # (cloudflare). Run them one by one and solve the challenge if prompted.
 grabber/browser: \
 	grabber/dragontea \
-	grabber/drakecomic \
 	grabber/kappabeast \
 	grabber/mangahub \
 	grabber/mangakakalot \
+	grabber/mangapark \
 	grabber/manhuatop \
 	grabber/manhuaus \
 	grabber/natomanga \
@@ -291,11 +323,17 @@ grabber/kappabeast:
 grabber/sushiscan:
 	go run . --browser-visible https://sushiscan.net/catalogue/mushoku-tensei/ 17
 
+# manganelo family (Manganelo grabber): the chapters list comes from the
+# /api/manga/{slug}/chapters JSON API — the series page DOM only renders the
+# newest 50 rows, so the old selector-driven scrape silently truncated long
+# series. The browser only clears the cloudflare challenge on the series
+# page once; the API, reader pages and images all go over plain HTTP. The
+# smoke chapters are old ones the truncated DOM never listed.
 grabber/mangakakalot:
-	go run . --browser-visible https://www.mangakakalot.gg/manga/akuyaku-reijou-kara-no-kareinaru-tenshin-aisare-heroine-anthology-comic 1
+	go run . --browser-visible https://www.mangakakalot.gg/manga/apotheosis 2
 
 grabber/natomanga:
-	go run . --browser-visible https://www.natomanga.com/manga/rebirth-from-0-to-1 205.9
+	go run . --browser-visible https://www.natomanga.com/manga/rebirth-from-0-to-1 2
 
 grabber/manhuaus:
 	go run . --browser-visible https://manhuaus.com/manga/solo-leveling-ragnarok/ 68
@@ -304,10 +342,15 @@ grabber/mangahub:
 	go run . --browser-visible https://mangahub.io/manga/one-piece_142 1188
 grabber/manhuatop:
 	go run . --browser-visible https://manhuatop.org/manhua/chronicles-of-the-martial-gods-return/ 168
-grabber/drakecomic:
-	go run . --browser-visible https://drakecomic.org/manga/beast-evolution/ 70
 grabber/setsuscans:
 	go run . --browser-visible https://setsuscans.com/manga/a-story-about-accidentally-finding-out-a-girls-secret-at-school/ 13
+
+# the whole domain went behind a cloudflare JS challenge (Aug 2026), which
+# headless never passes: only the series page is rendered, and the clearance it
+# harvests carries the chapters API and the ~200 page images per chapter over
+# plain HTTP. --browser-visible just skips the pointless 30s headless probe.
+grabber/mangapark:
+	go run . --browser-visible https://mangapark.page/series/rowdy-reunion 41
 
 grabber/html: \
 	grabber/asmotoon \
@@ -317,7 +360,6 @@ grabber/html: \
 	grabber/dynastyscans \
 	grabber/elftoon \
 	grabber/furyosociety \
-	grabber/hivetoons \
 	grabber/lagoonscans \
 	grabber/madarascans \
 	grabber/mangakatana \
@@ -334,7 +376,6 @@ grabber/html: \
 	grabber/templetoons \
 	grabber/thunderscans \
 	grabber/violetscans \
-	grabber/witchscans \
 	grabber/writerscans \
 	grabber/zonatmo
 
@@ -365,8 +406,6 @@ grabber/manhuaplus:
 	go run . https://manhuaplus.com/manga/tales-of-demons-and-gods01/ 522.6
 grabber/silentquill:
 	go run . https://www.silentquill.net/i-was-invited-to-join-the-country-as-an-otherworldly-warrior-but-i-refused-and-decided-to-start-as-a-soldier/ 59
-grabber/hivetoons:
-	go run . https://hivetoons.org/series/eleceed 410
 grabber/templetoons:
 	go run . https://templetoons.com/comic/bl-antidote 88
 grabber/deathtollscans:
@@ -392,8 +431,11 @@ grabber/thunderscans:
 	go run . https://en-thunderscans.com/comics/full-time-awakening/ 108
 grabber/violetscans:
 	go run . https://violetscans.org/comics/after-all-ill-marry-you/ 21
-grabber/witchscans:
-	go run . https://witchscans.com/manga/i-am-a-cultivation-big-shot/ 600
+# witchscans.com rebranded to witchtoons.net: new platform (Next.js, chapters
+# and pages in the RSC payload), so it has its own grabber instead of a
+# plainhtml selector entry
+grabber/witchtoons:
+	go run . https://witchtoons.net/series/comic/i-am-a-cultivation-big-shot 600
 grabber/writerscans:
 	go run . https://writerscans.com/series/640ecb8f2bb/ 45
 # note: chapters get locked behind a coin/early-access paywall right after

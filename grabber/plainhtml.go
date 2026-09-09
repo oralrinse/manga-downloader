@@ -156,6 +156,9 @@ func (m *PlainHTML) Test() (bool, error) {
 		// (not cloudflare-walled, unlike the toongod/dragontea/manhuaus group
 		// in plainhtmlbrowser.go). The full chapter list ships in the series
 		// page HTML (no ajax pagination) and reader pages are single-page.
+		// manhuaplus prunes old chapters (pruned URLs soft-404 to the series
+		// page with HTTP 200); the list is still complete for what's
+		// downloadable, so nothing to work around here.
 		{
 			Title:        "h1",
 			Rows:         "li.wp-manga-chapter",
@@ -167,15 +170,17 @@ func (m *PlainHTML) Test() (bool, error) {
 		// mangastream/themesia WordPress themes reachable over plain HTTP
 		// (same markup as the cloudflare-gated sushiscan.net in
 		// plainhtmlbrowser.go): silentquill.net, lagoonscans.com,
-		// rokaricomics.com, violetscans.org and witchscans.com. Reader pages
-		// embed all pages in a ts_reader.run(...) blob, already handled by
-		// getPlainHTMLImageURL, so Image is just a fallback here. Some of
-		// these coin-paywall their most recent chapters (no href / no images
-		// in the HTML); test with an older, unlocked chapter. Rows requires
-		// .chapternum so a bare #chapterlist wrapper on an unrelated site
-		// (e.g. mangahere.cc) can't match this entry, and Title is scoped
-		// by itemprop because some of these (violetscans) also render
-		// decorative <h1> stat labels (Type/Status/Views).
+		// rokaricomics.com and violetscans.org (witchscans.com moved to
+		// witchtoons.net on a different platform; see the witchtoons
+		// grabber). Reader pages embed all pages in a ts_reader.run(...)
+		// blob, already handled by getPlainHTMLImageURL, so Image is just a
+		// fallback here. Some of these coin-paywall their most recent
+		// chapters (no href / no images in the HTML); test with an older,
+		// unlocked chapter. Rows requires .chapternum so a bare #chapterlist
+		// wrapper on an unrelated site (e.g. mangahere.cc) can't match this
+		// entry, and Title is scoped by itemprop because some of these
+		// (violetscans) also render decorative <h1> stat labels
+		// (Type/Status/Views).
 		{
 			Title:        `h1[itemprop="name"]`,
 			Rows:         "#chapterlist li:has(.chapternum)",
@@ -183,18 +188,6 @@ func (m *PlainHTML) Test() (bool, error) {
 			ChapterTitle: ".chapternum",
 			Link:         "a",
 			Image:        "#readerarea img",
-		},
-		// hivetoons.org (VoidScans/HiveToons): the series page also embeds a
-		// "recently added" widget and a "continue reading" link that reuse
-		// the same /series/{slug}/chapter-{n} href shape, so the row
-		// selector pins the `.p-3` class that's unique to the real,
-		// full (non-paginated) chapter-list anchors to avoid duplicates.
-		{
-			Title:        `h1[itemprop="name"]`,
-			Rows:         `a.p-3[href*="/chapter-"]`,
-			Chapter:      "h3",
-			ChapterTitle: "h3",
-			Image:        "img[data-reader-page-image]",
 		},
 		// templetoons.com (Temple Scan): Next.js RSC-streamed page, but
 		// server-rendered, so plain HTTP already gets the full chapter list

@@ -61,12 +61,24 @@ It would also download chapters 10 to 20 of Black Clover from mangadex.org in Sp
 Note arguments aren't really positional, you can specify them in any order:
 
   manga-downloader --language es 10-20 https://mangadex.org/title/e7eabe96-aa17-476f-b431-2497d5e9d060/black-clover --bundle`),
-	Args: cobra.MinimumNArgs(1),
-	Run:  Run,
+	Args: func(cmd *cobra.Command, args []string) error {
+		if v, _ := cmd.Flags().GetBool("version"); v {
+			return nil
+		}
+		return cobra.MinimumNArgs(1)(cmd, args)
+	},
+	Run: Run,
 }
 
 // Run is the main function of the root command, the main downloading cmd
 func Run(cmd *cobra.Command, args []string) {
+	// `--version` is what the bug-report template asks for; honor it as an
+	// alias of the `version` command so both produce identical output
+	if v, _ := cmd.Flags().GetBool("version"); v {
+		showVersion()
+		return
+	}
+
 	// ensure the shared Chrome process (if any) is killed on exit
 	defer browser.Close()
 	browser.SetVisible(settings.BrowserVisible)
@@ -126,16 +138,18 @@ func Run(cmd *cobra.Command, args []string) {
 	// nothing (e.g. an invalid language code); without this guard the prompt
 	// path below would panic indexing an empty slice
 	if len(chapters) == 0 {
-		color.Yellow(noChaptersMessage(settings.Language))
+		color.Yellow(noChaptersMessage(settings.Language, settings.Scanlator))
 		exit(1)
 	}
 
 	var rngs []ranges.Range
+	// true only if the user typed a range; distinguishes it from the
+	// synthesised "everything" range below
+	rangeRequested := len(args) > 1
 	// ranges argument is not provided
 	if len(args) == 1 {
-		lastChapter := chapters[len(chapters)-1].GetNumber()
 		prompt := promptui.Prompt{
-			Label:     fmt.Sprintf("Do you want to download all %g chapters", lastChapter),
+			Label:     fmt.Sprintf("Do you want to download all %d chapters", len(chapters)),
 			IsConfirm: true,
 		}
 
@@ -146,12 +160,25 @@ func Run(cmd *cobra.Command, args []string) {
 			exit(0)
 		}
 
-		rngs = []ranges.Range{{Begin: 1, End: float64(lastChapter)}}
+		// chapters is SortByNumber()-sorted, so its ends are the true
+		// range: a hardcoded Begin: 1 silently dropped chapter 0 and any
+		// 0.x prologue, and mislabeled series not starting at 1 (#176)
+		rngs = []ranges.Range{allChaptersRange(chapters)}
 	} else {
 		// ranges parsing
 		settings.Range = getRangesArg(args)
 		rngs, err = ranges.Parse(settings.Range)
 		cerr(err, "Error parsing ranges: ")
+	}
+
+	// some sites prune old chapters (they soft-404 to the series page), so a
+	// user-typed range below the first listed chapter would silently skip
+	// that part; warn only when the range was explicit, not synthesised
+	if floor := chapters[0].GetNumber(); rangeRequested && requestsBelowListedFloor(rngs, floor) {
+		color.Yellow(
+			"Only chapters %g and up are listed for this series; the requested chapters below that will be skipped",
+			floor,
+		)
 	}
 
 	// sort and filter specified ranges
@@ -402,12 +429,14 @@ func init() {
 	rootCmd.Flags().Uint8VarP(&settings.MaxConcurrency.Chapters, "concurrency", "c", 5, "number of concurrent chapter downloads, hard-limited to 5")
 	rootCmd.Flags().Uint8VarP(&settings.MaxConcurrency.Pages, "concurrency-pages", "C", 10, "number of concurrent page downloads, hard-limited to 10")
 	rootCmd.Flags().StringVarP(&settings.Language, "language", "l", "", "only download the specified language")
+	rootCmd.Flags().StringVarP(&settings.Scanlator, "scanlator", "s", "", `only download the specified scanlation group, for sites hosting several versions of the same chapters ("all" downloads every group's)`)
 	rootCmd.Flags().StringVarP(&settings.FilenameTemplate, "filename-template", "t", packer.FilenameTemplateDefault, "template for the resulting filename")
 	rootCmd.Flags().StringVarP(&settings.Format, "format", "f", packer.FormatCBZ, "output format: cbz or raw (a folder with the images)")
 	rootCmd.Flags().StringVar(&settings.ConvertImages, "convert-images", grabber.ConvertImagesDefault, `comma-separated source image formats to convert to jpeg for e-reader compatibility: "avif", "webp" or "none"`)
 	rootCmd.Flags().BoolVar(&settings.BrowserVisible, "browser-visible", false, "open the browser window from the start (it opens automatically anyway when a headless attempt hits a challenge)")
 	rootCmd.Flags().StringVarP(&settings.Proxy, "proxy", "x", "", `HTTP/SOCKS5 proxy used for all requests (and the browser), e.g. "socks5h://127.0.0.1:10808"; socks5h resolves hostnames through the proxy`)
 	rootCmd.Flags().Uint8VarP(&settings.Retry, "retry", "r", 1, "number of retries for failed page downloads, hard-limited to 3 (0 disables retrying)")
+	rootCmd.Flags().BoolP("version", "v", false, "show version information (alias of the version command)")
 	// set as persistent, so version command does not complain about the -o flag set via docker
 	rootCmd.PersistentFlags().StringVarP(&settings.OutputDir, "output-dir", "o", "./", "output directory for the downloaded files")
 }
@@ -543,29 +572,71 @@ func chapterBarTitle(seriesTitle string, chapter *grabber.Chapter, mangaLen, cha
 	return fmt.Sprintf("%s - %s:", truncateString(seriesTitle, mangaLen), chapTitle)
 }
 
-// noChaptersMessage builds the error message shown when a fetch returns no
-// chapters, pointing at the language filter when one was set
-func noChaptersMessage(language string) string {
-	if language == "" {
-		return "No chapters found"
+// requestsBelowListedFloor reports whether any requested range starts below
+// the first chapter the site lists. It only flags the gap, not the cause —
+// pruning, a continuation series, and a --language/--scanlator filter can
+// all produce a nonzero floor. Floors of 0 or 1 mean the list already starts
+// at the beginning, so nothing is missing below them.
+func requestsBelowListedFloor(rngs []ranges.Range, floor float64) bool {
+	if floor <= 1 {
+		return false
+	}
+	for _, r := range rngs {
+		if r.Begin < floor {
+			return true
+		}
 	}
 
-	return fmt.Sprintf(
-		"No chapters found for language %q (perhaps the site uses a different language code, e.g. %q for Latin American Spanish)",
-		language, "es-la",
-	)
+	return false
+}
+
+// allChaptersRange builds the range that covers every listed chapter when
+// the user answers "yes" to the "download all" prompt. chapters must already
+// be SortByNumber()-sorted, so its ends are the true floor and ceiling —
+// assuming Begin: 1 instead silently dropped chapter 0 and any 0.x prologue,
+// and misidentified the floor for any series not starting at chapter 1 (#176)
+func allChaptersRange(chapters grabber.Filterables) ranges.Range {
+	return ranges.Range{
+		Begin: chapters[0].GetNumber(),
+		End:   chapters[len(chapters)-1].GetNumber(),
+	}
+}
+
+// noChaptersMessage builds the error message shown when a fetch returns no
+// chapters, pointing at whichever filter was set
+func noChaptersMessage(language, scanlator string) string {
+	switch {
+	case language != "":
+		return fmt.Sprintf(
+			"No chapters found for language %q (perhaps the site uses a different language code, e.g. %q for Latin American Spanish)",
+			language, "es-la",
+		)
+	case scanlator != "":
+		return fmt.Sprintf("No chapters found for scanlation group %q", scanlator)
+	}
+
+	return "No chapters found"
 }
 
 // hasDuplicateChapterNumbers reports whether the same chapter number appears
-// more than once, which happens when a site returns one entry per translated
-// language for the same chapter
+// more than once in *different* languages, which happens when a site returns
+// one entry per translated language for the same chapter. Duplicates sharing a
+// language (e.g. one entry per scanlation group, under --scanlator all) are
+// already told apart by their titles, so tagging them all with the same
+// language code would only eat into the width the title has to do it.
 func hasDuplicateChapterNumbers(chapters grabber.Filterables) bool {
-	seen := map[float64]bool{}
+	seen := map[float64]string{}
 	for _, c := range chapters {
-		if seen[c.GetNumber()] {
+		lang := ""
+		// not part of Filterable: only the sites that list one entry per
+		// language have a language to report before the chapter is fetched
+		if l, ok := c.(interface{ GetLanguage() string }); ok {
+			lang = l.GetLanguage()
+		}
+		if prev, dup := seen[c.GetNumber()]; dup && prev != lang {
 			return true
 		}
-		seen[c.GetNumber()] = true
+		seen[c.GetNumber()] = lang
 	}
 
 	return false

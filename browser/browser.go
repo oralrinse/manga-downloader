@@ -16,11 +16,13 @@ import (
 	"errors"
 	"fmt"
 	"net/url"
+	"os"
 	"strings"
 	"sync"
 	"time"
 
 	"github.com/chromedp/cdproto/dom"
+	"github.com/chromedp/cdproto/input"
 	"github.com/chromedp/cdproto/network"
 	"github.com/chromedp/chromedp"
 	"github.com/elboletaire/manga-downloader/http"
@@ -107,6 +109,12 @@ func start() error {
 	if proxyServer != "" {
 		opts = append(opts, chromedp.Flag("proxy-server", proxyServer))
 	}
+	if inContainer() {
+		// chrome's sandbox can't initialize in unprivileged containers
+		// (no setuid helper, user namespaces blocked by the default seccomp
+		// profile), so without this flag it crashes on startup
+		opts = append(opts, chromedp.NoSandbox)
+	}
 
 	allocCtx, allocCancel = chromedp.NewExecAllocator(context.Background(), opts...)
 	browserCtx, browserStop = chromedp.NewContext(allocCtx)
@@ -123,6 +131,21 @@ func start() error {
 	}
 
 	return nil
+}
+
+// inContainer reports whether we're running inside a container (docker sets
+// /.dockerenv, podman /run/.containerenv). BROWSER_NO_SANDBOX=1 forces it for
+// container runtimes that leave no marker.
+func inContainer() bool {
+	if os.Getenv("BROWSER_NO_SANDBOX") == "1" {
+		return true
+	}
+	for _, marker := range []string{"/.dockerenv", "/run/.containerenv"} {
+		if _, err := os.Stat(marker); err == nil {
+			return true
+		}
+	}
+	return false
 }
 
 // Close shuts down the shared browser instance, if it was started. Safe to
@@ -214,14 +237,23 @@ func GetHTMLWithScroll(url, waitSelector string, scrollIterations int, scrollPau
 	return getHTML(url, "", timeout, pre)
 }
 
+// dismissModalJS closes an open modal dialog (e.g. mkissa's "Sign in to
+// recommend this to the community rail" nag) before it eats a click. The
+// dialog's fixed, full-viewport `.modal-backdrop` sits above everything else
+// (z-index 300), so a click aimed at whatever's underneath silently lands on
+// the backdrop instead — the target element never reports being interacted
+// with, and no error is raised. A no-op when no modal is open.
+const dismissModalJS = `(function(){var c=document.querySelector('.modal-backdrop .modal__close');if(c)c.click();})()`
+
 // GetReaderHTML renders a chapter reader page for SPA sites whose reader
 // route is blocked by Cloudflare on direct navigation (confirmed via a 403
 // even after warming up cookies from the series page in the same browser
 // context) but reachable through the app's own client-side routing
-// (mkissa.to). It navigates to seriesURL, clicks tabSelector to reveal the
-// chapter list, clicks through paginationSelector buttons (if present) until
-// an element matching linkSelector appears, clicks it, then scrolls the page
-// repeatedly to force lazy-loaded reader images to resolve.
+// (mkissa.to). It navigates to seriesURL, dismisses any open sign-in modal
+// (see dismissModalJS), clicks tabSelector to reveal the chapter list,
+// clicks through paginationSelector buttons (if present) until an element
+// matching linkSelector appears, clicks it, then scrolls the page repeatedly
+// to force lazy-loaded reader images to resolve.
 //
 // Some of these readers auto-continue into the next chapter once the current
 // one is scrolled past (its pages get appended to the same DOM), so instead
@@ -244,6 +276,10 @@ func GetReaderHTML(seriesURL, tabSelector, paginationSelector, linkSelector, img
 	ctx, cancel := context.WithTimeout(browserCtx, t)
 	defer cancel()
 
+	if visible {
+		startChallengeClicker(ctx)
+	}
+
 	if NetLog != nil {
 		chromedp.ListenTarget(ctx, func(ev interface{}) {
 			if resp, ok := ev.(*network.EventResponseReceived); ok {
@@ -256,10 +292,32 @@ func GetReaderHTML(seriesURL, tabSelector, paginationSelector, linkSelector, img
 		chromedp.Navigate(seriesURL),
 		chromedp.WaitVisible("body", chromedp.ByQuery),
 		chromedp.Sleep(2*time.Second),
-		chromedp.Click(tabSelector, chromedp.ByQuery),
-		chromedp.Sleep(time.Second),
 	); err != nil {
 		return "", fmt.Errorf("opening chapter list: %w", err)
+	}
+
+	// the sign-in nag (see dismissModalJS) pops up on a timer independent of
+	// our clicks, so it can appear between the dismiss check and the actual
+	// click landing; retry a couple of times rather than dismissing once
+	tabSelectedJS := fmt.Sprintf(`(function(){var e=document.querySelector(%q);return !!e&&e.getAttribute('aria-selected')==='true';})()`, tabSelector)
+	for attempt := 0; attempt < 3; attempt++ {
+		if err := chromedp.Run(ctx,
+			chromedp.Evaluate(dismissModalJS, nil),
+			chromedp.Click(tabSelector, chromedp.ByQuery),
+			chromedp.Sleep(time.Second),
+		); err != nil {
+			return "", fmt.Errorf("opening chapter list: %w", err)
+		}
+		var selected bool
+		if err := chromedp.Run(ctx, chromedp.Evaluate(tabSelectedJS, &selected)); err != nil {
+			return "", fmt.Errorf("opening chapter list: %w", err)
+		}
+		if selected {
+			break
+		}
+		if attempt == 2 {
+			return "", fmt.Errorf("opening chapter list: chapters tab never became selected")
+		}
 	}
 
 	// click through pagination pages until the target chapter link shows up
@@ -289,6 +347,7 @@ func GetReaderHTML(seriesURL, tabSelector, paginationSelector, linkSelector, img
 	}
 
 	if err := chromedp.Run(ctx,
+		chromedp.Evaluate(dismissModalJS, nil),
 		chromedp.Click(linkSelector, chromedp.ByQuery),
 		chromedp.Sleep(1500*time.Millisecond),
 	); err != nil {
@@ -413,6 +472,10 @@ func captureAPI(pageURL, waitSelector, urlSubstr, nextSelector string, maxClicks
 
 	ctx, cancel := context.WithTimeout(browserCtx, timeout)
 	defer cancel()
+
+	if visible {
+		startChallengeClicker(ctx)
+	}
 
 	type entry struct {
 		id  network.RequestID
@@ -573,6 +636,10 @@ func render(url, waitSelector string, timeout time.Duration, preActions []chrome
 	ctx, cancel := context.WithTimeout(browserCtx, timeout)
 	defer cancel()
 
+	if visible {
+		startChallengeClicker(ctx)
+	}
+
 	if NetLog != nil {
 		chromedp.ListenTarget(ctx, func(ev interface{}) {
 			if resp, ok := ev.(*network.EventResponseReceived); ok {
@@ -625,6 +692,60 @@ func render(url, waitSelector string, timeout time.Duration, preActions []chrome
 	}
 
 	return html, nil
+}
+
+// startChallengeClicker polls the page in the background and, whenever a
+// Cloudflare interstitial with a "Verify you are human" checkbox is showing,
+// clicks the checkbox with CDP-dispatched mouse events. Those produce
+// isTrusted:true events, which Turnstile accepts — so interactive challenges
+// resolve without a human, which is what makes headless-less environments
+// (the docker :browser image, where the "visible" window is an Xvfb
+// framebuffer nobody can see) able to pass them. Stops when ctx is done.
+func startChallengeClicker(ctx context.Context) {
+	go func() {
+		ticker := time.NewTicker(4 * time.Second)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-ticker.C:
+				clickChallenge(ctx)
+			}
+		}
+	}()
+}
+
+// clickChallenge performs a single detect-and-click attempt. The Turnstile
+// widget lives in a closed shadow root, so the iframe itself can't be queried;
+// instead the click targets its host row inside the interstitial's
+// .main-content (a full-width, ~68px-tall div), where the checkbox sits at
+// the left edge. Clicking a stale or wrong spot is harmless — the poller just
+// tries again on the next tick, and stops matching once the real page loads.
+func clickChallenge(ctx context.Context) {
+	var box []float64
+	js := `(() => {
+		if (!/just a moment|verify|attention required/i.test(document.title) &&
+			!document.querySelector('#challenge-stage, #challenge-form')) return null;
+		for (const d of document.querySelectorAll('div.main-content div')) {
+			const r = d.getBoundingClientRect();
+			if (r.width > 200 && r.height > 55 && r.height < 90) {
+				return [r.x, r.y, r.width, r.height];
+			}
+		}
+		return null;
+	})()`
+	if err := chromedp.Run(ctx, chromedp.Evaluate(js, &box)); err != nil || len(box) < 4 {
+		return
+	}
+	x, y := box[0]+30, box[1]+box[3]/2
+	_ = chromedp.Run(ctx,
+		input.DispatchMouseEvent(input.MouseMoved, x, y),
+		input.DispatchMouseEvent(input.MousePressed, x, y).
+			WithButton(input.Left).WithClickCount(1),
+		input.DispatchMouseEvent(input.MouseReleased, x, y).
+			WithButton(input.Left).WithClickCount(1),
+	)
 }
 
 // goVisible tears down the current headless browser and forces the next start
