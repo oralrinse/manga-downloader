@@ -15,6 +15,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net"
 	"net/url"
 	"os"
 	"strings"
@@ -94,37 +95,61 @@ func SetParentContext(ctx context.Context) {
 	parentCtx = ctx
 }
 
-// allowPrivateHosts counts outstanding authorisations per hostname. It mirrors
-// RequestParams.AllowPrivateHosts for the browser: an explicitly authorized
-// self-hosted profile (or a test fixture) may reach loopback/RFC1918 hosts,
-// because the plain path already granted it and the browser must not silently
-// disagree.
+// allowPrivateHosts counts outstanding authorisations per authority
+// (host:port). It mirrors RequestParams.AllowPrivateHosts for the browser: an
+// explicitly authorized self-hosted profile (or a test fixture) may reach
+// loopback/RFC1918 hosts, because the plain path already granted it and the
+// browser must not silently disagree.
 //
-// It is a per-host grant rather than a process-wide flag on purpose: chapter
-// fetches run concurrently, so a global "private is allowed now" switch would
-// let one authorized render disable the guard for an unrelated render's
-// redirects. With a host-scoped grant, a redirect to any *other* private host
-// is still refused.
+// It is a per-authority grant rather than a process-wide flag on purpose:
+// chapter fetches run concurrently, so a global "private is allowed now" switch
+// would let one authorized render disable the guard for an unrelated render's
+// redirects. Scoping to host:port also means a grant for 127.0.0.1:8080 cannot
+// be reused to reach 127.0.0.1:22 or any other service on the same box - the
+// port is part of "the thing the caller was allowed to talk to".
 var (
 	allowPrivateMu    sync.Mutex
 	allowPrivateHosts = map[string]int{}
 )
 
-// AuthorizePrivateHost authorizes browser navigation to the host of rawURL and
-// returns the function that revokes it. Callers must call the release function
-// when the render is done.
+// authorityKey normalizes a URL to "host:port" with the scheme's default port
+// filled in, so http://h/x and http://h:80/x are the same authority while
+// http://h:8080/x is a different one.
+func authorityKey(u *url.URL) string {
+	host := strings.ToLower(u.Hostname())
+	if host == "" {
+		return ""
+	}
+	port := u.Port()
+	if port == "" {
+		switch strings.ToLower(u.Scheme) {
+		case "http":
+			port = "80"
+		case "https":
+			port = "443"
+		}
+	}
+	if port == "" {
+		return host
+	}
+	return net.JoinHostPort(host, port)
+}
+
+// AuthorizePrivateHost authorizes browser navigation to the authority of
+// rawURL and returns the function that revokes it. Callers must call the
+// release function when the render is done.
 func AuthorizePrivateHost(rawURL string) (func(), error) {
 	u, err := url.Parse(rawURL)
 	if err != nil {
 		return nil, fmt.Errorf("cannot authorize private host for %q: %w", rawURL, err)
 	}
-	host := strings.ToLower(u.Hostname())
-	if host == "" {
+	key := authorityKey(u)
+	if key == "" {
 		return nil, fmt.Errorf("cannot authorize private host for %q: no host", rawURL)
 	}
 
 	allowPrivateMu.Lock()
-	allowPrivateHosts[host]++
+	allowPrivateHosts[key]++
 	allowPrivateMu.Unlock()
 
 	var once sync.Once
@@ -132,29 +157,29 @@ func AuthorizePrivateHost(rawURL string) (func(), error) {
 		once.Do(func() {
 			allowPrivateMu.Lock()
 			defer allowPrivateMu.Unlock()
-			if n := allowPrivateHosts[host] - 1; n > 0 {
-				allowPrivateHosts[host] = n
+			if n := allowPrivateHosts[key] - 1; n > 0 {
+				allowPrivateHosts[key] = n
 			} else {
-				delete(allowPrivateHosts, host)
+				delete(allowPrivateHosts, key)
 			}
 		})
 	}, nil
 }
 
-// privateHostAuthorized reports whether rawURL's host has an outstanding
+// privateHostAuthorized reports whether rawURL's authority has an outstanding
 // AuthorizePrivateHost grant.
 func privateHostAuthorized(rawURL string) bool {
 	u, err := url.Parse(rawURL)
 	if err != nil {
 		return false
 	}
-	host := strings.ToLower(u.Hostname())
-	if host == "" {
+	key := authorityKey(u)
+	if key == "" {
 		return false
 	}
 	allowPrivateMu.Lock()
 	defer allowPrivateMu.Unlock()
-	return allowPrivateHosts[host] > 0
+	return allowPrivateHosts[key] > 0
 }
 
 // privateURLPatterns are the URL shapes Chrome must never request, for the

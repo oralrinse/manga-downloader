@@ -98,6 +98,19 @@ func TestPrivateHostAuthorizationIsScopedToOneHost(t *testing.T) {
 	if err := guardNavigation("http://10.1.2.3/"); err == nil {
 		t.Error("RFC1918 host was allowed while another host was authorized")
 	}
+	// The port is part of the authority: a grant for :8080 must not open :22.
+	if err := guardNavigation("http://127.0.0.1:9090/series"); err == nil {
+		t.Error("a different port on the authorized host was allowed")
+	}
+	if err := guardNavigation("http://127.0.0.1/series"); err == nil {
+		t.Error("an implicit-port URL was allowed by a port-specific grant")
+	}
+	if !privateHostAuthorized("http://127.0.0.1:8080/chapter/1") {
+		t.Error("authorized authority was not reported as authorized")
+	}
+	if privateHostAuthorized("http://127.0.0.1:9090/chapter/1") {
+		t.Error("a different authority was reported as authorized")
+	}
 
 	release()
 	release() // idempotent: callers may defer it twice by accident
