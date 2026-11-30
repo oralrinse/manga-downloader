@@ -157,9 +157,28 @@ var overallTimeout time.Duration
 // runRoot stays quiet and fast when it is exercised in-process.
 var progressOutput io.Writer = color.Output
 
+// errorOutput is where diagnostics go. It is deliberately separate from stdout
+// so a caller can pipe the result stream and still see warnings and failures
+// (P14 audit R-06: everything used to land on stdout).
+var errorOutput io.Writer = color.Error
+
+// errorf prints a failure diagnostic on stderr and keeps stdout for results.
+func errorf(format string, args ...interface{}) {
+	color.New(color.FgRed).Fprintf(errorOutput, format+"\n", args...)
+}
+
+// warnf prints a warning on stderr: warnings are diagnostics, not results.
+func warnf(format string, args ...interface{}) {
+	color.New(color.FgYellow).Fprintf(errorOutput, format+"\n", args...)
+}
+
 // allowPartial keeps the partial result (exit code 3) usable from scripts: the
 // run still marks the output as incomplete, but exits 0.
 var allowPartial bool
+
+// resumeDownloads makes a re-run skip chapters whose archive is already on disk
+// and passes verification, instead of downloading and re-packing every chapter.
+var resumeDownloads bool
 
 // Run is the main function of the root command, the main downloading cmd. It
 // only maps the outcome of runRoot to the process exit code.
@@ -186,28 +205,28 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	// before anything is fetched; some sites/CDNs are only reachable through one
 	if settings.Proxy != "" {
 		if err := mangahttp.SetProxy(settings.Proxy); err != nil {
-			color.Red("Error: %s", err)
+			errorf("Error: %s", err)
 			return exitFailure
 		}
 		browser.SetProxy(settings.Proxy)
 	}
 
 	if settings.Format != packer.FormatCBZ && settings.Format != packer.FormatRaw {
-		color.Red("Error: invalid format %q, must be %q or %q", settings.Format, packer.FormatCBZ, packer.FormatRaw)
+		errorf("Error: invalid format %q, must be %q or %q", settings.Format, packer.FormatCBZ, packer.FormatRaw)
 		return exitFailure
 	}
 
 	// validated here (and only here) so Grabber.GetConvertImages can ignore the
 	// parse error later, the same way maxUint8Flag ignores its own
 	if _, err := grabber.ParseConvertFormats(settings.ConvertImages); err != nil {
-		color.Red("Error: invalid --convert-images value: %s", err)
+		errorf("Error: invalid --convert-images value: %s", err)
 		return exitFailure
 	}
 
 	// The packers write into OutputDir but create only the chapter path below
 	// it; without this a nested --output-dir failed every save with ENOENT.
 	if err := ensureOutputDir(settings.OutputDir); err != nil {
-		color.Red("Error: cannot create output directory %q: %s", settings.OutputDir, err)
+		errorf("Error: cannot create output directory %q: %s", settings.OutputDir, err)
 		return exitFailure
 	}
 
@@ -236,13 +255,13 @@ func runRoot(cmd *cobra.Command, args []string) int {
 
 	s, errs := newSite(getUrlArg(args), &settings)
 	if len(errs) > 0 {
-		color.Red("Errors testing site (a site may be down):")
+		errorf("Errors testing site (a site may be down):")
 		for _, err := range errs {
-			color.Red(err.Error())
+			errorf(err.Error())
 		}
 	}
 	if s == nil {
-		color.Yellow("Site not recognised")
+		warnf("Site not recognised")
 		return exitFailure
 	}
 	s.InitFlags(cmd)
@@ -251,30 +270,30 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	title, err := s.FetchTitle()
 	if err != nil {
 		if sigCtx.Err() != nil {
-			color.Yellow("\nInterrupted: nothing was downloaded")
+			warnf("\nInterrupted: nothing was downloaded")
 			return exitInterrupt
 		}
 		if ctx.Err() != nil {
-			color.Red("Error fetching title: %s (--timeout %s exceeded)", err, overallTimeout)
+			errorf("Error fetching title: %s (--timeout %s exceeded)", err, overallTimeout)
 			return exitFailure
 		}
-		color.Red("Error fetching title: %s", err)
+		errorf("Error fetching title: %s", err)
 		return exitFailure
 	}
 
 	// fetch all chapters
 	chapters, errs := s.FetchChapters()
 	if len(errs) > 0 {
-		color.Red("Errors fetching chapters:")
+		errorf("Errors fetching chapters:")
 		for _, err := range errs {
-			color.Red(err.Error())
+			errorf(err.Error())
 		}
 		if sigCtx.Err() != nil {
-			color.Yellow("\nInterrupted: nothing was downloaded")
+			warnf("\nInterrupted: nothing was downloaded")
 			return exitInterrupt
 		}
 		if ctx.Err() != nil {
-			color.Red("--timeout %s exceeded while listing chapters", overallTimeout)
+			errorf("--timeout %s exceeded while listing chapters", overallTimeout)
 		}
 		return exitFailure
 	}
@@ -285,7 +304,7 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	// nothing (e.g. an invalid language code); without this guard the prompt
 	// path below would panic indexing an empty slice
 	if len(chapters) == 0 {
-		color.Yellow(noChaptersMessage(settings.Language, settings.Scanlator))
+		warnf(noChaptersMessage(settings.Language, settings.Scanlator))
 		return exitFailure
 	}
 
@@ -306,7 +325,7 @@ func runRoot(cmd *cobra.Command, args []string) int {
 			// declining the prompt is a user cancellation, not a success: a
 			// script that pipes "n" must not see exit 0 with no output (P13
 			// site integration, E17).
-			color.Yellow("Canceled by user; nothing was downloaded")
+			warnf("Canceled by user; nothing was downloaded")
 			return exitInterrupt
 		}
 
@@ -319,7 +338,14 @@ func runRoot(cmd *cobra.Command, args []string) int {
 		settings.Range = getRangesArg(args)
 		rngs, err = ranges.Parse(settings.Range)
 		if err != nil {
-			color.Red("Error parsing ranges: %s", err)
+			errorf("Error parsing ranges: %s", err)
+			return exitFailure
+		}
+		// An empty range argument selects nothing. Say so instead of falling
+		// through to "no chapters found for the specified ranges", which
+		// sounds like the site was missing the chapters.
+		if len(rngs) == 0 {
+			warnf("No chapters requested: the range argument is empty")
 			return exitFailure
 		}
 	}
@@ -328,7 +354,7 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	// user-typed range below the first listed chapter would silently skip
 	// that part; warn only when the range was explicit, not synthesised
 	if floor := chapters[0].GetNumber(); rangeRequested && requestsBelowListedFloor(rngs, floor) {
-		color.Yellow(
+		warnf(
 			"Only chapters %g and up are listed for this series; the requested chapters below that will be skipped",
 			floor,
 		)
@@ -338,7 +364,7 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	chapters = chapters.FilterRanges(rngs)
 
 	if len(chapters) == 0 {
-		color.Yellow("No chapters found for the specified ranges")
+		warnf("No chapters found for the specified ranges")
 		return exitFailure
 	}
 
@@ -354,6 +380,9 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	var mu sync.Mutex
 	requested := len(chapters)
 	okCount, failCount := 0, 0
+	// skippedCount counts --resume skips; they are successes, but the user
+	// should still see how much of the run was served from disk.
+	skippedCount := 0
 	savedFiles := []string{}
 	failedChapters := []string{}
 
@@ -456,7 +485,7 @@ launch:
 
 			chapter, err := s.FetchChapter(chap)
 			if err != nil {
-				color.Red("- error fetching chapter %s: %s", chap.GetTitle(), err.Error())
+				errorf("- error fetching chapter %s: %s", chap.GetTitle(), err.Error())
 				recordFailure(chap.GetTitle())
 				<-g
 				return
@@ -465,7 +494,7 @@ launch:
 			// generate the filename for the chapter
 			filename, err := packer.NewFilenameFromTemplate(s.GetFilenameTemplate(), packer.NewChapterFileTemplateParts(title, chapter))
 			if err != nil {
-				color.Red("- error creating filename for chapter %s: %s", chapter.GetTitle(), err.Error())
+				errorf("- error creating filename for chapter %s: %s", chapter.GetTitle(), err.Error())
 				recordFailure(chapter.GetTitle())
 				<-g
 				return
@@ -473,6 +502,33 @@ launch:
 			if settings.Format != packer.FormatRaw {
 				// raw format writes a folder, not a single file
 				filename += ".cbz"
+			}
+
+			// --resume: a chapter that is already archived, verified and
+			// readable is done. Skipping it is reported (never silent) and
+			// counted as a success, so an interrupted 900-chapter run can be
+			// resumed without re-downloading the 400 finished ones.
+			if resumeDownloads && !settings.Bundle {
+				if path, ok, resumeErr := packer.ExistingChapterArchive(settings.OutputDir, s, chapter); ok {
+					warnf("- %s: already archived, skipping (%s)", chapter.GetTitle(), filepath.Base(path))
+					mu.Lock()
+					savedFiles = append(savedFiles, filepath.Base(path))
+					okCount++
+					skippedCount++
+					mu.Unlock()
+					<-g
+					return
+				} else if resumeErr != nil {
+					// The archive is there but cannot be trusted (truncated,
+					// bad CRC). Move it aside instead of deleting it: the
+					// re-download then takes the canonical name back, and the
+					// damaged bytes stay available for inspection.
+					if quarantine, qErr := quarantineArchive(path); qErr != nil {
+						warnf("- %s: existing archive is damaged (%s) and could not be moved aside: %s", chapter.GetTitle(), resumeErr, qErr)
+					} else {
+						warnf("- %s: existing archive was damaged (%s); moved it to %s and downloading it again", chapter.GetTitle(), resumeErr, filepath.Base(quarantine))
+					}
+				}
 			}
 
 			var bar *mpb.Bar
@@ -508,14 +564,14 @@ launch:
 					if !settings.Bundle {
 						bar.SetCurrent(int64(idx))
 					}
-					color.Red("- error downloading page %d: %s", idx+1, err.Error())
+					errorf("- error downloading page %d: %s", idx+1, err.Error())
 				} else {
 					// Increment by 1 since we're processing one page at a time
 					bar.IncrBy(1)
 				}
 			})
 			if err != nil {
-				color.Red("- error downloading chapter %s: %s", chapter.GetTitle(), err.Error())
+				errorf("- error downloading chapter %s: %s", chapter.GetTitle(), err.Error())
 				if !settings.Bundle {
 					bar.Abort(false)
 				}
@@ -541,7 +597,7 @@ launch:
 			// so, because "fewer files than pages" must never be a silent
 			// difference between what the site listed and what was archived.
 			if skipped := int(chapter.PagesCount) - len(files); skipped > 0 {
-				color.Yellow("- %s: skipped %d inline ad strip(s)", chapter.GetTitle(), skipped)
+				warnf("- %s: skipped %d inline ad strip(s)", chapter.GetTitle(), skipped)
 			}
 
 			d := &packer.DownloadedChapter{
@@ -554,7 +610,7 @@ launch:
 					bar.IncrBy(1) // Increment archive progress
 				})
 				if err != nil {
-					color.Red(err.Error())
+					errorf(err.Error())
 					recordFailure(chapter.GetTitle())
 				} else {
 					mu.Lock()
@@ -587,10 +643,10 @@ launch:
 
 	if ctx.Err() != nil {
 		if sigCtx.Err() != nil {
-			color.Yellow("\nInterrupted: no incomplete archive was kept")
+			warnf("\nInterrupted: no incomplete archive was kept")
 			return exitInterrupt
 		}
-		color.Red("\nStopped: --timeout %s exceeded; no incomplete archive was kept", overallTimeout)
+		errorf("\nStopped: --timeout %s exceeded; no incomplete archive was kept", overallTimeout)
 		return exitFailure
 	}
 
@@ -600,23 +656,26 @@ launch:
 		// the last painted frame stuck at whatever the previous refresh saw
 		p.Wait()
 		if okCount == 0 {
-			color.Red("No chapter could be downloaded")
+			errorf("No chapter could be downloaded")
 			return exitFailure
 		}
 		// A chapter counted as saved must still be on disk: a packer that
 		// returned a name but published nothing would otherwise pass.
 		for _, f := range savedFiles {
 			if _, statErr := os.Stat(filepath.Join(settings.OutputDir, f)); statErr != nil {
-				color.Red("- saved file missing: %s: %s", f, statErr)
+				errorf("- saved file missing: %s: %s", f, statErr)
 				recordFailure(f)
 			}
 		}
 		if failCount > 0 {
-			color.Red("%d of %d chapters failed", failCount, requested)
+			errorf("%d of %d chapters failed", failCount, requested)
 			for _, name := range failedChapters {
-				color.Red("- %s", name)
+				errorf("- %s", name)
 			}
 			return partialOutcome()
+		}
+		if skippedCount > 0 {
+			warnf("%d of %d chapters were already archived and were skipped (--resume)", skippedCount, requested)
 		}
 		return exitOK
 	}
@@ -638,7 +697,7 @@ launch:
 			bundleBar.Abort(false)
 		}
 		p.Wait()
-		color.Red("No chapter could be downloaded; nothing was bundled")
+		errorf("No chapter could be downloaded; nothing was bundled")
 		return exitFailure
 	}
 
@@ -670,27 +729,27 @@ launch:
 	p.Wait()
 
 	if err != nil {
-		color.Red(err.Error())
+		errorf(err.Error())
 		if ctx.Err() != nil {
 			if sigCtx.Err() != nil {
-				color.Yellow("\nInterrupted: no incomplete archive was kept")
+				warnf("\nInterrupted: no incomplete archive was kept")
 				return exitInterrupt
 			}
-			color.Red("Stopped: --timeout %s exceeded; no incomplete archive was kept", overallTimeout)
+			errorf("Stopped: --timeout %s exceeded; no incomplete archive was kept", overallTimeout)
 			return exitFailure
 		}
 		return exitFailure
 	}
 	if _, statErr := os.Stat(filepath.Join(settings.OutputDir, filename)); statErr != nil {
-		color.Red("Bundle was reported as saved but is missing: %s", statErr)
+		errorf("Bundle was reported as saved but is missing: %s", statErr)
 		return exitFailure
 	}
 
 	fmt.Printf("- %s %s\n", color.GreenString("saved file"), color.HiBlackString(filename))
 	if !complete {
-		color.Yellow("Bundle is incomplete: %d of %d requested chapters", len(dc), requested)
+		warnf("Bundle is incomplete: %d of %d requested chapters", len(dc), requested)
 		for _, name := range failedChapters {
-			color.Yellow("- missing: %s", name)
+			warnf("- missing: %s", name)
 		}
 		return partialOutcome()
 	}
@@ -756,8 +815,33 @@ func init() {
 	// An overall deadline for the whole run. 0 keeps the historical behaviour
 	// (no limit); every individual request is still bounded by its own timeout.
 	rootCmd.Flags().DurationVar(&overallTimeout, "timeout", 0, "overall time limit for the whole run, e.g. 30m or 2h (0 = no limit)")
+	// Resume skips chapters whose archive already exists and passes an
+	// integrity check, so re-running an interrupted multi-chapter download
+	// does not download everything again. Off by default: an explicit download
+	// request should produce a fresh archive unless asked otherwise.
+	rootCmd.Flags().BoolVar(&resumeDownloads, "resume", false, "skip chapters whose archive already exists and is intact (single-chapter mode)")
 	// set as persistent, so version command does not complain about the -o flag set via docker
 	rootCmd.PersistentFlags().StringVarP(&settings.OutputDir, "output-dir", "o", "./", "output directory for the downloaded files")
+}
+
+// quarantineArchive moves a damaged archive out of the way so a re-download can
+// publish under the canonical name. It never deletes: the bytes are preserved as
+// "<name>.corrupt" (or "<name>.corrupt-2", ... when that name is taken).
+func quarantineArchive(path string) (string, error) {
+	for i := 1; i <= 100; i++ {
+		target := path + ".corrupt"
+		if i > 1 {
+			target = fmt.Sprintf("%s.corrupt-%d", path, i)
+		}
+		if _, err := os.Lstat(target); err == nil {
+			continue
+		}
+		if err := os.Rename(path, target); err != nil {
+			return "", err
+		}
+		return target, nil
+	}
+	return "", fmt.Errorf("too many quarantined copies next to %s", filepath.Base(path))
 }
 
 // exit closes the shared browser (if any was started) before exiting,
@@ -765,13 +849,6 @@ func init() {
 func exit(code int) {
 	browser.Close()
 	os.Exit(code)
-}
-
-func cerr(err error, prefix string) {
-	if err != nil {
-		fmt.Println(color.RedString(prefix + err.Error()))
-		exit(1)
-	}
 }
 
 func colorizeHelp(help string) string {

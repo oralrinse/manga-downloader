@@ -9,6 +9,8 @@ import (
 	"sort"
 	"strings"
 	"sync"
+
+	"golang.org/x/net/publicsuffix"
 )
 
 // cookieKey identifies one stored cookie group. hostOnly distinguishes a
@@ -55,10 +57,11 @@ func SetUserAgent(ua string) {
 //
 // An empty or malformed domain is ignored; a single-label domain such as "com"
 // is only ever sent to that exact host (see cookieDomainAttaches), so it cannot
-// leak a cookie to every site ending in ".com" (D-10).
+// leak a cookie to every site ending in ".com" (D-10). Public suffixes
+// ("co.uk", "github.io") are ignored for the same reason.
 func SetCookie(domain, name, value string) {
 	domain = normalizeCookieDomain(domain)
-	if domain == "" || name == "" {
+	if domain == "" || name == "" || isPublicSuffix(domain) {
 		return
 	}
 	setCookieValue(cookieKey{domain: domain}, name, value)
@@ -184,10 +187,30 @@ func validCookieDomain(host, domain string) bool {
 	if net.ParseIP(domain) != nil {
 		return host == domain
 	}
+	// An IP host has no subdomains: only an identical Domain may apply, so
+	// "127.0.0.1" cannot set Domain=0.0.1 and leak to other loopback-ish hosts.
+	if net.ParseIP(host) != nil {
+		return host == domain
+	}
 	if !strings.Contains(domain, ".") {
 		return false
 	}
+	// A public suffix ("co.uk", "github.io", "com") is not a registrable
+	// domain: nobody may set a cookie for it, otherwise evil.co.uk could set
+	// Domain=co.uk and receive every *.co.uk cookie (P14 audit S-08).
+	if isPublicSuffix(domain) {
+		return false
+	}
 	return host == domain || strings.HasSuffix(host, "."+domain)
+}
+
+// isPublicSuffix reports whether domain is itself a public suffix. The
+// publicsuffix list includes the private section, so shared-hosting domains
+// such as "github.io" are treated as boundaries too: only their subdomains are
+// registrable.
+func isPublicSuffix(domain string) bool {
+	suffix, _ := publicsuffix.PublicSuffix(domain)
+	return suffix == domain
 }
 
 // normalizeCookieHost lowercases a hostname, trims the FQDN root dot and any

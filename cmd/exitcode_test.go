@@ -149,17 +149,26 @@ func newFake(srv *httptest.Server, chapters, pagesPerChapter int, pagePath strin
 // runM1 runs the download with a fake site and isolated flags, and returns the
 // exit code. It also allows loopback fetches, which the production dialer
 // blocks (D-01); the httptest origin is the only allowed target.
+// testStderr, when set, receives the diagnostics runM1 would otherwise discard.
+// It exists so a test can assert that failures go to stderr and not stdout.
+var testStderr io.Writer
+
 func runM1(t *testing.T, f *fakeSite, outDir string, bundle bool, args ...string) int {
 	t.Helper()
 
-	prevSite, prevCtx, prevOut := newSite, newSignalContext, progressOutput
-	prevSettings, prevAllow := settings, allowPartial
+	prevSite, prevCtx, prevOut, prevErr := newSite, newSignalContext, progressOutput, errorOutput
+	prevSettings, prevAllow, prevResume := settings, allowPartial, resumeDownloads
 	t.Cleanup(func() {
-		newSite, newSignalContext, progressOutput = prevSite, prevCtx, prevOut
-		settings, allowPartial = prevSettings, prevAllow
+		newSite, newSignalContext, progressOutput, errorOutput = prevSite, prevCtx, prevOut, prevErr
+		settings, allowPartial, resumeDownloads = prevSettings, prevAllow, prevResume
 	})
 
 	progressOutput = io.Discard
+	if testStderr != nil {
+		errorOutput = testStderr
+	} else {
+		errorOutput = io.Discard
+	}
 	settings = grabber.Settings{}
 	allowPartial = false
 	newSite = func(string, *grabber.Settings) (grabber.Site, []error) { return f, nil }
@@ -185,6 +194,7 @@ func runM1(t *testing.T, f *fakeSite, outDir string, bundle bool, args ...string
 		"browser-visible":   "false",
 		"output-dir":        outDir,
 		"allow-partial":     "false",
+		"resume":            strconv.FormatBool(resumeDownloads),
 		"version":           "false",
 	}
 	for k, v := range flags {

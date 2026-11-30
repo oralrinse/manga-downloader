@@ -39,13 +39,28 @@ func (f Filterables) Filter(cond func(Filterable) bool) Filterables {
 	return filtered
 }
 
-// FilterRanges returns the specified ranges of Filterables sorted by their Number
+// FilterRanges returns the Filterables whose number falls in any of the given
+// ranges, keeping the order they appear in f and never returning the same
+// chapter twice.
+//
+// The previous implementation appended one pass per range, so overlapping
+// ranges ("1-3,2-4") downloaded the shared chapters twice and a range list out
+// of order reshuffled the result. Iterating the source once fixes both, and
+// keeps "10-12,1-2" in the order the site lists the chapters.
 func (f Filterables) FilterRanges(rngs []ranges.Range) Filterables {
-	chaps := Filterables{}
-	for _, r := range rngs {
-		chaps = append(chaps, f.Filter(func(c Filterable) bool {
-			return c.GetNumber() >= float64(r.Begin) && c.GetNumber() <= float64(r.End)
-		})...)
+	if len(rngs) == 0 {
+		return Filterables{}
+	}
+
+	chaps := make(Filterables, 0, len(f))
+	for _, c := range f {
+		n := c.GetNumber()
+		for _, r := range rngs {
+			if n >= float64(r.Begin) && n <= float64(r.End) {
+				chaps = append(chaps, c)
+				break
+			}
+		}
 	}
 
 	return chaps
