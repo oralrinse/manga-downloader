@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 )
 
@@ -147,15 +148,16 @@ func TestFetchChapterAdStripKeepsProgressHonest(t *testing.T) {
 	site := newFakeSite(t, server.URL)
 	ch := pageChapter(server.URL+"/p1", server.URL+"/ad", server.URL+"/p3")
 
-	var downloaded int
+	// onprogress runs from the page goroutines, so the counter must be atomic.
+	var downloaded atomic.Int32
 	if _, err := FetchChapterContext(context.Background(), site, ch, func(inc, _ int, err error) {
 		if err == nil {
-			downloaded += inc
+			downloaded.Add(int32(inc))
 		}
 	}); err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if downloaded != 2 {
-		t.Fatalf("progress counted %d pages, want 2 (the strip is not a page)", downloaded)
+	if got := downloaded.Load(); got != 2 {
+		t.Fatalf("progress counted %d pages, want 2 (the strip is not a page)", got)
 	}
 }
