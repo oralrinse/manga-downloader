@@ -107,3 +107,27 @@ tools/verify-cbz -min-pages 1 -allow-avif "<run2>/<name>.cbz"
 # 逐页比对
 python3 tools/site-matrix/compare_runs.py <run1.cbz> <run2.cbz>
 ```
+
+## L8 独立复跑（2026-11-30，P15 执行轮）
+
+对上轮仍是 L7 的 10 行做第二批次复跑（新目录、新 run_id、不复用旧 CBZ），
+用 `tools/site-matrix/compare_runs.py` 比对页名集合与逐页 sha256。
+原始记录见 `raw/regression-p15-2026-11-30.jsonl`。
+
+| 站点 | 页数（两遍） | 页名集合一致 | 差异页 |
+|---|---|---|---|
+| bluesolo.org | 18 / 18 | 是 | 0 |
+| guya.moe | 5 / 5 | 是 | 0 |
+| guya.cubari.moe | 5 / 5 | 是 | 0 |
+| kewnscans.org | 31 / 31 | 是 | 0 |
+| mangalib.me | 52 / 52 | 是 | 0 |
+| mangapark1.com | 26 / 26 | 是 | 0 |
+| twbzmg.com | 9 / 9 | 是 | 0 |
+| twmanga.com | 9 / 9 | 是 | 0 |
+
+到这轮为止 **L8 = 15**（上面 8 个 + P14 的 7 个）。
+
+**明确不宣称 L8 的两行**：`renrensm.com` 与 `renrensm.org`。同章 24 页在
+`pica.18senlin.xyz` / `picc.18senlin.xyz` 两个 CDN 镜像间随机分发，两遍
+分别有 12/24、15/24 页字节不同（解码后像素等价，是 CDN 重编码）。除非引入像素
+容差比较——那会把"同图不同编码"也算通过，口径太松——否则只能保持 L7。

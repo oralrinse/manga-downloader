@@ -1,0 +1,17 @@
+domain,adapter,cbz_sha256,bytes,archive_name,archive_dir,verify_exit,note
+manhua.zaimanhua.com,grabber/zaimanhua.go,1d89d99ba09b482593d99f63a3d81067a9336bc10094de4509fa27a730618cb0,541829,manhua.zaimanhua.com-1d89d99ba09b.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+manhua.zaimanhua.com,grabber/zaimanhua.go,56635b81250e76dc45f028d956b15f9519082bd145780677fe024f33ac485a33,4449152,manhua.zaimanhua.com-56635b81250e.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+renrensm.com,grabber/renrensm.go,80f7413244dc72ccebbed5cd75c01468a1559f0d3ba11facbf94c9942bc97e24,2514504,renrensm.com-80f7413244dc.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+www.twmanga.com,grabber/baozimh.go,ccf7bd0ca00f7634e42c4858ad9efa46460382a4b580f256d5e86437c822f67e,658218,www.twmanga.com-ccf7bd0ca00f.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+mangapark.page,mangapark,fa097532ef7d443b67263a525b45cc7df7a7dfd162cde5363b41374293197795,10706949,mangapark.page-fa097532ef7d.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+bluesolo.org,bluesolo,bcb74f5668af48e39e21a1e0f951d8e4f23174faef8948449a7f5ed2a1d8b7c3,40142929,bluesolo.org-bcb74f5668af.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+guya.moe,guya,ce45bce47aaad154856a771cf9d7ce175667971f1a4adf25712ee497ffb4fbd8,5209578,guya.moe-ce45bce47aaa.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+kewnscans.org,keyoapp,4ce5c2b934cd6936e2e3beb417b48eb40131a67dc5d8b4b0a6181f4537c29a67,85408118,kewnscans.org-4ce5c2b934cd.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+mangalib.me,mangalib,cc50ad66ee522b1443a4a225b227ee1a92a86e8647c27de9f19b282c8307dafc,17663892,mangalib.me-cc50ad66ee52.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+renrensm.com,renrensm,f9887beddc59b978ce644f21837dd2807e8c6e474f554d0abc401d44994a102d,2517003,renrensm.com-f9887beddc59.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+renrensm.com,renrensm,1f2f2bd6fff7a57a4d002df7272b7223be3b8909fbebccbd614ef0b1dbe11b9a,2514378,renrensm.com-1f2f2bd6fff7.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+renrensm.org,renrensm,90280debab6dd76e88021844d4de0a1445b54e970b006ee2f199f582e8b09a9d,2517217,renrensm.org-90280debab6d.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+renrensm.org,renrensm,59e965805e63e72462592523d444075de783a8d712616460286aa8135607ed0e,2516860,renrensm.org-59e965805e63.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+komikstation.org,tcb,09629e56ef9be9b4c62e81f47df010dd3d28c1f6f32d3b6d0b7d46b9f57043e4,5255400,komikstation.org-09629e56ef9b.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+madarascans.net,plain-html,fb4db50bdb3ecec432bd16b5e1392257ab7e5495fefb948ce253a4a18660f3ae,27637749,madarascans.net-fb4db50bdb3e.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy
+mangahot.org,tcb,34dd88136e1a9bf8234f476308a6b46520aa6304632c49e1c53f65c7b2c0fe59,2963611,mangahot.org-34dd88136e1a.cbz,p15-20261130,0,copied from the P15 run path; sha256 recomputed after copy

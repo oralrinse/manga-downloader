@@ -200,3 +200,18 @@ other is "what we actually verified".
   `LIVE_HISTORICAL_2026-11-29` and are **not** current capability.
 - `priority.csv` is the 2026-11-29 work queue (26 rows), not a status file;
   its `DONE_LIVE` labels predate the current evidence rules.
+
+## 2026-11-30 evening (P15) — rounds, aliases, archive-per-round
+
+- Every evidence record may carry `round` (`p14-2026-11-30` /
+  `p15-2026-11-30`). Records without it are dated by `timestamp`. Both
+  rounds belong to the same 11-30 campaign and count as current; the
+  `round` column keeps them traceable.
+- `ALIAS` is a first-class status: the domain serves no content and 301s
+  everything elsewhere (currently `mangapark.page` -> `mangapark1.com`,
+  byte-identical CBZ). It is **not** live and not a separate content source.
+- `cbz-archive-*.csv` is per round and carries `archive_dir`; the
+  generator checks the file on disk, so `cbz_on_disk` means "re-examinable
+  right now", not "a hash was once written down".
+- `www.` is stripped when deriving a domain: `www.twmanga.com` and
+  `twmanga.com` are one row, never two.

@@ -1,16 +1,28 @@
 # 逐站端到端打通：最终报告（2026-11-29，squad-per-site 模式）
 
-> **当前权威数字（2026-11-30，P14 执行轮）**
+> **当前权威数字（2026-11-30，P14 + P15 执行轮）**
 >
 > 本目录的 `inventory/site-test-matrix.csv` 是唯一权威矩阵，由
 > `tools/site-matrix/gen_matrix.py` 从 `raw/downloads-*.jsonl` 与
 > `raw/regression-*.jsonl` 生成（汇总见 `inventory/matrix-summary.txt`），
-> 请勿手工编辑或另立第二套统计。
+> 请勿手工编辑或另立第二套统计。生成器的 `--check` 在 CSV 过期时失败。
 >
-> 当前 90 行：**LIVE_DOWNLOAD_VERIFIED 17 / LIVE_HISTORICAL_2026-11-29 30 /
-> BLOCKED 15 / IDENTIFIED 3 / UNREACHABLE 25 / PARTIAL 0**；
-> 17 行对应 15 个不同 CBZ 哈希（guya、twbzmg 为镜像对）= 14 个内容源；
-> **L8 = 7**。
+> 当前 96 行：**LIVE_DOWNLOAD_VERIFIED 21 / LIVE_HISTORICAL_2026-11-29 29 /
+> BLOCKED 18 / IDENTIFIED 3 / UNREACHABLE 24 / ALIAS 1**；
+> 21 行对应 19 个不同 CBZ 哈希（guya.moe 与 guya.cubari.moe、
+> twbzmg.com 与 twmanga.com 各为同字节镜像对），即 **17 个内容源**；
+> **L8 = 15**（两次独立批次，页名集合与逐页 sha256 全同）。
+>
+> P15 轮（2026-11-30 晚）相对 P14 的变化：
+> - 新增 3 个从未收录的可下载站点 `mangahot.org`、`komikstation.org`、
+>   `madarascans.net`——零代码改动，走的是既有 family/plain-html 路径；
+> - `manhua.zaimanhua.com` 用当天 15:44 更新的章节复跑，证明适配器服务当前内容；
+> - 8 个 P14 L7 站点补齐第二次独立批次 → L8 从 7 升到 15；
+> - `cn.bzmgcn.com` / `mangapark.to` / `mangahere.cc` / `mycomic.com` 归入
+>   BLOCKED 并写明证据；`mangapark.page` 标为 **ALIAS**——它对每条路径都
+>   301 到 `mangapark1.com`，产出的 CBZ sha256 与后者完全相同，不是独立站；
+> - `renrensm.com` / `renrensm.org` 仍是 L7 而非 L8：同章 24 页在两个 CDN
+>   镜像间随机分发，逐页字节不同但像素等价，不做像素容差就不宣称 L8。
 >
 > 证据分级（全仓统一口径）：
 > - **L7 = `LIVE_DOWNLOAD_VERIFIED`**：CLI 走完 网站 → 详情 → 完整目录 →
@@ -20,6 +32,8 @@
 >   集合与逐页 sha256 全同（zip 时间戳使整包字节不可比）。
 > - **`LIVE_HISTORICAL_2026-11-29`**：11-29 矩阵遗留行，本轮未复跑，
 >   **不计入当前能力**；不得并入 LIVE 数。
+> - **`ALIAS`**：域名本身不提供内容，全部路径 301 到另一个域名；不计入
+>   LIVE，也不当作独立内容源。
 > - `BLOCKED` 表示有明确外部阻断（Cloudflare/验证码/停车页/站点停运），
 >   `IDENTIFIED` 表示已知域名但仅有首页级证据。
 >

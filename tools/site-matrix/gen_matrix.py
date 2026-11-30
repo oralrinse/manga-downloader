@@ -42,9 +42,10 @@ MATRIX = os.path.join(INV, "site-test-matrix.csv")
 INVENTORY = os.path.join(INV, "site-coverage.csv")
 ERRORS = os.path.join(ERR, "site-errors.csv")
 SUMMARY = os.path.join(INV, "matrix-summary.txt")
-ARCHIVE_INDEX = os.path.join(RAW, "cbz-archive-p14-2026-11-30.csv")
+ARCHIVE_GLOB = "cbz-archive-*.csv"
 
-CURRENT_ROUND = "p14-2026-11-30"
+CURRENT_ROUND = "p15-2026-11-30"
+CURRENT_ROUNDS = {"p14-2026-11-30", "p15-2026-11-30"}
 CURRENT_ROUND_DATE = "2026-11-30"
 
 ADAPTER_NAMES = {
@@ -81,16 +82,24 @@ def load_jsonl(pattern: str) -> list[dict]:
 
 
 def domain_of(rec: dict) -> str:
-    return (rec.get("host") or rec.get("site") or rec.get("domain") or "").lower().strip()
+    dom = (rec.get("host") or rec.get("site") or rec.get("domain") or "").lower().strip()
+    # www. is a host alias, never a separate site: twmanga.com and
+    # www.twmanga.com are the same content source.
+    return dom[4:] if dom.startswith("www.") else dom
 
 
 def record_round(rec: dict) -> str:
+    # Records written by the merge step carry their round explicitly; older
+    # ledgers predate the field, so fall back to the campaign start date.
+    if rec.get("round"):
+        return rec["round"]
     ts = (rec.get("timestamp") or "")[:10]
-    return CURRENT_ROUND if ts >= CURRENT_ROUND_DATE else "2026-11-29"
+    return "p14-2026-11-30" if ts >= CURRENT_ROUND_DATE else "2026-11-29"
 
 
 def level_of(rec: dict) -> int:
-    if rec.get("status") in ("BLOCKED", "L0"):
+    marker = (rec.get("status") or "").upper()
+    if marker in ("BLOCKED", "L0", "ALIAS"):
         return 0
     if rec.get("verify_exit") == 0 and int(rec.get("pages_downloaded") or 0) > 0:
         return 7
@@ -108,10 +117,10 @@ def level_of(rec: dict) -> int:
 def load_archive() -> dict[str, dict]:
     """sha256 -> archive row, so CBZ evidence stays checkable after /tmp is gone."""
     out = {}
-    if not os.path.exists(ARCHIVE_INDEX):
-        return out
-    for row in csv.DictReader(open(ARCHIVE_INDEX, encoding="utf-8")):
-        out[row["cbz_sha256"]] = row
+    for path in sorted(glob.glob(os.path.join(RAW, ARCHIVE_GLOB))):
+        for row in csv.DictReader(open(path, encoding="utf-8")):
+            row["_src"] = os.path.basename(path)
+            out[row["cbz_sha256"]] = row
     return out
 
 
@@ -121,8 +130,13 @@ def cbz_state(rec: dict, archive: dict[str, dict]) -> str:
         return "yes"
     sha = rec.get("cbz_sha256") or ""
     if sha and sha in archive:
-        rel = archive[sha].get("archive_name", "")
-        if rel and os.path.exists(os.path.join(ROOT, "..", "..", "artifacts", "manga-downloader-cbz", "p14-20261130", rel)):
+        row = archive[sha]
+        name = row.get("archive_name", "")
+        directory = row.get("archive_dir", "p14-20261130")
+        archived = os.path.join(
+            ROOT, "..", "..", "artifacts", "manga-downloader-cbz", directory, name
+        )
+        if name and os.path.exists(archived):
             return "archived"
         return "archived-index-only"
     if not path:
@@ -183,12 +197,22 @@ def main() -> int:
         seen.add(dom)
         hit = by_domain.get(dom)
         rec = hit["rec"] if hit else {}
-        current = bool(hit) and record_round(rec) == CURRENT_ROUND
+        current = bool(hit) and record_round(rec) in CURRENT_ROUNDS
         level = hit["level"] if current else baseline_level.get(base.get("status", ""), 0)
 
+        marker = (rec.get("status") or "").upper()
+        pages = int(rec.get("pages_downloaded") or 0)
         if current and level == 7:
             status = "LIVE_DOWNLOAD_VERIFIED"
-        elif current and rec.get("status") == "BLOCKED":
+        elif current and marker == "ALIAS":
+            # Serves nothing itself: every path redirects elsewhere, so it is
+            # never a separate content source and must not inflate the L7 count.
+            status = "ALIAS"
+        elif current and pages > 0:
+            # Some pages really arrived: partial capability, not an external
+            # wall. The note records what is still missing.
+            status = "PARTIAL"
+        elif current and marker == "BLOCKED":
             status = "BLOCKED"
         elif current and level >= 5:
             status = "PARTIAL"
@@ -210,7 +234,7 @@ def main() -> int:
             "l8": "yes" if l8 else "no",
             "evidence_level": level,
             "evidence_date": (rec.get("timestamp", "")[:10] if current else "2026-11-29"),
-            "round": CURRENT_ROUND if current else "2026-11-29",
+            "round": record_round(rec) if current else "2026-11-29",
             "runs": hit["runs"] if hit else 0,
             "last_run": rec.get("timestamp", "") if current else "",
             "pages_downloaded": rec.get("pages_downloaded", "") if current else base.get("pages", ""),
@@ -228,7 +252,7 @@ def main() -> int:
         if dom in seen:
             continue
         rec = hit["rec"]
-        current = record_round(rec) == CURRENT_ROUND
+        current = record_round(rec) in CURRENT_ROUNDS
         level = hit["level"]
         if not current:
             continue
@@ -239,7 +263,7 @@ def main() -> int:
             "l7": "yes" if status == "LIVE_DOWNLOAD_VERIFIED" else "no",
             "l8": "yes" if dom in stable and status == "LIVE_DOWNLOAD_VERIFIED" else "no",
             "evidence_level": level, "evidence_date": rec.get("timestamp", "")[:10],
-            "round": CURRENT_ROUND, "runs": hit["runs"], "last_run": rec.get("timestamp", ""),
+            "round": record_round(rec), "runs": hit["runs"], "last_run": rec.get("timestamp", ""),
             "pages_downloaded": rec.get("pages_downloaded", ""), "cbz_bytes": rec.get("cbz_bytes", ""),
             "cbz_sha256": rec.get("cbz_sha256", ""), "cbz_on_disk": cbz_state(rec, archive),
             "verify_exit": rec.get("verify_exit", ""), "network": rec.get("network", ""),
