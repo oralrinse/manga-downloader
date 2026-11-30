@@ -1,5 +1,10 @@
 # 逐站端到端打通：最终报告（2026-11-29，squad-per-site 模式）
 
+> **历史快照**：本文数字是 2026-11-29 23:00 的截面，之后 kencomics/hivetoons/baozimh/mangalib 等站点
+> 已重测，数字不再代表当前状态。当前真值以
+> `docs/site-integration/inventory/site-test-matrix.csv` 为准（2026-11-30 复测后为
+> 40 LIVE / 6 PARTIAL / 18 IDENTIFIED / 25 UNREACHABLE，共 89 行）。
+
 本轮的工作方式：**一个站点 = 一个 Agent 小队（squad）**。每个 squad 走完整链路：
 源码调查 → 站点复勘 → 适配器设计 → Lead 冻结 `site-spec.md` → 实现 + QA 并行 → 独立评审 → Lead 集成回归。
 结论只认一种证据：**真实 URL、真实字节、真实 CBZ、独立 `verify-cbz` 校验**。

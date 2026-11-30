@@ -31,6 +31,7 @@ var (
 	verifyFixture    bool
 	verifyEvidence   string
 	verifyRecord     bool
+	verifyProxy      string
 	enableID         string
 	enableAuth       string
 	enableVerify     string
@@ -144,6 +145,11 @@ Verification never enables the profile and never fabricates a result.`,
 			// legitimate. This copy is used for the fetch chain only; the stored
 			// decision never gains allow_private_hosts from verification.
 			target.Limits.AllowPrivateHosts = true
+		}
+		if verifyProxy != "" {
+			if err := http.SetProxy(verifyProxy); err != nil {
+				return err
+			}
 		}
 		ev, err := verifyProfile(target, seriesURL, verifyChapters, verifyImages, fixture)
 		if err != nil {
@@ -656,6 +662,7 @@ func init() {
 	profilesVerifyCmd.Flags().BoolVar(&verifyFixture, "fixture", false, "mark the evidence as offline fixture (required for private hosts)")
 	profilesVerifyCmd.Flags().StringVar(&verifyEvidence, "evidence", "", "evidence output path")
 	profilesVerifyCmd.Flags().BoolVar(&verifyRecord, "record", false, "record verification in the local store (never enables)")
+	profilesVerifyCmd.Flags().StringVar(&verifyProxy, "proxy", "", "route every request through this proxy (http, https, socks5 or socks5h)")
 	profilesEnableCmd.Flags().StringVar(&enableID, "id", "", "profile_id to enable")
 	profilesEnableCmd.Flags().StringVar(&enableAuth, "authorization", "", "documented, not-required or test-fixture")
 	profilesEnableCmd.Flags().StringVar(&enableVerify, "verification", "", "fixture-verified or live-verified")

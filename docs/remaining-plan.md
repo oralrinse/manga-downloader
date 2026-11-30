@@ -333,9 +333,21 @@ W0 的 commit 必须串行在一切之前。
 - 矩阵 CSV 更新为 **40 LIVE / 6 PARTIAL / 18 IDENTIFIED / 25 UNREACHABLE**（89 行；新增 kencomics.com 行，保留 kenscans.com 历史行）。
 - 6 个新 LIVE 行都填了 series_url/title/chapters/pages/download_exit/verify_exit/cbz_bytes/完整 sha256，notes 记录日期与代理。
 - `site-errors.csv` 未手改：本次结论以矩阵为准（下一步应由 `build_errors.py` 重新生成，避免两套真值）。
+- `docs/site-integration/final-report.md` 顶部加了"历史快照"横幅，指向矩阵 CSV；正文旧数字保留作 11-29 截面，不再当作当前值。
+
+### W5 抽样 pilot（决策门 G2） — ✅ 完成，G2 不通过
+
+- 方法：682 profile 分族等距抽 90 个候选 → 代理实测 38 个可达 → 按 10/5/3/2 取 20 个 →
+  首页发现系列链接 → `profiles verify --proxy`（本轮给 verify 新增 `--proxy`）。
+- 结果：**4/20 = 20%**（madara 2/10、mangathemesia 2/3、mangareader 0/5、foolslide 0/2）。
+- 失败归因：4 个首页无系列链接；2 个系列页域名迁移（verify 域名锁拒绝）；
+  10 个"章列表为空"——实测 gdscans/cartoonporn/lavascans 页面都有章节链接，只是不再用
+  Madara 的 `li.wp-manga-chapter` 结构（gdscans 的 ajax/chapters 与 admin-ajax 也都试过，前者返回整页、后者 HTTP 400）。
+- 判定：20% < 60% → **M2 全量激活 682 profile 的路线关闭，M3 一并关闭**；保留 4 个已验证 profile 和 verify 工具链。
+- 产出：`docs/p13-m2/pilot-report.md`（20 行原始记录 + 归因 + 决策）。
 
 ### 下一步
 
-- **W5**（2 pd，决策门）：20 个 profile 抽样，产出 `docs/p13-m2/pilot-report.md`；G2 决定 M2 去留。
+- **主线转 native + H1**：对 54 个已启用适配器做定期复验，替代"扩大 profile 数量"。
 - **W1**：等 kencomics WAF 恢复，补真机 CBZ（0.25 pd）。
-- **W6/W7**：仅当 W5/W2 证据支持时启动 Baozimh cookie spike。
+- **W7（Baozimh cookie）不做**：twbzmg/twmanga 经代理已能直接下载，没有证据表明需要 cookie。
