@@ -5,6 +5,7 @@ package downloader
 import (
 	"bytes"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"image"
 	"mime"
@@ -40,9 +41,39 @@ const (
 	// A double-page scan is well under this.
 	maxImagePixels = 100_000_000
 
+	// minImageEdge and minImagePixels reject a decodable but non-page image:
+	// a 1x1 tracking pixel, a 2x2 spacer, a 32x32 "image unavailable" icon or
+	// a blank placeholder all pass a header-only check. The narrowest real
+	// page (a single webtoon strip) is far wider than 64 px and covers far
+	// more than 100x100 pixels, so these bounds do not reject real scans.
+	minImageEdge   = 64
+	minImagePixels = 10_000
+
+	// uniformColourDelta is how much each channel may vary across the sampled
+	// grid for an image to still count as a single-colour placeholder. It
+	// absorbs JPEG ringing around a solid colour while staying far below the
+	// variance of any real page.
+	uniformColourDelta = 2 * 257
+
+	// blankSampleGrid is the number of sample points per axis used by the
+	// uniform-colour check (12x12 = 144 samples, cheap on every page).
+	blankSampleGrid = 12
+
+	// adStripEdge marks a uniform-colour image as an inline advertisement
+	// strip rather than a placeholder page. Some sites (renrensm.com) inject
+	// a thin solid-colour banner between real pages; failing the whole chapter
+	// for it is wrong, while packing it as a page is also wrong. A real page
+	// is never this narrow on both axes.
+	adStripEdge = 120
+
 	// imageHeadBytes is how many leading bytes the diagnostic error records.
 	imageHeadBytes = 16
 )
+
+// ErrAdStrip marks an image that decoded fine but is a thin, solid-colour
+// banner: an inline advertisement between pages, not content. Callers may skip
+// such a page instead of failing the chapter, but must not silently keep it.
+var ErrAdStrip = errors.New("inline ad strip")
 
 // ImageValidationError reports why a downloaded body was rejected as a page.
 // It deliberately carries the diagnosable facts (URL, HTTP status, declared
@@ -68,6 +99,15 @@ type ImageValidationError struct {
 	// permanent marks errors a retry cannot fix (the size cap): FetchFile
 	// stops immediately instead of re-downloading.
 	permanent bool
+
+	// adStrip marks a thin uniform-colour banner (see ErrAdStrip).
+	adStrip bool
+}
+
+// Is reports whether the error is the ad-strip classification, so callers can
+// skip that page with errors.Is(err, ErrAdStrip) without matching strings.
+func (e *ImageValidationError) Is(target error) bool {
+	return target == ErrAdStrip && e.adStrip
 }
 
 // Error implements error.
@@ -134,6 +174,13 @@ func validateImage(data []byte, meta imageContext) error {
 			permanent:   permanent,
 		}
 	}
+	// failStrip classifies a solid-colour image whose shape says "banner ad"
+	// rather than "placeholder page".
+	failStrip := func(class string) error {
+		e := fail(class, false).(*ImageValidationError)
+		e.adStrip = true
+		return e
+	}
 
 	if len(data) == 0 {
 		return fail("empty response body", false)
@@ -164,25 +211,43 @@ func validateImage(data []byte, meta imageContext) error {
 		// AVIF is container-heavy; the box header was already checked by
 		// imgfmt.Sniff. DecodeConfig is enough to catch truncation/corruption
 		// here, and it is the same WASM decoder packer uses for conversion.
-		if _, err := avif.DecodeConfig(bytes.NewReader(data)); err != nil {
+		cfg, err := avif.DecodeConfig(bytes.NewReader(data))
+		if err != nil {
 			return fail("decode failed: "+err.Error(), false)
+		}
+		// DecodeConfig still reports the real dimensions, so the placeholder
+		// and decompression-bomb guards apply to AVIF too. A pixel-level
+		// uniform-colour check is deliberately NOT done for AVIF: the WASM
+		// decoder has no cheap partial decode, and a full decode of every AVIF
+		// page would cost seconds per chapter.
+		if problem := checkDimensions(cfg.Width, cfg.Height); problem != "" {
+			return fail(problem, false)
 		}
 	case "jpg", "png", "gif", "webp":
 		cfg, _, err := image.DecodeConfig(bytes.NewReader(data))
 		if err != nil {
 			return fail("decode failed: "+err.Error(), false)
 		}
-		if cfg.Width <= 0 || cfg.Height <= 0 {
-			return fail(fmt.Sprintf("decode failed: invalid dimensions %dx%d", cfg.Width, cfg.Height), false)
-		}
-		if int64(cfg.Width)*int64(cfg.Height) > maxImagePixels {
-			return fail(fmt.Sprintf("decode failed: image dimensions %dx%d exceed the %d megapixel limit", cfg.Width, cfg.Height, maxImagePixels/1_000_000), false)
+		if problem := checkDimensions(cfg.Width, cfg.Height); problem != "" {
+			return fail(problem, false)
 		}
 		// A full decode (not just the header) is what catches a body cut at
 		// some point: truncated JPEG/WebP data fails here, and the PNG decoder
 		// verifies chunk CRCs on the way through.
-		if _, _, err := image.Decode(bytes.NewReader(data)); err != nil {
+		img, _, err := image.Decode(bytes.NewReader(data))
+		if err != nil {
 			return fail("decode failed: "+err.Error(), false)
+		}
+		// A solid-colour page is what a "loading"/"not available" placeholder
+		// looks like once rendered: it decodes fine and passes every size
+		// check, but it is not manga content. A solid-colour *strip* is
+		// different: sites such as renrensm.com splice a thin banner ad
+		// between pages, so it is reported as skippable instead of fatal.
+		if problem := uniformImageProblem(img); problem != "" {
+			if cfg.Width <= adStripEdge || cfg.Height <= adStripEdge {
+				return failStrip(problem + " shaped like an inline ad banner")
+			}
+			return fail(problem, false)
 		}
 	}
 
@@ -193,6 +258,73 @@ func validateImage(data []byte, meta imageContext) error {
 		return fail(fmt.Sprintf("declared content-type %q is not an image", strings.TrimSpace(meta.contentType)), false)
 	}
 	return nil
+}
+
+// checkDimensions returns a failure class when the decoded dimensions cannot
+// be a real page: non-positive, placeholder-sized, or over the bomb guard. An
+// empty string means the dimensions are acceptable.
+func checkDimensions(w, h int) string {
+	if w <= 0 || h <= 0 {
+		return fmt.Sprintf("decode failed: invalid dimensions %dx%d", w, h)
+	}
+	if w < minImageEdge || h < minImageEdge {
+		return fmt.Sprintf("placeholder-sized image (%dx%d, minimum edge %d px)", w, h, minImageEdge)
+	}
+	if w*h < minImagePixels {
+		return fmt.Sprintf("placeholder-sized image (%dx%d, minimum area %d px)", w, h, minImagePixels)
+	}
+	if int64(w)*int64(h) > maxImagePixels {
+		return fmt.Sprintf("decode failed: image dimensions %dx%d exceed the %d megapixel limit", w, h, maxImagePixels/1_000_000)
+	}
+	return ""
+}
+
+// uniformImageProblem returns a failure class when the decoded image is a
+// single colour (or fully transparent), i.e. a rendered placeholder rather
+// than a page. It samples a 12x12 grid instead of every pixel: cheap, and a
+// real manga page differs by far more than uniformColourDelta somewhere in
+// that grid.
+func uniformImageProblem(img image.Image) string {
+	b := img.Bounds()
+	if b.Dx() <= 0 || b.Dy() <= 0 {
+		return "decode failed: empty image bounds"
+	}
+
+	type channelRange struct{ lo, hi uint32 }
+	r := channelRange{lo: ^uint32(0)}
+	g := channelRange{lo: ^uint32(0)}
+	bl := channelRange{lo: ^uint32(0)}
+	a := channelRange{lo: ^uint32(0)}
+
+	for i := 0; i < blankSampleGrid; i++ {
+		x := b.Min.X + (2*i+1)*b.Dx()/(2*blankSampleGrid)
+		for j := 0; j < blankSampleGrid; j++ {
+			y := b.Min.Y + (2*j+1)*b.Dy()/(2*blankSampleGrid)
+			pr, pg, pb, pa := img.At(x, y).RGBA()
+			for _, v := range []struct {
+				rng *channelRange
+				val uint32
+			}{{&r, pr}, {&g, pg}, {&bl, pb}, {&a, pa}} {
+				if v.val < v.rng.lo {
+					v.rng.lo = v.val
+				}
+				if v.val > v.rng.hi {
+					v.rng.hi = v.val
+				}
+			}
+		}
+	}
+
+	if a.hi == 0 {
+		return fmt.Sprintf("fully transparent placeholder image (%dx%d)", b.Dx(), b.Dy())
+	}
+	if r.hi-r.lo <= uniformColourDelta && g.hi-g.lo <= uniformColourDelta && bl.hi-bl.lo <= uniformColourDelta {
+		return fmt.Sprintf(
+			"uniform-colour placeholder image (%dx%d, ~#%02x%02x%02x)",
+			b.Dx(), b.Dy(), (r.lo+r.hi)/2>>8, (g.lo+g.hi)/2>>8, (bl.lo+bl.hi)/2>>8,
+		)
+	}
+	return ""
 }
 
 // classifyNonImage names what an unrecognised body actually is. It is only

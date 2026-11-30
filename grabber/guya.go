@@ -5,8 +5,10 @@ package grabber
 import (
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"regexp"
 	"strconv"
+	"strings"
 
 	"github.com/elboletaire/manga-downloader/http"
 )
@@ -123,6 +125,24 @@ func (g Guya) FetchChapter(f Filterable) (*Chapter, error) {
 	}
 
 	return chapter, nil
+}
+
+// BaseUrl returns the canonical base url. guya.moe is only an alias: every
+// request to it answers a 302 to guya.cubari.moe, so both the JSON API call
+// and each of the (potentially hundreds of) page requests paid an extra
+// TLS+redirect hop. That extra hop made guya.moe URLs fail with
+// "net/http: TLS handshake timeout" / "timeout awaiting response headers"
+// while the same series downloaded fine from guya.cubari.moe.
+func (g Guya) BaseUrl() string {
+	u, err := url.Parse(g.URL)
+	if err != nil {
+		return g.Grabber.BaseUrl()
+	}
+	switch strings.ToLower(u.Hostname()) {
+	case "guya.moe", "www.guya.moe":
+		return "https://guya.cubari.moe"
+	}
+	return u.Scheme + "://" + u.Host
 }
 
 // seriesData fetches and unmarshals the series API feed

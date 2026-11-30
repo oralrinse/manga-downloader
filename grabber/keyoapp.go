@@ -167,7 +167,12 @@ func (k *Keyoapp) FetchChapters() (Filterables, []error) {
 		if name == "" {
 			name = collapseSpace(s.Text())
 		}
-		if strings.Contains(strings.ToLower(name), "upcoming") {
+		// Since theme v3.8 a scheduled chapter is a real link carrying an
+		// "Upcoming" badge in a sibling span, so the title alone no longer
+		// reveals it. Check the whole row: otherwise the placeholder is
+		// numbered as a released chapter and every full-series download fails
+		// on it with "no pages found" (kewnscans.org, 2026-11-30).
+		if strings.Contains(strings.ToLower(collapseSpace(s.Text())), "upcoming") {
 			return
 		}
 		href, ok := s.Attr("href")

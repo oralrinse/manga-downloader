@@ -1,0 +1,24 @@
+{
+  "slug": "Kaguya-Wants-To-Be-Confessed-To",
+  "title": "Kaguya-sama: Love is War",
+  "description": "All's fair when love is war!",
+  "author": "Akasaka Aka",
+  "artist": "Akasaka Aka",
+  "groups": {"1": "Guya", "2": "Guya", "3": "Guya", "4": "Guya", "7": "Guya"},
+  "cover": "/media/manga/Kaguya-Wants-To-Be-Confessed-To/volume_covers/28/87307.jpg",
+  "preferred_sort": ["7", "3", "2", "1", "4"],
+  "chapters": {
+    "45.5": {
+      "volume": "5",
+      "title": "I Can't Hear the Fireworks (Extra)",
+      "folder": "0045-5_vngyl34n",
+      "groups": {"3": ["1.png", "2.jpg?v2", "3.png", "4.png", "5.png"]}
+    },
+    "1": {
+      "volume": "1",
+      "title": "I Want to be Invited to a Movie",
+      "folder": "0001_9rr4clfz",
+      "groups": {"1": ["01_w.jpg?v4", "02.jpg?v4", "03.jpg?v4"]}
+    }
+  }
+}

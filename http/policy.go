@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"strings"
 	"sync"
+	"time"
 )
 
 // errBlockedHost is returned when a hostname is refused by name (localhost,
@@ -130,6 +131,24 @@ func checkURL(ctx context.Context, u *url.URL, allowPrivate bool) error {
 		return fmt.Errorf("blocked URL %q: embedded credentials are not allowed", u.Redacted())
 	}
 	return checkHostContext(ctx, u.Hostname(), allowPrivate)
+}
+
+// CheckPublicURL applies the egress policy to a raw URL: http/https only, no
+// embedded credentials, and the host must resolve to public addresses. It is
+// what the browser fallback uses, because Chrome follows redirects and loads
+// subresources on its own, outside this package's request path (P14 S-05).
+//
+// The process-wide SetAllowPrivateHosts override still applies (test fixtures
+// and the authorized self-hosted path), exactly as it does for the direct
+// dialer; there is no per-URL exemption.
+func CheckPublicURL(rawURL string) error {
+	u, err := url.Parse(rawURL)
+	if err != nil {
+		return fmt.Errorf("invalid URL %q: %w", shortURL(rawURL), err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	return checkURL(ctx, u, effectiveAllowPrivate(false))
 }
 
 // normalizeHost lowercases a host, drops the FQDN root dot and any IPv6

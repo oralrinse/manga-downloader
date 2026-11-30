@@ -19,6 +19,7 @@ import (
 	"os"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/chromedp/cdproto/dom"
@@ -72,6 +73,126 @@ func SetSettle(d time.Duration) {
 // NetLog, when set, is called for every network response received while
 // rendering pages. Only meant for debugging/site investigation.
 var NetLog func(url string, status int, mime string)
+
+// urlGuard vets every URL the shared browser is about to load. The plain HTTP
+// path already refuses loopback/RFC1918 targets, and without this check the
+// browser fallback would be a way around that guard: Chrome happily renders
+// http://127.0.0.1:8080/admin or follows a redirect to an internal host. It is
+// a variable so tests can assert the wiring without DNS.
+var urlGuard = http.CheckPublicURL
+
+// parentCtx, when set, is the caller's run context. A render in progress is
+// aborted as soon as it is cancelled, instead of running to its own timeout —
+// otherwise Ctrl+C during a challenge would keep Chrome busy for minutes.
+var parentCtx context.Context
+
+// SetParentContext ties browser work to the caller's run context. Pass nil to
+// detach.
+func SetParentContext(ctx context.Context) {
+	mu.Lock()
+	defer mu.Unlock()
+	parentCtx = ctx
+}
+
+// allowPrivateHosts counts outstanding authorisations per hostname. It mirrors
+// RequestParams.AllowPrivateHosts for the browser: an explicitly authorized
+// self-hosted profile (or a test fixture) may reach loopback/RFC1918 hosts,
+// because the plain path already granted it and the browser must not silently
+// disagree.
+//
+// It is a per-host grant rather than a process-wide flag on purpose: chapter
+// fetches run concurrently, so a global "private is allowed now" switch would
+// let one authorized render disable the guard for an unrelated render's
+// redirects. With a host-scoped grant, a redirect to any *other* private host
+// is still refused.
+var (
+	allowPrivateMu    sync.Mutex
+	allowPrivateHosts = map[string]int{}
+)
+
+// AuthorizePrivateHost authorizes browser navigation to the host of rawURL and
+// returns the function that revokes it. Callers must call the release function
+// when the render is done.
+func AuthorizePrivateHost(rawURL string) (func(), error) {
+	u, err := url.Parse(rawURL)
+	if err != nil {
+		return nil, fmt.Errorf("cannot authorize private host for %q: %w", rawURL, err)
+	}
+	host := strings.ToLower(u.Hostname())
+	if host == "" {
+		return nil, fmt.Errorf("cannot authorize private host for %q: no host", rawURL)
+	}
+
+	allowPrivateMu.Lock()
+	allowPrivateHosts[host]++
+	allowPrivateMu.Unlock()
+
+	var once sync.Once
+	return func() {
+		once.Do(func() {
+			allowPrivateMu.Lock()
+			defer allowPrivateMu.Unlock()
+			if n := allowPrivateHosts[host] - 1; n > 0 {
+				allowPrivateHosts[host] = n
+			} else {
+				delete(allowPrivateHosts, host)
+			}
+		})
+	}, nil
+}
+
+// privateHostAuthorized reports whether rawURL's host has an outstanding
+// AuthorizePrivateHost grant.
+func privateHostAuthorized(rawURL string) bool {
+	u, err := url.Parse(rawURL)
+	if err != nil {
+		return false
+	}
+	host := strings.ToLower(u.Hostname())
+	if host == "" {
+		return false
+	}
+	allowPrivateMu.Lock()
+	defer allowPrivateMu.Unlock()
+	return allowPrivateHosts[host] > 0
+}
+
+// privateURLPatterns are the URL shapes Chrome must never request, for the
+// top-level document as well as every sub-resource (image, script, beacon).
+// Literal-address blocking is defence in depth: the document-level guard in
+// render already resolves hostnames, but a page can still try to fetch
+// http://192.168.1.1/favicon.ico directly.
+func privateURLPatterns() []string {
+	hosts := []string{
+		"localhost", "127.0.0.1", "0.0.0.0",
+		"10.*", "192.168.*", "169.254.*",
+	}
+	for i := 16; i <= 31; i++ {
+		hosts = append(hosts, fmt.Sprintf("172.%d.*", i))
+	}
+
+	patterns := make([]string, 0, len(hosts)*2+2)
+	for _, h := range hosts {
+		patterns = append(patterns, "*://"+h+"/*", "*://"+h+":*/*")
+	}
+	// A rendered page has no business reading local files.
+	patterns = append(patterns, "file://*")
+
+	return patterns
+}
+
+// privateURLBlockPatterns wraps privateURLPatterns in the shape CDP expects.
+// IPv6 literals are deliberately absent: the URLPattern parser rejects
+// "*://[::1]:*/*" (verified against Chrome 131, -32602), and a rejected
+// pattern fails the whole setBlockedURLs call.
+func privateURLBlockPatterns() []*network.BlockPattern {
+	patterns := privateURLPatterns()
+	out := make([]*network.BlockPattern, 0, len(patterns))
+	for _, p := range patterns {
+		out = append(out, &network.BlockPattern{URLPattern: p, Block: true})
+	}
+	return out
+}
 
 var (
 	mu          sync.Mutex
@@ -157,13 +278,47 @@ func Close() {
 	teardown()
 }
 
+// guardNavigation applies the SSRF guard to a URL the browser is about to
+// load. Every entry point that navigates goes through it.
+func guardNavigation(rawURL string) error {
+	if urlGuard == nil {
+		return nil
+	}
+	if err := urlGuard(rawURL); err != nil {
+		// A host explicitly authorized for this render (self-hosted profile or
+		// test fixture) is the only exception; any other private target stays
+		// refused, including redirects away from the authorized host.
+		if privateHostAuthorized(rawURL) {
+			return nil
+		}
+		return fmt.Errorf("refusing to open %s in a browser: %w", rawURL, err)
+	}
+	return nil
+}
+
+// teardownTimeout bounds the graceful browser shutdown. chromedp.Cancel waits
+// for Chrome to acknowledge the close, which a page stuck in a challenge (or a
+// wedged renderer) can ignore for minutes — that used to freeze the CLI at the
+// end of a run. After this, the process is killed outright.
+const teardownTimeout = 5 * time.Second
+
 // teardown stops the browser instance if running. Callers must hold mu.
 func teardown() {
 	if browserCtx == nil {
 		return
 	}
-	// gracefully close the browser (Cancel waits for it, browserStop doesn't)
-	chromedp.Cancel(browserCtx)
+	// gracefully close the browser (Cancel waits for it, browserStop doesn't),
+	// but never wait longer than teardownTimeout for it.
+	done := make(chan struct{})
+	go func() {
+		chromedp.Cancel(browserCtx)
+		close(done)
+	}()
+	select {
+	case <-done:
+	case <-time.After(teardownTimeout):
+		color.Yellow("browser did not close within %s, killing it", teardownTimeout)
+	}
 	browserStop()
 	allocCancel()
 	browserCtx, allocCtx = nil, nil
@@ -268,6 +423,9 @@ func GetReaderHTML(seriesURL, tabSelector, paginationSelector, linkSelector, img
 	if err := start(); err != nil {
 		return "", err
 	}
+	if err := guardNavigation(seriesURL); err != nil {
+		return "", err
+	}
 
 	t := timeout
 	if t <= 0 {
@@ -289,6 +447,8 @@ func GetReaderHTML(seriesURL, tabSelector, paginationSelector, linkSelector, img
 	}
 
 	if err := chromedp.Run(ctx,
+		network.Enable(),
+		network.SetBlockedURLs().WithURLPatterns(privateURLBlockPatterns()),
 		chromedp.Navigate(seriesURL),
 		chromedp.WaitVisible("body", chromedp.ByQuery),
 		chromedp.Sleep(2*time.Second),
@@ -469,6 +629,9 @@ func captureAPI(pageURL, waitSelector, urlSubstr, nextSelector string, maxClicks
 	if err := start(); err != nil {
 		return nil, err
 	}
+	if err := guardNavigation(pageURL); err != nil {
+		return nil, err
+	}
 
 	ctx, cancel := context.WithTimeout(browserCtx, timeout)
 	defer cancel()
@@ -500,7 +663,7 @@ func captureAPI(pageURL, waitSelector, urlSubstr, nextSelector string, maxClicks
 		}
 	})
 
-	nav := []chromedp.Action{network.Enable(), chromedp.Navigate(pageURL)}
+	nav := []chromedp.Action{network.Enable(), network.SetBlockedURLs().WithURLPatterns(privateURLBlockPatterns()), chromedp.Navigate(pageURL)}
 	if waitSelector != "" {
 		nav = append(nav, chromedp.WaitVisible(waitSelector, chromedp.ByQuery))
 	}
@@ -633,8 +796,44 @@ func render(url, waitSelector string, timeout time.Duration, preActions []chrome
 		return "", err
 	}
 
+	// Vet the target before Chrome ever sees it. This is the SSRF boundary the
+	// plain HTTP path already enforces (http.CheckPublicURL + a per-redirect
+	// check); the browser used to have no equivalent.
+	if err := guardNavigation(url); err != nil {
+		return "", err
+	}
+
 	ctx, cancel := context.WithTimeout(browserCtx, timeout)
 	defer cancel()
+
+	// Tie the render to the caller's run context (Ctrl+C, --timeout) without
+	// breaking chromedp's requirement that ctx descend from browserCtx.
+	if p := parentCtx; p != nil {
+		stop := make(chan struct{})
+		defer close(stop)
+		go func() {
+			select {
+			case <-p.Done():
+				cancel()
+			case <-stop:
+			}
+		}()
+	}
+
+	// A cross-origin redirect the guard would have refused for the plain path
+	// arrives here as a document request for the new URL, so watch those and
+	// stop the load instead of rendering an internal page.
+	var violation atomic.Value
+	chromedp.ListenTarget(ctx, func(ev interface{}) {
+		req, ok := ev.(*network.EventRequestWillBeSent)
+		if !ok || req.Type != network.ResourceTypeDocument {
+			return
+		}
+		if err := guardNavigation(req.Request.URL); err != nil {
+			violation.CompareAndSwap(nil, fmt.Sprintf("%s: %v", req.Request.URL, err))
+			_ = chromedp.Run(ctx, chromedp.Stop())
+		}
+	})
 
 	if visible {
 		startChallengeClicker(ctx)
@@ -650,6 +849,11 @@ func render(url, waitSelector string, timeout time.Duration, preActions []chrome
 
 	var html string
 	actions := []chromedp.Action{
+		// Enable the Network domain before navigating: it is what installs the
+		// private-address blocklist and what makes the document-request
+		// listener above fire for redirects.
+		network.Enable(),
+		network.SetBlockedURLs().WithURLPatterns(privateURLBlockPatterns()),
 		chromedp.Navigate(url),
 	}
 	actions = append(actions, preActions...)
@@ -660,6 +864,22 @@ func render(url, waitSelector string, timeout time.Duration, preActions []chrome
 		actions = append(actions, chromedp.Sleep(settle))
 	}
 	actions = append(actions,
+		chromedp.ActionFunc(func(ctx context.Context) error {
+			// A client-side redirect (meta refresh, location.replace) produces
+			// no document request the listener above can veto before the load
+			// finishes, so also vet where the tab actually ended up.
+			var loc string
+			if err := chromedp.Location(&loc).Do(ctx); err != nil {
+				return err
+			}
+			if loc == "" {
+				return nil
+			}
+			if err := guardNavigation(loc); err != nil {
+				return fmt.Errorf("browser landed on %s: %w", loc, err)
+			}
+			return nil
+		}),
 		chromedp.ActionFunc(func(ctx context.Context) error {
 			// GetOuterHTML on a cached document node id races with pages that
 			// replace their document mid-render (challenge pages resolving,
@@ -689,6 +909,12 @@ func render(url, waitSelector string, timeout time.Duration, preActions []chrome
 			return "", &challengeError{url: url, selector: waitSelector}
 		}
 		return "", err
+	}
+
+	// A redirect the listener vetoed while the load was in flight: the HTML we
+	// captured may be from the private target, so it must not be returned.
+	if v := violation.Load(); v != nil {
+		return "", fmt.Errorf("browser navigation refused: %s", v)
 	}
 
 	return html, nil

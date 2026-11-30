@@ -5,6 +5,8 @@ package grabber
 import (
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -133,6 +135,63 @@ func TestKeyoappSearchSinglePage(t *testing.T) {
 	}
 	if _, err := k.Search("moon", 2); err != ErrSearchNoPagination {
 		t.Fatalf("page 2 should report ErrSearchNoPagination, got %v", err)
+	}
+}
+
+// newKeyoappFileFixture serves a sanitised real-page fixture from
+// grabber/testdata/kewnscans for every request.
+func newKeyoappFileFixture(t *testing.T, file, pagePath string) *Keyoapp {
+	t.Helper()
+	body, err := os.ReadFile(filepath.Join("testdata", "kewnscans", file))
+	if err != nil {
+		t.Fatalf("read fixture %s: %v", file, err)
+	}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Write(body)
+	}))
+	t.Cleanup(server.Close)
+	return NewKeyoapp(&Grabber{URL: server.URL + pagePath, Settings: &Settings{}})
+}
+
+// TestKeyoappSkipsLinkedUpcomingChapters uses the series page as kewnscans.org
+// served it on 2026-11-30 (theme v3.8): chapters 15 and 16 are scheduled but
+// still rendered as full links with an "Upcoming" badge in a sibling span, so
+// the title alone does not reveal them. They must be skipped; numbering them
+// as released chapters made a full-series run fail with "no pages found".
+func TestKeyoappSkipsLinkedUpcomingChapters(t *testing.T) {
+	k := newKeyoappFileFixture(t, "series.html", "/series/bitter-side-cranberries")
+	chapters, errs := k.FetchChapters()
+	if len(errs) > 0 {
+		t.Fatalf("FetchChapters: %v", errs)
+	}
+	if len(chapters) != 2 {
+		t.Fatalf("expected 2 released chapters (13, 14), got %d", len(chapters))
+	}
+	for i, want := range []float64{13, 14} {
+		if got := chapters[i].GetNumber(); got != want {
+			t.Errorf("chapter %d number = %v, want %v", i, got, want)
+		}
+	}
+}
+
+// TestKeyoappChapterUsesLiveCDNTemplate pins the reader markup of the same
+// capture: pages carry only a bare `uid` and the CDN host lives in the inline
+// `realUrl` template.
+func TestKeyoappChapterUsesLiveCDNTemplate(t *testing.T) {
+	k := newKeyoappFileFixture(t, "chapter-3.html", "/chapter/63e9f15b09e-63ea0073fe9/")
+	chapter, err := k.FetchChapter(&KeyoappChapter{Chapter: Chapter{Number: 3}, URL: k.URL})
+	if err != nil {
+		t.Fatalf("FetchChapter: %v", err)
+	}
+	if chapter.PagesCount != 3 {
+		t.Fatalf("expected 3 pages, got %d", chapter.PagesCount)
+	}
+	if got := chapter.Pages[0].URL; got != "https://cdn.meowing.org/uploads/nrp6lLIjPek" {
+		t.Errorf("page 1 url = %q", got)
+	}
+	if got := chapter.Pages[2].URL; got != "https://cdn.meowing.org/uploads/V8UIOphxUfv" {
+		t.Errorf("page 3 url = %q", got)
 	}
 }
 

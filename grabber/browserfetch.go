@@ -19,6 +19,12 @@ import (
 // uses (a test-only switch would let a broken wiring ship unnoticed).
 var browserGetHTML = browser.GetHTML
 
+// maxFallbackHTMLBytes bounds the plain-HTTP read that decides whether a
+// fallback is needed. Without it, a challenge response that never ends (or a
+// served file) would be read into memory without limit — the same defect P0-2
+// fixed for the shared http.GetText path.
+const maxFallbackHTMLBytes = 16 << 20
+
 // challengeMarkers are snippets Cloudflare (and similar WAFs) put in the body
 // of an interstitial served with HTTP 200, so a "successful" request can still
 // be a challenge page. Only checked on small bodies: a real series page is
@@ -75,10 +81,13 @@ func looksLikeChallengePage(body []byte) bool {
 func fetchHTML(params http.RequestParams, waitSelector string, timeout time.Duration) (string, error) {
 	body, err := http.Get(params)
 	if err == nil {
-		data, readErr := io.ReadAll(body)
+		data, readErr := io.ReadAll(io.LimitReader(body, maxFallbackHTMLBytes+1))
 		body.Close()
 		if readErr != nil {
 			return "", readErr
+		}
+		if len(data) > maxFallbackHTMLBytes {
+			return "", fmt.Errorf("%s returned more than %d bytes of HTML", params.URL, maxFallbackHTMLBytes)
 		}
 		if !looksLikeChallengePage(data) {
 			return string(data), nil
@@ -91,6 +100,24 @@ func fetchHTML(params http.RequestParams, waitSelector string, timeout time.Dura
 	if timeout <= 0 {
 		timeout = browserFallbackTimeout
 	}
+	// The browser is not exempt from the checks the plain path applies: the
+	// plain request above validated this URL on its first hop, but a fallback
+	// is exactly the place where an unchecked navigation could be smuggled in,
+	// so re-check the target and carry the run context (Ctrl+C, --timeout) into
+	// the render. The one exception is the same explicit opt-in the plain path
+	// honours (an authorized self-hosted profile or a test fixture).
+	if params.AllowPrivateHosts {
+		release, authErr := browser.AuthorizePrivateHost(params.URL)
+		if authErr != nil {
+			return "", fmt.Errorf("%w (browser fallback refused: %v)", err, authErr)
+		}
+		defer release()
+	} else if guardErr := http.CheckPublicURL(params.URL); guardErr != nil {
+		return "", fmt.Errorf("%w (browser fallback refused: %v)", err, guardErr)
+	}
+	browser.SetParentContext(http.RunContext())
+	defer browser.SetParentContext(nil)
+
 	html, browserErr := browserGetHTML(params.URL, waitSelector, timeout)
 	if browserErr != nil {
 		return "", fmt.Errorf("%w (browser fallback also failed: %v)", err, browserErr)

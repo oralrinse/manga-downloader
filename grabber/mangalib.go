@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"regexp"
 	"strconv"
+	"strings"
 
 	"github.com/elboletaire/manga-downloader/http"
 )
@@ -17,19 +18,30 @@ import (
 // just sets cookies, it doesn't challenge plain GETs), but both the chapters
 // list and the chapter pages are served anonymously by this separate api
 // host, no cloudflare/browser needed.
-const mangalibApi = "https://api2.mangalib.me/api"
+var mangalibApi = "https://api2.mangalib.me/api"
 
-// mangalibImageServer is the CDN base url for page images (mangalib.me is
-// site id 1 on the api's /constants?fields[]=imageServers endpoint, whose
-// "main"/"secondary" entries both currently point here). Images must be
-// requested with a Referer but *without* an Origin header, or the CDN 403s -
-// see http.RequestParams.Origin, which mangalib deliberately never sets.
-const mangalibImageServer = "https://img2.imglib.info"
+// mangalibSiteID is the mangalib.me site id on the api constants endpoint
+// (/constants?fields[]=imageServers).
+const mangalibSiteID = 1
+
+// mangalibImageServerPreference orders the CDN entries of that endpoint.
+// The endpoint still advertises "main" as https://img2.imglib.info, but on
+// 2026-11-30 that host answered 403 to every shape of request we tried (bare,
+// with Referer, with Referer + browser User-Agent), while "secondary"
+// (https://img3.cdnrulib.link) and "compress" (https://img3.cdnlibs.org)
+// served the exact same page bytes with a Referer. So working CDNs are
+// preferred over the advertised "main" instead of hardcoding a single host
+// that can die. Images must be requested with a Referer but *without* an
+// Origin header, or the CDN 403s - see http.RequestParams.Origin, which
+// mangalib deliberately never sets.
+var mangalibImageServerPreference = []string{"secondary", "compress", "main", "download"}
 
 // Mangalib is a grabber for mangalib.me
 type Mangalib struct {
 	*Grabber
 	title string
+	// imageServerURL caches the resolved page-image CDN base url
+	imageServerURL string
 }
 
 func NewMangalib(g *Grabber) *Mangalib {
@@ -132,7 +144,7 @@ func (m Mangalib) FetchChapters() (chapters Filterables, errs []error) {
 }
 
 // FetchChapter fetches a chapter and its pages
-func (m Mangalib) FetchChapter(f Filterable) (*Chapter, error) {
+func (m *Mangalib) FetchChapter(f Filterable) (*Chapter, error) {
 	mchap := f.(*MangalibChapter)
 	slug, err := m.seriesSlug()
 	if err != nil {
@@ -167,6 +179,11 @@ func (m Mangalib) FetchChapter(f Filterable) (*Chapter, error) {
 		return nil, err
 	}
 
+	imageServer, err := m.imageServer()
+	if err != nil {
+		return nil, err
+	}
+
 	chapter := &Chapter{
 		Title:      f.GetTitle(),
 		Number:     f.GetNumber(),
@@ -176,11 +193,11 @@ func (m Mangalib) FetchChapter(f Filterable) (*Chapter, error) {
 	for i, p := range feed.Data.Pages {
 		// p.Url is a server-relative path starting with "//" (e.g.
 		// "//manga/one-piece/chapters/123/abc.jpg"); it is *not* a
-		// protocol-relative URL (there's no host after the "//"), it's just
-		// concatenated directly onto the image server's base url.
+		// protocol-relative URL (there's no host after the "//"), so only its
+		// leading slashes are trimmed before joining it to the CDN base.
 		chapter.Pages = append(chapter.Pages, Page{
 			Number: int64(i + 1),
-			URL:    mangalibImageServer + p.Url,
+			URL:    imageServer + "/" + strings.TrimLeft(p.Url, "/"),
 		})
 	}
 
@@ -210,4 +227,62 @@ type mangalibChaptersFeed struct {
 		Number string `json:"number"`
 		Name   string `json:"name"`
 	} `json:"data"`
+}
+
+// mangalibConstantsFeed mirrors /constants?fields[]=imageServers
+type mangalibConstantsFeed struct {
+	Data struct {
+		ImageServers []struct {
+			Id      string `json:"id"`
+			Url     string `json:"url"`
+			SiteIds []int  `json:"site_ids"`
+		} `json:"imageServers"`
+	} `json:"data"`
+}
+
+// imageServer returns (and caches) the CDN base url used to build page image
+// urls, resolved from the api server list (see
+// mangalibImageServerPreference for the ordering rationale).
+func (m *Mangalib) imageServer() (string, error) {
+	if m.imageServerURL != "" {
+		return m.imageServerURL, nil
+	}
+
+	body, err := http.GetText(http.RequestParams{
+		URL:     mangalibApi + "/constants?fields[]=imageServers",
+		Referer: m.BaseUrl(),
+	})
+	if err != nil {
+		return "", err
+	}
+
+	feed := mangalibConstantsFeed{}
+	if err = json.Unmarshal([]byte(body), &feed); err != nil {
+		return "", err
+	}
+
+	for _, id := range mangalibImageServerPreference {
+		for _, srv := range feed.Data.ImageServers {
+			if srv.Id != id || srv.Url == "" {
+				continue
+			}
+			if !mangalibServesSite(srv.SiteIds) {
+				continue
+			}
+			m.imageServerURL = strings.TrimSuffix(srv.Url, "/")
+			return m.imageServerURL, nil
+		}
+	}
+
+	return "", fmt.Errorf("mangalib: no usable image server in /constants for site id %d", mangalibSiteID)
+}
+
+// mangalibServesSite reports whether a constants entry applies to mangalib.me
+func mangalibServesSite(siteIds []int) bool {
+	for _, id := range siteIds {
+		if id == mangalibSiteID {
+			return true
+		}
+	}
+	return false
 }

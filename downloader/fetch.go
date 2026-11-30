@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"sort"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/elboletaire/manga-downloader/grabber"
@@ -39,38 +40,50 @@ func FetchChapter(site grabber.Site, chapter *grabber.Chapter, onprogress Progre
 // partial result is discarded, so an interrupted download can never reach the
 // packer as if it had succeeded (A27).
 func FetchChapterContext(ctx context.Context, site grabber.Site, chapter *grabber.Chapter, onprogress ProgressCallback) ([]*File, error) {
+	// pageCtx is cancelled as soon as one page fails, so a failing chapter
+	// never leaves page requests running after the caller has moved on: the
+	// chapter concurrency slot is released only once every page goroutine has
+	// exited (P14 P1-5). Returning early on the first error used to leave up to
+	// Pages-1 requests in flight, uncancelled and uncounted, which both
+	// defeated -c and hammered the site.
+	pageCtx, cancelPages := context.WithCancel(ctx)
+	defer cancelPages()
+
 	wg := sync.WaitGroup{}
 	guard := make(chan struct{}, site.GetMaxConcurrency().Pages)
 	errChan := make(chan error, 1)
 	done := make(chan bool)
 	// A local (not the named return) so page goroutines write into a slice that
-	// can never be nilled out from under them. If a page fails and the function
-	// returns early below, `return nil, err` sets the named return to nil - any
-	// page goroutine still downloading would then write to a nil slice and panic
-	// ("index out of range"). res is only handed to the caller on the success
-	// path, so such late writes are just garbage the GC reclaims.
+	// can never be nilled out from under them. If a page fails, the partial
+	// result is discarded; res is only handed to the caller on success.
 	res := make([]*File, len(chapter.Pages)) // Pre-allocate slice with correct size
+
+	// adStrips counts pages dropped because they were inline banner ads (see
+	// ErrAdStrip): they leave a nil in res, which is filtered out below.
+	var adStrips int32
 
 launch:
 	for i, page := range chapter.Pages {
 		select {
 		case guard <- struct{}{}:
-		case <-ctx.Done():
+		case <-pageCtx.Done():
 			break launch
 		}
 		wg.Add(1)
 		go func(page grabber.Page, idx int) {
 			defer wg.Done()
+			// Released on every path, including an early return, so the guard
+			// channel always reflects the number of live page requests.
+			defer func() { <-guard }()
 
-			if ctx.Err() != nil {
-				<-guard
+			if pageCtx.Err() != nil {
 				return
 			}
 
 			params := http.RequestParams{
 				URL:     resolvePageURL(site.BaseUrl(), page.URL),
 				Referer: site.BaseUrl(),
-				Context: ctx,
+				Context: pageCtx,
 			}
 			// An explicitly self-hosted profile (or a test fixture) may opt in
 			// to loopback/RFC1918 image hosts. It is opt-in through the Site, so
@@ -95,18 +108,34 @@ launch:
 			file, err := FetchFile(params, uint(page.Number), site.GetRetries(), page.Transform)
 
 			if err != nil {
+				// An inline banner ad spliced between pages is not a page and
+				// not a chapter failure: skip it, but never let a chapter be
+				// made of nothing but strips (that is a placeholder wall).
+				if errors.Is(err, ErrAdStrip) {
+					if int(atomic.AddInt32(&adStrips, 1)) > len(chapter.Pages)/2 {
+						select {
+						case errChan <- fmt.Errorf("page %d: chapter is mostly inline ad strips: %w", page.Number, err):
+						default:
+						}
+						cancelPages()
+						return
+					}
+					onprogress(0, idx, nil)
+					return
+				}
 				select {
 				case errChan <- fmt.Errorf("page %d: %w", page.Number, err):
 					onprogress(idx, idx, err)
 				default:
 				}
-				<-guard
+				// Stop the sibling requests: they can no longer contribute to a
+				// successful chapter.
+				cancelPages()
 				return
 			}
 
 			res[idx] = file         // Store file directly in pre-allocated slice
 			onprogress(1, idx, nil) // Progress by 1 page at a time
-			<-guard
 		}(page, i)
 	}
 
@@ -115,22 +144,25 @@ launch:
 		close(done)
 	}()
 
+	// Wait for the first failure, the caller's cancellation, or every page.
+	var firstErr error
 	select {
-	case err := <-errChan:
-		close(guard)
-		if ctxErr := ctx.Err(); ctxErr != nil {
-			return nil, ctxErr
-		}
-		return nil, err
+	case firstErr = <-errChan:
+		cancelPages()
 	case <-ctx.Done():
-		close(guard)
-		return nil, ctx.Err()
+		firstErr = ctx.Err()
+		cancelPages()
 	case <-done:
-		close(guard)
 	}
+	// No page goroutine may outlive this function: the caller releases the
+	// chapter slot as soon as it returns.
+	<-done
 
-	if err := ctx.Err(); err != nil {
-		return nil, err
+	if ctxErr := ctx.Err(); ctxErr != nil {
+		return nil, ctxErr
+	}
+	if firstErr != nil {
+		return nil, firstErr
 	}
 
 	// sort files by page number
@@ -144,10 +176,23 @@ launch:
 		return res[i].Page < res[j].Page
 	})
 
+	if n := atomic.LoadInt32(&adStrips); n > 0 {
+		kept := res[:0]
+		for _, f := range res {
+			if f != nil {
+				kept = append(kept, f)
+			}
+		}
+		res = kept
+	}
+
 	for _, f := range res {
 		if f == nil {
 			return nil, errors.New("chapter download is incomplete")
 		}
+	}
+	if len(res) == 0 {
+		return nil, errors.New("chapter download produced no usable pages")
 	}
 
 	return res, nil

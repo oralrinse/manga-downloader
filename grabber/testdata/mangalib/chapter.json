@@ -1,0 +1,13 @@
+{
+  "data": {
+    "id": 54646,
+    "volume": "1",
+    "number": "1",
+    "name": "На заре приключений",
+    "pages": [
+      {"id": 1244315, "image": "01.jpg", "slug": 1, "url": "//manga/one-piece/chapters/54646/01.jpg"},
+      {"id": 1244316, "image": "02.jpg", "slug": 2, "url": "//manga/one-piece/chapters/54646/02.jpg"},
+      {"id": 1244317, "image": "03.jpg", "slug": 3, "url": "//manga/one-piece/chapters/54646/03.jpg"}
+    ]
+  }
+}

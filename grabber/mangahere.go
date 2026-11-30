@@ -5,6 +5,7 @@ package grabber
 import (
 	"errors"
 	"fmt"
+	"net/url"
 	"regexp"
 	"strconv"
 	"strings"
@@ -42,17 +43,60 @@ func (m *Mangahere) Test() (bool, error) {
 	return re.MatchString(m.URL), nil
 }
 
+// mangahereGateMarker identifies the app-download interstitial that
+// parking.mangahere.cc serves in place of the real page. That response has
+// HTTP status 200 and no series markup at all, so before this check the
+// grabber silently reported "No chapters found" (P14 E08) instead of naming
+// the actual block (see mangahereCheckGate).
+const mangahereGateMarker = "mangazoneapp.com/download"
+
+// mangahereCheckGate turns the parking interstitial into an explicit error.
+func mangahereCheckGate(body string) error {
+	if !strings.Contains(body, mangahereGateMarker) {
+		return nil
+	}
+	return errors.New("mangahere: the server answered with its app-download interstitial (parking.mangahere.cc) instead of the series page; it is served to non-browser TLS clients, so the page never reaches the HTML parser")
+}
+
+// seriesURL returns the series URL on the canonical www host: the apex
+// mangahere.cc answers a 301 whose body is a 162-byte redirect stub with no
+// series markup (this was misread as an "anti-bot page" during P14).
+func (m Mangahere) seriesURL() string {
+	u, err := url.Parse(m.URL)
+	if err != nil {
+		return m.URL
+	}
+	if strings.EqualFold(u.Hostname(), "mangahere.cc") {
+		u.Scheme = "https"
+		u.Host = "www.mangahere.cc"
+	}
+	return u.String()
+}
+
+// BaseUrl returns the canonical base url (www host), so relative chapter hrefs
+// and the reader Referer never point at the redirecting apex host.
+func (m Mangahere) BaseUrl() string {
+	u, err := url.Parse(m.seriesURL())
+	if err != nil {
+		return m.Grabber.BaseUrl()
+	}
+	return u.Scheme + "://" + u.Host
+}
+
 // FetchTitle fetches and returns the manga title
 func (m *Mangahere) FetchTitle() (string, error) {
-	body, err := http.Get(http.RequestParams{
-		URL: m.URL,
+	body, err := http.GetText(http.RequestParams{
+		URL: m.seriesURL(),
 	})
 	if err != nil {
 		return "", err
 	}
-	defer body.Close()
 
-	doc, err := goquery.NewDocumentFromReader(body)
+	if err = mangahereCheckGate(body); err != nil {
+		return "", err
+	}
+
+	doc, err := goquery.NewDocumentFromReader(strings.NewReader(body))
 	if err != nil {
 		return "", err
 	}
@@ -62,15 +106,18 @@ func (m *Mangahere) FetchTitle() (string, error) {
 
 // FetchChapters returns the chapters of the manga
 func (m Mangahere) FetchChapters() (chapters Filterables, errs []error) {
-	body, err := http.Get(http.RequestParams{
-		URL: m.URL,
+	body, err := http.GetText(http.RequestParams{
+		URL: m.seriesURL(),
 	})
 	if err != nil {
 		return nil, []error{err}
 	}
-	defer body.Close()
 
-	doc, err := goquery.NewDocumentFromReader(body)
+	if err = mangahereCheckGate(body); err != nil {
+		return nil, []error{err}
+	}
+
+	doc, err := goquery.NewDocumentFromReader(strings.NewReader(body))
 	if err != nil {
 		return nil, []error{err}
 	}

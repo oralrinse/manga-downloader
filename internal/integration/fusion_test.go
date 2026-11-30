@@ -9,6 +9,9 @@ import (
 	"archive/zip"
 	"bytes"
 	"context"
+	"image"
+	"image/color"
+	"image/png"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -21,16 +24,28 @@ import (
 	"github.com/elboletaire/manga-downloader/profile"
 )
 
-var pngPixel = []byte{
-	0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
-	0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
-	0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
-	0x08, 0x06, 0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4,
-	0x89, 0x00, 0x00, 0x00, 0x0a, 0x49, 0x44, 0x41,
-	0x54, 0x78, 0x9c, 0x63, 0x00, 0x01, 0x00, 0x00,
-	0x05, 0x00, 0x01, 0x0d, 0x0a, 0x2d, 0xb4, 0x00,
-	0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae,
-	0x42, 0x60, 0x82,
+// pngPixel is a page-sized PNG (400×600). The downloader rejects anything
+// smaller than minImageEdge/minImagePixels as a placeholder (P14 P0-3), so a
+// 1×1 fixture would now be refused before it ever reaches the packer.
+var pngPixel = pagePNGBytes()
+
+// pagePNGBytes builds a non-uniform page image: a gradient, because a single
+// flat colour is itself classified as a placeholder.
+func pagePNGBytes() []byte {
+	const w, h = 400, 600
+	img := image.NewRGBA(image.Rect(0, 0, w, h))
+	for y := 0; y < h; y++ {
+		for x := 0; x < w; x++ {
+			img.Set(x, y, color.RGBA{R: uint8(x), G: uint8(y), B: 0x80, A: 0xff})
+		}
+	}
+
+	var buf bytes.Buffer
+	if err := png.Encode(&buf, img); err != nil {
+		panic("encoding fixture page: " + err.Error())
+	}
+
+	return buf.Bytes()
 }
 
 func TestFixtureFullChain(t *testing.T) {

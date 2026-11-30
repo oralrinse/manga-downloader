@@ -59,6 +59,20 @@ const MinPages = 3
 // 64 MiB, so this mirrors it).
 const maxEntryBytes = 64 << 20
 
+// maxDecodePixels bounds the decoded bitmap of one entry. Without it a 64 MiB
+// PNG that declares 30000x30000 makes the decoder allocate ~3.6 GiB and the
+// verifier dies with an OOM instead of reporting a bad archive (P14 S-16). A
+// real double-page scan is far below this.
+const maxDecodePixels = 100_000_000
+
+// minPageEdge / minPagePixels reject a decodable but placeholder-sized entry
+// (a 1x1 tracking pixel, a 32x32 icon). Real pages are far larger; these match
+// the downloader's own validateImage bounds.
+const (
+	minPageEdge   = 64
+	minPagePixels = 10_000
+)
+
 var (
 	allowAvif = flag.Bool("allow-avif", false, "accept AVIF entries (for archives downloaded with --convert-images=none)")
 	minPages  = flag.Int("min-pages", MinPages, "minimum number of image entries per archive")
@@ -191,6 +205,14 @@ func decodeImage(data []byte) error {
 	}
 	if cfg.Width <= 0 || cfg.Height <= 0 {
 		return fmt.Errorf("image reports %dx%d dimensions", cfg.Width, cfg.Height)
+	}
+	if cfg.Width < minPageEdge || cfg.Height < minPageEdge || cfg.Width*cfg.Height < minPagePixels {
+		return fmt.Errorf("image is %dx%d, too small to be a page (placeholder?)", cfg.Width, cfg.Height)
+	}
+	// Checked before the full decode: the config pass already reports the
+	// dimensions, so a decompression bomb never reaches the allocator.
+	if int64(cfg.Width)*int64(cfg.Height) > maxDecodePixels {
+		return fmt.Errorf("image is %dx%d, above the %d megapixel decode limit", cfg.Width, cfg.Height, maxDecodePixels/1_000_000)
 	}
 
 	img, _, err := image.Decode(bytes.NewReader(data))

@@ -18,8 +18,19 @@ import (
 	"testing"
 )
 
-// testImage builds a small but non-trivial image: enough distinct pixels that
-// the encoded PNG/JPEG/GIF bodies are large enough to truncate meaningfully.
+// testPageW/testPageH size the generated fixtures like a real page. They must
+// clear minImageEdge and minImagePixels, otherwise every "valid image" test
+// would be rejected as a placeholder: the fixtures are meant to model a page,
+// not an icon.
+const (
+	testPageW = 640
+	testPageH = 960
+)
+
+// testImage builds a page-sized but non-trivial image: enough distinct pixels
+// that the encoded PNG/JPEG/GIF bodies are large enough to truncate
+// meaningfully, and varied enough that the uniform-colour check does not treat
+// it as a placeholder.
 func testImage(w, h int) image.Image {
 	img := image.NewNRGBA(image.Rect(0, 0, w, h))
 	for y := 0; y < h; y++ {
@@ -30,19 +41,24 @@ func testImage(w, h int) image.Image {
 	return img
 }
 
-func testPNG(t testing.TB) []byte {
+func encodePNG(t testing.TB, img image.Image) []byte {
 	t.Helper()
 	buf := &bytes.Buffer{}
-	if err := png.Encode(buf, testImage(32, 32)); err != nil {
+	if err := png.Encode(buf, img); err != nil {
 		t.Fatalf("encoding test PNG: %v", err)
 	}
 	return buf.Bytes()
 }
 
+func testPNG(t testing.TB) []byte {
+	t.Helper()
+	return encodePNG(t, testImage(testPageW, testPageH))
+}
+
 func testJPEG(t testing.TB) []byte {
 	t.Helper()
 	buf := &bytes.Buffer{}
-	if err := jpeg.Encode(buf, testImage(32, 32), &jpeg.Options{Quality: 90}); err != nil {
+	if err := jpeg.Encode(buf, testImage(testPageW, testPageH), &jpeg.Options{Quality: 90}); err != nil {
 		t.Fatalf("encoding test JPEG: %v", err)
 	}
 	return buf.Bytes()
@@ -51,32 +67,54 @@ func testJPEG(t testing.TB) []byte {
 func testGIF(t testing.TB) []byte {
 	t.Helper()
 	buf := &bytes.Buffer{}
-	if err := gif.Encode(buf, testImage(32, 32), nil); err != nil {
+	if err := gif.Encode(buf, testImage(testPageW, testPageH), nil); err != nil {
 		t.Fatalf("encoding test GIF: %v", err)
 	}
 	return buf.Bytes()
 }
 
-// testWebP loads the real WebP fixture. x/image/webp is decode-only, so unlike
-// PNG/JPEG/GIF it cannot be generated in-test. Provenance: encoded with Pillow
-// 12.3.0 (lossless, 64x64, 2562 bytes) - a real encoder, not hand-written
-// magic bytes.
+// testWebP loads a real page-sized WebP fixture. x/image/webp is decode-only,
+// so unlike PNG/JPEG/GIF it cannot be generated in-test. Provenance: a real
+// 800x1019 page extracted from the project's own verified CBZ for 情绪病
+// (Chapter 0053 (2)/001.webp, 88,478 bytes), so the bytes come from a site the
+// downloader actually fetched.
 func testWebP(t testing.TB) []byte {
 	t.Helper()
-	data, err := os.ReadFile("testdata/tiny.webp")
+	data, err := os.ReadFile("testdata/page.webp")
 	if err != nil {
 		t.Fatalf("reading the WebP fixture: %v", err)
 	}
 	return data
 }
 
-// testAVIF loads the real AVIF fixture. Provenance: encoded with Pillow 12.3.0
-// (32x32, quality 60, 340 bytes).
+// testAVIF loads a page-sized AVIF fixture. Provenance: encoded in-repo with
+// gen2brain/avif (640x960, quality 60, speed 10, 68,714 bytes) from the same
+// gradient generator testImage uses.
 func testAVIF(t testing.TB) []byte {
+	t.Helper()
+	data, err := os.ReadFile("testdata/page.avif")
+	if err != nil {
+		t.Fatalf("reading the AVIF fixture: %v", err)
+	}
+	return data
+}
+
+// tinyWebP/tinyAVIF are the old 64x64 / 32x32 fixtures. They are kept as
+// *rejection* cases: they decode fine, so only a dimension check catches them.
+func tinyWebP(t testing.TB) []byte {
+	t.Helper()
+	data, err := os.ReadFile("testdata/tiny.webp")
+	if err != nil {
+		t.Fatalf("reading the tiny WebP fixture: %v", err)
+	}
+	return data
+}
+
+func tinyAVIF(t testing.TB) []byte {
 	t.Helper()
 	data, err := os.ReadFile("testdata/tiny.avif")
 	if err != nil {
-		t.Fatalf("reading the AVIF fixture: %v", err)
+		t.Fatalf("reading the tiny AVIF fixture: %v", err)
 	}
 	return data
 }
@@ -102,6 +140,61 @@ func TestValidateImageAcceptsRealImages(t *testing.T) {
 				t.Fatalf("valid %s rejected for octet-stream: %v", c.name, err)
 			}
 		})
+	}
+}
+
+// TestValidateImageRejectsPlaceholders covers P14 P0-3: a body that decodes
+// perfectly well but is not a page. These are the shapes seen in the wild when
+// a CDN answers with a spacer, a "loading" tile or a tracking pixel instead of
+// the scan; before P14 they were packed into CBZs as if they were pages.
+func TestValidateImageRejectsPlaceholders(t *testing.T) {
+	solid := image.NewNRGBA(image.Rect(0, 0, testPageW, testPageH))
+	for y := 0; y < testPageH; y++ {
+		for x := 0; x < testPageW; x++ {
+			solid.SetNRGBA(x, y, color.NRGBA{R: 0xff, G: 0xff, B: 0xff, A: 0xff})
+		}
+	}
+
+	transparent := image.NewNRGBA(image.Rect(0, 0, testPageW, testPageH))
+
+	cases := []struct {
+		name string
+		data []byte
+		want string
+	}{
+		{"1x1 tracking pixel", encodePNG(t, image.NewNRGBA(image.Rect(0, 0, 1, 1))), "placeholder-sized"},
+		{"32x32 icon", encodePNG(t, image.NewNRGBA(image.Rect(0, 0, 32, 32))), "placeholder-sized"},
+		{"64x64 webp fixture", tinyWebP(t), "placeholder-sized"},
+		{"32x32 avif fixture", tinyAVIF(t), "placeholder-sized"},
+		{"solid white page", encodePNG(t, solid), "uniform-colour placeholder"},
+		{"fully transparent page", encodePNG(t, transparent), "fully transparent"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			err := ValidateImage(c.data, "image/png")
+			if err == nil {
+				t.Fatalf("%s was accepted as a page", c.name)
+			}
+			if !strings.Contains(err.Error(), c.want) {
+				t.Errorf("error = %q, want it to contain %q", err, c.want)
+			}
+		})
+	}
+
+	// The checks must not become a size floor that rejects real pages: a
+	// mostly-white credits page with a single black strip is legitimate.
+	credits := image.NewNRGBA(image.Rect(0, 0, testPageW, testPageH))
+	for y := 0; y < testPageH; y++ {
+		for x := 0; x < testPageW; x++ {
+			shade := uint8(0xff)
+			if y >= testPageH-60 {
+				shade = 0x00
+			}
+			credits.SetNRGBA(x, y, color.NRGBA{R: shade, G: shade, B: shade, A: 0xff})
+		}
+	}
+	if err := ValidateImage(encodePNG(t, credits), "image/png"); err != nil {
+		t.Fatalf("a mostly-white credits page was rejected: %v", err)
 	}
 }
 

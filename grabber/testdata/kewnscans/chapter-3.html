@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Sanitised excerpt of https://kewnscans.org/chapter/63e9f15b09e-63ea0073fe9/
+     (chapter 3) captured 2026-11-30. Keeps the inline `realUrl` template and
+     the #pages markup whose images hold only a bare `uid`; the lazy-load
+     placeholder src is the real one. The live chapter has 31 pages, this
+     condensate keeps the first, second and last of them. -->
+<html><head><title>Bitter Side Cranberries - Chapter 3</title></head><body>
+<script type="text/javascript">
+    function loadImage(imgElement, count) {
+        count++;
+        const uid = imgElement.getAttribute('uid');
+        let realUrl = `https://cdn.meowing.org/uploads/${uid}`;
+        imgElement.src = realUrl;
+    }
+</script>
+<div id="pages" show_bar_button="mobile" class="grid sm:max-w-[--width] relative overflow-hidden">
+    <img src="/assets/images/placeholder.svg?clear=3" count="0" uid="nrp6lLIjPek"
+         class="lazy w-full myImage" alt="Loading Page..." loading="lazy">
+    <img src="/assets/images/placeholder.svg?clear=3" count="1" uid="KSTcI_iE_zm"
+         class="lazy w-full myImage" alt="Loading Page..." loading="lazy">
+    <img src="/assets/images/placeholder.svg?clear=3" count="2" uid="V8UIOphxUfv"
+         class="lazy w-full myImage" alt="Loading Page..." loading="lazy">
+</div>
+</body></html>

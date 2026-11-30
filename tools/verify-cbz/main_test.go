@@ -78,9 +78,9 @@ func threePNGs(t *testing.T) []entry {
 	t.Helper()
 
 	return []entry{
-		{"001.png", pagePNG(t, 32, 32)},
-		{"002.png", pagePNG(t, 32, 32)},
-		{"003.png", pagePNG(t, 32, 32)},
+		{"001.png", pagePNG(t, 640, 960)},
+		{"002.png", pagePNG(t, 640, 960)},
+		{"003.png", pagePNG(t, 640, 960)},
 	}
 }
 
@@ -98,7 +98,7 @@ func TestVerifyAcceptsRealPages(t *testing.T) {
 func TestVerifyRejectsFlippedPageBytes(t *testing.T) {
 	t.Parallel()
 
-	data := pagePNG(t, 64, 64)
+	data := pagePNG(t, 640, 960)
 	i := bytes.Index(data, []byte("IDAT"))
 	if i < 0 || i+12 >= len(data) {
 		t.Fatalf("fixture png has no IDAT chunk to corrupt")
@@ -107,8 +107,8 @@ func TestVerifyRejectsFlippedPageBytes(t *testing.T) {
 
 	err := verify(writeArchive(t, []entry{
 		{"001.png", data},
-		{"002.png", pagePNG(t, 32, 32)},
-		{"003.png", pagePNG(t, 32, 32)},
+		{"002.png", pagePNG(t, 640, 960)},
+		{"003.png", pagePNG(t, 640, 960)},
 	}))
 	if err == nil {
 		t.Fatal("archive with a corrupted page byte was accepted")
@@ -121,13 +121,13 @@ func TestVerifyRejectsFlippedPageBytes(t *testing.T) {
 func TestVerifyRejectsTruncatedPage(t *testing.T) {
 	t.Parallel()
 
-	data := pagePNG(t, 64, 64)
+	data := pagePNG(t, 640, 960)
 	data = data[:len(data)*3/4]
 
 	err := verify(writeArchive(t, []entry{
 		{"001.png", data},
-		{"002.png", pagePNG(t, 32, 32)},
-		{"003.png", pagePNG(t, 32, 32)},
+		{"002.png", pagePNG(t, 640, 960)},
+		{"003.png", pagePNG(t, 640, 960)},
 	}))
 	if err == nil {
 		t.Fatal("archive with a truncated page was accepted")
@@ -209,9 +209,9 @@ func TestVerifyRejectsNameContentMismatch(t *testing.T) {
 	t.Parallel()
 
 	err := verify(writeArchive(t, []entry{
-		{"001.jpg", pagePNG(t, 32, 32)},
-		{"002.png", pagePNG(t, 32, 32)},
-		{"003.png", pagePNG(t, 32, 32)},
+		{"001.jpg", pagePNG(t, 640, 960)},
+		{"002.png", pagePNG(t, 640, 960)},
+		{"003.png", pagePNG(t, 640, 960)},
 	}))
 	if err == nil || !strings.Contains(err.Error(), "named") {
 		t.Fatalf("mismatched extension not reported: %v", err)
@@ -224,8 +224,8 @@ func TestVerifyRejectsHTMLMasqueradingAsImage(t *testing.T) {
 	html := []byte("<!DOCTYPE html><html><body>Just a moment...</body></html>")
 	err := verify(writeArchive(t, []entry{
 		{"001.jpg", html},
-		{"002.png", pagePNG(t, 32, 32)},
-		{"003.png", pagePNG(t, 32, 32)},
+		{"002.png", pagePNG(t, 640, 960)},
+		{"003.png", pagePNG(t, 640, 960)},
 	}))
 	if err == nil || !strings.Contains(err.Error(), "not a recognised image") {
 		t.Fatalf("HTML entry not reported: %v", err)
@@ -236,7 +236,7 @@ func TestVerifyRejectsTooFewPages(t *testing.T) {
 	t.Parallel()
 
 	err := verify(writeArchive(t, []entry{
-		{"001.png", pagePNG(t, 32, 32)},
+		{"001.png", pagePNG(t, 640, 960)},
 	}))
 	if err == nil || !strings.Contains(err.Error(), "only 1 image entries") {
 		t.Fatalf("short archive not reported: %v", err)
@@ -248,8 +248,8 @@ func TestVerifyRejectsEmptyEntry(t *testing.T) {
 
 	err := verify(writeArchive(t, []entry{
 		{"001.png", nil},
-		{"002.png", pagePNG(t, 32, 32)},
-		{"003.png", pagePNG(t, 32, 32)},
+		{"002.png", pagePNG(t, 640, 960)},
+		{"003.png", pagePNG(t, 640, 960)},
 	}))
 	if err == nil || !strings.Contains(err.Error(), "empty") {
 		t.Fatalf("empty entry not reported: %v", err)
@@ -259,10 +259,10 @@ func TestVerifyRejectsEmptyEntry(t *testing.T) {
 // TestVerifyAVIFRequiresOptIn covers the conversion contract: an AVIF page in
 // a default archive means --convert-images silently failed.
 func TestVerifyAVIFRequiresOptIn(t *testing.T) {
-	img := image.NewRGBA(image.Rect(0, 0, 32, 32))
-	for y := 0; y < 32; y++ {
-		for x := 0; x < 32; x++ {
-			img.Set(x, y, color.RGBA{R: 0x20, G: 0x80, B: 0xc0, A: 0xff})
+	img := image.NewRGBA(image.Rect(0, 0, 640, 960))
+	for y := 0; y < 960; y++ {
+		for x := 0; x < 640; x++ {
+			img.Set(x, y, color.RGBA{R: uint8(x * 3), G: uint8(y * 5), B: 0xc0, A: 0xff})
 		}
 	}
 	var buf bytes.Buffer

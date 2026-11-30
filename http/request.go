@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -64,8 +65,47 @@ type RequestParams struct {
 	// OR-ed with it.
 	AllowPrivateHosts bool
 	// Context, when set, cancels the request (and its body read) as soon as it
-	// is done. Nil keeps the historical behavior (no cancellation).
+	// is done. Nil means "inherit the process run context" (see
+	// SetRunContext): a request issued without its own context still honours
+	// Ctrl+C and the overall --timeout.
 	Context context.Context
+	// MaxBodyBytes, when > 0, overrides the default cap GetText applies to a
+	// buffered HTML/JSON body (16 MiB).
+	MaxBodyBytes int64
+}
+
+// defaultTimeout bounds a single HTTP exchange (headers + body) when neither
+// the caller nor the run context asked for one. A server that accepts the
+// connection and then trickles bytes forever would otherwise wedge a worker
+// until the process is killed (P14 P0-1).
+const defaultTimeout = 120 * time.Second
+
+// runContext is the process-wide cancellation context installed by the CLI for
+// the duration of a run. Every request that does not carry its own Context
+// inherits it, which is what makes the pre-download phases (site identification,
+// title, chapter list) cancellable without threading a context through all 50
+// adapters (P14 P0-1).
+var (
+	runCtxMu sync.RWMutex
+	runCtx   context.Context
+)
+
+// SetRunContext installs (or clears, with nil) the context inherited by
+// requests that carry no Context of their own.
+func SetRunContext(ctx context.Context) {
+	runCtxMu.Lock()
+	runCtx = ctx
+	runCtxMu.Unlock()
+}
+
+// RunContext returns the installed run context, or context.Background().
+func RunContext() context.Context {
+	runCtxMu.RLock()
+	defer runCtxMu.RUnlock()
+	if runCtx == nil {
+		return context.Background()
+	}
+	return runCtx
 }
 
 // GetURL returns the request URL
@@ -103,6 +143,12 @@ func request(t string, params Params) (body io.ReadCloser, err error) {
 	if cp, ok := params.(contextParams); ok {
 		ctx = cp.GetContext()
 	}
+	// An explicit Context always wins (page downloads derive theirs from the
+	// run context); a nil one inherits the run context so that identification,
+	// title and chapter-list fetches are cancelled by Ctrl+C too.
+	if rp.Context == nil {
+		ctx = RunContext()
+	}
 
 	// The first hop is validated exactly like a redirect target. page.URL and
 	// image URLs come from site HTML/JSON, i.e. from a public page, so before
@@ -120,6 +166,10 @@ func request(t string, params Params) (body io.ReadCloser, err error) {
 	client := &http.Client{Transport: transportFor(allowPrivate)}
 	if rp.Timeout > 0 {
 		client.Timeout = rp.Timeout
+	} else {
+		// No caller timeout: bound the exchange anyway so a stalled server
+		// cannot hold a worker forever (P14 P0-1).
+		client.Timeout = defaultTimeout
 	}
 
 	maxRedirects := rp.MaxRedirects

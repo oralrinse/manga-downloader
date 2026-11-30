@@ -15,6 +15,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"syscall"
+	"time"
 
 	"github.com/elboletaire/manga-downloader/browser"
 	"github.com/elboletaire/manga-downloader/downloader"
@@ -102,10 +103,55 @@ const (
 // without real network access or a real terminal signal.
 var (
 	newSite          = grabber.NewSite
-	newSignalContext = func() (context.Context, context.CancelFunc) {
-		return signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	}
+	newSignalContext = defaultSignalContext
 )
+
+// defaultSignalContext returns a context cancelled by the first SIGINT/SIGTERM
+// and a stop function. A second signal exits immediately: after the first
+// Ctrl+C a phase that cannot be interrupted (a hung Chrome, a blocked syscall)
+// would otherwise leave the process unkillable short of SIGKILL (P14 P1-4).
+func defaultSignalContext() (context.Context, context.CancelFunc) {
+	ctx, cancel := context.WithCancel(context.Background())
+	sigCh := make(chan os.Signal, 2)
+	signal.Notify(sigCh, os.Interrupt, syscall.SIGTERM)
+
+	// done is the goroutine's exit signal. It must not be ctx.Done(): the first
+	// interrupt cancels ctx, and selecting on ctx.Done() afterwards would race
+	// the second-signal case and usually win, making the hard exit unreachable.
+	done := make(chan struct{})
+	var stopOnce sync.Once
+	stop := func() {
+		stopOnce.Do(func() {
+			signal.Stop(sigCh)
+			close(done)
+			cancel()
+		})
+	}
+
+	go func() {
+		select {
+		case <-sigCh:
+			cancel()
+		case <-done:
+			return
+		}
+		select {
+		case <-sigCh:
+			// Second interrupt: the graceful path had its chance.
+			fmt.Fprintln(os.Stderr, "\ninterrupted twice, exiting immediately")
+			browser.Close()
+			os.Exit(exitInterrupt)
+		case <-done:
+		}
+	}()
+
+	return ctx, stop
+}
+
+// overallTimeout bounds a whole run (0 = no limit). It is the answer to "the
+// download hung for six hours": per-request timeouts bound each exchange, this
+// bounds the sum.
+var overallTimeout time.Duration
 
 // progressOutput is where the progress bars draw; tests point it at io.Discard so
 // runRoot stays quiet and fast when it is exercised in-process.
@@ -169,8 +215,24 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	// requests instead of killing the process mid-write. The packer only
 	// publishes a completed archive, so an interrupted run leaves no file that
 	// could be mistaken for a finished download.
-	ctx, stop := newSignalContext()
+	//
+	// sigCtx is the user-interrupt context (checked to tell "the user stopped
+	// it" from "the run hit --timeout"); ctx is what the download chain
+	// honours, and it additionally carries the optional overall deadline.
+	sigCtx, stop := newSignalContext()
 	defer stop()
+
+	ctx := sigCtx
+	if overallTimeout > 0 {
+		var cancelTimeout context.CancelFunc
+		ctx, cancelTimeout = context.WithTimeout(sigCtx, overallTimeout)
+		defer cancelTimeout()
+	}
+	// Every request that does not carry its own context (site identification,
+	// title, chapter list) inherits this, so Ctrl+C reaches them too (P14
+	// P0-1: those phases used to ignore it entirely).
+	mangahttp.SetRunContext(ctx)
+	defer mangahttp.SetRunContext(nil)
 
 	s, errs := newSite(getUrlArg(args), &settings)
 	if len(errs) > 0 {
@@ -188,6 +250,14 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	// fetch series title
 	title, err := s.FetchTitle()
 	if err != nil {
+		if sigCtx.Err() != nil {
+			color.Yellow("\nInterrupted: nothing was downloaded")
+			return exitInterrupt
+		}
+		if ctx.Err() != nil {
+			color.Red("Error fetching title: %s (--timeout %s exceeded)", err, overallTimeout)
+			return exitFailure
+		}
 		color.Red("Error fetching title: %s", err)
 		return exitFailure
 	}
@@ -198,6 +268,13 @@ func runRoot(cmd *cobra.Command, args []string) int {
 		color.Red("Errors fetching chapters:")
 		for _, err := range errs {
 			color.Red(err.Error())
+		}
+		if sigCtx.Err() != nil {
+			color.Yellow("\nInterrupted: nothing was downloaded")
+			return exitInterrupt
+		}
+		if ctx.Err() != nil {
+			color.Red("--timeout %s exceeded while listing chapters", overallTimeout)
 		}
 		return exitFailure
 	}
@@ -460,6 +537,13 @@ launch:
 				return
 			}
 
+			// A page that was an inline banner ad is dropped, not packed; say
+			// so, because "fewer files than pages" must never be a silent
+			// difference between what the site listed and what was archived.
+			if skipped := int(chapter.PagesCount) - len(files); skipped > 0 {
+				color.Yellow("- %s: skipped %d inline ad strip(s)", chapter.GetTitle(), skipped)
+			}
+
 			d := &packer.DownloadedChapter{
 				Chapter: chapter,
 				Files:   files,
@@ -502,8 +586,12 @@ launch:
 	close(g)
 
 	if ctx.Err() != nil {
-		color.Yellow("\nInterrupted: no incomplete archive was kept")
-		return exitInterrupt
+		if sigCtx.Err() != nil {
+			color.Yellow("\nInterrupted: no incomplete archive was kept")
+			return exitInterrupt
+		}
+		color.Red("\nStopped: --timeout %s exceeded; no incomplete archive was kept", overallTimeout)
+		return exitFailure
 	}
 
 	if !settings.Bundle {
@@ -584,8 +672,12 @@ launch:
 	if err != nil {
 		color.Red(err.Error())
 		if ctx.Err() != nil {
-			color.Yellow("\nInterrupted: no incomplete archive was kept")
-			return exitInterrupt
+			if sigCtx.Err() != nil {
+				color.Yellow("\nInterrupted: no incomplete archive was kept")
+				return exitInterrupt
+			}
+			color.Red("Stopped: --timeout %s exceeded; no incomplete archive was kept", overallTimeout)
+			return exitFailure
 		}
 		return exitFailure
 	}
@@ -661,6 +753,9 @@ func init() {
 	// Partial results are marked in the output name ("-partial"); the flag only
 	// decides whether a partial run exits 0 or 3. Default keeps failures loud.
 	rootCmd.Flags().BoolVar(&allowPartial, "allow-partial", false, "exit 0 when only some chapters could be downloaded (output is still marked as partial)")
+	// An overall deadline for the whole run. 0 keeps the historical behaviour
+	// (no limit); every individual request is still bounded by its own timeout.
+	rootCmd.Flags().DurationVar(&overallTimeout, "timeout", 0, "overall time limit for the whole run, e.g. 30m or 2h (0 = no limit)")
 	// set as persistent, so version command does not complain about the -o flag set via docker
 	rootCmd.PersistentFlags().StringVarP(&settings.OutputDir, "output-dir", "o", "./", "output directory for the downloaded files")
 }

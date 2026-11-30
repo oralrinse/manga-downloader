@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/url"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -170,7 +171,27 @@ func (m *Baozimh) FetchChapters() (chapters Filterables, errs []error) {
 	if err != nil {
 		return nil, []error{err}
 	}
+	return baozimhChaptersFromDoc(doc, m.BaseUrl()), nil
+}
 
+// baozimhRow is one row of a series page's chapter listing, before it is turned
+// into a BaozimhChapter.
+type baozimhRow struct {
+	title string
+	url   string
+	// slot is the chapter_slot query parameter of the row's link. The site uses
+	// it as the chapter's position in the series: 序章 sits at slot 0 and every
+	// later chapter at the next slot, so ordering by it reproduces the reader's
+	// order exactly. It is the only reliable key here, because the two listing
+	// containers do not even agree on direction (#chapter-items is newest-first,
+	// #chapters_other_list is oldest-first on twbzmg.com).
+	slot    int
+	hasSlot bool
+}
+
+// baozimhChaptersFromDoc parses a series page into chapters. It is split out of
+// FetchChapters so the tests can run it against a saved fixture.
+func baozimhChaptersFromDoc(doc *goquery.Document, baseURL string) Filterables {
 	// The chapter list lives in two containers: #chapter-items (a short preview
 	// strip) and #chapters_other_list (the full list); both render rows with the
 	// same a.comics-chapters__item class. Rows outside those two containers are
@@ -181,11 +202,13 @@ func (m *Baozimh) FetchChapters() (chapters Filterables, errs []error) {
 	var pending Filterables
 	numbers := map[float64]bool{}
 	dupNumber := false
+	// every row of the page in document order, deduped; used when the listing
+	// carries no numbering scheme at all (see below)
+	var rows []baozimhRow
 	// One-shot entries (短篇, 全一話) are published without any 第N話 label; they
 	// are kept aside and only used when the page yields no numbered chapter at
 	// all, so a series' 序章/後記 extras can never shadow its real chapters.
-	type unnumberedRow struct{ title, url string }
-	var unnumberedRows []unnumberedRow
+	var unnumberedRows []baozimhRow
 
 	// collect appends every row matched by sel that yields a chapter number.
 	collect := func(sel string) {
@@ -199,23 +222,25 @@ func (m *Baozimh) FetchChapters() (chapters Filterables, errs []error) {
 			// hrefs are root-relative (/user/page_direct?...) but tolerate an
 			// absolute one if the markup ever changes
 			if !strings.HasPrefix(u, "http") {
-				u = m.BaseUrl() + u
+				u = baseURL + u
 			}
+			// the 最新章節 preview strip repeats rows of the full list
+			if seen[u] {
+				return
+			}
+			seen[u] = true
+
+			row := baozimhRow{title: title, url: u}
+			row.slot, row.hasSlot = baozimhChapterSlot(u)
+			rows = append(rows, row)
 
 			number, ok := baozimhChapterNumber(title)
 			if !ok {
 				// 序章 (prologue) and 后记/後記 (afterword) entries carry no "第N话"
 				// number; skip them like PlainHTML skips non-chapter rows
-				if !seen[u] {
-					unnumberedRows = append(unnumberedRows, unnumberedRow{title, u})
-				}
+				unnumberedRows = append(unnumberedRows, row)
 				return
 			}
-
-			if seen[u] {
-				return
-			}
-			seen[u] = true
 
 			if numbers[number] {
 				dupNumber = true
@@ -256,11 +281,40 @@ func (m *Baozimh) FetchChapters() (chapters Filterables, errs []error) {
 			pending = nil
 		}
 	}
-	chapters = pending
-	if len(chapters) == 0 && len(unnumberedRows) > 0 {
-		// A one-shot work has a single unnumbered row (短篇 / 全一話); number the
-		// unnumbered rows by position so it is still downloadable.
-		for i, row := range unnumberedRows {
+	chapters := pending
+	if len(chapters) > 0 && len(unnumberedRows) > len(chapters) {
+		// Some series (19天 on twbzmg.com / twmanga.com) publish every chapter
+		// under a bare title (序章, 日常追逐, 意外。) and only a couple of pun
+		// titles that happen to start with a digit ("520特別篇", "1000米考試").
+		// Those few parse as chapters 520/1000, and treating them as the page's
+		// numbering scheme used to hide the other 485 rows behind a bogus
+		// "only chapters 520 and up are listed" floor, making the series
+		// undownloadable. When the numbered rows are a minority the page has no
+		// real numbering scheme, so their title-derived numbers are discarded
+		// and every row is numbered by the site's own order instead.
+		chapters = nil
+	}
+	if len(chapters) == 0 && len(rows) > 0 {
+		// A one-shot work has a single unnumbered row (短篇 / 全一話) and an
+		// un-numbered series has a whole list of them; number them by the
+		// site's chapter_slot when every row carries one, otherwise fall back
+		// to document order (the preview strip is newest-first, so this only
+		// matters when the hrefs stop carrying a slot).
+		ordered := rows
+		if len(rows) > 1 {
+			sortBySlot := true
+			for _, row := range rows {
+				if !row.hasSlot {
+					sortBySlot = false
+					break
+				}
+			}
+			if sortBySlot {
+				ordered = append([]baozimhRow(nil), rows...)
+				sort.SliceStable(ordered, func(i, j int) bool { return ordered[i].slot < ordered[j].slot })
+			}
+		}
+		for i, row := range ordered {
 			order++
 			chapters = append(chapters, &BaozimhChapter{
 				Chapter{
@@ -272,7 +326,29 @@ func (m *Baozimh) FetchChapters() (chapters Filterables, errs []error) {
 			})
 		}
 	}
-	return
+	return chapters
+}
+
+// baozimhChapterSlot extracts the chapter_slot query parameter from a series
+// page's chapter link
+// (/user/page_direct?comic_id=19tian-oldxian&section_slot=0&chapter_slot=487).
+// The site uses it as the chapter's ordinal, so it is the ordering key for
+// listings whose titles carry no chapter number. Links without a numeric slot
+// (a different front-end, or a future markup change) report ok=false.
+func baozimhChapterSlot(raw string) (int, bool) {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return 0, false
+	}
+	v := u.Query().Get("chapter_slot")
+	if v == "" {
+		return 0, false
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil {
+		return 0, false
+	}
+	return n, true
 }
 
 // FetchChapter fetches a chapter and its pages. Long chapters are split across
@@ -308,9 +384,15 @@ func (m *Baozimh) FetchChapter(f Filterable) (*Chapter, error) {
 
 		// defence in depth: the 下一頁 link is only ever rendered between parts
 		// of the same chapter, but if the site ever changed and pointed it at
-		// the next chapter, stop before merging that chapter's pages in
-		if n, ok := baozimhChapterNumber(strings.TrimSpace(doc.Find("title").Text())); ok && n != f.GetNumber() {
-			break
+		// the next chapter, stop before merging that chapter's pages in. Only
+		// chapters numbered from their own title can be checked this way: a
+		// positionally numbered one ("1000米考試" is chapter 470 of an
+		// un-numbered series) would otherwise match the wrong number and stop
+		// before its very first page.
+		if n, tok := baozimhChapterNumber(mchap.GetTitle()); tok && n == f.GetNumber() {
+			if tn, ok := baozimhChapterNumber(strings.TrimSpace(doc.Find("title").Text())); ok && tn != n {
+				break
+			}
 		}
 
 		// only the id="chapter-img-N-M" images are the chapter's pages; the

@@ -18,6 +18,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/elboletaire/manga-downloader/grabber"
 	mangahttp "github.com/elboletaire/manga-downloader/http"
@@ -245,7 +246,7 @@ func assertArchiveImages(t *testing.T, path string, want int) {
 }
 
 func TestRunRootAllChaptersSucceedExitZero(t *testing.T) {
-	srv := origin(t, pagePNG(t, 16, 16))
+	srv := origin(t, pagePNG(t, 400, 600))
 	f := newFake(srv, 2, 2, "/ok")
 	outDir := t.TempDir()
 
@@ -266,7 +267,7 @@ func TestRunRootAllChaptersSucceedExitZero(t *testing.T) {
 }
 
 func TestRunRootPartialFailureExitsPartial(t *testing.T) {
-	srv := origin(t, pagePNG(t, 16, 16))
+	srv := origin(t, pagePNG(t, 400, 600))
 	f := newFake(srv, 3, 1, "/ok")
 	f.fail[2] = errors.New("404 not found")
 	outDir := t.TempDir()
@@ -280,7 +281,7 @@ func TestRunRootPartialFailureExitsPartial(t *testing.T) {
 }
 
 func TestRunRootAllChaptersFailExitOne(t *testing.T) {
-	srv := origin(t, pagePNG(t, 16, 16))
+	srv := origin(t, pagePNG(t, 400, 600))
 	f := newFake(srv, 2, 1, "/ok")
 	f.fail[1] = errors.New("boom")
 	f.fail[2] = errors.New("boom")
@@ -297,7 +298,7 @@ func TestRunRootAllChaptersFailExitOne(t *testing.T) {
 // TestRunRootHTMLPageIsFailure is the D-02 acceptance case at CLI level: a
 // 200 HTML page must not be packed as a page, and must fail the run.
 func TestRunRootHTMLPageIsFailure(t *testing.T) {
-	srv := origin(t, pagePNG(t, 16, 16))
+	srv := origin(t, pagePNG(t, 400, 600))
 	f := newFake(srv, 1, 1, "/html")
 	outDir := t.TempDir()
 
@@ -314,7 +315,7 @@ func TestRunRootHTMLPageIsFailure(t *testing.T) {
 // only content validation can reject it. Nothing may be packed and the run
 // must exit non-zero.
 func TestRunRootFakeJPEGIsFailure(t *testing.T) {
-	srv := origin(t, pagePNG(t, 16, 16))
+	srv := origin(t, pagePNG(t, 400, 600))
 	f := newFake(srv, 1, 1, "/notimage")
 	outDir := t.TempDir()
 
@@ -330,7 +331,7 @@ func TestRunRootFakeJPEGIsFailure(t *testing.T) {
 // successful download (an unparseable filename template), which is the "download
 // worked but nothing was published" case that used to exit 0.
 func TestRunRootPackFailureIsNotSuccess(t *testing.T) {
-	srv := origin(t, pagePNG(t, 16, 16))
+	srv := origin(t, pagePNG(t, 400, 600))
 	f := newFake(srv, 1, 1, "/ok")
 	outDir := t.TempDir()
 
@@ -352,7 +353,7 @@ func TestRunRootPackFailureIsNotSuccess(t *testing.T) {
 // nor reports success. The fake site cancels the run's context from inside
 // FetchChapter, i.e. after downloading started.
 func TestRunRootInterruptExit130(t *testing.T) {
-	srv := origin(t, pagePNG(t, 16, 16))
+	srv := origin(t, pagePNG(t, 400, 600))
 	f := newFake(srv, 2, 2, "/ok")
 	outDir := t.TempDir()
 
@@ -379,7 +380,7 @@ func TestRunRootInterruptExit130(t *testing.T) {
 // P13 site integration: `manga-downloader <url>` with no range exited 0 and
 // wrote nothing (E17).
 func TestRunRootDeclinedPromptIsInterrupt(t *testing.T) {
-	srv := origin(t, pagePNG(t, 16, 16))
+	srv := origin(t, pagePNG(t, 400, 600))
 	f := newFake(srv, 2, 2, "/ok")
 	outDir := t.TempDir()
 
@@ -394,7 +395,7 @@ func TestRunRootDeclinedPromptIsInterrupt(t *testing.T) {
 }
 
 func TestRunRootBundleCompleteExitZero(t *testing.T) {
-	srv := origin(t, pagePNG(t, 16, 16))
+	srv := origin(t, pagePNG(t, 400, 600))
 	f := newFake(srv, 2, 2, "/ok")
 	outDir := t.TempDir()
 
@@ -414,7 +415,7 @@ func TestRunRootBundleCompleteExitZero(t *testing.T) {
 // TestRunRootBundlePartialIsNamedPartial is the D-04 acceptance case: a bundle
 // missing chapters must say so in its name and exit 3, never claim the range.
 func TestRunRootBundlePartialIsNamedPartial(t *testing.T) {
-	srv := origin(t, pagePNG(t, 16, 16))
+	srv := origin(t, pagePNG(t, 400, 600))
 	f := newFake(srv, 3, 1, "/ok")
 	f.fail[3] = errors.New("chapter 3 is gone")
 	outDir := t.TempDir()
@@ -433,7 +434,7 @@ func TestRunRootBundlePartialIsNamedPartial(t *testing.T) {
 }
 
 func TestRunRootBundlePartialAllowPartialExitsZero(t *testing.T) {
-	srv := origin(t, pagePNG(t, 16, 16))
+	srv := origin(t, pagePNG(t, 400, 600))
 	f := newFake(srv, 2, 1, "/ok")
 	f.fail[2] = errors.New("chapter 2 is gone")
 	outDir := t.TempDir()
@@ -453,5 +454,39 @@ func TestRunRootBundlePartialAllowPartialExitsZero(t *testing.T) {
 	}
 	if code := runRoot(rootCmd, []string{srv.URL + "/manga", "1-2"}); code != exitOK {
 		t.Fatalf("exit code = %d, want 0 with --allow-partial", code)
+	}
+}
+
+// TestRunRootOverallTimeoutExitsFailure is the P14 P0-1 acceptance test: a run
+// that exceeds --timeout must stop, report the deadline instead of a page error,
+// exit non-zero and leave no archive behind.
+func TestRunRootOverallTimeoutExitsFailure(t *testing.T) {
+	var slow = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		select {
+		case <-r.Context().Done():
+		case <-time.After(10 * time.Second):
+		}
+	}))
+	t.Cleanup(slow.Close)
+
+	f := newFake(slow, 1, 2, "/slow")
+	outDir := t.TempDir()
+
+	prev := overallTimeout
+	overallTimeout = 300 * time.Millisecond
+	t.Cleanup(func() { overallTimeout = prev })
+
+	start := time.Now()
+	code := runM1(t, f, outDir, false, slow.URL+"/manga", "1")
+	elapsed := time.Since(start)
+
+	if code != exitFailure {
+		t.Fatalf("exit code = %d, want %d (failure) on timeout", code, exitFailure)
+	}
+	if elapsed > 5*time.Second {
+		t.Fatalf("run took %s; --timeout did not bound it", elapsed)
+	}
+	if files := cbzFiles(t, outDir); len(files) != 0 {
+		t.Fatalf("a timed-out run published %d archive(s): %v", len(files), files)
 	}
 }
