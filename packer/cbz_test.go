@@ -4,7 +4,10 @@ package packer
 
 import (
 	"archive/zip"
+	"context"
+	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/elboletaire/manga-downloader/downloader"
@@ -30,7 +33,7 @@ func entryNames(t *testing.T, path string) []string {
 }
 
 func TestArchiveCBZNoFiles(t *testing.T) {
-	err := ArchiveCBZ(filepath.Join(t.TempDir(), "empty.cbz"), []File{}, func(page, progress int) {})
+	err := ArchiveCBZ(context.Background(), filepath.Join(t.TempDir(), "empty.cbz"), []File{}, func(page, progress int) {})
 	if err == nil {
 		t.Fatal("expected an error when archiving zero files, got nil")
 	}
@@ -46,7 +49,7 @@ func TestArchiveCBZEntryNames(t *testing.T) {
 	}
 
 	path := filepath.Join(t.TempDir(), "bundle.cbz")
-	if err := ArchiveCBZ(path, files, func(page, progress int) {}); err != nil {
+	if err := ArchiveCBZ(context.Background(), path, files, func(page, progress int) {}); err != nil {
 		t.Fatalf("ArchiveCBZ: %v", err)
 	}
 
@@ -140,7 +143,7 @@ func TestPackBundleConvertsPages(t *testing.T) {
 	}
 
 	dir := t.TempDir()
-	filename, err := PackBundle(dir, site, chapters, "1", func(page, progress int) {})
+	filename, err := PackBundle(context.Background(), dir, site, chapters, "1", func(page, progress int) {})
 	if err != nil {
 		t.Fatalf("PackBundle: %v", err)
 	}
@@ -148,6 +151,37 @@ func TestPackBundleConvertsPages(t *testing.T) {
 	names := entryNames(t, filepath.Join(dir, filename))
 	if len(names) != 1 || names[0] != "Chapter 0001/000.jpg" {
 		t.Errorf("got %v, want [Chapter 0001/000.jpg]", names)
+	}
+}
+
+// TestPackBundleSanitizesSeriesTitle pins the fix for a title containing
+// characters that are legal in a series name but illegal in a Windows
+// filename: the bundle's own filename used to be built from the raw title
+// while the single-chapter path sanitized it, so a title like "My New
+// Girlfriend Is Not Human?" produced a file Windows could not address.
+func TestPackBundleSanitizesSeriesTitle(t *testing.T) {
+	site := &fakeSite{title: `My New Girlfriend Is Not Human?`, template: FilenameTemplateDefault}
+
+	chapters := []*DownloadedChapter{
+		{
+			Chapter: &grabber.Chapter{Number: 1},
+			Files:   []*downloader.File{{Data: []byte("ch1-p0")}},
+		},
+	}
+
+	dir := t.TempDir()
+	filename, err := PackBundle(context.Background(), dir, site, chapters, "1-9999", func(page, progress int) {})
+	if err != nil {
+		t.Fatalf("PackBundle: %v", err)
+	}
+
+	if strings.ContainsAny(filename, `?*:|"<>\/`) {
+		t.Errorf("bundle filename %q still contains a character Windows forbids", filename)
+	}
+
+	// The file must actually be creatable and openable under that name.
+	if _, err := os.Stat(filepath.Join(dir, filename)); err != nil {
+		t.Fatalf("bundle file %q not written: %v", filename, err)
 	}
 }
 
@@ -171,7 +205,7 @@ func TestPackBundleEntryNames(t *testing.T) {
 	}
 
 	dir := t.TempDir()
-	filename, err := PackBundle(dir, site, chapters, "1-10.5", func(page, progress int) {})
+	filename, err := PackBundle(context.Background(), dir, site, chapters, "1-10.5", func(page, progress int) {})
 	if err != nil {
 		t.Fatalf("PackBundle: %v", err)
 	}

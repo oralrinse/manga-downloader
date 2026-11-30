@@ -1,0 +1,55 @@
+site_id,adapter,step,error_code,observed,status,owner,next_action
+kenscans.com,Keyoapp,chapters,E08,no chapter list found,PARTIAL,site,fix chapter list parser or add API path
+4uscans.com,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+agrcomics.com,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+anteikuscan.fr,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+arvencomics.com,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+astrames.fr,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+baozimh.com,Baozimh,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+bigsolo.org,Bigsolo,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+bluesolo.org,Bluesolo,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+cn.bzmgcn.com,Baozimh,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+comix.to,Comix,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+edscanlation.fr,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+genzupdates.com,GenzToon,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+guya.cubari.moe,Guya,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+guya.moe,Guya,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+hivetoons.org,Hivetoons,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+kewnscans.org,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+laidbackscans.org,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+mangahere.cc,Mangahere,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+mangalib.me,Mangalib,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+mangapark.page,Mangapark,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+mangapark.to,Mangapark,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+mangitto.com,Mangitto,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+mangtto.com,Mangitto,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+necroscans.com,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+reaper-scans.fr,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+renrensm.com,Renrensm,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+renrensm.org,Renrensm,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+rezoscans.com,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+starboundscans.com,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+stonescape.xyz,Stonescape,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+taiyo.moe,Taiyo,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+team-shadowi.com,Teamshadowi,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+twbzmg.com,Baozimh,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+twmanga.com,Baozimh,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+atsu.moe,,identify,E03,"received 403 response code from https://atsu.moe/ (content-type ""text/html; charset=UTF-8"")",UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+dragontea.ink,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+flamecomics.xyz,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+fmteam.fr,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+kappabeast.com,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+mangafire.to,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+mangahub.com,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+mangakakalot.com,,identify,E03,"received 403 response code from https://mangakakalot.com/ (content-type ""text/html; charset=UTF-8"")",UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+manganelo.com,,identify,E03,"received 403 response code from https://manganelo.com/ (content-type ""text/html; charset=UTF-8"")",UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+manhuatop.com,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+manhuaus.com,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+mkissa.to,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+mycomic.com,,identify,E03,"received 403 response code from https://mycomic.com/ (content-type ""text/html; charset=UTF-8"")",UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+setsuscans.com,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+sushiscan.net,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+toongod.org,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+toonily.com,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+witchscans.com,,identify,E03,"blocked host ""witchscans.com"": cannot resolve: lookup witchscans.com on 10.255.255.254:53: no such host",UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+zaimanhua.com,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence

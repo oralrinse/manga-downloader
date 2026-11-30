@@ -3,6 +3,8 @@
 package packer
 
 import (
+	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"testing"
@@ -19,7 +21,7 @@ func TestSaveRaw(t *testing.T) {
 		{Name: "001.png", Data: png},
 	}
 
-	if err := SaveRaw(dir, files, func(page, progress int) {}); err != nil {
+	if err := SaveRaw(context.Background(), dir, files, func(page, progress int) {}); err != nil {
 		t.Fatalf("unexpected error: %s", err)
 	}
 
@@ -47,7 +49,7 @@ func TestSaveRawBundleFolders(t *testing.T) {
 		{Name: "Chapter 0002/000.jpg", Data: []byte("ch2-p0")},
 	}
 
-	if err := SaveRaw(dir, files, func(page, progress int) {}); err != nil {
+	if err := SaveRaw(context.Background(), dir, files, func(page, progress int) {}); err != nil {
 		t.Fatalf("unexpected error: %s", err)
 	}
 
@@ -72,7 +74,7 @@ func TestSaveRawExistingDir(t *testing.T) {
 		{Name: "000.jpg", Data: []byte{0xff, 0xd8, 0xff}},
 	}
 
-	err := SaveRaw(dir, files, func(page, progress int) {})
+	err := SaveRaw(context.Background(), dir, files, func(page, progress int) {})
 	if !os.IsExist(err) {
 		t.Fatalf("expected an os.IsExist-compatible error, got: %v", err)
 	}
@@ -80,8 +82,60 @@ func TestSaveRawExistingDir(t *testing.T) {
 
 func TestSaveRawNoFiles(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "chapter")
-	if err := SaveRaw(dir, nil, func(page, progress int) {}); err == nil {
+	if err := SaveRaw(context.Background(), dir, nil, func(page, progress int) {}); err == nil {
 		t.Fatal("expected an error when no files are provided")
+	}
+}
+
+// TestSaveRawCancelledLeavesNoHalfDirectory cancels from the progress callback
+// (mid-write) and asserts that neither the final directory nor a leftover temp
+// directory exists: SaveRaw builds the tree in a sibling temp dir and publishes
+// it with one rename.
+func TestSaveRawCancelledLeavesNoHalfDirectory(t *testing.T) {
+	parent := t.TempDir()
+	dir := filepath.Join(parent, "chapter")
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	files := []File{
+		{Name: "000.jpg", Data: []byte("page-0")},
+		{Name: "001.jpg", Data: []byte("page-1")},
+		{Name: "Chapter 0001/002.jpg", Data: []byte("page-2")},
+	}
+	err := SaveRaw(ctx, dir, files, func(page, progress int) { cancel() })
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("error = %v, want context.Canceled", err)
+	}
+	if _, statErr := os.Stat(dir); !os.IsNotExist(statErr) {
+		t.Errorf("cancelled SaveRaw left the final directory %s behind", dir)
+	}
+	entries, readErr := os.ReadDir(parent)
+	if readErr != nil {
+		t.Fatal(readErr)
+	}
+	if len(entries) != 0 {
+		t.Errorf("cancelled SaveRaw left entries in the output dir: %v", entries)
+	}
+}
+
+// TestSaveRawCancelledBeforeStart checks the first gate: no directory and no
+// temp directory is created at all.
+func TestSaveRawCancelledBeforeStart(t *testing.T) {
+	parent := t.TempDir()
+	dir := filepath.Join(parent, "chapter")
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	err := SaveRaw(ctx, dir, []File{{Name: "000.jpg", Data: []byte("x")}}, func(int, int) {})
+	if !errors.Is(err, context.Canceled) {
+		t.Fatalf("error = %v, want context.Canceled", err)
+	}
+	entries, readErr := os.ReadDir(parent)
+	if readErr != nil {
+		t.Fatal(readErr)
+	}
+	if len(entries) != 0 {
+		t.Errorf("cancelled SaveRaw created entries: %v", entries)
 	}
 }
 

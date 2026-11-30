@@ -3,9 +3,11 @@
 package downloader
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io"
+	"net/url"
 	"sort"
 	"sync"
 	"time"
@@ -29,6 +31,14 @@ type ProgressCallback func(page, progress int, err error)
 
 // FetchChapter downloads all the pages of a chapter
 func FetchChapter(site grabber.Site, chapter *grabber.Chapter, onprogress ProgressCallback) ([]*File, error) {
+	return FetchChapterContext(context.Background(), site, chapter, onprogress)
+}
+
+// FetchChapterContext is FetchChapter with cancellation. When ctx is done the
+// in-flight page requests are aborted, no further pages are started and the
+// partial result is discarded, so an interrupted download can never reach the
+// packer as if it had succeeded (A27).
+func FetchChapterContext(ctx context.Context, site grabber.Site, chapter *grabber.Chapter, onprogress ProgressCallback) ([]*File, error) {
 	wg := sync.WaitGroup{}
 	guard := make(chan struct{}, site.GetMaxConcurrency().Pages)
 	errChan := make(chan error, 1)
@@ -41,16 +51,48 @@ func FetchChapter(site grabber.Site, chapter *grabber.Chapter, onprogress Progre
 	// path, so such late writes are just garbage the GC reclaims.
 	res := make([]*File, len(chapter.Pages)) // Pre-allocate slice with correct size
 
+launch:
 	for i, page := range chapter.Pages {
-		guard <- struct{}{}
+		select {
+		case guard <- struct{}{}:
+		case <-ctx.Done():
+			break launch
+		}
 		wg.Add(1)
 		go func(page grabber.Page, idx int) {
 			defer wg.Done()
 
-			file, err := FetchFile(http.RequestParams{
-				URL:     page.URL,
+			if ctx.Err() != nil {
+				<-guard
+				return
+			}
+
+			params := http.RequestParams{
+				URL:     resolvePageURL(site.BaseUrl(), page.URL),
 				Referer: site.BaseUrl(),
-			}, uint(page.Number), site.GetRetries(), page.Transform)
+				Context: ctx,
+			}
+			// An explicitly self-hosted profile (or a test fixture) may opt in
+			// to loopback/RFC1918 image hosts. It is opt-in through the Site, so
+			// no untrusted URL can enable it for itself.
+			if a, ok := site.(interface{ AllowPrivateHosts() bool }); ok && a.AllowPrivateHosts() {
+				params.AllowPrivateHosts = true
+			}
+			// Adapters that define their own redirect policy keep it. The
+			// transport already enforces the host policy (first hop and every
+			// redirect) with the effective AllowPrivateHosts flag, so there is
+			// no default validator here: adding one would re-check the target
+			// with the process-wide flag and wrongly re-block an authorized
+			// private/loopback redirect.
+			if rv, ok := site.(interface {
+				ValidateRedirect(*url.URL) error
+				MaxRedirects() int
+			}); ok {
+				params.ValidateRedirect = rv.ValidateRedirect
+				params.MaxRedirects = rv.MaxRedirects()
+			}
+
+			file, err := FetchFile(params, uint(page.Number), site.GetRetries(), page.Transform)
 
 			if err != nil {
 				select {
@@ -76,15 +118,37 @@ func FetchChapter(site grabber.Site, chapter *grabber.Chapter, onprogress Progre
 	select {
 	case err := <-errChan:
 		close(guard)
+		if ctxErr := ctx.Err(); ctxErr != nil {
+			return nil, ctxErr
+		}
 		return nil, err
+	case <-ctx.Done():
+		close(guard)
+		return nil, ctx.Err()
 	case <-done:
 		close(guard)
 	}
 
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+
 	// sort files by page number
 	sort.SliceStable(res, func(i, j int) bool {
+		if res[i] == nil {
+			return false
+		}
+		if res[j] == nil {
+			return true
+		}
 		return res[i].Page < res[j].Page
 	})
+
+	for _, f := range res {
+		if f == nil {
+			return nil, errors.New("chapter download is incomplete")
+		}
+	}
 
 	return res, nil
 }
@@ -109,15 +173,32 @@ func FetchFile(params http.RequestParams, page uint, retries uint8, transform fu
 			return
 		}
 
+		// A provably permanent failure (a body over the size cap, a typed
+		// 4xx that says the page will not come back) must not be retried:
+		// re-requesting it only delays the error and hammers the site.
+		if !isRetryable(err) {
+			return
+		}
 		if attempt >= retries {
 			return
 		}
-
-		time.Sleep(retryDelay * time.Duration(attempt+1))
+		// A cancelled download must not sit in the retry backoff.
+		if ctxErr := params.GetContext().Err(); ctxErr != nil {
+			return nil, ctxErr
+		}
+		select {
+		case <-time.After(retryDelay * time.Duration(attempt+1)):
+		case <-params.GetContext().Done():
+			return nil, params.GetContext().Err()
+		}
 	}
 }
 
-// fetchFileOnce performs a single GET + body read attempt
+// fetchFileOnce performs a single GET + bounded body read attempt, then
+// validates the body as a real image. The validation is what turns a 200 OK
+// HTML challenge page into a failed download instead of a 001.jpg full of
+// markup (M1/T1): the error carries URL, status, Content-Type, length and the
+// first bytes so the failure is diagnosable from the log.
 func fetchFileOnce(params http.RequestParams) (data []byte, err error) {
 	body, err := http.Get(params)
 	if err != nil {
@@ -125,15 +206,76 @@ func fetchFileOnce(params http.RequestParams) (data []byte, err error) {
 	}
 	defer body.Close()
 
-	data, err = io.ReadAll(body)
+	// D-19: never buffer an unbounded body. maxImageBytes+1 is enough to
+	// detect and reject an over-limit response with a precise error.
+	data, err = io.ReadAll(io.LimitReader(body, maxImageBytes+1))
 	if err != nil {
 		return
 	}
-	// A 200 with an empty body is still a failed download (a CDN can answer
-	// with zero bytes on a transient blip). Treat it as an error so FetchFile's
-	// retry loop kicks in instead of silently packing a 0-byte page.
-	if len(data) == 0 {
-		err = errors.New("empty response body")
+	if int64(len(data)) > maxImageBytes {
+		return nil, &permanentError{fmt.Errorf("response body exceeds the %d MiB image limit", maxImageBytes>>20)}
 	}
-	return
+
+	meta := imageContext{url: params.URL, statusCode: 200}
+	// The http transport may expose the response metadata through optional
+	// interfaces (net-guard's ResponseBody). Treat their absence as unknown:
+	// the body still gets fully validated.
+	if v, ok := body.(interface{ StatusCode() int }); ok && v.StatusCode() != 0 {
+		meta.statusCode = v.StatusCode()
+	}
+	if v, ok := body.(interface{ ContentType() string }); ok {
+		meta.contentType = v.ContentType()
+	}
+	if v, ok := body.(interface{ FinalURL() string }); ok && v.FinalURL() != "" {
+		meta.url = v.FinalURL()
+	}
+	if err = validateImage(data, meta); err != nil {
+		return nil, err
+	}
+	return data, nil
 }
+
+// resolvePageURL turns a page URL into an absolute one. Adapters built from
+// HTML frequently emit relative URLs (src="/ch/1.png" or "1.png"); the HTTP
+// layer only accepts http/https, so resolving against the site base is the
+// difference between downloading the page and failing with `blocked URL scheme
+// ""`. Absolute URLs pass through unchanged.
+func resolvePageURL(base, ref string) string {
+	target, err := url.Parse(ref)
+	if err != nil || target.IsAbs() {
+		return ref
+	}
+	baseURL, err := url.Parse(base)
+	if err != nil || !baseURL.IsAbs() {
+		return ref
+	}
+	return baseURL.ResolveReference(target).String()
+}
+
+// isRetryable reports whether another attempt at the same URL could
+// plausibly succeed. Errors that opt into the contract
+// `interface{ Retryable() bool }` (net-guard's *http.HTTPStatusError, this
+// package's *ImageValidationError) decide for themselves; cancelled and
+// expired contexts are never retried because the caller has already given up.
+func isRetryable(err error) bool {
+	if err == nil {
+		return false
+	}
+	if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+		return false
+	}
+	var r interface{ Retryable() bool }
+	if errors.As(err, &r) {
+		return r.Retryable()
+	}
+	return true
+}
+
+// permanentError marks a local, provably non-recoverable failure (for example a
+// response body over the hard size cap) so it opts out of the retry loop
+// without pretending to be a remote status error.
+type permanentError struct{ err error }
+
+func (e *permanentError) Error() string   { return e.err.Error() }
+func (e *permanentError) Unwrap() error   { return e.err }
+func (e *permanentError) Retryable() bool { return false }

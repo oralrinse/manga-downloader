@@ -165,21 +165,31 @@ func (u Utoon) FetchChapter(f Filterable) (*Chapter, error) {
 	}
 
 	pimages := getPlainHTMLImageURL(".entry-content img", doc)
-	for i, img := range pimages {
-		if img == "" {
-			continue
-		}
-		if !strings.HasPrefix(img, "http") {
-			img = u.BaseUrl() + img
-		}
-		chapter.Pages = append(chapter.Pages, Page{
-			Number: int64(i + 1),
-			URL:    img,
-		})
-	}
+	chapter.Pages = buildUtoonPages(pimages, u.BaseUrl())
 	chapter.PagesCount = int64(len(chapter.Pages))
 
 	return chapter, nil
+}
+
+// buildUtoonPages turns the reader's <img> URLs into pages. The reader renders
+// every page twice — a lazyload placeholder whose data-src carries the real
+// URL and a plain <img> with the same src — so identical URLs are collapsed
+// (2026-11-29, observed on /en/baby-tyrant/baby-tyrant-chapter-100.html where
+// 10 real images produced 20 <img> tags).
+func buildUtoonPages(images []string, baseURL string) []Page {
+	seen := map[string]bool{}
+	var pages []Page
+	for _, img := range images {
+		if img == "" || strings.HasPrefix(img, "data:") || seen[img] {
+			continue
+		}
+		if !strings.HasPrefix(img, "http") {
+			img = strings.TrimRight(baseURL, "/") + "/" + strings.TrimLeft(img, "/")
+		}
+		seen[img] = true
+		pages = append(pages, Page{Number: int64(len(pages) + 1), URL: img})
+	}
+	return pages
 }
 
 // seriesDoc fetches and parses the series page

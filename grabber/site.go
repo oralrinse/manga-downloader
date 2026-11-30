@@ -94,72 +94,49 @@ type Site interface {
 	GetRetries() uint8
 }
 
-// IdentifySite returns the site passing the Test() for the specified url
-func (g *Grabber) IdentifySite() (Site, []error) {
-	sites := []Site{
-		// Sites matching by domain/URL (no fetch) go before PlainHTML: their
-		// Test() is precise and free, and it keeps PlainHTML's generic
-		// selectors from shadowing a page that happens to share markup
-		// (e.g. mangahere's #chapterlist wrapper vs the themesia theme's).
-		NewPlainHTMLBrowser(g),
-		NewBaozimh(g),
-		NewRenrensm(g),
-		NewMycomic(g),
-		NewZaimanhua(g),
-		NewWeebCentral(g),
-		NewLeerCapitulo(g),
-		NewMangak(g),
-		NewManganelo(g),
-		NewMgeko(g),
-		NewMangapark(g),
-		NewGuya(g),
-		NewAtsumaru(g),
-		NewVortexscans(g),
-		NewBigsolo(g),
-		NewDrakecomic(g),
-		NewFmteam(g),
-		NewGenzToon(g),
-		NewHivetoons(g),
-		NewKaynscan(g),
-		NewHijala(g),
-		NewMangaball(g),
-		NewMangataro(g),
-		NewMangitto(g),
-		NewMangalib(g),
-		NewMangadenizi(g),
-		NewRoliascan(g),
-		NewSacachispa(g),
-		NewTeamshadowi(g),
-		NewTaiyo(g),
-		NewStonescape(g),
-		NewUtoon(g),
-		NewComix(g),
-		NewMkissa(g),
-		NewWitchtoons(g),
-		NewMangahere(g),
-		NewPlainHTML(g),
-		NewInmanga(g),
-		NewMangadex(g),
-		NewMangafire(g),
-		NewFanfox(g),
-		NewFlamecomics(g),
-		NewQimanga(g),
-		NewBluesolo(g),
-		NewLuascans(g),
-		NewProjectsuki(g),
-		NewTcb(g),
-		NewJestful(g),
-	}
-	var errs []error
+// plainHTMLAdapterID is the registry ID of the unconditional, table-driven
+// fallback. It must never run in the first identification pass: its Test()
+// performs a network fetch and accepts any page matching its selector table,
+// so running it alongside the precise adapters lets it preempt them (P13
+// D-46). It is tried last instead, preserving every URL it used to handle.
+const plainHTMLAdapterID = "plain-html"
 
-	for _, s := range sites {
-		ok, err := s.Test()
-		if err != nil {
-			errs = append(errs, err)
+// adapterPasses returns the frozen identification order split into two passes.
+//
+// Pass 1 is every registered adapter except plain-html, in registry order.
+// plain-html-browser stays first because it is the only adapter that can render
+// challenge pages. Pass 2 is plain-html alone, tried only when pass 1 matched
+// nothing, so it can no longer preempt a native, tcb or family adapter.
+func adapterPasses() [2][]Adapter {
+	var passes [2][]Adapter
+	for _, adapter := range adapters {
+		if adapter.ID == plainHTMLAdapterID {
+			passes[1] = append(passes[1], adapter)
 			continue
 		}
-		if ok {
-			return s, errs
+		passes[0] = append(passes[0], adapter)
+	}
+	return passes
+}
+
+// IdentifySite returns the site passing the Test() for the specified url.
+// The adapter order is frozen in registry.go and guarded by a golden test;
+// identification runs in two passes so plain-html can never preempt another
+// adapter (see adapterPasses).
+func (g *Grabber) IdentifySite() (Site, []error) {
+	var errs []error
+
+	for _, pass := range adapterPasses() {
+		for _, adapter := range pass {
+			s := adapter.New(g)
+			ok, err := s.Test()
+			if err != nil {
+				errs = append(errs, err)
+				continue
+			}
+			if ok {
+				return s, errs
+			}
 		}
 	}
 
@@ -218,9 +195,22 @@ func (g Grabber) GetConvertImages() ConvertFormats {
 
 // InitFlags initializes the command flags
 func (g *Grabber) InitFlags(cmd *cobra.Command) {
+	// A zero concurrency is not usable: downloader.FetchChapterContext and
+	// cmd/root.go fill a channel with GetMaxConcurrency() slots before the
+	// workers can drain it, so 0 means an unbuffered channel and a deadlock.
+	// Clamp it to 1 here. Retry is intentionally left alone: 0 there is a
+	// meaningful "do not retry" setting.
+	chapters := maxUint8Flag(cmd.Flag("concurrency"), 5)
+	if chapters == 0 {
+		chapters = 1
+	}
+	pages := maxUint8Flag(cmd.Flag("concurrency-pages"), 10)
+	if pages == 0 {
+		pages = 1
+	}
 	g.SetMaxConcurrency(MaxConcurrency{
-		Chapters: maxUint8Flag(cmd.Flag("concurrency"), 5),
-		Pages:    maxUint8Flag(cmd.Flag("concurrency-pages"), 10),
+		Chapters: chapters,
+		Pages:    pages,
 	})
 	g.Settings.Language = cmd.Flag("language").Value.String()
 	g.Settings.Scanlator = cmd.Flag("scanlator").Value.String()

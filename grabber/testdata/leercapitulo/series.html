@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Kingdom - LeerCapitulo</title>
+</head>
+<body>
+    <main class="container">
+        <article class="lc-panel p-3 p-md-4 mb-4">
+            <div class="row g-4">
+                <div class="col-7 col-md-9">
+                    <h1 class="h3 mb-1">Kingdom</h1>
+                </div>
+            </div>
+        </article>
+
+        <section>
+            <div class="lc-section-title">
+                <h2>Capitulos</h2>
+                <span class="lc-more lc-muted">7 disponibles</span>
+            </div>
+
+            <div class="row g-2 mb-3">
+                <div class="col-12 col-sm-8">
+                    <input type="search" class="form-control" id="chapterFilter"
+                           placeholder="Filtrar por numero de capitulo..." autocomplete="off"
+                           aria-label="Filtrar capitulos">
+                </div>
+                <div class="col-12 col-sm-4">
+                    <button type="button" class="btn btn-outline-secondary w-100" id="chapterOrder" data-order="desc">
+                        Mas recientes primero
+                    </button>
+                </div>
+            </div>
+
+            <div id="chapterList">
+                <a class="lc-chapter-row" href="/leer/0cj9hhn6di/kingdom/895/">
+                    <span class="n">Capitulo 895</span>
+                    <span class="d">2026-11-26</span>
+                </a>
+                <a class="lc-chapter-row" href="/leer/0cj9hhn6di/kingdom/733.5/">
+                    <span class="n">Capitulo 733.5</span>
+                    <span class="d">2026-11-20</span>
+                </a>
+                <a class="lc-chapter-row" href="/leer/0cj9hhn6di/kingdom/700/">
+                    <span class="n">Capitulo 700</span>
+                    <span class="d">2026-11-10</span>
+                </a>
+                <a class="lc-chapter-row" href="/leer/0cj9hhn6di/kingdom/52.05/">
+                    <span class="n">Capitulo 52.05</span>
+                    <span class="d">2026-10-01</span>
+                </a>
+                <a class="lc-chapter-row" href="/leer/0cj9hhn6di/kingdom/3/">
+                    <span class="n">Capitulo 3</span>
+                    <span class="d">2026-09-03</span>
+                </a>
+                <a class="lc-chapter-row" href="/leer/0cj9hhn6di/kingdom/1/">
+                    <span class="n">Capitulo 1</span>
+                    <span class="d">2026-09-01</span>
+                </a>
+                <a class="lc-chapter-row" href="/leer/0cj9hhn6di/kingdom/0/">
+                    <span class="n">Capitulo 0</span>
+                    <span class="d">2026-08-31</span>
+                </a>
+                <!-- duplicate row: same href as chapter 895, must be dropped by href -->
+                <a class="lc-chapter-row" href="/leer/0cj9hhn6di/kingdom/895/">
+                    <span class="n">Capitulo 895</span>
+                    <span class="d">2026-11-26</span>
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

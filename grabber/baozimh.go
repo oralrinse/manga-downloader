@@ -74,6 +74,14 @@ var baozimhChapterNumberRe = regexp.MustCompile(`^(?:【[^】]*】\s*)?(?:第\s*
 // that begin with a digit but are followed by a date unit (月/年/日) rather
 // than a chapter title.
 func baozimhChapterNumber(text string) (float64, bool) {
+	// twbzmg.com's chapter list wraps the whole "第N話" label in ASCII square
+	// brackets ("[第136話] 柳善花（11）", "[第08話]"). Those are the whole prefix,
+	// not a free badge, so unwrap them before matching or the number is lost.
+	if strings.HasPrefix(text, "[") {
+		if end := strings.Index(text, "]"); end > 1 {
+			text = text[1:end] + text[end+1:]
+		}
+	}
 	match := baozimhChapterNumberRe.FindStringSubmatch(text)
 	if len(match) == 0 {
 		return 0, false
@@ -97,13 +105,20 @@ func baozimhChapterNumber(text string) (float64, bool) {
 // www.twmanga.com traditional mirror. Matching the hostname (after stripping
 // "www.") rather than a substring keeps a lookalike like "baozimh.com.evil.io"
 // from matching.
+//
+// twbzmg.com is the content host the front-end's own /user/page_direct chapter
+// links redirect to. It is listed because the brand front-ends (baozimh.com,
+// cn.bzmgcn.com, www.twmanga.com) now answer a Go client with the
+// /__gatekeeper_challenge/ "正在验证浏览器" proof-of-work page on every path,
+// while twbzmg.com serves the very same series/reader HTML without it - so a
+// URL copied from the reader's address bar is the reliable entry point.
 func (m *Baozimh) Test() (bool, error) {
 	u, err := url.Parse(m.URL)
 	if err != nil {
 		return false, err
 	}
 	switch strings.TrimPrefix(u.Hostname(), "www.") {
-	case "baozimh.com", "bzmgcn.com", "cn.bzmgcn.com", "twmanga.com", "cnbzmg.com":
+	case "baozimh.com", "bzmgcn.com", "cn.bzmgcn.com", "twmanga.com", "cnbzmg.com", "twbzmg.com":
 		return true, nil
 	}
 	return false, nil
@@ -162,6 +177,63 @@ func (m *Baozimh) FetchChapters() (chapters Filterables, errs []error) {
 	// re-listed duplicates of the same chapters, so scoping to the containers
 	// (plus deduping by URL as a safety net) yields each chapter exactly once.
 	seen := map[string]bool{}
+	order := 0
+	var pending Filterables
+	numbers := map[float64]bool{}
+	dupNumber := false
+	// One-shot entries (短篇, 全一話) are published without any 第N話 label; they
+	// are kept aside and only used when the page yields no numbered chapter at
+	// all, so a series' 序章/後記 extras can never shadow its real chapters.
+	type unnumberedRow struct{ title, url string }
+	var unnumberedRows []unnumberedRow
+
+	// collect appends every row matched by sel that yields a chapter number.
+	collect := func(sel string) {
+		doc.Find(sel).Each(func(i int, s *goquery.Selection) {
+			title := sanitizeTitle(s.Find("span").Text())
+
+			u := s.AttrOr("href", "")
+			if u == "" || u == "#" {
+				return
+			}
+			// hrefs are root-relative (/user/page_direct?...) but tolerate an
+			// absolute one if the markup ever changes
+			if !strings.HasPrefix(u, "http") {
+				u = m.BaseUrl() + u
+			}
+
+			number, ok := baozimhChapterNumber(title)
+			if !ok {
+				// 序章 (prologue) and 后记/後記 (afterword) entries carry no "第N话"
+				// number; skip them like PlainHTML skips non-chapter rows
+				if !seen[u] {
+					unnumberedRows = append(unnumberedRows, unnumberedRow{title, u})
+				}
+				return
+			}
+
+			if seen[u] {
+				return
+			}
+			seen[u] = true
+
+			if numbers[number] {
+				dupNumber = true
+			}
+			numbers[number] = true
+
+			order++
+			pending = append(pending, &BaozimhChapter{
+				Chapter{
+					Number:    number,
+					Title:     title,
+					SortOrder: float64(order),
+				},
+				u,
+			})
+		})
+	}
+
 	// The site lists a split chapter's parts in reading order - they may be
 	// marked 上/中/下, 一/二/三, 第一部分/第二部分, or carry identical names, so the
 	// title text isn't a reliable key. The position at which each entry appears
@@ -170,42 +242,36 @@ func (m *Baozimh) FetchChapters() (chapters Filterables, errs []error) {
 	// Filterables.SortByNumber breaks ties between same-numbered chapters on it
 	// (sort.Slice is unstable, so without a deterministic tiebreak the parts of
 	// a split chapter would come out in an arbitrary, run-varying order).
-	order := 0
-	doc.Find(`#chapter-items a.comics-chapters__item, #chapters_other_list a.comics-chapters__item`).Each(func(i int, s *goquery.Selection) {
-		title := sanitizeTitle(s.Find("span").Text())
-
-		number, ok := baozimhChapterNumber(title)
-		if !ok {
-			// 序章 (prologue) and 后记/後記 (afterword) entries carry no "第N话"
-			// number; skip them like PlainHTML skips non-chapter rows
-			return
+	collect(`#chapter-items a.comics-chapters__item, #chapters_other_list a.comics-chapters__item`)
+	if len(pending) == 0 {
+		// Some series pages (惡之華, 青梅竹馬亭亭玉立 ...) render their list under a
+		// plain 最新章節 <h2> grid without either container id. The same class also
+		// styles the 開始閱讀/最新一話 shortcut strip, which repeats one chapter's
+		// label while pointing at two different chapters, so such a fallback list
+		// is only trusted when every row carries its own distinct number.
+		numbers = map[float64]bool{}
+		dupNumber = false
+		collect(`.l-box a.comics-chapters__item`)
+		if dupNumber {
+			pending = nil
 		}
-
-		u := s.AttrOr("href", "")
-		if u == "" || u == "#" {
-			return
+	}
+	chapters = pending
+	if len(chapters) == 0 && len(unnumberedRows) > 0 {
+		// A one-shot work has a single unnumbered row (短篇 / 全一話); number the
+		// unnumbered rows by position so it is still downloadable.
+		for i, row := range unnumberedRows {
+			order++
+			chapters = append(chapters, &BaozimhChapter{
+				Chapter{
+					Number:    float64(i + 1),
+					Title:     row.title,
+					SortOrder: float64(order),
+				},
+				row.url,
+			})
 		}
-		// hrefs are root-relative (/user/page_direct?...) but tolerate an
-		// absolute one if the markup ever changes
-		if !strings.HasPrefix(u, "http") {
-			u = m.BaseUrl() + u
-		}
-		if seen[u] {
-			return
-		}
-		seen[u] = true
-
-		order++
-		chapters = append(chapters, &BaozimhChapter{
-			Chapter{
-				Number:    number,
-				Title:     title,
-				SortOrder: float64(order),
-			},
-			u,
-		})
-	})
-
+	}
 	return
 }
 

@@ -8,6 +8,8 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+
+	"github.com/PuerkitoBio/goquery"
 )
 
 func TestLuascansSeriesSlug(t *testing.T) {
@@ -251,6 +253,68 @@ func TestWalkLuascansChapters(t *testing.T) {
 			if diff := chapterNumbers(got); !reflect.DeepEqual(diff, c.want) &&
 				!(len(diff) == 0 && len(c.want) == 0) {
 				t.Errorf("chapters = %v, want %v", diff, c.want)
+			}
+		})
+	}
+}
+
+// TestLuascansPages covers the reader markup. Since 2026-11-29 luacomic.org
+// tags every page image with data-comic-page="true" inside
+// div[data-reader-ui]; the previous nested flex column is kept as fallback.
+func TestLuascansPages(t *testing.T) {
+	const newMarkup = `<html><body>
+		<div class="container flex h-16 flex-row items-center gap-3 px-3">
+			<img src="/pwa/icon-192.png" alt="Lua Comic Logo"/>
+		</div>
+		<div data-reader-ui="true" class="container px-4">
+			<div class="flex flex-col items-center gap-2">
+				<img data-comic-page="true" src="https://media.luacomic.org/file/V4IKlhs/uploads/series/behind-his-kind-mask/93ed99ba/page_001.webp" width="800" height="1200"/>
+				<img data-comic-page="true" src="https://media.luacomic.org/file/V4IKlhs/uploads/series/behind-his-kind-mask/93ed99ba/page_002.webp" loading="lazy"/>
+			</div>
+		</div>
+	</body></html>`
+
+	const legacyMarkup = `<html><body>
+		<div class="container"><div class="flex flex-col justify-center items-center">
+			<img data-src="https://media.luacomic.org/legacy/page_001.webp"/>
+			<img src="https://media.luacomic.org/legacy/page_002.webp"/>
+		</div></div>
+		<div class="container flex flex-row"><img src="/pwa/icon-192.png"/></div>
+	</body></html>`
+
+	cases := []struct {
+		name string
+		html string
+		want []string
+	}{
+		{"current data-comic-page markup", newMarkup, []string{
+			"https://media.luacomic.org/file/V4IKlhs/uploads/series/behind-his-kind-mask/93ed99ba/page_001.webp",
+			"https://media.luacomic.org/file/V4IKlhs/uploads/series/behind-his-kind-mask/93ed99ba/page_002.webp",
+		}},
+		{"legacy nested markup", legacyMarkup, []string{
+			"https://media.luacomic.org/legacy/page_001.webp",
+			"https://media.luacomic.org/legacy/page_002.webp",
+		}},
+		{"no reader images", `<html><body><div class="container"></div></body></html>`, nil},
+	}
+
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			doc, err := goquery.NewDocumentFromReader(strings.NewReader(c.html))
+			if err != nil {
+				t.Fatalf("parse fixture: %v", err)
+			}
+			pages := parseLuascansPages(doc)
+			if len(pages) != len(c.want) {
+				t.Fatalf("got %d pages, want %d", len(pages), len(c.want))
+			}
+			for i, want := range c.want {
+				if pages[i].URL != want {
+					t.Errorf("page %d = %q, want %q", i+1, pages[i].URL, want)
+				}
+				if pages[i].Number != int64(i+1) {
+					t.Errorf("page %d number = %d", i+1, pages[i].Number)
+				}
 			}
 		})
 	}

@@ -183,23 +183,7 @@ func (l Luascans) FetchChapter(f Filterable) (*Chapter, error) {
 		Language: "en",
 	}
 
-	// scoped under the reader's own div.container (the only element in the
-	// page with that exact class) to avoid also matching the site's footer
-	// logo, which sits in an unrelated div sharing the same flex/center
-	// utility classes
-	doc.Find("div.container > div.flex.flex-col.justify-center.items-center > img").Each(func(i int, s *goquery.Selection) {
-		src := s.AttrOr("src", "")
-		if src == "" {
-			src = s.AttrOr("data-src", "")
-		}
-		if src == "" {
-			return
-		}
-		chapter.Pages = append(chapter.Pages, Page{
-			Number: int64(i + 1),
-			URL:    src,
-		})
-	})
+	chapter.Pages = parseLuascansPages(doc)
 	chapter.PagesCount = int64(len(chapter.Pages))
 
 	if chapter.PagesCount == 0 {
@@ -207,6 +191,45 @@ func (l Luascans) FetchChapter(f Filterable) (*Chapter, error) {
 	}
 
 	return chapter, nil
+}
+
+// parseLuascansPages extracts the reader page images. Since the 2026-11-29
+// redesign every page is marked data-comic-page="true" inside
+// div[data-reader-ui]; the previous markup nested the images in a flex column
+// under div.container, so that shape is kept as a fallback.
+func parseLuascansPages(doc *goquery.Document) []Page {
+	var pages []Page
+
+	doc.Find("img[data-comic-page]").Each(func(_ int, s *goquery.Selection) {
+		src := s.AttrOr("src", "")
+		if src == "" {
+			src = s.AttrOr("data-src", "")
+		}
+		if src == "" {
+			return
+		}
+		pages = append(pages, Page{Number: int64(len(pages) + 1), URL: src})
+	})
+
+	if len(pages) > 0 {
+		return pages
+	}
+
+	// pre-2026-11-29 markup, scoped under the reader's own div.container (the
+	// only element in the page with that exact class) to avoid also matching
+	// the site footer logo
+	doc.Find("div.container > div.flex.flex-col.justify-center.items-center > img").Each(func(_ int, s *goquery.Selection) {
+		src := s.AttrOr("src", "")
+		if src == "" {
+			src = s.AttrOr("data-src", "")
+		}
+		if src == "" {
+			return
+		}
+		pages = append(pages, Page{Number: int64(len(pages) + 1), URL: src})
+	})
+
+	return pages
 }
 
 // seriesSlug returns the series slug from the URL (i.e. "one-piece" for

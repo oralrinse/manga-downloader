@@ -1,0 +1,83 @@
+{"url":"https://4uscans.com/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://baozimh.com/","adapter":"Baozimh","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://aurorascans.com/","adapter":"Qimanga","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://astrames.fr/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://bigsolo.org/","adapter":"Bigsolo","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://agrcomics.com/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://arvencomics.com/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://anteikuscan.fr/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://bluesolo.org/","adapter":"Bluesolo","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://cn.bzmgcn.com/","adapter":"Baozimh","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://comix.to/","adapter":"Comix","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://danke.moe/","adapter":"Guya","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://drakecomic.net/","adapter":"Drakecomic","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://edscanlation.fr/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://en-hijala.com/","adapter":"Hijala","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://ezmanga.org/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://fanfox.net/","adapter":"Fanfox","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://genzupdates.com/","adapter":"GenzToon","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://guya.cubari.moe/","adapter":"Guya","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://guya.moe/","adapter":"Guya","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://hivetoons.org/","adapter":"Hivetoons","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://inmanga.com/","adapter":"Inmanga","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://jestful.net/","adapter":"Jestful","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://kaynscan.org/","adapter":"Kaynscan","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://kenscans.com/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://kewnscans.org/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://laidbackscans.org/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://leercapitulo.co/","adapter":"LeerCapitulo","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://luacomic.org/","adapter":"Luascans","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://mangaball.net/","adapter":"Mangaball","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://mangabats.com/","adapter":"Manganelo","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://mangadenizi.net/","adapter":"Mangadenizi","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://mangadex.org/","adapter":"Mangadex","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://mangahere.cc/","adapter":"Mangahere","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://flamecomics.xyz/","identify_ms":2484,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://mangak.io/","adapter":"Mangak","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://atsu.moe/","identify_ms":2643,"errors":["received 403 response code from https://atsu.moe/ (content-type \"text/html; charset=UTF-8\")"],"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"received 403 response code from https://atsu.moe/ (content-type \"text/html; charset=UTF-8\")","failed_step":"identify"}
+{"url":"https://mangalib.me/","adapter":"Mangalib","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://fmteam.fr/","identify_ms":2666,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://mangapark.page/","adapter":"Mangapark","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://mangapark.to/","adapter":"Mangapark","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://mangataro.org/","adapter":"Mangataro","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://mangitto.com/","adapter":"Mangitto","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://mangtto.com/","adapter":"Mangitto","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://mangafox.me/","identify_ms":2727,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://mangafire.to/","identify_ms":2794,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://manhua.zaimanhua.com/","identify_ms":179,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://mgeko.cc/","adapter":"Mgeko","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://mangakakalot.com/","identify_ms":1021,"errors":["received 403 response code from https://mangakakalot.com/ (content-type \"text/html; charset=UTF-8\")"],"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"received 403 response code from https://mangakakalot.com/ (content-type \"text/html; charset=UTF-8\")","failed_step":"identify"}
+{"url":"https://manganelo.com/","identify_ms":1095,"errors":["received 403 response code from https://manganelo.com/ (content-type \"text/html; charset=UTF-8\")"],"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"received 403 response code from https://manganelo.com/ (content-type \"text/html; charset=UTF-8\")","failed_step":"identify"}
+{"url":"https://natomanga.com/","adapter":"Manganelo","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://necroscans.com/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://projectsuki.com/","adapter":"Projectsuki","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://qimanga.com/","adapter":"Qimanga","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://qimanhwa.com/","adapter":"Qimanga","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://reaper-scans.fr/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://renrensm.com/","adapter":"Renrensm","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://renrensm.org/","adapter":"Renrensm","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://rezoscans.com/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://roliascan.com/","adapter":"Roliascan","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://sacachispa.site/","adapter":"Sacachispa","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://mkissa.to/","identify_ms":978,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://starboundscans.com/","adapter":"Keyoapp","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://stonescape.xyz/","adapter":"Stonescape","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://mycomic.com/","identify_ms":764,"errors":["received 403 response code from https://mycomic.com/ (content-type \"text/html; charset=UTF-8\")"],"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"received 403 response code from https://mycomic.com/ (content-type \"text/html; charset=UTF-8\")","failed_step":"identify"}
+{"url":"https://taiyo.moe/","adapter":"Taiyo","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://team-shadowi.com/","adapter":"Teamshadowi","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://manhuatop.com/","identify_ms":2394,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://dragontea.ink/","identify_ms":20000,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://twbzmg.com/","adapter":"Baozimh","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://twmanga.com/","adapter":"Baozimh","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://utoon.us/","adapter":"Utoon","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://vortexscans.org/","adapter":"Vortexscans","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://weebcentral.com/","adapter":"WeebCentral","identify_ms":0,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0}
+{"url":"https://kappabeast.com/","identify_ms":20000,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://mangahub.com/","identify_ms":20000,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://witchscans.com/","identify_ms":153,"errors":["blocked host \"witchscans.com\": cannot resolve: lookup witchscans.com on 10.255.255.254:53: no such host"],"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"blocked host \"witchscans.com\": cannot resolve: lookup witchscans.com on 10.255.255.254:53: no such host","failed_step":"identify"}
+{"url":"https://zaimanhua.com/","identify_ms":655,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://manhuaus.com/","identify_ms":20000,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://setsuscans.com/","identify_ms":20001,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://sushiscan.net/","identify_ms":20000,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://toongod.org/","identify_ms":20000,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}
+{"url":"https://toonily.com/","identify_ms":20000,"title_ms":0,"chapters":0,"chapter_ms":0,"pages":0,"error":"no adapter matched","failed_step":"identify"}

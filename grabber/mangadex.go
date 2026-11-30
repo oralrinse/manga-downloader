@@ -14,6 +14,17 @@ import (
 	"github.com/elboletaire/manga-downloader/http"
 )
 
+// mangadexUserAgent identifies this app to MangaDex. As of Nov 2026 the API
+// answers browser-like user agents with a 302 to a bot challenge page
+// ("Redirecting to bot challenge page... (if this isn't a browser, don't send
+// a browser UA)"), so the shared browser UA added by the http package can't be
+// used for any of the api.mangadex.org calls; the image CDN accepts both.
+const mangadexUserAgent = "manga-downloader (+https://github.com/elboletaire/manga-downloader)"
+
+// mangadexHeaders carries the api user agent in the per-request header
+// override map, which the http package applies after its own defaults.
+var mangadexHeaders = map[string]string{"User-Agent": mangadexUserAgent}
+
 // Mangadex is a grabber for mangadex.org
 type Mangadex struct {
 	*Grabber
@@ -53,6 +64,7 @@ func (m *Mangadex) FetchTitle() (string, error) {
 	rbody, err := http.Get(http.RequestParams{
 		URL:     "https://api.mangadex.org/manga/" + id,
 		Referer: m.BaseUrl(),
+		Headers: mangadexHeaders,
 	})
 	if err != nil {
 		return "", err
@@ -107,7 +119,7 @@ func (m Mangadex) FetchChapters() (chapters Filterables, errs []error) {
 		}
 		uri = fmt.Sprintf("%s?%s", uri, params.Encode())
 
-		rbody, err := http.Get(http.RequestParams{URL: uri})
+		rbody, err := http.Get(http.RequestParams{URL: uri, Headers: mangadexHeaders})
 		if err != nil {
 			errs = append(errs, err)
 			return
@@ -156,7 +168,8 @@ func (m Mangadex) FetchChapter(f Filterable) (*Chapter, error) {
 	chap := f.(*MangadexChapter)
 	// download json
 	rbody, err := http.Get(http.RequestParams{
-		URL: "https://api.mangadex.org/at-home/server/" + chap.Id,
+		URL:     "https://api.mangadex.org/at-home/server/" + chap.Id,
+		Headers: mangadexHeaders,
 	})
 	if err != nil {
 		return nil, err

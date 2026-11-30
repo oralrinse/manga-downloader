@@ -16,15 +16,17 @@ import (
 )
 
 // Hijala is a grabber for en-hijala.com: no Cloudflare, everything is plain
-// HTTP. Reader page images are embedded server-side in the page's escaped
-// Next.js RSC payload for every page, but only the first ~6 <img> tags get a
-// real "src" server-side (the rest hydrate client-side), so pages are
-// extracted with a regex over the raw HTML rather than an <img> selector.
-// The series page only server-renders chapter 1 plus the ~20 newest
-// chapters, so the full chapters list is fetched from the site's paginated
-// JSON API (api.en-hijala.com/api/chapters), keyed by a numeric "postId"
-// that's only exposed inside the series page's escaped RSC payload (there's
-// no plain slug->id API endpoint).
+// HTTP. The site was migrated to a "vcomics" React/TanStack Start theme in
+// 2026-11: series URLs stay slug-based (/series/<slug>) and chapter URLs are
+// now /series/<slug>/chapter-<n>, but the numeric series key is no longer
+// exposed in a Next.js RSC payload. It now appears in the TanStack dehydrated
+// data as `post:{id:<n>,slug:"<slug>"` (series page), or as
+// `mangaPostId:<n>` (chapter page). The paginated chapters JSON API
+// (api.en-hijala.com/api/chapters) is unchanged and still keyed by that id.
+//
+// Reader pages continue to embed every image server-side. Two storage layouts
+// coexist: older chapters use .../<series>/page-0001_...webp, newer ones use
+// .../<series>/01.webp (often with a double slash after the host).
 type Hijala struct {
 	*Grabber
 	title  string
@@ -35,33 +37,36 @@ func NewHijala(g *Grabber) *Hijala {
 	return &Hijala{Grabber: g}
 }
 
-// HijalaChapter represents a Hijala chapter
+// HijalaChapter represents a Hijala chapter. Locked marks coin/paywall-only
+// chapters reported by the chapters API (they have no readable pages).
 type HijalaChapter struct {
 	Chapter
-	Slug string
+	Slug   string
+	Locked bool
 }
 
-// hijalaPostIDRe extracts the numeric postId from the series page's
-// Next.js RSC payload, where it appears JSON-escaped as `postId\":39` (the
-// backslash is literal, escaping the quote for the outer JSON.stringify).
+// hijalaPostIDRe matches the pre-2026-11 Next.js RSC payload, where the id was
+// JSON-escaped as `postId\":39`.
 var hijalaPostIDRe = regexp.MustCompile(`postId\\?":(\d+)`)
 
-// hijalaImageRe extracts page image URLs from the reader page. Only the
-// first ~6 pages are eagerly rendered with a populated <img src>; the rest
-// are lazy-loaded and only get their src client-side via React hydration,
-// but every page's URL (eager or lazy) is already present in the page's
-// escaped Next.js RSC payload, so scanning the raw HTML text for this
-// pattern (rather than relying on <img> attributes) picks up all of them.
-var hijalaImageRe = regexp.MustCompile(`https://storage\.en-hijala\.com/upload/series/[^"\\ ]*\.(?:jpe?g|png|webp|gif)`)
+// hijalaMangaPostIDRe matches the 2026-11 vcomics chapter-page payload
+// (`mangaPostId:58`).
+var hijalaMangaPostIDRe = regexp.MustCompile(`mangaPostId\\?"?\s*:\s*(\d+)`)
 
-// hijalaPageNumberRe extracts the ordinal ("page-0007") embedded in each
-// image filename, used to sort pages since the RSC payload doesn't
-// guarantee reading order the way <img> document order would.
-var hijalaPageNumberRe = regexp.MustCompile(`/page-(\d+)_`)
+// hijalaImageRe matches a chapter page image URL in either storage layout. The
+// old layout nests page-0001_... files under a per-chapter code; the new one
+// has numeric filenames. Both can carry a doubled slash after the host.
+var hijalaImageRe = regexp.MustCompile(`https://storage\.en-hijala\.com//?upload/series/[^"\\ ]*\.(?:jpe?g|png|webp|gif)`)
 
-// Test returns true if the URL is an en-hijala.com URL
+// hijalaPageNumberRe extracts the ordinal ("page-0007") embedded in the old
+// image filename layout, used to sort pages since neither the RSC payload nor
+// the TanStack data guarantees reading order.
+var hijalaPageNumberRe = regexp.MustCompile(`/page-(\d+)`)
+
+// Test returns true if the URL is an en-hijala.com (or current en-hijala.to
+// mirror) URL
 func (h *Hijala) Test() (bool, error) {
-	re := regexp.MustCompile(`en-hijala\.com`)
+	re := regexp.MustCompile(`en-hijala\.(?:com|to)`)
 	return re.MatchString(h.URL), nil
 }
 
@@ -84,14 +89,17 @@ func (h *Hijala) FetchTitle() (string, error) {
 	title := strings.TrimSpace(doc.Find("title").First().Text())
 	title = strings.TrimSuffix(title, " - Hijala Translations")
 	title = strings.TrimSuffix(title, " Manga")
+	title = strings.TrimSuffix(title, " Manhwa")
+	title = strings.TrimSuffix(title, " Manhua")
 
 	h.title = sanitizeTitle(title)
 
 	return h.title, nil
 }
 
-// seriesPostID fetches the series page and extracts the numeric postId
-// used by the site's JSON API.
+// seriesPostID fetches the series page and extracts the numeric id used by the
+// site's JSON API. The legacy RSC regex is kept first so cached/older pages
+// keep working; the vcomics TanStack data is the live shape since 2026-11-29.
 func (h *Hijala) seriesPostID() (string, error) {
 	if h.postID != "" {
 		return h.postID, nil
@@ -102,14 +110,38 @@ func (h *Hijala) seriesPostID() (string, error) {
 		return "", err
 	}
 
-	matches := hijalaPostIDRe.FindStringSubmatch(body)
-	if len(matches) != 2 {
-		return "", fmt.Errorf("could not find series id in %s", h.URL)
+	slug, err := h.seriesSlug()
+	if err != nil {
+		return "", err
+	}
+	if id, ok := parseHijalaPostID(body, slug); ok {
+		h.postID = id
+		return h.postID, nil
 	}
 
-	h.postID = matches[1]
+	return "", fmt.Errorf("could not find series id in %s", h.URL)
+}
 
-	return h.postID, nil
+// parseHijalaPostID extracts the numeric series id from either payload
+// generation. The legacy RSC shape is tried first so cached/older pages keep
+// working; the vcomics TanStack data is the live shape since 2026-11-29.
+func parseHijalaPostID(body, slug string) (string, bool) {
+	if m := hijalaPostIDRe.FindStringSubmatch(body); len(m) == 2 {
+		return m[1], true
+	}
+	if m := hijalaMangaPostIDRe.FindStringSubmatch(body); len(m) == 2 {
+		return m[1], true
+	}
+
+	// Live series pages carry the series object as
+	// `post:$R[50]={id:58,slug:"fog-land",...}`. Anchor the id to the slug so a
+	// recommendation card for another series can never be picked up by mistake.
+	postRe := regexp.MustCompile(`id:(\d+),slug:"` + regexp.QuoteMeta(slug) + `"`)
+	if m := postRe.FindStringSubmatch(body); len(m) == 2 {
+		return m[1], true
+	}
+
+	return "", false
 }
 
 // FetchChapters returns the chapters of the manga
@@ -143,14 +175,15 @@ func (h *Hijala) FetchChapters() (chapters Filterables, errs []error) {
 		for _, c := range feed.Post.Chapters {
 			title := c.Title
 			if title == "" {
-				title = "Chapter " + strconv.FormatFloat(float64(c.Number), 'f', -1, 64)
+				title = "Chapter " + strconv.FormatFloat(c.Number, 'f', -1, 64)
 			}
 			chapters = append(chapters, &HijalaChapter{
 				Chapter{
-					Number: float64(c.Number),
+					Number: c.Number,
 					Title:  title,
 				},
 				c.Slug,
+				c.IsPermanentlyLocked || c.IsLockedByCoins || !c.IsAccessible,
 			})
 		}
 
@@ -164,6 +197,10 @@ func (h *Hijala) FetchChapters() (chapters Filterables, errs []error) {
 // FetchChapter fetches a chapter and its pages
 func (h *Hijala) FetchChapter(f Filterable) (*Chapter, error) {
 	hchap := f.(*HijalaChapter)
+
+	if hchap.Locked {
+		return nil, fmt.Errorf("chapter %s is locked (coins/paywall)", formatChapterNumber(f.GetNumber()))
+	}
 
 	seriesSlug, err := h.seriesSlug()
 	if err != nil {
@@ -179,11 +216,29 @@ func (h *Hijala) FetchChapter(f Filterable) (*Chapter, error) {
 		return nil, err
 	}
 
-	chapter := &Chapter{
-		Title:    f.GetTitle(),
-		Number:   f.GetNumber(),
-		Language: "en",
+	pages := parseHijalaPages(body, seriesSlug)
+	if len(pages) == 0 {
+		return nil, fmt.Errorf("no pages found for chapter %s", formatChapterNumber(f.GetNumber()))
 	}
+
+	chapter := &Chapter{
+		Title:      f.GetTitle(),
+		Number:     f.GetNumber(),
+		Language:   "en",
+		Pages:      pages,
+		PagesCount: int64(len(pages)),
+	}
+
+	return chapter, nil
+}
+
+// parseHijalaPages extracts, normalizes, dedupes and orders the image URLs of a
+// chapter page. Only URLs under this series' own storage folder are accepted,
+// which keeps feature images, covers and recommendation cards out.
+func parseHijalaPages(body, slug string) []Page {
+	seriesRe := regexp.MustCompile(
+		`https://storage\.en-hijala\.com//?upload/series/` + regexp.QuoteMeta(slug) + `/[^"\\ ]*\.(?:jpe?g|png|webp|gif)`,
+	)
 
 	seen := map[string]bool{}
 	type imgURL struct {
@@ -192,36 +247,59 @@ func (h *Hijala) FetchChapter(f Filterable) (*Chapter, error) {
 	}
 	var imgs []imgURL
 	for _, src := range hijalaImageRe.FindAllString(body, -1) {
+		if !seriesRe.MatchString(src) {
+			continue
+		}
+		// The live site emits a doubled slash after the host; normalize it so
+		// dedupe and downloads see one canonical URL.
+		src = strings.Replace(src, "storage.en-hijala.com//upload/", "storage.en-hijala.com/upload/", 1)
 		if seen[src] {
 			continue
 		}
 		seen[src] = true
 
 		num := len(imgs) + 1
-		if m := hijalaPageNumberRe.FindStringSubmatch(src); m != nil {
-			if n, err := strconv.Atoi(m[1]); err == nil {
-				num = n
-			}
+		if n, ok := hijalaPageOrdinal(src); ok {
+			num = n
 		}
 		imgs = append(imgs, imgURL{num: num, url: src})
 	}
-	sort.Slice(imgs, func(i, j int) bool { return imgs[i].num < imgs[j].num })
+	sort.SliceStable(imgs, func(i, j int) bool { return imgs[i].num < imgs[j].num })
 
+	pages := make([]Page, 0, len(imgs))
 	for i, img := range imgs {
-		chapter.Pages = append(chapter.Pages, Page{
+		pages = append(pages, Page{
 			Number: int64(i + 1),
 			URL:    img.url,
 		})
 	}
-	chapter.PagesCount = int64(len(chapter.Pages))
 
-	return chapter, nil
+	return pages
+}
+
+// hijalaPageOrdinal reads the page position from an image URL: `page-0007_...`
+// in the old layout, a numeric basename like `07.webp` in the new one.
+func hijalaPageOrdinal(src string) (int, bool) {
+	if m := hijalaPageNumberRe.FindStringSubmatch(src); m != nil {
+		if n, err := strconv.Atoi(m[1]); err == nil {
+			return n, true
+		}
+	}
+
+	base := src[strings.LastIndex(src, "/")+1:]
+	if i := strings.Index(base, "."); i > 0 {
+		if n, err := strconv.Atoi(base[:i]); err == nil {
+			return n, true
+		}
+	}
+
+	return 0, false
 }
 
 // seriesSlug returns the series slug from the URL (i.e. "double-click" for
 // https://en-hijala.com/series/double-click)
 func (h *Hijala) seriesSlug() (string, error) {
-	re := regexp.MustCompile(`/series/([^/]+)`)
+	re := regexp.MustCompile(`/series/([^/?#]+)`)
 	matches := re.FindStringSubmatch(h.URL)
 	if len(matches) != 2 {
 		return "", fmt.Errorf("could not find series slug in url %s", h.URL)
@@ -233,9 +311,12 @@ func (h *Hijala) seriesSlug() (string, error) {
 type hijalaChaptersFeed struct {
 	Post struct {
 		Chapters []struct {
-			Slug   string `json:"slug"`
-			Number int    `json:"number"`
-			Title  string `json:"title"`
+			Slug                string  `json:"slug"`
+			Number              float64 `json:"number"`
+			Title               string  `json:"title"`
+			IsPermanentlyLocked bool    `json:"isPermanentlyLocked"`
+			IsLockedByCoins     bool    `json:"isLockedByCoins"`
+			IsAccessible        bool    `json:"isAccessible"`
 		} `json:"chapters"`
 	} `json:"post"`
 	TotalChapterCount int `json:"totalChapterCount"`

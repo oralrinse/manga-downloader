@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "owner": "T-ROL-QA (roli-qa)",
+  "site": "roliascan.com",
+  "note": "QA-owned fixtures for grabber/roliascan_qa_test.go. The impl-*.json files in this directory belong to roli-impl and are not described here. Live files are byte-for-byte server responses captured with curl.exe (UA: Chrome/131) during 2026-11-29T22:09-22:11+08:00; the auth token query parameters (_t/_ts) are per-second and were stripped from the recorded URLs because they expire. Derived files were hand-built from the live wire shape to cover branches the live data does not contain.",
+  "fixtures": [
+    {
+      "file": "manga-chapters-402551.json",
+      "bytes": 7602,
+      "sha256": "0e82c8f952b27c1acafee242cd0584e284d7295a211d7ae747fe7ed756a463a7",
+      "source": "live",
+      "fetched_at": "2026-11-29T22:09:00+08:00",
+      "url": "https://roliascan.com/auth/manga-chapters?manga_id=402551&offset=0&limit=500&order=DESC",
+      "series_url": "https://roliascan.com/manga/i-don-t-want-to-play-matchmaker/",
+      "shape": "success=true, total=22, has_more=false, 22 chapters, every title literally \"N/A\"",
+      "covers": [
+        "D1: all-placeholder feed of the acceptance series",
+        "D3: no duplicates here (control)",
+        "chapter id mapping used by chapter-content fixtures (ch10 = 402783)"
+      ]
+    },
+    {
+      "file": "manga-chapters-10724-p1.json",
+      "bytes": 123587,
+      "sha256": "f7ba1dd4937d1afc72012963e72e77bb94318df9948f82d154915fe8b1cc0e97",
+      "source": "live",
+      "fetched_at": "2026-11-29T22:09:00+08:00",
+      "url": "https://roliascan.com/auth/manga-chapters?manga_id=10724&offset=0&limit=500&order=DESC",
+      "series_url": "https://roliascan.com/manga/one-piece/",
+      "shape": "success=true, total=1198, has_more=true, 500 rows; 498 unique chapter numbers; 219 rows title \"N/A\"; real titles e.g. ch1182 \"Zaza\", ch1179 \"Nerona Imu Decends\"",
+      "covers": [
+        "D1: mixed real/placeholder titles in one page",
+        "D3: duplicate ch1198 (ids 361899 then 362365) and ch1199 (ids 385252 then 384755) - first row must win",
+        "pagination: has_more=true, so the fixture server ends offset>0 with a small terminal page whose rows duplicate already-seen chapter numbers"
+      ]
+    },
+    {
+      "file": "chapter-content-402810.json",
+      "bytes": 1293,
+      "sha256": "a67c61f9b038736ad040eedd513cf998a3a5b052fd96b7a7c520e1f80085981d",
+      "source": "live",
+      "fetched_at": "2026-11-29T22:09:00+08:00",
+      "url": "https://roliascan.com/auth/chapter-content?chapter_id=402810",
+      "shape": "success=true, chapter_type=media, total=12, images=12 roliascan.org webp URLs",
+      "covers": [
+        "D4 positive control: multi-page media chapter",
+        "regression base for the empty-images fixture"
+      ]
+    },
+    {
+      "file": "chapter-content-402783.json",
+      "bytes": 1192,
+      "sha256": "bfbf41287837e7c6428029450ebc9905f65041e7d2ec8cd01570cd4c6cee09b1",
+      "source": "live",
+      "fetched_at": "2026-11-29T22:09:00+08:00",
+      "url": "https://roliascan.com/auth/chapter-content?chapter_id=402783",
+      "shape": "success=true, chapter_type=media, total=11, images=11 stitched webp pages (001..081)",
+      "covers": [
+        "acceptance chapter 10: 11 ordered pages pointing at roliascan.org",
+        "D1/D5 unaffected positive control"
+      ]
+    },
+    {
+      "file": "manga-chapters-373141-novel.json",
+      "bytes": 44951,
+      "sha256": "5ef2f445d8f7725db8f2b861d8ec1bbe2db384bf254e87852d43b48651e672ed",
+      "source": "live",
+      "fetched_at": "2026-11-29T22:09:00+08:00",
+      "url": "https://roliascan.com/auth/manga-chapters?manga_id=373141&offset=0&limit=500&order=DESC",
+      "series_url": "https://roliascan.com/manga/murim-psychopath/",
+      "shape": "success=true, total=171, has_more=false, 171 chapters all chapter_type=text; first row id 397946 ch171 \"Lawless City (2)\"",
+      "covers": [
+        "D5: Novel series listing (chapter_type=text) must be rejected/flagged, not downloaded as images"
+      ]
+    },
+    {
+      "file": "chapter-content-397946-novel.json",
+      "bytes": 14497,
+      "sha256": "eb9a2ec51edf9dc3a77c73af1a9bfe04c0d101462bbc70e9ddb4611e68fb717f",
+      "source": "live",
+      "fetched_at": "2026-11-29T22:09:00+08:00",
+      "url": "https://roliascan.com/auth/chapter-content?chapter_id=397946",
+      "shape": "success=true, chapter_type=text, no images field, long HTML content body",
+      "covers": [
+        "D5: Novel chapter content must return the explicit \"novel chapter is not supported\" error"
+      ]
+    },
+    {
+      "file": "manga-chapters-placeholders.json",
+      "bytes": 2820,
+      "sha256": "fdde45be4882f730b64e07f9f15e1dea8bc4b478f00e45a0847bb35db85a2f06",
+      "source": "derived",
+      "derived_at": "2026-11-29T22:10:00+08:00",
+      "derived_from": "manga-chapters-402551.json wire shape",
+      "shape": "success=true, has_more=false, 11 rows DESC 9..0 incl 1.5: titles \"N/A\", \"n/a\", \" N/A \", duplicate ch7 (ids 9003/9004), \"-\", \"\\u2014\", \"\\u2013\", \"\", \"The Real Title\", \"N/A\"",
+      "covers": [
+        "D1: every placeholder variant plus one real title",
+        "D3: duplicate ch7 keeps id 9003"
+      ]
+    },
+    {
+      "file": "manga-chapters-bad-number.json",
+      "bytes": 846,
+      "sha256": "66f7e56a66e65e13b996ed2253b8586edb367e6d5eeb0728590f218f1be6c345",
+      "source": "derived",
+      "derived_at": "2026-11-29T22:10:00+08:00",
+      "derived_from": "manga-chapters-402551.json wire shape",
+      "shape": "success=true, 3 rows: ch2 id 9102, chapter \"\\u756a\\u5916\" id 9101, ch1 id 9100",
+      "covers": [
+        "D2: unparsable chapter number must surface as an error naming the raw value or the chapter id"
+      ]
+    },
+    {
+      "file": "chapter-content-empty-images.json",
+      "bytes": 103,
+      "sha256": "de7b0bff34956928e02afd57534b145037a89f929dc139d70651367914d597cc",
+      "source": "derived",
+      "derived_at": "2026-11-29T22:10:00+08:00",
+      "derived_from": "chapter-content-402810.json",
+      "shape": "success=true, chapter_type=media, total=0, images=[]",
+      "covers": [
+        "D4: empty images must be a typed error naming chapter id 402810, never a 0-page CBZ"
+      ]
+    }
+  ]
+}

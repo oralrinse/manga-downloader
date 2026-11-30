@@ -37,7 +37,15 @@ func TestProjectsukiChapterNumRe(t *testing.T) {
 		{"Chapter 884 - Interrogation", "884", true},
 		{"Chapter 233", "233", true},
 		{"Chapter 205.9", "205.9", true},
+		// Live shape seen on projectsuki.com on 2026-11-29 (E08): volume-prefixed
+		// entries use "Ch." instead of "Chapter", and rejecting them emptied the
+		// whole chapter list.
+		{"Vol 2, Ch. 51 - S2 START", "51", true},
+		{"Ch. 7", "7", true},
+		{"CH 12.5 - Extra", "12.5", true},
 		{"No chapter here", "", false},
+		{"Volume 2 only", "", false},
+		{"Chapter without number", "", false},
 	}
 
 	for _, c := range cases {

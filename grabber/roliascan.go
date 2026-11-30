@@ -6,14 +6,23 @@ import (
 	"crypto/md5"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"regexp"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/PuerkitoBio/goquery"
 	"github.com/elboletaire/manga-downloader/http"
 )
+
+// maxRoliascanPages bounds the offset pagination of the chapters endpoint. The
+// endpoint echoes has_more, so a server that keeps reporting has_more=true (or
+// keeps returning the same page) must not trap the client in an endless request
+// loop: the page count is bounded and reaching it is an explicit error rather
+// than a silent truncation.
+const maxRoliascanPages = 200
 
 // Roliascan is a grabber for roliascan.com, a WordPress site (mangapeak
 // theme) that loads both the chapters list and the chapter page images from
@@ -36,7 +45,41 @@ func NewRoliascan(g *Grabber) *Roliascan {
 // RoliascanChapter represents a Roliascan Chapter
 type RoliascanChapter struct {
 	Chapter
-	Id string
+	Id  string
+	URL string
+}
+
+// ErrRoliascanNovelChapter is returned when the site hands out a text (novel)
+// chapter, which this adapter cannot download as page images.
+var ErrRoliascanNovelChapter = errors.New("novel chapter is not supported")
+
+// RoliascanChapterNumberError reports a chapter list entry whose chapter
+// number could not be parsed. It replaces the old silent "continue", which
+// turned a malformed entry into a successful download with a missing chapter.
+type RoliascanChapterNumberError struct {
+	ChapterID string
+	Value     string
+	Err       error
+}
+
+func (e *RoliascanChapterNumberError) Error() string {
+	return fmt.Sprintf("roliascan: cannot parse chapter number %q for chapter id %s: %v", e.Value, e.ChapterID, e.Err)
+}
+
+// Unwrap exposes the strconv error so callers can inspect the cause.
+func (e *RoliascanChapterNumberError) Unwrap() error {
+	return e.Err
+}
+
+// RoliascanNoImagesError reports a chapter-content response with an empty
+// images array, which must never be packaged as a zero-page chapter.
+type RoliascanNoImagesError struct {
+	ChapterID string
+	URL       string
+}
+
+func (e *RoliascanNoImagesError) Error() string {
+	return fmt.Sprintf("no page images found for chapter %s (%s)", e.ChapterID, e.URL)
 }
 
 // Test returns true if the URL is a roliascan.com URL
@@ -70,10 +113,23 @@ func (m *Roliascan) FetchChapters() (Filterables, []error) {
 	}
 
 	var chapters Filterables
+	var errs []error
+	seen := make(map[float64]struct{})
 	offset := 0
 	const limit = 500
+	page := 0
+	previousBody := ""
 
 	for {
+		requestOffset := offset
+		if page >= maxRoliascanPages {
+			return nil, []error{fmt.Errorf(
+				"roliascan: chapter pagination exceeded %d pages (chapter id %s, offset %d): the server keeps reporting has_more",
+				maxRoliascanPages, m.mangaId, requestOffset,
+			)}
+		}
+		page++
+
 		token, ts := roliascanToken()
 		uri := fmt.Sprintf(
 			"%s/auth/manga-chapters?manga_id=%s&offset=%d&limit=%d&order=DESC&_t=%s&_ts=%d",
@@ -95,38 +151,109 @@ func (m *Roliascan) FetchChapters() (Filterables, []error) {
 			return nil, []error{fmt.Errorf("roliascan: failed to fetch chapters for manga id %s", m.mangaId)}
 		}
 
+		// A server that ignores offset can replay the exact same page forever
+		// while has_more stays true. The declared total (if any) and the hard
+		// page bound are backstops, but an identical page is immediate proof
+		// that pagination is not progressing.
+		if page > 1 && feed.HasMore && body == previousBody {
+			return nil, []error{fmt.Errorf(
+				"roliascan: chapter pagination did not advance at offset %d (chapter id %s): server returned the same page again",
+				requestOffset, m.mangaId,
+			)}
+		}
+		previousBody = body
+
 		for _, c := range feed.Chapters {
 			if c.Language != "" && c.Language != language {
 				continue
 			}
 
+			// A novel chapter has no page images. Fail at listing time with an
+			// explicit error instead of making the user pick chapters only to
+			// hit the old generic "unsupported chapter type" during download.
+			if c.ChapterType == "text" {
+				return nil, []error{fmt.Errorf("%w (chapter id %s)", ErrRoliascanNovelChapter, c.Id)}
+			}
+
 			num, err := strconv.ParseFloat(c.Chapter, 64)
 			if err != nil {
+				errs = append(errs, &RoliascanChapterNumberError{
+					ChapterID: c.Id,
+					Value:     c.Chapter,
+					Err:       err,
+				})
 				continue
 			}
 
-			title := c.Title
-			if title == "" {
-				title = "Chapter " + c.Chapter
+			// The endpoint lists newest first; the same chapter number can be
+			// uploaded by several groups. Keep the first (newest) occurrence.
+			if _, ok := seen[num]; ok {
+				continue
 			}
+			seen[num] = struct{}{}
 
 			chapters = append(chapters, &RoliascanChapter{
 				Chapter{
 					Number:   num,
-					Title:    title,
+					Title:    roliascanChapterTitle(num, c.Title),
 					Language: c.Language,
 				},
 				c.Id,
+				c.URL,
 			})
 		}
 
-		offset += len(feed.Chapters)
-		if !feed.HasMore || len(feed.Chapters) == 0 {
+		pageSize := len(feed.Chapters)
+		if pageSize == 0 {
+			// An empty page that also clears has_more is the normal end of a
+			// paginated feed (the server caps at 500 rows and then answers
+			// empty). Only an empty page that still claims has_more is a
+			// contract violation worth failing on.
+			if !feed.HasMore {
+				break
+			}
+			return nil, []error{fmt.Errorf(
+				"roliascan: chapter pagination returned 0 chapters at offset %d (chapter id %s) while still reporting has_more",
+				requestOffset, m.mangaId,
+			)}
+		}
+
+		offset = requestOffset + pageSize
+		if !feed.HasMore {
+			break
+		}
+		// A satisfied declared total wins over a stale has_more flag: every
+		// advertised chapter has already been returned, so there is nothing
+		// left to page through.
+		if feed.Total > 0 && offset >= feed.Total {
 			break
 		}
 	}
 
+	// Never turn malformed chapter entries into a "successful" download that
+	// silently lacks the affected chapters.
+	if len(errs) > 0 {
+		return nil, errs
+	}
+
 	return chapters, nil
+}
+
+// roliascanChapterTitle normalizes the site's chapter titles. The site returns
+// literal placeholders ("N/A" in most bulk-imported series, also "-", "—" and
+// "–") when a chapter has no name; those must become "Chapter <n>" instead of
+// leaking into filenames (where "N/A" turns into "N_A"). Real titles keep the
+// "Chapter <n>: <title>" shape.
+func roliascanChapterTitle(number float64, raw string) string {
+	numberStr := strconv.FormatFloat(number, 'f', -1, 64)
+	title := strings.TrimSpace(raw)
+
+	switch strings.ToLower(title) {
+	case "", "n/a", "-", "—", "–":
+		return "Chapter " + numberStr
+	default:
+		return "Chapter " + numberStr + ": " + title
+	}
 }
 
 // FetchChapter fetches a chapter and its pages
@@ -149,8 +276,18 @@ func (m *Roliascan) FetchChapter(f Filterable) (*Chapter, error) {
 	if !feed.Success {
 		return nil, fmt.Errorf("roliascan: failed to fetch chapter content for chapter id %s", rchap.Id)
 	}
+	if feed.ChapterType == "text" {
+		return nil, fmt.Errorf("%w (chapter id %s)", ErrRoliascanNovelChapter, rchap.Id)
+	}
 	if feed.ChapterType != "" && feed.ChapterType != "media" {
 		return nil, fmt.Errorf("roliascan: unsupported chapter type %q for chapter id %s", feed.ChapterType, rchap.Id)
+	}
+	if len(feed.Images) == 0 {
+		pageURL := rchap.URL
+		if pageURL == "" {
+			pageURL = uri
+		}
+		return nil, &RoliascanNoImagesError{ChapterID: rchap.Id, URL: pageURL}
 	}
 
 	chapter := &Chapter{
@@ -213,11 +350,14 @@ func roliascanToken() (token string, timestamp int64) {
 type roliascanChaptersFeed struct {
 	Success  bool `json:"success"`
 	HasMore  bool `json:"has_more"`
+	Total    int  `json:"total"`
 	Chapters []struct {
-		Id       string `json:"id"`
-		Chapter  string `json:"chapter"`
-		Title    string `json:"title"`
-		Language string `json:"language"`
+		Id          string `json:"id"`
+		Chapter     string `json:"chapter"`
+		Title       string `json:"title"`
+		Language    string `json:"language"`
+		ChapterType string `json:"chapter_type"`
+		URL         string `json:"url"`
 	} `json:"chapters"`
 }
 

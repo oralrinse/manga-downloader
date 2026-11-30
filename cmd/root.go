@@ -3,11 +3,17 @@
 package cmd
 
 import (
+	"context"
 	"fmt"
+	"io"
 	"os"
+	"os/signal"
+	"path/filepath"
 	"regexp"
+	"sort"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"syscall"
 
 	"github.com/elboletaire/manga-downloader/browser"
@@ -70,13 +76,60 @@ Note arguments aren't really positional, you can specify them in any order:
 	Run: Run,
 }
 
-// Run is the main function of the root command, the main downloading cmd
+// ensureOutputDir creates the configured output directory (including parents)
+// so the packers can create the per-chapter path inside it. An empty value
+// keeps the historical behaviour of writing to the current directory.
+func ensureOutputDir(dir string) error {
+	if dir == "" {
+		return nil
+	}
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Exit codes of the root command. They are the contract scripts and CI rely on:
+// a failed download must never be reported as success (P13-M1 A3).
+const (
+	exitOK        = 0   // every requested chapter downloaded, packed and present
+	exitPartial   = 3   // some chapters failed, the rest is usable
+	exitFailure   = 1   // nothing usable was produced
+	exitInterrupt = 130 // user cancelled (SIGINT/SIGTERM)
+)
+
+// newSite and newSignalContext are indirections so tests can drive runRoot
+// without real network access or a real terminal signal.
+var (
+	newSite          = grabber.NewSite
+	newSignalContext = func() (context.Context, context.CancelFunc) {
+		return signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	}
+)
+
+// progressOutput is where the progress bars draw; tests point it at io.Discard so
+// runRoot stays quiet and fast when it is exercised in-process.
+var progressOutput io.Writer = color.Output
+
+// allowPartial keeps the partial result (exit code 3) usable from scripts: the
+// run still marks the output as incomplete, but exits 0.
+var allowPartial bool
+
+// Run is the main function of the root command, the main downloading cmd. It
+// only maps the outcome of runRoot to the process exit code.
 func Run(cmd *cobra.Command, args []string) {
+	exit(runRoot(cmd, args))
+}
+
+// runRoot performs the download and returns the exit code. It never calls
+// os.Exit, so tests can assert the exact code of every outcome (success,
+// partial, failure, interrupt) instead of inferring it from log text.
+func runRoot(cmd *cobra.Command, args []string) int {
 	// `--version` is what the bug-report template asks for; honor it as an
 	// alias of the `version` command so both produce identical output
 	if v, _ := cmd.Flags().GetBool("version"); v {
 		showVersion()
-		return
+		return exitOK
 	}
 
 	// ensure the shared Chrome process (if any) is killed on exit
@@ -88,24 +141,38 @@ func Run(cmd *cobra.Command, args []string) {
 	if settings.Proxy != "" {
 		if err := mangahttp.SetProxy(settings.Proxy); err != nil {
 			color.Red("Error: %s", err)
-			exit(1)
+			return exitFailure
 		}
 		browser.SetProxy(settings.Proxy)
 	}
 
 	if settings.Format != packer.FormatCBZ && settings.Format != packer.FormatRaw {
 		color.Red("Error: invalid format %q, must be %q or %q", settings.Format, packer.FormatCBZ, packer.FormatRaw)
-		exit(1)
+		return exitFailure
 	}
 
 	// validated here (and only here) so Grabber.GetConvertImages can ignore the
 	// parse error later, the same way maxUint8Flag ignores its own
 	if _, err := grabber.ParseConvertFormats(settings.ConvertImages); err != nil {
 		color.Red("Error: invalid --convert-images value: %s", err)
-		exit(1)
+		return exitFailure
 	}
 
-	s, errs := grabber.NewSite(getUrlArg(args), &settings)
+	// The packers write into OutputDir but create only the chapter path below
+	// it; without this a nested --output-dir failed every save with ENOENT.
+	if err := ensureOutputDir(settings.OutputDir); err != nil {
+		color.Red("Error: cannot create output directory %q: %s", settings.OutputDir, err)
+		return exitFailure
+	}
+
+	// A27: Ctrl+C (or SIGTERM from a service manager) cancels in-flight page
+	// requests instead of killing the process mid-write. The packer only
+	// publishes a completed archive, so an interrupted run leaves no file that
+	// could be mistaken for a finished download.
+	ctx, stop := newSignalContext()
+	defer stop()
+
+	s, errs := newSite(getUrlArg(args), &settings)
 	if len(errs) > 0 {
 		color.Red("Errors testing site (a site may be down):")
 		for _, err := range errs {
@@ -114,13 +181,16 @@ func Run(cmd *cobra.Command, args []string) {
 	}
 	if s == nil {
 		color.Yellow("Site not recognised")
-		exit(1)
+		return exitFailure
 	}
 	s.InitFlags(cmd)
 
 	// fetch series title
 	title, err := s.FetchTitle()
-	cerr(err, "Error fetching title: ")
+	if err != nil {
+		color.Red("Error fetching title: %s", err)
+		return exitFailure
+	}
 
 	// fetch all chapters
 	chapters, errs := s.FetchChapters()
@@ -129,7 +199,7 @@ func Run(cmd *cobra.Command, args []string) {
 		for _, err := range errs {
 			color.Red(err.Error())
 		}
-		exit(1)
+		return exitFailure
 	}
 
 	chapters = chapters.SortByNumber()
@@ -139,7 +209,7 @@ func Run(cmd *cobra.Command, args []string) {
 	// path below would panic indexing an empty slice
 	if len(chapters) == 0 {
 		color.Yellow(noChaptersMessage(settings.Language, settings.Scanlator))
-		exit(1)
+		return exitFailure
 	}
 
 	var rngs []ranges.Range
@@ -156,8 +226,11 @@ func Run(cmd *cobra.Command, args []string) {
 		_, err := prompt.Run()
 
 		if err != nil {
-			color.Yellow("Canceled by user")
-			exit(0)
+			// declining the prompt is a user cancellation, not a success: a
+			// script that pipes "n" must not see exit 0 with no output (P13
+			// site integration, E17).
+			color.Yellow("Canceled by user; nothing was downloaded")
+			return exitInterrupt
 		}
 
 		// chapters is SortByNumber()-sorted, so its ends are the true
@@ -168,7 +241,10 @@ func Run(cmd *cobra.Command, args []string) {
 		// ranges parsing
 		settings.Range = getRangesArg(args)
 		rngs, err = ranges.Parse(settings.Range)
-		cerr(err, "Error parsing ranges: ")
+		if err != nil {
+			color.Red("Error parsing ranges: %s", err)
+			return exitFailure
+		}
 	}
 
 	// some sites prune old chapters (they soft-404 to the series page), so a
@@ -186,7 +262,7 @@ func Run(cmd *cobra.Command, args []string) {
 
 	if len(chapters) == 0 {
 		color.Yellow("No chapters found for the specified ranges")
-		exit(1)
+		return exitFailure
 	}
 
 	// download chapters
@@ -194,13 +270,41 @@ func Run(cmd *cobra.Command, args []string) {
 	g := make(chan struct{}, s.GetMaxConcurrency().Chapters)
 	downloaded := grabber.Filterables{}
 
-	// Current phase for bundle mode progress
-	var currentPhase string
+	// Per-chapter outcome bookkeeping. Chapter goroutines run concurrently, so
+	// every mutation goes through mu. The exit code is derived from these
+	// counters, never from "an output directory exists" (P13-M1 A3): a chapter
+	// that failed to download, validate or pack must be counted as failed.
+	var mu sync.Mutex
+	requested := len(chapters)
+	okCount, failCount := 0, 0
+	savedFiles := []string{}
+	failedChapters := []string{}
+
+	recordFailure := func(name string) {
+		mu.Lock()
+		failCount++
+		failedChapters = append(failedChapters, name)
+		mu.Unlock()
+	}
+
+	// partialOutcome turns "some chapters failed" into the documented code.
+	partialOutcome := func() int {
+		if allowPartial {
+			return exitOK
+		}
+		return exitPartial
+	}
+
+	// Current phase for bundle mode progress. The renderer runs in its own
+	// goroutine while download workers update the phase, so hand it over
+	// atomically instead of sharing a plain string (P13-M1 race finding).
+	var currentPhase atomic.Value
+	setPhase := func(phase string) { currentPhase.Store(phase) }
 
 	// progress bar
 	p := mpb.New(
 		mpb.WithWidth(40),
-		mpb.WithOutput(color.Output),
+		mpb.WithOutput(progressOutput),
 		mpb.WithAutoRefresh(),
 	)
 
@@ -220,6 +324,9 @@ func Run(cmd *cobra.Command, args []string) {
 		// Calculate total pages for bundle mode
 		totalPages := int64(0)
 		for _, chap := range chapters {
+			if ctx.Err() != nil {
+				break
+			}
 			chapter, err := s.FetchChapter(chap)
 			if err == nil && chapter != nil {
 				totalPages += chapter.PagesCount
@@ -231,7 +338,10 @@ func Run(cmd *cobra.Command, args []string) {
 			mpb.PrependDecorators(
 				// Dynamic status showing current chapter
 				decor.Any(func(s decor.Statistics) string {
-					return blue.Sprintf("%-30s", currentPhase)
+					if phase, ok := currentPhase.Load().(string); ok {
+						return blue.Sprintf("%-30s", phase)
+					}
+					return ""
 				}, decor.WCSyncWidthR),
 				decor.CountersNoUnit("%d/%d", decor.WC{C: decor.DextraSpace}),
 			),
@@ -246,19 +356,31 @@ func Run(cmd *cobra.Command, args []string) {
 				}, decor.WC{W: 10}),
 			),
 		)
-		currentPhase = "Gathering info..."
+		setPhase("Gathering info...")
 	}
 
+launch:
 	for _, chap := range chapters {
-		g <- struct{}{}
+		select {
+		case g <- struct{}{}:
+		case <-ctx.Done():
+			break launch
+		}
+
 		wg.Add(1)
 
 		go func(chap grabber.Filterable) {
 			defer wg.Done()
 
+			if ctx.Err() != nil {
+				<-g
+				return
+			}
+
 			chapter, err := s.FetchChapter(chap)
 			if err != nil {
 				color.Red("- error fetching chapter %s: %s", chap.GetTitle(), err.Error())
+				recordFailure(chap.GetTitle())
 				<-g
 				return
 			}
@@ -267,6 +389,7 @@ func Run(cmd *cobra.Command, args []string) {
 			filename, err := packer.NewFilenameFromTemplate(s.GetFilenameTemplate(), packer.NewChapterFileTemplateParts(title, chapter))
 			if err != nil {
 				color.Red("- error creating filename for chapter %s: %s", chapter.GetTitle(), err.Error())
+				recordFailure(chapter.GetTitle())
 				<-g
 				return
 			}
@@ -300,10 +423,10 @@ func Run(cmd *cobra.Command, args []string) {
 				)
 			} else {
 				bar = bundleBar
-				currentPhase = fmt.Sprintf("Downloading %s", chapter.GetTitle())
+				setPhase(fmt.Sprintf("Downloading %s", chapter.GetTitle()))
 			}
 
-			files, err := downloader.FetchChapter(s, chapter, func(page int, idx int, err error) {
+			files, err := downloader.FetchChapterContext(ctx, s, chapter, func(page int, idx int, err error) {
 				if err != nil {
 					if !settings.Bundle {
 						bar.SetCurrent(int64(idx))
@@ -319,6 +442,20 @@ func Run(cmd *cobra.Command, args []string) {
 				if !settings.Bundle {
 					bar.Abort(false)
 				}
+				// A cancelled run is reported by the ctx check after wg.Wait,
+				// not as a chapter failure: the user caused it, the site did
+				// not fail.
+				if ctx.Err() == nil {
+					recordFailure(chapter.GetTitle())
+				}
+				<-g
+				return
+			}
+
+			if ctx.Err() != nil {
+				if !settings.Bundle {
+					bar.Abort(false)
+				}
 				<-g
 				return
 			}
@@ -329,11 +466,17 @@ func Run(cmd *cobra.Command, args []string) {
 			}
 
 			if !settings.Bundle {
-				_, err := packer.PackSingle(settings.OutputDir, s, d, func(page, _ int) {
+				saved, err := packer.PackSingle(ctx, settings.OutputDir, s, d, func(page, _ int) {
 					bar.IncrBy(1) // Increment archive progress
 				})
 				if err != nil {
 					color.Red(err.Error())
+					recordFailure(chapter.GetTitle())
+				} else {
+					mu.Lock()
+					okCount++
+					savedFiles = append(savedFiles, saved)
+					mu.Unlock()
 				}
 				if !bar.Completed() {
 					// the bar can no longer reach its total (packing failed or
@@ -344,7 +487,10 @@ func Run(cmd *cobra.Command, args []string) {
 				// For bundle mode, increment archive progress
 				bar.IncrBy(int(chapter.PagesCount))
 				// avoid adding it to memory if we're not gonna use it
+				mu.Lock()
 				downloaded = append(downloaded, d)
+				okCount++
+				mu.Unlock()
 			}
 
 			// release guard
@@ -355,13 +501,36 @@ func Run(cmd *cobra.Command, args []string) {
 	wg.Wait()
 	close(g)
 
+	if ctx.Err() != nil {
+		color.Yellow("\nInterrupted: no incomplete archive was kept")
+		return exitInterrupt
+	}
+
 	if !settings.Bundle {
 		// let the render loop paint the final state of the bars before
 		// exiting; without this, fast packing (e.g. raw folders) ends with
 		// the last painted frame stuck at whatever the previous refresh saw
 		p.Wait()
-		// if we're not bundling, we're done
-		exit(0)
+		if okCount == 0 {
+			color.Red("No chapter could be downloaded")
+			return exitFailure
+		}
+		// A chapter counted as saved must still be on disk: a packer that
+		// returned a name but published nothing would otherwise pass.
+		for _, f := range savedFiles {
+			if _, statErr := os.Stat(filepath.Join(settings.OutputDir, f)); statErr != nil {
+				color.Red("- saved file missing: %s: %s", f, statErr)
+				recordFailure(f)
+			}
+		}
+		if failCount > 0 {
+			color.Red("%d of %d chapters failed", failCount, requested)
+			for _, name := range failedChapters {
+				color.Red("- %s", name)
+			}
+			return partialOutcome()
+		}
+		return exitOK
 	}
 
 	// resort downloaded
@@ -376,11 +545,29 @@ func Run(cmd *cobra.Command, args []string) {
 		tp += int(chapter.PagesCount)
 	}
 
-	if settings.Bundle {
-		currentPhase = fmt.Sprintf("Creating bundle for chapters %s", settings.Range)
+	if len(dc) == 0 {
+		if bundleBar != nil && !bundleBar.Completed() {
+			bundleBar.Abort(false)
+		}
+		p.Wait()
+		color.Red("No chapter could be downloaded; nothing was bundled")
+		return exitFailure
 	}
 
-	filename, err := packer.PackBundle(settings.OutputDir, s, dc, settings.Range, func(page, _ int) {
+	// A bundle that is missing chapters must not be named as if it held the
+	// whole requested range (P13-M1: "bundle content ≠ name" was a P1 defect).
+	// The name carries the real span plus a "-partial" marker, and the run
+	// reports the gap instead of pretending the range is complete.
+	complete := failCount == 0 && len(dc) == requested
+	bundleRange := settings.Range
+	if !complete {
+		bundleRange = bundledChaptersRange(dc)
+		setPhase(fmt.Sprintf("Creating PARTIAL bundle for chapters %s", bundleRange))
+	} else {
+		setPhase(fmt.Sprintf("Creating bundle for chapters %s", bundleRange))
+	}
+
+	filename, err := packer.PackBundle(ctx, settings.OutputDir, s, dc, bundleRange, func(page, _ int) {
 		if bundleBar != nil {
 			bundleBar.IncrBy(page)
 		}
@@ -396,10 +583,43 @@ func Run(cmd *cobra.Command, args []string) {
 
 	if err != nil {
 		color.Red(err.Error())
-		exit(1)
+		if ctx.Err() != nil {
+			color.Yellow("\nInterrupted: no incomplete archive was kept")
+			return exitInterrupt
+		}
+		return exitFailure
+	}
+	if _, statErr := os.Stat(filepath.Join(settings.OutputDir, filename)); statErr != nil {
+		color.Red("Bundle was reported as saved but is missing: %s", statErr)
+		return exitFailure
 	}
 
 	fmt.Printf("- %s %s\n", color.GreenString("saved file"), color.HiBlackString(filename))
+	if !complete {
+		color.Yellow("Bundle is incomplete: %d of %d requested chapters", len(dc), requested)
+		for _, name := range failedChapters {
+			color.Yellow("- missing: %s", name)
+		}
+		return partialOutcome()
+	}
+	return exitOK
+}
+
+// bundledChaptersRange names a bundle by the chapters it actually contains:
+// the real first-last span plus a "-partial" suffix, so a bundle missing
+// chapters can never be mistaken for the requested range. Chapters sharing a
+// number are collapsed, which is what the span means anyway.
+func bundledChaptersRange(dc []*packer.DownloadedChapter) string {
+	nums := make([]float64, 0, len(dc))
+	for _, d := range dc {
+		nums = append(nums, d.GetNumber())
+	}
+	sort.Float64s(nums)
+	span := fmt.Sprintf("%g", nums[0])
+	if last := nums[len(nums)-1]; last != nums[0] {
+		span = fmt.Sprintf("%g-%g", nums[0], last)
+	}
+	return span + "-partial"
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
@@ -418,7 +638,8 @@ func Execute() {
 	})
 
 	if err := rootCmd.Execute(); err != nil {
-		fmt.Println(err)
+		// Errors belong on stderr: stdout must stay parseable for --json.
+		fmt.Fprintln(os.Stderr, err)
 		exit(1)
 	}
 }
@@ -437,6 +658,9 @@ func init() {
 	rootCmd.Flags().StringVarP(&settings.Proxy, "proxy", "x", "", `HTTP/SOCKS5 proxy used for all requests (and the browser), e.g. "socks5h://127.0.0.1:10808"; socks5h resolves hostnames through the proxy`)
 	rootCmd.Flags().Uint8VarP(&settings.Retry, "retry", "r", 1, "number of retries for failed page downloads, hard-limited to 3 (0 disables retrying)")
 	rootCmd.Flags().BoolP("version", "v", false, "show version information (alias of the version command)")
+	// Partial results are marked in the output name ("-partial"); the flag only
+	// decides whether a partial run exits 0 or 3. Default keeps failures loud.
+	rootCmd.Flags().BoolVar(&allowPartial, "allow-partial", false, "exit 0 when only some chapters could be downloaded (output is still marked as partial)")
 	// set as persistent, so version command does not complain about the -o flag set via docker
 	rootCmd.PersistentFlags().StringVarP(&settings.OutputDir, "output-dir", "o", "./", "output directory for the downloaded files")
 }

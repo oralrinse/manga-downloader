@@ -1,0 +1,9 @@
+{"domain": "coloredmanga.net", "home": 200, "series_found": 0, "error": "no series link"}
+{"domain": "freemangatop.com", "home": 200, "series_found": 1, "series": "https://freemangatop.com/assets/freemangatop.com/wp-content/themes/manga/style-86bf97a005.css", "error": "series: HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Permanently"}
+{"domain": "gdscans.com", "home": 200, "series_found": 143, "series": "https://gdscans.com/manga/zenryaku/", "series_status": 200, "dom_chapters": 0, "has_wrap": true, "ajax_status": 200, "ajax_chapters": 13, "ajax_bytes": 6488}
+{"domain": "ksgroupscans.com", "home": 200, "series_found": 104, "series": "https://ksgroupscans.com/manga/buta-kizoku-wa-mirai-wo-kiri-hiraku-you-desu/", "series_status": 200, "dom_chapters": 0, "has_wrap": false, "ajax_status": 200, "ajax_chapters": 25, "ajax_bytes": 9411}
+{"domain": "manga1st.online", "home": 200, "series_found": 5, "series": "https://manga1st.online/manga/i-want-to-be-you-just-for-a-day", "series_status": 200, "dom_chapters": 271, "has_wrap": true, "ajax_status": 404, "ajax_chapters": 0}
+{"domain": "mangaeclipse.com", "home": 200, "series_found": 97, "series": "https://mangaeclipse.com/manga/peculiar-tales-of-swords-and-blades/", "series_status": 200, "dom_chapters": 14, "has_wrap": true, "ajax_status": 200, "ajax_chapters": 14, "ajax_bytes": 214383}
+{"domain": "mangahot.org", "home": 200, "series_found": 134, "series": "https://mangahot.org/manga/absolute-threshold/", "series_status": 200, "dom_chapters": 12, "has_wrap": true, "ajax_status": 200, "ajax_chapters": 12, "ajax_bytes": 3208}
+{"domain": "mangaonlineteam.com", "home": 200, "series_found": 0, "error": "no series link"}
+{"domain": "mangapark.tv", "home": 200, "series_found": 0, "error": "no series link"}

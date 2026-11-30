@@ -480,7 +480,7 @@ func (m PlainHTML) FetchChapter(f Filterable) (*Chapter, error) {
 
 // chapterFromDoc builds a Chapter from an already parsed reader page
 func (m PlainHTML) chapterFromDoc(f Filterable, doc *goquery.Document) *Chapter {
-	pimages := getPlainHTMLImageURL(m.site.Image, doc)
+	pimages := getPlainHTMLImageURLFromPage(m.site.Image, doc, m.chapterPageURL(f))
 	pcount := len(pimages)
 
 	chapter := &Chapter{
@@ -510,7 +510,96 @@ func (m PlainHTML) chapterFromDoc(f Filterable, doc *goquery.Document) *Chapter 
 	return chapter
 }
 
+// chapterPageURL returns the URL of the page being parsed, so the image filter
+// can tell a link to another site from a link within the site. The reader URL
+// lives on PlainHTMLChapter and both the plain and browser FetchChapter use
+// that type; anything else falls back to the series URL, which shares the
+// site's own host.
+func (m PlainHTML) chapterPageURL(f Filterable) string {
+	if c, ok := f.(*PlainHTMLChapter); ok && c.URL != "" {
+		return c.URL
+	}
+	return m.URL
+}
+
+// getPlainHTMLImageURL collects the reader's page images without knowing the
+// page URL, and therefore cannot drop anchored navigation banners. It is kept
+// for callers outside the reader path (utoon has its own page builder).
 func getPlainHTMLImageURL(selector string, doc *goquery.Document) []string {
+	return getPlainHTMLImageURLFromPage(selector, doc, "")
+}
+
+// isNavigationBannerImage reports whether an <img> is a navigation banner
+// rather than a page image. A banner is an image wrapped in a link whose
+// nearest ancestor <a href> resolves to another host and does not point at an
+// image file itself.
+//
+// This is the rizzfables.com case: its reader ends with a Discord invite
+// banner, #readerarea > a[href="https://discord.com/invite/..."] > img, and
+// the Image selector "#readerarea img" picks it up as if it were page 30 of
+// 29. The test looks at the anchor, not at the image host, because page images
+// may legitimately live on a third-party CDN (rizzfables serves its pages from
+// cdn.55779955.xyz) while an anchor that leads to a page on the same site is
+// still page content (a thumbnail or a pager link).
+func isNavigationBannerImage(img *goquery.Selection, pageURL string) bool {
+	if pageURL == "" {
+		return false
+	}
+	page, err := url.Parse(pageURL)
+	if err != nil || page.Hostname() == "" {
+		return false
+	}
+
+	// Ancestors are ordered closest first, so First() is the nearest one.
+	link := img.ParentsFiltered("a[href]").First()
+	if link.Length() == 0 {
+		return false
+	}
+	href := strings.TrimSpace(link.AttrOr("href", ""))
+	if href == "" {
+		return false
+	}
+	ref, err := url.Parse(href)
+	if err != nil {
+		return false
+	}
+	target := page.ResolveReference(ref)
+	if target.Scheme != "http" && target.Scheme != "https" {
+		// mailto:, javascript: or data: links do not lead off the page, and
+		// they are not image addresses either.
+		return false
+	}
+	// The www. variant of the page's own host is the same site (the browser
+	// twin normalizes it the same way).
+	host := strings.TrimPrefix(strings.ToLower(target.Hostname()), "www.")
+	pageHost := strings.TrimPrefix(strings.ToLower(page.Hostname()), "www.")
+	if host == "" || host == pageHost {
+		return false
+	}
+
+	return !hasImageExtension(target.Path)
+}
+
+// hasImageExtension reports whether a URL path names an image file, i.e. the
+// link around an <img> points at the image itself and not at a page.
+func hasImageExtension(path string) bool {
+	path = strings.ToLower(path)
+	for _, ext := range []string{
+		".jpg", ".jpeg", ".png", ".gif", ".webp", ".avif",
+		".bmp", ".svg", ".jxl", ".tif", ".tiff", ".ico",
+	} {
+		if strings.HasSuffix(path, ext) {
+			return true
+		}
+	}
+	return false
+}
+
+// getPlainHTMLImageURLFromPage collects reader image URLs in DOM order. When
+// pageURL is known, images wrapped in a link off the site (and not at an image
+// file) are skipped: they are banners, never pages. Passing an empty pageURL
+// disables that filter.
+func getPlainHTMLImageURLFromPage(selector string, doc *goquery.Document, pageURL string) []string {
 	// Check for chapImages JavaScript variable first
 
 	html, _ := doc.Html()
@@ -646,6 +735,9 @@ func getPlainHTMLImageURL(selector string, doc *goquery.Document) []string {
 		pimages := doc.Find(selector)
 		imgs := []string{}
 		pimages.Each(func(i int, s *goquery.Selection) {
+			if isNavigationBannerImage(s, pageURL) {
+				return
+			}
 			uid := s.AttrOr("uid", "")
 			imgs = append(imgs, prefix+uid)
 		})
@@ -657,6 +749,11 @@ func getPlainHTMLImageURL(selector string, doc *goquery.Document) []string {
 
 	imgs := []string{}
 	pimages.Each(func(i int, s *goquery.Selection) {
+		// Drop linked banners before reading any attribute: a banner is not a
+		// page, wherever its src points.
+		if isNavigationBannerImage(s, pageURL) {
+			return
+		}
 		// asmotoon.com: pages lazy-load via vanilla-lazyload, so src stays a
 		// shared placeholder until the browser scrolls the image into view.
 		// The real per-page identifier is always present in the uid

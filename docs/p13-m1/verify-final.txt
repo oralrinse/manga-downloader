@@ -1,0 +1,36 @@
+== go vet ./... ==
+VET_EXIT=0
+
+== go test ./... -count=1 ==
+?   	github.com/elboletaire/manga-downloader	[no test files]
+?   	github.com/elboletaire/manga-downloader/browser	[no test files]
+ok  	github.com/elboletaire/manga-downloader/catalog	0.364s
+ok  	github.com/elboletaire/manga-downloader/cmd	0.624s
+ok  	github.com/elboletaire/manga-downloader/downloader	1.669s
+ok  	github.com/elboletaire/manga-downloader/grabber	3.414s
+ok  	github.com/elboletaire/manga-downloader/http	1.239s
+ok  	github.com/elboletaire/manga-downloader/internal/integration	0.679s
+ok  	github.com/elboletaire/manga-downloader/packer	0.895s
+ok  	github.com/elboletaire/manga-downloader/packer/imgfmt	0.009s
+ok  	github.com/elboletaire/manga-downloader/profile	0.071s
+ok  	github.com/elboletaire/manga-downloader/ranges	0.004s
+?   	github.com/elboletaire/manga-downloader/tools/probe	[no test files]
+ok  	github.com/elboletaire/manga-downloader/tools/verify-cbz	0.800s
+TEST_EXIT=0
+
+== CGO_ENABLED=1 go test ./... -race ==
+?   	github.com/elboletaire/manga-downloader	[no test files]
+?   	github.com/elboletaire/manga-downloader/browser	[no test files]
+ok  	github.com/elboletaire/manga-downloader/catalog	1.976s
+ok  	github.com/elboletaire/manga-downloader/cmd	1.741s
+ok  	github.com/elboletaire/manga-downloader/downloader	3.969s
+ok  	github.com/elboletaire/manga-downloader/grabber	4.788s
+ok  	github.com/elboletaire/manga-downloader/http	2.139s
+ok  	github.com/elboletaire/manga-downloader/internal/integration	1.819s
+ok  	github.com/elboletaire/manga-downloader/packer	10.285s
+ok  	github.com/elboletaire/manga-downloader/packer/imgfmt	1.021s
+ok  	github.com/elboletaire/manga-downloader/profile	1.175s
+ok  	github.com/elboletaire/manga-downloader/ranges	1.015s
+?   	github.com/elboletaire/manga-downloader/tools/probe	[no test files]
+ok  	github.com/elboletaire/manga-downloader/tools/verify-cbz	9.931s
+RACE_EXIT=0

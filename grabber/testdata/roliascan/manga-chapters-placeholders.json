@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "chapters": [
+    {"id": "9001", "chapter": "9", "title": "N/A", "date": "1 minute ago", "chapter_type": "media", "group_id": "449", "group_name": "Rolia Uploaders", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/ch9-9001/"},
+    {"id": "9002", "chapter": "8", "title": "n/a", "date": "2 minutes ago", "chapter_type": "media", "group_id": "449", "group_name": "Rolia Uploaders", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/ch8-9002/"},
+    {"id": "9003", "chapter": "7", "title": " N/A ", "date": "3 minutes ago", "chapter_type": "media", "group_id": "449", "group_name": "Rolia Uploaders", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/ch7-9003/"},
+    {"id": "9004", "chapter": "7", "title": "Duplicate Group Upload", "date": "3 minutes ago", "chapter_type": "media", "group_id": "500", "group_name": "Other Group", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/ch7-9004/"},
+    {"id": "9005", "chapter": "6", "title": "-", "date": "4 minutes ago", "chapter_type": "media", "group_id": "449", "group_name": "Rolia Uploaders", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/ch6-9005/"},
+    {"id": "9006", "chapter": "5", "title": "—", "date": "5 minutes ago", "chapter_type": "media", "group_id": "449", "group_name": "Rolia Uploaders", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/ch5-9006/"},
+    {"id": "9007", "chapter": "4", "title": "–", "date": "6 minutes ago", "chapter_type": "media", "group_id": "449", "group_name": "Rolia Uploaders", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/ch4-9007/"},
+    {"id": "9008", "chapter": "3", "title": "", "date": "7 minutes ago", "chapter_type": "media", "group_id": "449", "group_name": "Rolia Uploaders", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/ch3-9008/"},
+    {"id": "9009", "chapter": "2", "title": "The Real Title", "date": "8 minutes ago", "chapter_type": "media", "group_id": "449", "group_name": "Rolia Uploaders", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/ch2-9009/"},
+    {"id": "9010", "chapter": "1.5", "title": "N/A", "date": "9 minutes ago", "chapter_type": "media", "group_id": "449", "group_name": "Rolia Uploaders", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/ch1.5-9010/"},
+    {"id": "9011", "chapter": "0", "title": "N/A", "date": "10 minutes ago", "chapter_type": "media", "group_id": "449", "group_name": "Rolia Uploaders", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/ch0-9011/"}
+  ],
+  "total": 11,
+  "offset": 0,
+  "limit": 500,
+  "has_more": false
+}

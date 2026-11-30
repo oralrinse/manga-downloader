@@ -54,7 +54,7 @@ MangaDex, MangaFire or MangaPark to individual scanlation groups:
 - [asurascans.com (Asura Scans, former asuratoon.com)](https://asurascans.com)
 - [atsu.moe (Atsumaru)](https://atsu.moe)
 - [aurorascans.com (redirects to qimanga.com)](https://aurorascans.com)
-- [baozimh.com (包子漫画)](https://www.baozimh.com)
+- [baozimh.com (包子漫画, mirrors: twmanga.com / cn.bzmgcn.com / twbzmg.com)](https://www.baozimh.com)
 - [bigsolo.org](https://bigsolo.org)
 - [bluesolo.org (Blue Solo, French scantrad)](https://bluesolo.org)
 - [comix.to](https://comix.to) \*
@@ -405,6 +405,54 @@ manga-downloader help
 ~~~
 
 ![help img]
+
+## Catalog, profiles and search (P10)
+
+This fork also carries a read-only site catalog, declarative profile support and
+search. These are capability counters, not a claim that every catalog entry is
+downloadable:
+
+~~~bash
+manga-downloader status                 # catalog / adapters / profiles / search
+manga-downloader catalog stats          # 3,627 sites / 4,802 rules / 65 repos
+manga-downloader sites                  # 49 native + 4 declarative families
+manga-downloader profiles list          # 682 candidates, 0 enabled by default
+
+manga-downloader search 火影 --json      # native Zaimanhua searcher
+manga-downloader search "one piece" --language en
+~~~
+
+Profiles are candidates until an operator records authorization + verification
+evidence in the local store; there is no automatic enablement and no bypass of
+login, paywall or CAPTCHA:
+
+~~~bash
+manga-downloader profiles verify --id <id> --url <series-url> --evidence ./evidence.json
+manga-downloader profiles enable --id <id> --authorization documented \
+  --verification live-verified --evidence ./authorization.md \
+  --verification-evidence ./evidence.json
+manga-downloader profiles disable --id <id>
+manga-downloader profiles store --restore-backup
+~~~
+
+See `docs/profile-schema.md`, `docs/p10-site-validation.md` and
+`docs/p10-final-report.md` for the exact rules and counts.
+
+### P11 additions (2026-11-29)
+
+- Keyoapp native adapter (14 domains; single-page chapters, CDN `uid` images) and
+  the FoolSlide `search_path` selector override.
+- Profile bundle rebuilt after fixing two candidate-generator defects: the Mihon
+  module scan now walks nested sources (non-recursive glob silently produced 0),
+  and FoolSlide is a recognized family (10 candidates). Result: 682 candidates,
+  still 0 enabled / 0 verified / 0 Chinese.
+- Search now distinguishes "this provider has only page 1" from a hard failure
+  (`ErrSearchNoPagination`; JSON field `no_pagination`).
+- Security/stability: DNS-pinned dialing (no rebinding window), atomic CBZ publish
+  (no partial/clobbered archives), Ctrl+C cancellation exits 130 without keeping a
+  half-written archive, and zip entry path traversal is rejected.
+- Evidence and honest counters: `docs/p11-final-report.md`,
+  `docs/p11-adapter-coverage.md`, `docs/p11-regression-matrix.md`.
 
 ## Star history
 

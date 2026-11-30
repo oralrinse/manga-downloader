@@ -14,172 +14,64 @@ import (
 	"github.com/elboletaire/manga-downloader/http"
 )
 
-// Mangaball is a grabber for mangaball.net: the chapters list is served by a
-// CSRF-protected JSON API (the CSRF token and session cookie are read off
-// the series page and reused for the API call), while the chapter images are
-// a plain JSON array embedded straight in the reader page's HTML
+const (
+	// mangaballAPIBase is the live API root (mangaball.net 301s here).
+	mangaballAPIBase = "https://mangaball.com/api/v1"
+	// mangaballSiteBase is the live site root (mangaball.net 301s here).
+	mangaballSiteBase = "https://mangaball.com"
+	// mangaballDefaultLanguage is the language used when none is requested.
+	mangaballDefaultLanguage = "en"
+)
+
+// mangaballIDRe matches the 24-char hex ObjectId used for both titles and
+// chapters.
+var mangaballIDRe = regexp.MustCompile(`^[0-9a-f]{24}$`)
+
+// Mangaball is a grabber for mangaball.net / mangaball.com. The series page is
+// a Next.js render whose chapters are loaded client-side from a public JSON
+// API; there is no CSRF token and no cookie involved. Chapter pages come from
+// a second JSON endpoint. Both bases are fields so tests can point them at an
+// httptest server.
 type Mangaball struct {
 	*Grabber
-	title string
-	csrf  string
+	title    string
+	apiBase  string
+	siteBase string
 }
 
 func NewMangaball(g *Grabber) *Mangaball {
 	return &Mangaball{Grabber: g}
 }
 
-// MangaballChapter represents a Mangaball chapter (one per translation, as
-// the same chapter number can have multiple scanlation groups/languages)
+// MangaballChapter represents a Mangaball chapter. ID is the chapter's
+// internal ObjectId, used to fetch its pages.
 type MangaballChapter struct {
 	Chapter
-	URL string
+	ID string
 }
 
-// Test returns true if the URL is a mangaball.net URL
+// Test returns true for the apex and www hosts of mangaball.net and
+// mangaball.com, anchored so lookalike domains never match. No network call.
 func (m *Mangaball) Test() (bool, error) {
-	re := regexp.MustCompile(`mangaball\.net`)
-	return re.MatchString(m.URL), nil
+	u, err := url.Parse(m.URL)
+	if err != nil {
+		return false, nil
+	}
+	switch strings.ToLower(u.Hostname()) {
+	case "mangaball.net", "www.mangaball.net", "mangaball.com", "www.mangaball.com":
+		return true, nil
+	}
+	return false, nil
 }
 
-// FetchTitle fetches and returns the manga title
+// FetchTitle returns the series title from the series page. It errors instead
+// of returning an empty title.
 func (m *Mangaball) FetchTitle() (string, error) {
 	if m.title != "" {
 		return m.title, nil
 	}
 
-	if _, err := m.fetchCSRF(); err != nil {
-		return "", err
-	}
-
-	return m.title, nil
-}
-
-// FetchChapters returns the chapters of the manga
-func (m *Mangaball) FetchChapters() (chapters Filterables, errs []error) {
-	tid, err := m.titleID()
-	if err != nil {
-		errs = append(errs, err)
-		return
-	}
-
-	csrf, err := m.fetchCSRF()
-	if err != nil {
-		errs = append(errs, err)
-		return
-	}
-
-	language := m.Settings.Language
-	if language == "" {
-		language = "en"
-	}
-
-	form := url.Values{}
-	form.Set("title_id", tid)
-	form.Set("userSettingsEnabled", "false")
-
-	rbody, err := http.Post(http.RequestParams{
-		URL:     "https://mangaball.net/api/v1/chapter/chapter-listing-by-title-id/",
-		Referer: m.URL,
-		Headers: map[string]string{"X-CSRF-TOKEN": csrf},
-		Form:    form,
-	})
-	if err != nil {
-		errs = append(errs, err)
-		return
-	}
-	defer rbody.Close()
-
-	feed := mangaballChaptersFeed{}
-	if err = json.NewDecoder(rbody).Decode(&feed); err != nil {
-		errs = append(errs, err)
-		return
-	}
-	if feed.Code != 200 {
-		errs = append(errs, fmt.Errorf("mangaball api returned code %d: %s", feed.Code, feed.Message))
-		return
-	}
-
-	for _, c := range feed.AllChapters {
-		for _, t := range c.Translations {
-			if t.Language != language {
-				continue
-			}
-			title := t.Name
-			if title == "" {
-				title = c.Title
-			}
-			chapters = append(chapters, &MangaballChapter{
-				Chapter{
-					Number:     c.NumberFloat,
-					Title:      title,
-					Language:   t.Language,
-					PagesCount: t.Pages,
-				},
-				t.URL,
-			})
-		}
-	}
-
-	return
-}
-
-// FetchChapter fetches a chapter and its pages
-func (m Mangaball) FetchChapter(f Filterable) (*Chapter, error) {
-	mchap := f.(*MangaballChapter)
-
-	body, err := http.GetText(http.RequestParams{
-		URL:     mchap.URL,
-		Referer: m.URL,
-	})
-	if err != nil {
-		return nil, err
-	}
-
-	images, err := mangaballChapterImages(body)
-	if err != nil {
-		return nil, err
-	}
-
-	chapter := &Chapter{
-		Title:      f.GetTitle(),
-		Number:     f.GetNumber(),
-		Language:   mchap.Language,
-		PagesCount: int64(len(images)),
-	}
-	for i, img := range images {
-		chapter.Pages = append(chapter.Pages, Page{
-			Number: int64(i + 1),
-			URL:    img,
-		})
-	}
-
-	return chapter, nil
-}
-
-// titleID returns the title's internal id (a 24-char hex ObjectId suffixed
-// to the series slug, e.g. "6a5ffe5d90273b5b995225d2" for
-// https://mangaball.net/title-detail/baki-gaiden-shin-chiharu-6a5ffe5d90273b5b995225d2/)
-func (m Mangaball) titleID() (string, error) {
-	re := regexp.MustCompile(`[0-9a-f]{24}`)
-	matches := re.FindAllString(m.URL, -1)
-	if len(matches) == 0 {
-		return "", fmt.Errorf("could not find title id in url %s", m.URL)
-	}
-	return matches[len(matches)-1], nil
-}
-
-// fetchCSRF fetches the series page, caching both the manga title and the
-// CSRF token needed to call the chapter-listing API (the API validates the
-// token against the PHPSESSID cookie set by this same request, which the
-// http package harvests automatically)
-func (m *Mangaball) fetchCSRF() (string, error) {
-	if m.csrf != "" {
-		return m.csrf, nil
-	}
-
-	body, err := http.GetText(http.RequestParams{
-		URL: m.URL,
-	})
+	body, err := http.GetText(http.RequestParams{URL: m.URL})
 	if err != nil {
 		return "", err
 	}
@@ -189,49 +81,235 @@ func (m *Mangaball) fetchCSRF() (string, error) {
 		return "", err
 	}
 
-	m.title = sanitizeTitle(doc.Find(".comic-detail-card h6").First().Text())
-
-	csrf, ok := doc.Find(`meta[name="csrf-token"]`).Attr("content")
-	if !ok || csrf == "" {
-		return "", errors.New("could not find csrf token on the series page")
+	title := sanitizeTitle(doc.Find("main h1").First().Text())
+	if title == "" {
+		title = sanitizeTitle(doc.Find("h1").First().Text())
 	}
-	m.csrf = csrf
+	if title == "" {
+		return "", errors.New("could not find the manga title on the mangaball series page")
+	}
 
-	return m.csrf, nil
+	m.title = title
+
+	return title, nil
 }
 
-// mangaballChapterImagesRe extracts the `chapterImages` JSON array embedded
-// in the reader page, e.g.:
-// const chapterImages = JSON.parse(`["https://.../001.webp", ...]`);
-var mangaballChapterImagesRe = regexp.MustCompile("const chapterImages = JSON\\.parse\\(`(\\[.*?\\])`\\);")
-
-// mangaballChapterImages extracts the page image URLs from a reader page
-func mangaballChapterImages(html string) (images []string, err error) {
-	matches := mangaballChapterImagesRe.FindStringSubmatch(html)
-	if len(matches) != 2 {
-		return nil, errors.New("could not find the chapterImages variable in the reader page")
+// FetchChapters returns the English chapters of the series. The listing API
+// answers with one row per release (language/scanlation group), so English is
+// filtered client-side and duplicate numbers keep the first (server priority
+// order). No page cap is applied: the API returns the whole list in one
+// response.
+func (m *Mangaball) FetchChapters() (chapters Filterables, errs []error) {
+	tid, err := m.titleID()
+	if err != nil {
+		errs = append(errs, err)
+		return
 	}
 
-	if err = json.Unmarshal([]byte(matches[1]), &images); err != nil {
+	language := mangaballDefaultLanguage
+	if m.Settings != nil && m.Settings.Language != "" {
+		language = m.Settings.Language
+	}
+
+	payload, err := json.Marshal(mangaballChapterListingRequest{
+		TitleID: tid,
+		UserID:  "demo_user",
+	})
+	if err != nil {
+		errs = append(errs, err)
+		return
+	}
+
+	rbody, err := http.Post(http.RequestParams{
+		URL:     m.apiURL() + "/chapter/chapter-listing-by-title-id",
+		Referer: m.URL,
+		Headers: map[string]string{"Content-Type": "application/json"},
+		Body:    string(payload),
+	})
+	if err != nil {
+		errs = append(errs, err)
+		return
+	}
+	defer rbody.Close()
+
+	var feed mangaballChapterListing
+	if err := json.NewDecoder(rbody).Decode(&feed); err != nil {
+		errs = append(errs, err)
+		return
+	}
+	if feed.Status != "success" {
+		errs = append(errs, fmt.Errorf("mangaball api returned status %q: %s", feed.Status, feed.Message))
+		return
+	}
+	if len(feed.Data) == 0 {
+		errs = append(errs, errors.New("mangaball api returned no chapters"))
+		return
+	}
+
+	seen := make(map[float64]bool, len(feed.Data))
+	for _, row := range feed.Data {
+		if !strings.EqualFold(row.Language, language) {
+			continue
+		}
+		if seen[row.Number] {
+			continue
+		}
+		seen[row.Number] = true
+
+		title := sanitizeTitle(row.Name)
+		if title == "" {
+			title = fmt.Sprintf("Chapter %g", row.Number)
+		}
+
+		chapters = append(chapters, &MangaballChapter{
+			Chapter: Chapter{
+				Title:    title,
+				Number:   row.Number,
+				Language: row.Language,
+			},
+			ID: row.ID,
+		})
+	}
+
+	return chapters.SortByNumber(), nil
+}
+
+// FetchChapter returns the pages of a chapter. The page list comes from the
+// chapter-detail API, in the order the API returns it. Only exact consecutive
+// duplicate URLs are removed; relative URLs are resolved against the chapter
+// page URL.
+func (m Mangaball) FetchChapter(f Filterable) (*Chapter, error) {
+	mchap, ok := f.(*MangaballChapter)
+	if !ok {
+		return nil, fmt.Errorf("mangaball: expected *MangaballChapter, got %T", f)
+	}
+	if mchap.ID == "" {
+		return nil, errors.New("mangaball chapter is missing its id")
+	}
+
+	body, err := http.GetText(http.RequestParams{
+		URL:     m.apiURL() + "/chapter-detail?chapter_id=" + url.QueryEscape(mchap.ID),
+		Referer: m.URL,
+	})
+	if err != nil {
 		return nil, err
 	}
 
-	return
+	var feed mangaballChapterDetail
+	if err := json.Unmarshal([]byte(body), &feed); err != nil {
+		return nil, err
+	}
+	if feed.Status != "success" {
+		return nil, fmt.Errorf("mangaball api returned status %q", feed.Status)
+	}
+	if feed.Data == nil || feed.Data.Chapter == nil {
+		return nil, fmt.Errorf("mangaball chapter %s has no details", mchap.ID)
+	}
+
+	chapterURL := m.siteURL() + "/chapter-detail/" + mchap.ID
+	pages := make([]string, 0, len(feed.Data.Chapter.Pages))
+	previous := ""
+	for _, raw := range feed.Data.Chapter.Pages {
+		raw = strings.TrimSpace(raw)
+		if raw == "" {
+			continue
+		}
+		resolved, err := resolveSafeURL(raw, chapterURL, false)
+		if err != nil {
+			return nil, fmt.Errorf("mangaball chapter %s: %w", mchap.ID, err)
+		}
+		if resolved == previous {
+			continue
+		}
+		pages = append(pages, resolved)
+		previous = resolved
+	}
+	if len(pages) == 0 {
+		return nil, fmt.Errorf("mangaball chapter %s returned no pages", mchap.ID)
+	}
+
+	chapter := &Chapter{
+		Title:      f.GetTitle(),
+		Number:     f.GetNumber(),
+		Language:   mchap.Language,
+		PagesCount: int64(len(pages)),
+	}
+	for i, pageURL := range pages {
+		chapter.Pages = append(chapter.Pages, Page{
+			Number: int64(i + 1),
+			URL:    pageURL,
+		})
+	}
+
+	return chapter, nil
 }
 
-// mangaballChaptersFeed is the JSON feed returned by the chapter listing API
-type mangaballChaptersFeed struct {
-	Code        int    `json:"code"`
-	Message     string `json:"message"`
-	AllChapters []struct {
-		NumberFloat float64 `json:"number_float"`
-		Title       string  `json:"title"`
+// titleID extracts the 24-hex title id from /title-detail/<id>-<slug>. The
+// bare-id, id-only and legacy slug-id forms are accepted too.
+func (m Mangaball) titleID() (string, error) {
+	u, err := url.Parse(m.URL)
+	if err != nil {
+		return "", fmt.Errorf("could not parse url %s: %w", m.URL, err)
+	}
 
-		Translations []struct {
-			Name     string `json:"name"`
-			Language string `json:"language"`
-			Pages    int64  `json:"pages"`
-			URL      string `json:"url"`
-		} `json:"translations"`
-	} `json:"ALL_CHAPTERS"`
+	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
+	for i := 0; i+1 < len(parts); i++ {
+		if parts[i] != "title-detail" {
+			continue
+		}
+		for _, field := range strings.Split(parts[i+1], "-") {
+			if mangaballIDRe.MatchString(field) {
+				return field, nil
+			}
+		}
+	}
+
+	return "", fmt.Errorf("could not find title id in url %s", m.URL)
+}
+
+func (m Mangaball) apiURL() string {
+	base := m.apiBase
+	if base == "" {
+		base = mangaballAPIBase
+	}
+	return strings.TrimRight(base, "/")
+}
+
+func (m Mangaball) siteURL() string {
+	base := m.siteBase
+	if base == "" {
+		base = mangaballSiteBase
+	}
+	return strings.TrimRight(base, "/")
+}
+
+// mangaballChapterListingRequest is the JSON body of the chapter-listing API.
+type mangaballChapterListingRequest struct {
+	TitleID string `json:"title_id"`
+	UserID  string `json:"user_id"`
+}
+
+// mangaballChapterListing is the flat JSON feed returned by the chapter
+// listing API (one row per release, all languages).
+type mangaballChapterListing struct {
+	Status  string                `json:"status"`
+	Message string                `json:"message"`
+	Data    []mangaballChapterRow `json:"data"`
+}
+
+type mangaballChapterRow struct {
+	ID       string  `json:"id"`
+	Language string  `json:"lang"`
+	Name     string  `json:"name"`
+	Number   float64 `json:"number"`
+}
+
+// mangaballChapterDetail is the JSON feed returned by the chapter-detail API.
+type mangaballChapterDetail struct {
+	Status string `json:"status"`
+	Data   *struct {
+		Chapter *struct {
+			Pages []string `json:"pages"`
+		} `json:"chapter"`
+	} `json:"data"`
 }

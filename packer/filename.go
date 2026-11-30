@@ -78,5 +78,18 @@ func SanitizeFilename(filename string) string {
 	sanitized = strings.Replace(sanitized, "?", "¿", -1)
 	sanitized = strings.Replace(sanitized, `"`, "'", -1)
 
-	return sanitized
+	// Drop ASCII control characters: they come from remote HTML (chapter or
+	// series titles) and can make file creation fail or corrupt terminal
+	// output. Path separators were already replaced above, so the result can
+	// never escape the output directory.
+	sanitized = strings.Map(func(r rune) rune {
+		if r < 0x20 || r == 0x7f {
+			return -1
+		}
+		return r
+	}, sanitized)
+
+	// Windows rejects trailing dots and spaces in file names; trimming them
+	// here keeps behavior identical across platforms.
+	return strings.TrimRight(sanitized, " .")
 }

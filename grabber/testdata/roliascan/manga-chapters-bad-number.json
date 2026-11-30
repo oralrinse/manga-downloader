@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "chapters": [
+    {"id": "9102", "chapter": "2", "title": "N/A", "date": "1 minute ago", "chapter_type": "media", "group_id": "449", "group_name": "Rolia Uploaders", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/ch2-9102/"},
+    {"id": "9101", "chapter": "番外", "title": "N/A", "date": "2 minutes ago", "chapter_type": "media", "group_id": "449", "group_name": "Rolia Uploaders", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/extra-9101/"},
+    {"id": "9100", "chapter": "1", "title": "N/A", "date": "3 minutes ago", "chapter_type": "media", "group_id": "449", "group_name": "Rolia Uploaders", "likes": "0", "language": "en", "url": "https://roliascan.com/read/qa-fixture/ch1-9100/"}
+  ],
+  "total": 3,
+  "offset": 0,
+  "limit": 500,
+  "has_more": false
+}

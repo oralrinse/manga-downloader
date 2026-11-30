@@ -28,6 +28,10 @@ func TestBaozimhChapterNumber(t *testing.T) {
 		{"第112話（第1季 最終話）", 112, true},
 		// a free-badge prefix before the number is fine
 		{"【免費】第109話", 109, true},
+		// the twbzmg.com chapter list wraps the whole "第N話" in ASCII brackets
+		{"[第1話] 金閔洙", 1, true},
+		{"[第136話] 柳善花（11）", 136, true},
+		{"[第08話]", 8, true},
 		// some series append a subtitle after the number ("第N話 標題")
 		{"第1話 高武世界，夢中荒原", 1, true},
 		{"第332話 抵達", 332, true},

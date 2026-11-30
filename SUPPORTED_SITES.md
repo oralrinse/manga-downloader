@@ -15,7 +15,7 @@
 | mangabats.com | `mangabats.go` | 前 mangabat.com |
 | mangafire.to | `mangafire.go` | 🔒 React SPA，需浏览器截获签名 API |
 | fanfox.net | `fanfox.go` | Manga Fox，P.A.C.K.E.R. JS 反混淆，需 isAdult cookie |
-| baozimh.com / twmanga.com / cn.bzmgcn.com | `baozimh.go` | 包子漫画，按访问 IP 分流简/繁体，同一套选择器 |
+| baozimh.com / twmanga.com / cn.bzmgcn.com / twbzmg.com | `baozimh.go` | 包子漫画，按访问 IP 分流简/繁体，同一套选择器。品牌域 2026-11 起对 Go/curl 回 gatekeeper PoW（`/__gatekeeper_challenge/`「正在验证浏览器」），需 `-x` 挂代理或直接用内容主站 twbzmg.com |
 | renrensm.org | `renrensm.go` | 人人涩漫，中文「第N话/第N章」编号，读者页 `img.lazyload[data-original]`，图片在 18senlin.xyz CDN，JPEG/WebP 轮换 |
 | mycomic.com | `mycomic.go` | 我的漫畫，系列页自己的章节表 = 唯一 Alpine `chapters:[{id,title}]` JSON（其余 `<a>` 是跨站「最新更新」噪音）；读者页 `img[x-ref=page-N]`，图在 biccam.com CDN 需 mycomic.com Referer |
 | manhua.zaimanhua.com / www.zaimanhua.com | `zaimanhua.go` | 再漫画，Nuxt 薄壳走开放 JSON API `v4api.zaimanhua.com`（detail 带回整组章节表、chapter/detail 返回 `page_url`），图在 images.zaimanhua.com |
@@ -51,6 +51,7 @@
 | luacomic.org | `luascans.go` | Next.js |
 | projectsuki.com | `projectsuki.go` | |
 | jestful.net | `jestful.go` | |
+| Keyoapp 系（14 域名：4uscans.com、agrcomics.com、anteikuscan.fr、arvencomics.com、astrames.fr、edscanlation.fr、ezmanga.org、kenscans.com、kewnscans.org、laidbackscans.org、necroscans.com、reaper-scans.fr、rezoscans.com、starboundscans.com） | `keyoapp.go` | P11 新增。单页章节 + `#pages > img[uid]`；真实图 host 从脚本 `realUrl` 提取后拼 `/uploads/<uid>`。**注：2026-11-29 探测这 14 个域名全部停站/易主/改版，当前真实站点可用数为 0**，仅有 fixture 证据 |
 | **任意 Madara WordPress 站** | `tcb.go` | 域名无关，自动匹配 `{base}/manga/{slug}/ajax/chapters` + `div.reading-content img`。已知实例：lhtranslation.net、mangalivre.to、mangasushi.org 等 |
 
 ## PlainHTML（通用 CSS 选择器抓取，纯 HTTP）

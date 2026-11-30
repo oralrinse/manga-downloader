@@ -44,7 +44,11 @@ var projectsukiReadPathRe = regexp.MustCompile(`^/read/(\d+)/(\d+)/`)
 
 // projectsukiChapterNumRe extracts the chapter number out of a row's link
 // text, i.e. "Chapter 233 - Some Title" -> 233
-var projectsukiChapterNumRe = regexp.MustCompile(`Chapter\s+([\d.]+)`)
+// projectsukiChapterNumRe matches both "Chapter 884" and the "Ch. 51" form
+// used by volume-split entries, e.g. "Vol 2, Ch. 51 - S2 START". Observed live
+// on 2026-11-29: the previous "Chapter\s+" pattern rejected that whole title
+// and the adapter returned an empty chapter list (P13 site integration, E08).
+var projectsukiChapterNumRe = regexp.MustCompile(`(?i)(?:chapter|ch\.?)\s*([\d.]+)`)
 
 // projectsukiImageRe extracts the book id, image hash and page number out of
 // a page image URL, i.e.

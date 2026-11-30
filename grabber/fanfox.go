@@ -33,10 +33,12 @@ type FanfoxChapter struct {
 	URL string
 }
 
-// fanfoxDomainRe matches fanfox.net (with or without www.)
-var fanfoxDomainRe = regexp.MustCompile(`fanfox\.net`)
+// fanfoxDomainRe matches the two hosts that serve the same MangaFox content.
+// It is anchored on purpose: m.fanfox.net serves a mobile page that has no
+// #chapterlist at all, and lookalike hosts must not be claimed.
+var fanfoxDomainRe = regexp.MustCompile(`^https?://(?:www\.)?(?:fanfox\.net|mangafox\.me)(?:$|[/?#])`)
 
-// Test returns true if the URL is a fanfox.net URL
+// Test returns true if the URL is a fanfox.net (or mangafox.me) URL
 func (m *Fanfox) Test() (bool, error) {
 	if !fanfoxDomainRe.MatchString(m.URL) {
 		return false, nil
@@ -45,8 +47,10 @@ func (m *Fanfox) Test() (bool, error) {
 	// fanfox gates the chapter list behind an age-confirmation interstitial
 	// (even for non-mature titles, e.g. Chainsaw Man) unless this cookie is
 	// present - no login/JS challenge involved, just a cookie plain HTTP can
-	// set itself
-	http.SetCookie("fanfox.net", "isAdult", "1")
+	// set itself. The gate is per title, so the cookie must never be dropped.
+	for _, domain := range []string{"fanfox.net", "mangafox.me"} {
+		http.SetCookie(domain, "isAdult", "1")
+	}
 
 	return true, nil
 }
@@ -63,6 +67,9 @@ func (m *Fanfox) FetchTitle() (string, error) {
 	}
 
 	m.title = sanitizeTitle(doc.Find(".detail-info-right-title-font").Text())
+	if m.title == "" {
+		return "", fanfoxUnusablePageError("manga title", m.URL)
+	}
 
 	return m.title, nil
 }
@@ -96,7 +103,21 @@ func (m Fanfox) FetchChapters() (Filterables, []error) {
 		})
 	})
 
+	if len(chapters) == 0 {
+		// A parking / geo-block / removal page is still HTTP 200 and simply
+		// has no chapter list: returning zero chapters silently would make the
+		// failure look like an empty comic.
+		return nil, []error{fanfoxUnusablePageError("chapter", m.URL)}
+	}
+
 	return chapters, nil
+}
+
+// fanfoxUnusablePageError explains why a fanfox page yielded nothing usable.
+// Direct requests are frequently answered with a parking or geo-block splash
+// (HTTP 200, 1.6 KB, no #chapterlist), and some titles are simply removed.
+func fanfoxUnusablePageError(kind, uri string) error {
+	return fmt.Errorf("could not find any %s on %s: the page may be parked, geo-blocked, age-gated or the title removed", kind, uri)
 }
 
 // FetchChapter fetches a chapter and its pages

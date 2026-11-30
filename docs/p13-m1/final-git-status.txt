@@ -1,0 +1,78 @@
+ M .gitignore
+ M AGENTS.md
+ M README.md
+ M SUPPORTED_SITES.md
+ M cmd/root.go
+ M downloader/fetch.go
+ M downloader/fetch_test.go
+ M grabber/baozimh.go
+ M grabber/baozimh_test.go
+ M grabber/mangadex.go
+ M grabber/site.go
+ M http/proxy.go
+ M http/request.go
+ M http/session.go
+ M packer/cbz.go
+ M packer/cbz_test.go
+ M packer/filename.go
+ M packer/pack.go
+ M packer/raw.go
+ M packer/raw_test.go
+ M tools/verify-cbz/main.go
+?? .codex/
+?? .dsh/
+?? .mcp.json
+?? catalog/
+?? cmd/catalog.go
+?? cmd/catalog_store.go
+?? cmd/exitcode_test.go
+?? cmd/output.go
+?? cmd/output_dir_test.go
+?? cmd/output_test.go
+?? cmd/profiles.go
+?? cmd/profiles_store.go
+?? cmd/search.go
+?? cmd/search_test.go
+?? cmd/sites.go
+?? cmd/status.go
+?? dist/
+?? docs/
+?? downloader/fetch_context_test.go
+?? downloader/testdata/
+?? downloader/validate.go
+?? downloader/validate_test.go
+?? grabber/foolslide_live_test.go
+?? grabber/generic.go
+?? grabber/generic_page_test.go
+?? grabber/generic_test.go
+?? grabber/identify_test.go
+?? grabber/keyoapp.go
+?? grabber/keyoapp_test.go
+?? grabber/registry.go
+?? grabber/registry_test.go
+?? grabber/regression_matrix_test.go
+?? grabber/search.go
+?? grabber/search_native.go
+?? grabber/search_native_test.go
+?? grabber/site_test.go
+?? grabber/testmain_test.go
+?? http/bytes.go
+?? http/bytes_test.go
+?? http/cookie_test.go
+?? http/dial.go
+?? http/dial_test.go
+?? http/policy.go
+?? http/policy_test.go
+?? http/redirect.go
+?? http/redirect_test.go
+?? http/request_test.go
+?? http/response.go
+?? http/status.go
+?? http/status_test.go
+?? internal/
+?? packer/cbz_atomic_test.go
+?? packer/filename_test.go
+?? packer/pack_test.go
+?? profile/
+?? tools/p11/
+?? tools/verify-cbz/main_test.go
