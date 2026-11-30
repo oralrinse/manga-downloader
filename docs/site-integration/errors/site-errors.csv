@@ -1,39 +1,33 @@
 site_id,adapter,step,error_code,observed,status,owner,next_action
-kenscans.com,Keyoapp,chapters,E08,no chapter list found,PARTIAL,site,fix chapter list parser or add API path
-4uscans.com,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-agrcomics.com,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-anteikuscan.fr,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-arvencomics.com,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-astrames.fr,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+kenscans.com,Kencomics,chapters,E08,"adapter now parses the React Flight payload: 54 public chapters (7-60) and 14 pages verified by replaying real captured HTML; live download still blocked, Cloudflare 403 on direct + proxy + real Chrome since 2026-11-30 13:10",PARTIAL,site,fix chapter list parser or add API path
+4uscans.com,Keyoapp,identify,E03,TLS handshake failure (old E03) - host does not complete a handshake,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+agrcomics.com,Keyoapp,identify,E03,401 anti-bot redirect to ww547.agrcomics.com/?tkn=... ; needs browser/cookie path,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+anteikuscan.fr,Keyoapp,identify,E03,TLS failure: x509 unknown authority via 5744422763.channelpl.com (parking redirect),UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+arvencomics.com,Keyoapp,identify,E03,"homepage returns a 477-byte stub; no catalogue, no series links",UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+astrames.fr,Keyoapp,identify,E03,302 redirect (parking/away) with a 70-byte body; no catalogue,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
 baozimh.com,Baozimh,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
 bigsolo.org,Bigsolo,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-bluesolo.org,Bluesolo,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+bluesolo.org,Bluesolo,other,E18,"7.3 KB SPA shell; catalogue is client-side, needs an API route (adapter is Bluesolo)",IDENTIFIED,unknown,triage manually
 cn.bzmgcn.com,Baozimh,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
 comix.to,Comix,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
 edscanlation.fr,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-genzupdates.com,GenzToon,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-guya.cubari.moe,Guya,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-guya.moe,Guya,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-hivetoons.org,Hivetoons,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-kewnscans.org,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+guya.cubari.moe,Guya,chapters,E08,"api /api/series/Kaguya-sama/ returned 404 on 2026-11-30; needs a real series slug before this can be judged (homepage is a JS app, probe -discover finds no links)",PARTIAL,site,fix chapter list parser or add API path
+guya.moe,Guya,chapters,E08,"api /api/series/Kaguya-sama/ returned 404 on 2026-11-30; needs a real series slug before this can be judged (homepage is a JS app, probe -discover finds no links)",PARTIAL,site,fix chapter list parser or add API path
 laidbackscans.org,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-mangahere.cc,Mangahere,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-mangalib.me,Mangalib,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+mangahere.cc,Mangahere,chapters,E08,"series title resolves but chapter list is empty; the series page is bot-challenged (162 B direct) - selector/API rework needed, not a probe artifact",PARTIAL,site,fix chapter list parser or add API path
+mangalib.me,Mangalib,chapter,E11,"API + chapter list OK (One Piece: 1206 ch, 17 pages); image CDN img2.imglib.info returns 403 to every request (direct, proxy, with/without referer) - GCS bucket denies; download cannot complete",PARTIAL,site,fix image URL extraction
 mangapark.page,Mangapark,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
 mangapark.to,Mangapark,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
 mangitto.com,Mangitto,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
 mangtto.com,Mangitto,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
 necroscans.com,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-reaper-scans.fr,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+reaper-scans.fr,Keyoapp,identify,E03,homepage returns 4 bytes; domain no longer serves a site,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
 renrensm.com,Renrensm,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
 renrensm.org,Renrensm,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
 rezoscans.com,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
 starboundscans.com,Keyoapp,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-stonescape.xyz,Stonescape,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-taiyo.moe,Taiyo,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
+taiyo.moe,Taiyo,other,E18,"JS SPA (Rune asset graph), catalogue is client-side; needs an API route before a series URL can be probed",IDENTIFIED,unknown,triage manually
 team-shadowi.com,Teamshadowi,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-twbzmg.com,Baozimh,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
-twmanga.com,Baozimh,other,E18,no series URL discovered,IDENTIFIED,unknown,triage manually
 atsu.moe,,identify,E03,"received 403 response code from https://atsu.moe/ (content-type ""text/html; charset=UTF-8"")",UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
 dragontea.ink,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
 flamecomics.xyz,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
@@ -53,3 +47,4 @@ toongod.org,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 
 toonily.com,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
 witchscans.com,,identify,E03,"blocked host ""witchscans.com"": cannot resolve: lookup witchscans.com on 10.255.255.254:53: no such host",UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
 zaimanhua.com,,identify,E03,no adapter matched,UNREACHABLE,site-side,retry later; 403/5xx => BLOCKED with evidence
+kencomics.com,Kencomics,chapters,E08,"adapter parses the React Flight payload: 54 public chapters (7-60; 61-67 are K-Coins-locked) and 14 pages, verified against real captured HTML; live download blocked by Cloudflare 403 on direct + proxy + Chrome since 2026-11-30 13:10",PARTIAL,site,fix chapter list parser or add API path
