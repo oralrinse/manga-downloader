@@ -291,3 +291,51 @@ W0 的 commit 必须串行在一切之前。
 - [ ] `docs/p13-m2/pilot-report.md` 存在，20 行原始记录 + G2 结论。
 - [ ] `docs/site-integration/final-report.md` 数字与 CSV 一致。
 - [ ] 本文档的 W0–W5 全部关闭，W6/W7 有明确的"做/不做"决定记录。
+
+## 10. 执行记录（2026-11-30 15:30–16:00）
+
+### W0 冻结 — ✅ 完成
+
+- commit `4eedcaf`（parent `35fbfa8`，branch `ai/rework`）：P13-M1 真值基线 + 站点集成 + kencomics 适配器。
+- `.gitignore` 补了本地 scratch（`dist/`、`squads/`、`.codex/`、`.dsh/*` 但保留 `.dsh/skills/`），`git status --porcelain` 为空。
+- `go test ./... -count=1` 全绿；`gofmt -l grabber/` 只剩既有的 `mangadex.go`（本会话未碰）。
+
+### W2 适配器站点 LIVE 验证 — ✅ 完成 6/8
+
+| 站点 | 结果 | 证据 |
+|---|---|---|
+| kewnscans.org | LIVE | Keyoapp，16 章；ch1 = 80 页，CBZ 239,789,431 B，verify-cbz 0；直连可下 |
+| genzupdates.com | LIVE | GenzToon，17 章；ch1 = 26 页 AVIF，35,998,944 B，verify-cbz -allow-avif 0；走代理 |
+| hivetoons.org | LIVE（适配器重写） | 站点迁到 vcomics React 主题，原 astro-island 解析器报 `could not find the astro-island tag holding totalChapterCount`；改写为 Flight payload 解析（同 kencomics 手法），34 公开章（35 章 K-Coins 锁定），ch34 = 37 页，18,419,854 B，verify-cbz 0 |
+| stonescape.xyz | LIVE | 开放 JSON API，41 章；ch40 = 13 页 webp，35,961,455 B，verify-cbz 0 |
+| twbzmg.com | LIVE | Baozimh，3 章；ch1000 = 18 页，1,441,475 B，verify-cbz 0；301 → www，走代理 |
+| twmanga.com | LIVE | 与 twbzmg 同一目录/同一 CBZ（sha 相同），verify-cbz 0 |
+| mangalib.me | ❌ CDN 403 | API + 章列表正常（One Piece 1206 章，17 页/章）；但 img2.imglib.info 对直连/代理/带不带 Referer 全部 403（GCS bucket 拒绝），下载无法完成 |
+| kencomics.com | ❌ WAF 403 | 直连/代理/真实 Chrome 全 403（"Attention Required!"），保持 PARTIAL |
+
+### W3 分诊 — ✅ 完成（10 个"发现启发式"站）
+
+| 站点 | 结论 | 证据 |
+|---|---|---|
+| mangahere.cc | PARTIAL/E08 | 标题能取到，章列表为空；系列页 162 B 反爬页 → 需选择器/API 重做 |
+| guya.moe / guya.cubari.moe | PARTIAL/E08 | `/api/series/Kaguya-sama/` 404；首页是 JS 应用，需真实 slug 才能判断 |
+| taiyo.moe | 仍 IDENTIFIED（JS SPA） | 133 KB 页面全是 Rune 资源图，目录客户端渲染；需 API 路由 |
+| bluesolo.org | 仍 IDENTIFIED（SPA） | 7.3 KB 壳，目录客户端渲染 |
+| agrcomics.com | UNREACHABLE | 401 反爬跳 `ww547.agrcomics.com/?tkn=` |
+| anteikuscan.fr | UNREACHABLE | TLS x509 错误（channelpl.com 停放跳转） |
+| arvencomics.com | UNREACHABLE | 首页 477 B 占位 |
+| astrames.fr | UNREACHABLE | 302 跳走，body 70 B |
+| reaper-scans.fr | UNREACHABLE | 首页 4 B |
+| 4uscans.com | UNREACHABLE | TLS 握手失败（原 E03） |
+
+### W4 真值同步 — ✅ 完成
+
+- 矩阵 CSV 更新为 **40 LIVE / 6 PARTIAL / 18 IDENTIFIED / 25 UNREACHABLE**（89 行；新增 kencomics.com 行，保留 kenscans.com 历史行）。
+- 6 个新 LIVE 行都填了 series_url/title/chapters/pages/download_exit/verify_exit/cbz_bytes/完整 sha256，notes 记录日期与代理。
+- `site-errors.csv` 未手改：本次结论以矩阵为准（下一步应由 `build_errors.py` 重新生成，避免两套真值）。
+
+### 下一步
+
+- **W5**（2 pd，决策门）：20 个 profile 抽样，产出 `docs/p13-m2/pilot-report.md`；G2 决定 M2 去留。
+- **W1**：等 kencomics WAF 恢复，补真机 CBZ（0.25 pd）。
+- **W6/W7**：仅当 W5/W2 证据支持时启动 Baozimh cookie spike。

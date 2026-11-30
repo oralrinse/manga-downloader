@@ -33,41 +33,41 @@ S3105,utoon.us,Utoon,A,no,no,,OK,,,100,10,0,0,10436206,83bd46b33250e4787af9683c3
 S3136,violetmanga.com,,D,no,no,error,,,,169,6,0,0,12797620,f69f3e46a0af6221b861cb7f4c9cee280c951c531f0a312cd731133c3928489d,LIVE_DOWNLOAD_VERIFIED,,
 S3157,vortexscans.org,Vortexscans,A,no,no,error,OK,,,5,30,0,0,7849283,87ff23f90a15acc36efa211f1fba1b176011e5ac465abb2845c4a381b536d100,LIVE_DOWNLOAD_VERIFIED,,
 S3194,weebcentral.com,WeebCentral,A,no,no,ok,OK,https://weebcentral.com/series/01J76XYDMR2777KEM5BKTBBK83/Overgeared,Overgeared,351,22,0,0,8981069,5bf1c017ef77cffa895e21755ffbda08f01760ca3f9e87519df03baf5a0867bf,LIVE_DOWNLOAD_VERIFIED,,
-S1249,kenscans.com,Keyoapp,A,no,no,error,OK,,,,,,,,,PARTIAL,E08,no chapter list found
-S0052,4uscans.com,Keyoapp,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
-S0101,agrcomics.com,Keyoapp,A,no,no,captcha,OK,,,,,,,,,IDENTIFIED,,
-S0160,anteikuscan.fr,Keyoapp,A,no,no,error,OK,,,,,,,,,IDENTIFIED,,
-S0206,arvencomics.com,Keyoapp,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
-S0222,astrames.fr,Keyoapp,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
+S1249,kenscans.com,Kencomics,A,no,no,error,OK,,,,,,,,,PARTIAL,E08,"adapter now parses the React Flight payload: 54 public chapters (7-60) and 14 pages verified by replaying real captured HTML; live download still blocked, Cloudflare 403 on direct + proxy + real Chrome since 2026-11-30 13:10"
+S0052,4uscans.com,Keyoapp,A,no,no,ok,OK,,,,,,,,,UNREACHABLE,E03,TLS handshake failure (old E03) - host does not complete a handshake
+S0101,agrcomics.com,Keyoapp,A,no,no,captcha,OK,,,,,,,,,UNREACHABLE,E03,401 anti-bot redirect to ww547.agrcomics.com/?tkn=... ; needs browser/cookie path
+S0160,anteikuscan.fr,Keyoapp,A,no,no,error,OK,,,,,,,,,UNREACHABLE,E03,TLS failure: x509 unknown authority via 5744422763.channelpl.com (parking redirect)
+S0206,arvencomics.com,Keyoapp,A,no,no,ok,OK,,,,,,,,,UNREACHABLE,E03,"homepage returns a 477-byte stub; no catalogue, no series links"
+S0222,astrames.fr,Keyoapp,A,no,no,ok,OK,,,,,,,,,UNREACHABLE,E03,302 redirect (parking/away) with a 70-byte body; no catalogue
 S0265,baozimh.com,Baozimh,A,no,no,error,OK,,,,,,,,,IDENTIFIED,,
 S0300,bigsolo.org,Bigsolo,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
-S0325,bluesolo.org,Bluesolo,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
+S0325,bluesolo.org,Bluesolo,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,E18,"7.3 KB SPA shell; catalogue is client-side, needs an API route (adapter is Bluesolo)"
 ,cn.bzmgcn.com,Baozimh,,,,,OK,,,,,,,,,IDENTIFIED,,
 S0485,comix.to,Comix,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
 S0675,edscanlation.fr,Keyoapp,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
-S0831,genzupdates.com,GenzToon,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
-,guya.cubari.moe,Guya,,,,,OK,,,,,,,,,IDENTIFIED,,
-S0890,guya.moe,Guya,A,no,no,,OK,,,,,,,,,IDENTIFIED,,
-S1053,hivetoons.org,Hivetoons,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
-S1252,kewnscans.org,Keyoapp,A,no,no,login,OK,,,,,,,,,IDENTIFIED,,
+S0831,genzupdates.com,GenzToon,A,no,no,ok,OK,https://genzupdates.com/series/a-demons-life-starting-from-birth/,A Demon's Life Starting from Birth,17,26,0,0,35998944,3f3c6a51dd4842449786ea0e0e399414f8a568749f1685c777ddff2090bc10e6,LIVE_DOWNLOAD_VERIFIED,,2026-11-30 via 127.0.0.1:10808; chapter 1 = 26 AVIF pages; verify-cbz -allow-avif OK
+,guya.cubari.moe,Guya,,,,,OK,,,,,,,,,PARTIAL,E08,"api /api/series/Kaguya-sama/ returned 404 on 2026-11-30; needs a real series slug before this can be judged (homepage is a JS app, probe -discover finds no links)"
+S0890,guya.moe,Guya,A,no,no,,OK,,,,,,,,,PARTIAL,E08,"api /api/series/Kaguya-sama/ returned 404 on 2026-11-30; needs a real series slug before this can be judged (homepage is a JS app, probe -discover finds no links)"
+S1053,hivetoons.org,Hivetoons,A,no,no,ok,OK,https://hivetoons.org/series/a-painter-who-draws-dungeons,A Painter Who Draws Dungeons,34,37,0,0,18419854,9ad04277452cc5873ee91a5bf94b5bb43c25983414442fe6460e4cd8ebb2d29d,LIVE_DOWNLOAD_VERIFIED,,adapter rewritten for the vcomics Flight payload on 2026-11-30 (was astro-island); 34 public ch (35 is coin-locked); chapter 34 = 37 pages; verify-cbz OK
+S1252,kewnscans.org,Keyoapp,A,no,no,login,OK,https://kewnscans.org/series/bitter-side-cranberries/,Bitter Side Cranberries,16,80,0,0,239789431,d0034fe5a3599f9d73c8e83095088c4c9d2e6c64ed1ef9a02c51b7b9a1746c41,LIVE_DOWNLOAD_VERIFIED,,2026-11-30 direct (no proxy); chapter 1 = 80 pages; verify-cbz OK
 S1367,laidbackscans.org,Keyoapp,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
-S1698,mangahere.cc,Mangahere,A,no,no,error,OK,,,,,,,,,IDENTIFIED,,
-S1750,mangalib.me,Mangalib,A,no,no,error,OK,,,,,,,,,IDENTIFIED,,
+S1698,mangahere.cc,Mangahere,A,no,no,error,OK,,,,,,,,,PARTIAL,E08,"series title resolves but chapter list is empty; the series page is bot-challenged (162 B direct) - selector/API rework needed, not a probe artifact"
+S1750,mangalib.me,Mangalib,A,no,no,error,OK,,,,,,,,,PARTIAL,E11,"API + chapter list OK (One Piece: 1206 ch, 17 pages); image CDN img2.imglib.info returns 403 to every request (direct, proxy, with/without referer) - GCS bucket denies; download cannot complete"
 S1807,mangapark.page,Mangapark,A,no,no,,OK,,,,,,,,,IDENTIFIED,,
 S1808,mangapark.to,Mangapark,A,no,no,,OK,,,,,,,,,IDENTIFIED,,
 S1919,mangitto.com,Mangitto,A,no,no,,OK,,,,,,,,,IDENTIFIED,,
 S1922,mangtto.com,Mangitto,A,no,yes,ok,OK,,,,,,,,,IDENTIFIED,,
 S2226,necroscans.com,Keyoapp,A,no,no,error,OK,,,,,,,,,IDENTIFIED,,
-S2599,reaper-scans.fr,Keyoapp,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
+S2599,reaper-scans.fr,Keyoapp,A,no,no,ok,OK,,,,,,,,,UNREACHABLE,E03,homepage returns 4 bytes; domain no longer serves a site
 S2610,renrensm.com,Renrensm,A,no,no,,OK,,,,,,,,,IDENTIFIED,,
 S2611,renrensm.org,Renrensm,A,no,no,,OK,,,,,,,,,IDENTIFIED,,
 S2619,rezoscans.com,Keyoapp,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
 S2836,starboundscans.com,Keyoapp,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
-S2843,stonescape.xyz,Stonescape,A,no,no,http_523,OK,,,,,,,,,IDENTIFIED,,
-S2888,taiyo.moe,Taiyo,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
+S2843,stonescape.xyz,Stonescape,A,no,no,http_523,OK,https://stonescape.xyz/series/only-see-you,You're the Only One I Can See,41,13,0,0,35961455,a171131021a5f7a14438d61bd110da77e40de559ec2a47538c379d99a22f08dc,LIVE_DOWNLOAD_VERIFIED,,2026-11-30 via 127.0.0.1:10808; open JSON API; chapter 40 = 13 webp pages; verify-cbz OK
+S2888,taiyo.moe,Taiyo,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,E18,"JS SPA (Rune asset graph), catalogue is client-side; needs an API route before a series URL can be probed"
 S2908,team-shadowi.com,Teamshadowi,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
-S3078,twbzmg.com,Baozimh,A,no,no,,OK,,,,,,,,,IDENTIFIED,,
-S3080,twmanga.com,Baozimh,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
+S3078,twbzmg.com,Baozimh,A,no,no,,OK,https://twbzmg.com/comic/19tian-oldxian,19天,3,18,0,0,1441475,48cfc8ead76e11a88347c0a41f45ca8312b25de67d16b0c11d4f956649eb1f85,LIVE_DOWNLOAD_VERIFIED,,2026-11-30 via 127.0.0.1:10808; chapter 1000 = 18 pages; verify-cbz OK; redirects to www.twbzmg.com
+S3080,twmanga.com,Baozimh,A,no,no,ok,OK,https://twmanga.com/comic/19tian-oldxian,19天,3,18,0,0,1441475,48cfc8ead76e11a88347c0a41f45ca8312b25de67d16b0c11d4f956649eb1f85,LIVE_DOWNLOAD_VERIFIED,,2026-11-30 via 127.0.0.1:10808; same catalogue as twbzmg (byte-identical CBZ); verify-cbz OK; redirects to www.twmanga.com
 S0233,atsu.moe,,A,no,no,http_404,FAIL,,,,,,,,,UNREACHABLE,E03,"received 403 response code from https://atsu.moe/ (content-type ""text/html; charset=UTF-8"")"
 S0640,dragontea.ink,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
 S0762,flamecomics.xyz,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
@@ -87,3 +87,4 @@ S2981,toongod.org,,A,no,yes,error,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matche
 S2985,toonily.com,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
 S3216,witchscans.com,,A,no,no,error,FAIL,,,,,,,,,UNREACHABLE,E03,"blocked host ""witchscans.com"": cannot resolve: lookup witchscans.com on 10.255.255.254:53: no such host"
 S3341,zaimanhua.com,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S3101,kencomics.com,Kencomics,A,no,no,ok,OK,https://kencomics.com/series/liberal-arts-x-natural-sciences,Liberal Arts X Natural Sciences,54,14,,,,,PARTIAL,E08,"adapter parses the React Flight payload: 54 public chapters (7-60; 61-67 are K-Coins-locked) and 14 pages, verified against real captured HTML; live download blocked by Cloudflare 403 on direct + proxy + Chrome since 2026-11-30 13:10"
