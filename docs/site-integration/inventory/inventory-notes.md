@@ -182,3 +182,21 @@ PY
 11. Some websites.check_status='ok' rows have a final_url on a completely different domain (moved/parked snapshot). check_status is a reachability label, not a liveness guarantee.
 12. check_results.http_status is NULL for DNS failures; those are emitted as 0 and are 'dead'.
 13. check timestamps in this DB span 2026-11-28T15:59:34+00:00 .. 2026-11-28T16:39:35+00:00; they are a historical snapshot, never live truth (the task labels them 2026-09).
+
+## 2026-11-30 update — the matrix is now generated, not maintained
+
+`site-test-matrix.csv`, `site-coverage.csv` and `../errors/site-errors.csv` are
+produced by `tools/site-matrix/gen_matrix.py` from the JSONL ledgers in
+`../raw/`. Do not edit them by hand; edit the evidence and regenerate.
+
+`site-inventory.csv` is **not** generated here: it is the P13 deduplicated
+upstream inventory (3,378 rows) produced by `tools/site-audit/build_inventory.py`
+and documented above. Keep the two apart: one is "what exists upstream", the
+other is "what we actually verified".
+
+- The 2026-11-29 matrix is frozen as `site-baseline-2026-11-29.csv`. It still
+  supplies the row set and the historical status.
+- Rows inherited from it that were not re-run carry
+  `LIVE_HISTORICAL_2026-11-29` and are **not** current capability.
+- `priority.csv` is the 2026-11-29 work queue (26 rows), not a status file;
+  its `DONE_LIVE` labels predate the current evidence rules.

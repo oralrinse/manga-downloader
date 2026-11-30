@@ -1,0 +1,90 @@
+site_id,domain,adapter,category,broken,nsfw,upstream_check,home_status,series_url,title,chapters,pages,download_exit,verify_exit,cbz_bytes,sha256,status,error_code,notes
+S0544,danke.moe,Guya,A,no,no,http_403,OK,,,2,5,0,0,1569048,d64f49f93adf5c6f7fea4cf9623d4c36a85bc453008131e23d5ca95471765c67,LIVE_DOWNLOAD_VERIFIED,,
+S0643,drakecomic.net,Drakecomic,A,no,no,captcha,OK,https://drakecomic.net/series/comic/global-class-change-the-mage-kings-infinite-skill-affixes,Global Class Change: The Mage King's Infinite Skill Affixes,31,14,0,0,11919543,333bd249abde4a6d591794ce1e2f13a5696c51dc580e73d5b274e40e43ef23e6,LIVE_DOWNLOAD_VERIFIED,,
+S0695,en-hijala.com,Hijala,A,no,no,ok,OK,,,66,36,0,0,10071749,0a207579c57029b467a2f1f555496e221be5002c8749f0f6cd47d2afa2604146,LIVE_DOWNLOAD_VERIFIED,,
+S0728,ezmanga.org,Keyoapp,A,no,no,error,OK,,,71,6,0,0,3663040,e1ae510cdecea6659144e7bd559ef03446421d7fb6ea8b9348bd6dd84c5dd786,LIVE_DOWNLOAD_VERIFIED,,
+S0737,fanfox.net,Fanfox,A,no,no,ok,FAIL,,,466,8,0,0,12895266,c976d77f64dd004d9a75f1a44ebe1fa114f73bcfe731340aa204fe74a761ecd3,LIVE_DOWNLOAD_VERIFIED,,
+S0823,gdscans.com,,B,no,no,ok,,,,13,18,0,0,2925511,667cd81bdbe006623b0a9cf22291f80f2aaceb37398be08c0effa21a934cc106,LIVE_DOWNLOAD_VERIFIED,,
+S1141,inmanga.com,Inmanga,A,no,no,captcha,OK,,,3,32,0,0,16629493,a3cba8f6d770def060a2685f5ac63a71af144475537b10321d30bc8e5b171e89,LIVE_DOWNLOAD_VERIFIED,,
+S1177,jestful.net,Jestful,A,no,no,ok,OK,,,261,28,0,0,18227964,fc28e13545942eb463c358c7b488e321333cad7321ed75e32db3278f0b1a3797,LIVE_DOWNLOAD_VERIFIED,,
+S1236,kaynscan.org,Kaynscan,A,no,no,,OK,https://kaynscan.org/series/comic/i-quit-the-party-of-heroes-party,I Quit The Party Of Heroes Party,169,15,0,0,9509131,53b2569ecacd5e119ef1435bfd0a65346b7c05dd7a78160010a74c830e4bc760,LIVE_DOWNLOAD_VERIFIED,,
+S1341,ksgroupscans.com,,B,no,no,ok,,,,25,17,0,0,4695529,9b6d58b04063db5d3c758faf60fb85e949b8cf7c835327ee2e4cba9809ecdef7,LIVE_DOWNLOAD_VERIFIED,,
+S1401,leercapitulo.co,LeerCapitulo,A,no,no,error,OK,,,4,11,0,0,13201090,8f5791cb11d9d6ef6209f3c6a91ba3d58f1d55e9ade3f36265340a2535d191f0,LIVE_DOWNLOAD_VERIFIED,,
+S1492,luacomic.org,Luascans,A,no,no,error,OK,,,103,13,0,0,14185987,5e71839df11ce31e68343d0e3ffc7e5079dc375adbbb61f70bc64471f4c4256e,LIVE_DOWNLOAD_VERIFIED,,
+S1619,mangaball.com,Mangaball,F,no,no,error,OK,,,1,34,0,0,9156988,9447bb2522bdb1459a03e9cdbdaa25f070a0838d722977adc9b7f79021c70b7d,LIVE_DOWNLOAD_VERIFIED,,
+S1621,mangabats.com,Manganelo,A,no,no,error,OK,,,13,36,0,0,8926352,ec828881cb8e5cd788dff0544b541c9f2072389d2b6cc1e4dc8ca038dc7d02e2,LIVE_DOWNLOAD_VERIFIED,,
+S1654,mangadenizi.net,Mangadenizi,A,no,no,captcha,OK,https://mangadenizi.net/manga/shadow-slave,Shadow Slave,7,33,0,0,12029063,a3699c0ba294d3c6f0b6f74d012c5f88a6903cadee5e89aaa8c4d11bfeee80de,LIVE_DOWNLOAD_VERIFIED,,
+S1655,mangadex.org,Mangadex,A,no,no,ok,OK,,,,,0,0,9319683,9a8472b329906eaca97342526f9da5f7f779c9f2b538f0d63f13eed8b86b9356,LIVE_DOWNLOAD_VERIFIED,,
+S1667,mangaeclipse.com,,B,no,no,ok,,,,14,30,0,0,11247125,7a83bb5f5ce3dd6dc4ca57b8f7f3da5fafb2963e55da496b54961fb123589f53,LIVE_DOWNLOAD_VERIFIED,,
+S1717,mangak.io,Mangak,A,no,no,error,OK,https://mangak.io/manga/chapter-718,MANGA,738,102,0,0,216443271,5db49df2c8cebf8f9d7145cab95a34362c895c76a457375033057afb675d6cb7,LIVE_DOWNLOAD_VERIFIED,,
+S1832,mangaread.org,,B,no,no,ok,,,,30,33,0,0,19232957,24343f730877aa2c6d90ab4e93ae3e80eaf3ee5272f4bf24bc3969557c57a0d3,LIVE_DOWNLOAD_VERIFIED,,
+S1870,mangataro.org,Mangataro,A,no,no,error,OK,https://mangataro.org/manga/doujin-work,Doujin Work,79,24,0,0,6302272,53b970135b4714fee26cc58960c37a6c473c260427df6934a82b8519fb349d4b,LIVE_DOWNLOAD_VERIFIED,,
+,manhua.zaimanhua.com,,,,,,FAIL,,,,,0,0,1719871,45ee11cb0b47f00ce21595c894f27f8c4507ba017adc0f926899b529f6c9d2d5,LIVE_DOWNLOAD_VERIFIED,,
+S2097,mgeko.cc,Mgeko,A,no,no,ok,OK,https://mgeko.cc/manga/o5e2-metsubou-shita-sekai-de-4-kyu-ningen-to-shite-ikinokoru-houhou/,Surviving as a Fourth-Class Extra in a Ruined World,20,116,0,0,2370910,496fb16990e35709805a6fdea0813947b828a5060ea3bc02bdd284056cd410eb,LIVE_DOWNLOAD_VERIFIED,,
+S2218,natomanga.com,Manganelo,A,no,no,ok,OK,,,,106,0,0,8832840,92e911338452e1b0e0fa66432b98b2311955d44892cee18323b051b3c12cad89,LIVE_DOWNLOAD_VERIFIED,,
+S2483,projectsuki.com,Projectsuki,A,no,no,error,OK,https://projectsuki.com/book/205483,Reformation of the Deadbeat Noble,148,27,0,0,5074808,0a30d66672fc11d47b558e4c8271a82923dd5aeb6c555a6577af9755abe24bce,LIVE_DOWNLOAD_VERIFIED,,
+S2499,qimanga.com,Qimanga,A,no,no,ok,OK,https://aurorascans.com/series/the-greatest-estate-developer,The Greatest Estate Developer,223,21,0,0,6839356,dab0640ec097d3a84d55f7b6de8bb2420f4b2b48421290c981d5f10ce6ed7a24,LIVE_DOWNLOAD_VERIFIED,,
+S2519,rackusreads.com,,D,no,no,ok,,,,348,20,0,0,14289451,651a5bfc08a34df7915eaa38f214453e8b4a23545679d893cf55f2cc8b325831,LIVE_DOWNLOAD_VERIFIED,,
+S2636,rizzfables.com,,C,yes,no,ok,,,,165,29,0,0,27936230,e5b111fd0876ed85dba4841f2843221353149c284dc7f4151fd4f551dabce1ee,LIVE_DOWNLOAD_VERIFIED,,
+S2641,rokaricomics.com,,C,no,no,ok,,,,60,8,0,0,31172792,461f44402a5e74454a7577a3c583e883667eb7100a55001cdd2e3be5b7641b9c,LIVE_DOWNLOAD_VERIFIED,,
+S2643,roliascan.com,Roliascan,A,no,no,ok,OK,,,,11,0,0,20603763,2bfabee97f35264cc249c1b3b62237161ae41090afc90b1ff90d6098cb6b2465,LIVE_DOWNLOAD_VERIFIED,,
+S2673,sacachispa.site,Sacachispa,A,no,no,http_400,OK,,,29,23,0,0,3631801,591be3958c2cb73f0d54e2c86a8995f9d3c377265a96e44de3ced3abf7938ba2,LIVE_DOWNLOAD_VERIFIED,,
+S3105,utoon.us,Utoon,A,no,no,,OK,,,100,10,0,0,10436206,83bd46b33250e4787af9683c3bea24a82abd3f2ca53f8ab1878a70062a559f4c,LIVE_DOWNLOAD_VERIFIED,,
+S3136,violetmanga.com,,D,no,no,error,,,,169,6,0,0,12797620,f69f3e46a0af6221b861cb7f4c9cee280c951c531f0a312cd731133c3928489d,LIVE_DOWNLOAD_VERIFIED,,
+S3157,vortexscans.org,Vortexscans,A,no,no,error,OK,,,5,30,0,0,7849283,87ff23f90a15acc36efa211f1fba1b176011e5ac465abb2845c4a381b536d100,LIVE_DOWNLOAD_VERIFIED,,
+S3194,weebcentral.com,WeebCentral,A,no,no,ok,OK,https://weebcentral.com/series/01J76XYDMR2777KEM5BKTBBK83/Overgeared,Overgeared,351,22,0,0,8981069,5bf1c017ef77cffa895e21755ffbda08f01760ca3f9e87519df03baf5a0867bf,LIVE_DOWNLOAD_VERIFIED,,
+S1249,kenscans.com,Kencomics,A,no,no,error,OK,,,,,,,,,PARTIAL,E08,"adapter now parses the React Flight payload: 54 public chapters (7-60) and 14 pages verified by replaying real captured HTML; live download still blocked, Cloudflare 403 on direct + proxy + real Chrome since 2026-11-30 13:10"
+S0052,4uscans.com,Keyoapp,A,no,no,ok,OK,,,,,,,,,UNREACHABLE,E03,TLS handshake failure (old E03) - host does not complete a handshake
+S0101,agrcomics.com,Keyoapp,A,no,no,captcha,OK,,,,,,,,,UNREACHABLE,E03,401 anti-bot redirect to ww547.agrcomics.com/?tkn=... ; needs browser/cookie path
+S0160,anteikuscan.fr,Keyoapp,A,no,no,error,OK,,,,,,,,,UNREACHABLE,E03,TLS failure: x509 unknown authority via 5744422763.channelpl.com (parking redirect)
+S0206,arvencomics.com,Keyoapp,A,no,no,ok,OK,,,,,,,,,UNREACHABLE,E03,"homepage returns a 477-byte stub; no catalogue, no series links"
+S0222,astrames.fr,Keyoapp,A,no,no,ok,OK,,,,,,,,,UNREACHABLE,E03,302 redirect (parking/away) with a 70-byte body; no catalogue
+S0265,baozimh.com,Baozimh,A,no,no,error,OK,,,,,,,,,IDENTIFIED,,
+S0300,bigsolo.org,Bigsolo,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
+S0325,bluesolo.org,Bluesolo,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,E18,"7.3 KB SPA shell; catalogue is client-side, needs an API route (adapter is Bluesolo)"
+,cn.bzmgcn.com,Baozimh,,,,,OK,,,,,,,,,IDENTIFIED,,
+S0485,comix.to,Comix,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
+S0675,edscanlation.fr,Keyoapp,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
+S0831,genzupdates.com,GenzToon,A,no,no,ok,OK,https://genzupdates.com/series/a-demons-life-starting-from-birth/,A Demon's Life Starting from Birth,17,26,0,0,35998944,3f3c6a51dd4842449786ea0e0e399414f8a568749f1685c777ddff2090bc10e6,LIVE_DOWNLOAD_VERIFIED,,2026-11-30 via 127.0.0.1:10808; chapter 1 = 26 AVIF pages; verify-cbz -allow-avif OK
+,guya.cubari.moe,Guya,,,,,OK,,,,,,,,,PARTIAL,E08,"api /api/series/Kaguya-sama/ returned 404 on 2026-11-30; needs a real series slug before this can be judged (homepage is a JS app, probe -discover finds no links)"
+S0890,guya.moe,Guya,A,no,no,,OK,,,,,,,,,PARTIAL,E08,"api /api/series/Kaguya-sama/ returned 404 on 2026-11-30; needs a real series slug before this can be judged (homepage is a JS app, probe -discover finds no links)"
+S1053,hivetoons.org,Hivetoons,A,no,no,ok,OK,https://hivetoons.org/series/a-painter-who-draws-dungeons,A Painter Who Draws Dungeons,34,37,0,0,18419854,9ad04277452cc5873ee91a5bf94b5bb43c25983414442fe6460e4cd8ebb2d29d,LIVE_DOWNLOAD_VERIFIED,,adapter rewritten for the vcomics Flight payload on 2026-11-30 (was astro-island); 34 public ch (35 is coin-locked); chapter 34 = 37 pages; verify-cbz OK
+S1252,kewnscans.org,Keyoapp,A,no,no,login,OK,https://kewnscans.org/series/bitter-side-cranberries/,Bitter Side Cranberries,16,80,0,0,239789431,d0034fe5a3599f9d73c8e83095088c4c9d2e6c64ed1ef9a02c51b7b9a1746c41,LIVE_DOWNLOAD_VERIFIED,,2026-11-30 direct (no proxy); chapter 1 = 80 pages; verify-cbz OK
+S1367,laidbackscans.org,Keyoapp,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
+S1698,mangahere.cc,Mangahere,A,no,no,error,OK,,,,,,,,,PARTIAL,E08,"series title resolves but chapter list is empty; the series page is bot-challenged (162 B direct) - selector/API rework needed, not a probe artifact"
+S1750,mangalib.me,Mangalib,A,no,no,error,OK,,,,,,,,,PARTIAL,E11,"API + chapter list OK (One Piece: 1206 ch, 17 pages); image CDN img2.imglib.info returns 403 to every request (direct, proxy, with/without referer) - GCS bucket denies; download cannot complete"
+S1807,mangapark.page,Mangapark,A,no,no,,OK,,,,,,,,,IDENTIFIED,,
+S1808,mangapark.to,Mangapark,A,no,no,,OK,,,,,,,,,IDENTIFIED,,
+S1919,mangitto.com,Mangitto,A,no,no,,OK,,,,,,,,,IDENTIFIED,,
+S1922,mangtto.com,Mangitto,A,no,yes,ok,OK,,,,,,,,,IDENTIFIED,,
+S2226,necroscans.com,Keyoapp,A,no,no,error,OK,,,,,,,,,IDENTIFIED,,
+S2599,reaper-scans.fr,Keyoapp,A,no,no,ok,OK,,,,,,,,,UNREACHABLE,E03,homepage returns 4 bytes; domain no longer serves a site
+S2610,renrensm.com,Renrensm,A,no,no,,OK,,,,,,,,,IDENTIFIED,,
+S2611,renrensm.org,Renrensm,A,no,no,,OK,,,,,,,,,IDENTIFIED,,
+S2619,rezoscans.com,Keyoapp,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
+S2836,starboundscans.com,Keyoapp,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
+S2843,stonescape.xyz,Stonescape,A,no,no,http_523,OK,https://stonescape.xyz/series/only-see-you,You're the Only One I Can See,41,13,0,0,35961455,a171131021a5f7a14438d61bd110da77e40de559ec2a47538c379d99a22f08dc,LIVE_DOWNLOAD_VERIFIED,,2026-11-30 via 127.0.0.1:10808; open JSON API; chapter 40 = 13 webp pages; verify-cbz OK
+S2888,taiyo.moe,Taiyo,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,E18,"JS SPA (Rune asset graph), catalogue is client-side; needs an API route before a series URL can be probed"
+S2908,team-shadowi.com,Teamshadowi,A,no,no,ok,OK,,,,,,,,,IDENTIFIED,,
+S3078,twbzmg.com,Baozimh,A,no,no,,OK,https://twbzmg.com/comic/19tian-oldxian,19天,3,18,0,0,1441475,48cfc8ead76e11a88347c0a41f45ca8312b25de67d16b0c11d4f956649eb1f85,LIVE_DOWNLOAD_VERIFIED,,2026-11-30 via 127.0.0.1:10808; chapter 1000 = 18 pages; verify-cbz OK; redirects to www.twbzmg.com
+S3080,twmanga.com,Baozimh,A,no,no,ok,OK,https://twmanga.com/comic/19tian-oldxian,19天,3,18,0,0,1441475,48cfc8ead76e11a88347c0a41f45ca8312b25de67d16b0c11d4f956649eb1f85,LIVE_DOWNLOAD_VERIFIED,,2026-11-30 via 127.0.0.1:10808; same catalogue as twbzmg (byte-identical CBZ); verify-cbz OK; redirects to www.twmanga.com
+S0233,atsu.moe,,A,no,no,http_404,FAIL,,,,,,,,,UNREACHABLE,E03,"received 403 response code from https://atsu.moe/ (content-type ""text/html; charset=UTF-8"")"
+S0640,dragontea.ink,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S0762,flamecomics.xyz,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S0773,fmteam.fr,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S1228,kappabeast.com,,A,no,no,error,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S1671,mangafire.to,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S1705,mangahub.com,,A,no,no,,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S1719,mangakakalot.com,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,"received 403 response code from https://mangakakalot.com/ (content-type ""text/html; charset=UTF-8"")"
+S1782,manganelo.com,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,"received 403 response code from https://manganelo.com/ (content-type ""text/html; charset=UTF-8"")"
+S1958,manhuatop.com,,A,no,no,,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S1962,manhuaus.com,,A,no,no,error,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S2141,mkissa.to,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S2196,mycomic.com,,A,no,no,http_403,FAIL,,,,,,,,,UNREACHABLE,E03,"received 403 response code from https://mycomic.com/ (content-type ""text/html; charset=UTF-8"")"
+S2748,setsuscans.com,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S2872,sushiscan.net,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S2981,toongod.org,,A,no,yes,error,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S2985,toonily.com,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S3216,witchscans.com,,A,no,no,error,FAIL,,,,,,,,,UNREACHABLE,E03,"blocked host ""witchscans.com"": cannot resolve: lookup witchscans.com on 10.255.255.254:53: no such host"
+S3341,zaimanhua.com,,A,no,no,ok,FAIL,,,,,,,,,UNREACHABLE,E03,no adapter matched
+S3101,kencomics.com,Kencomics,A,no,no,ok,OK,https://kencomics.com/series/liberal-arts-x-natural-sciences,Liberal Arts X Natural Sciences,54,14,,,,,PARTIAL,E08,"adapter parses the React Flight payload: 54 public chapters (7-60; 61-67 are K-Coins-locked) and 14 pages, verified against real captured HTML; live download blocked by Cloudflare 403 on direct + proxy + Chrome since 2026-11-30 13:10"

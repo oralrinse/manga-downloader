@@ -1,5 +1,14 @@
 # 剩余工作计划（2026-11-30 重基线）
 
+> **状态（2026-11-30，P14 执行轮之后）**：本文是当天 15:30 的计划快照，其中的
+> "34 LIVE""40 LIVE / 6 PARTIAL / 89 行"等数字已被 P14 实测取代，**不要再引用**。
+> 当前唯一权威数字见 `docs/site-integration/inventory/site-test-matrix.csv`
+> （由 `tools/site-matrix/gen_matrix.py` 生成，汇总见同目录 `matrix-summary.txt`）：
+> **17 LIVE（本轮）/ 30 LIVE_HISTORICAL_2026-11-29 / 15 BLOCKED /
+> 3 IDENTIFIED / 25 UNREACHABLE / 0 PARTIAL**，L8 = 7。
+> W0–W5 与 G1/G2 门禁的结论仍然成立：G1 因 PARTIAL≠0 未达标，G2 pilot 4/20 = 20%
+> 低于 60% 门槛，因此 M2 全量激活与 M3 保持关闭。
+
 > 本文取代 P13 计划里"下一步直接进 M2"的默认假设。基线来自 2026-11-30 15:30 的实测，
 > 不是文档里的旧数字。所有估算单位为 pd（1 人日），口径与 `docs/p13-plan/` 一致。
 

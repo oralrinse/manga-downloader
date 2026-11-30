@@ -61,7 +61,7 @@ tools/verify-cbz <cbz>
 python3 - <<'PY'
 import json
 seen={}
-for l in open("docs/site-integration/raw/downloads.jsonl"):
+for l in open("docs/site-integration/raw/downloads-2026-11-29.jsonl"):
     r=json.loads(l); d=r["domain"]
     if r["exit"]==0 and r["verify_exit"]==0 and d not in seen: seen[d]=r
 for d,r in seen.items(): print(f"{d}\t{r['url']}\t{r['chapter']}")
@@ -77,3 +77,33 @@ PY
   不具备回归条件，记录在 `site-errors.csv` 的 E03/E01 行。
 - 682 个 Profile 域名全部未启用（`profile.Enabled()` 要求 authorization + verify），
   本轮只有家族 worker 打通后才可能加入回归表。
+
+## L8 独立复跑（2026-11-30，P14 执行轮）
+
+判定比单章回归更严：同一站点、同一作品、同一章节，**不同批次**各下一遍
+（不复用旧 CBZ），比较**页名集合与逐页 sha256**；整包字节因 zip 时间戳不稳定
+不作比较依据。原始记录见 `raw/regression-p14-2026-11-30.jsonl`。
+
+| 站点 | 页数（两遍） | 页名集合一致 | 差异页 |
+|---|---|---|---|
+| genzupdates.com | 26 / 26 | 是 | 0 |
+| stonescape.xyz | 20 / 20 | 是 | 0 |
+| hivetoons.org | 29 / 29 | 是 | 0 |
+| mangaread.org | 33 / 33 | 是 | 0 |
+| rackusreads.com | 72 / 72 | 是 | 0 |
+| violetmanga.com | 60 / 60 | 是 | 0 |
+| rokaricomics.com | 8 / 8 | 是 | 0 |
+
+结论：7 个站点达到 **L8**。其余 10 行本轮 L7（bluesolo、guya 两域、kewnscans、
+mangalib、mangapark1、renrensm 两域、twbzmg、twmanga）尚未做第二批次，
+按 L7 计、不计入 L8。
+
+复跑方法（不读旧 CBZ，比对页面哈希）：
+
+```bash
+# 每个站点换一个新的输出目录与 run_id，重跑同一章节
+manga-downloader -o /tmp/l8/<site>/run2 -c 1 -C 4 "<series-url>" <chapter>
+tools/verify-cbz -min-pages 1 -allow-avif "<run2>/<name>.cbz"
+# 逐页比对
+python3 tools/site-matrix/compare_runs.py <run1.cbz> <run2.cbz>
+```

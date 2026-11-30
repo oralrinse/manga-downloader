@@ -1,9 +1,30 @@
 # 逐站端到端打通：最终报告（2026-11-29，squad-per-site 模式）
 
-> **历史快照**：本文数字是 2026-11-29 23:00 的截面，之后 kencomics/hivetoons/baozimh/mangalib 等站点
-> 已重测，数字不再代表当前状态。当前真值以
-> `docs/site-integration/inventory/site-test-matrix.csv` 为准（2026-11-30 复测后为
-> 40 LIVE / 6 PARTIAL / 18 IDENTIFIED / 25 UNREACHABLE，共 89 行）。
+> **当前权威数字（2026-11-30，P14 执行轮）**
+>
+> 本目录的 `inventory/site-test-matrix.csv` 是唯一权威矩阵，由
+> `tools/site-matrix/gen_matrix.py` 从 `raw/downloads-*.jsonl` 与
+> `raw/regression-*.jsonl` 生成（汇总见 `inventory/matrix-summary.txt`），
+> 请勿手工编辑或另立第二套统计。
+>
+> 当前 90 行：**LIVE_DOWNLOAD_VERIFIED 17 / LIVE_HISTORICAL_2026-11-29 30 /
+> BLOCKED 15 / IDENTIFIED 3 / UNREACHABLE 25 / PARTIAL 0**；
+> 17 行对应 15 个不同 CBZ 哈希（guya、twbzmg 为镜像对）= 14 个内容源；
+> **L8 = 7**。
+>
+> 证据分级（全仓统一口径）：
+> - **L7 = `LIVE_DOWNLOAD_VERIFIED`**：CLI 走完 网站 → 详情 → 完整目录 →
+>   章节 → 图片真实性校验 → CBZ 打包，且 `tools/verify-cbz` 独立校验
+>   `exit 0`；本轮有 JSONL 记录且 CBZ 可复查（`cbz_on_disk=yes|archived`）。
+> - **L8**：同一站点**不同批次**再跑一次，`raw/regression-*.jsonl` 记录页名
+>   集合与逐页 sha256 全同（zip 时间戳使整包字节不可比）。
+> - **`LIVE_HISTORICAL_2026-11-29`**：11-29 矩阵遗留行，本轮未复跑，
+>   **不计入当前能力**；不得并入 LIVE 数。
+> - `BLOCKED` 表示有明确外部阻断（Cloudflare/验证码/停车页/站点停运），
+>   `IDENTIFIED` 表示已知域名但仅有首页级证据。
+>
+> 本文以下内容为 **2026-11-29 23:00 的历史快照**，保留以追溯当时的统计口径
+> （当时把 33 站 CBZ 记为 LIVE，与今日口径不同，勿混用）。
 
 本轮的工作方式：**一个站点 = 一个 Agent 小队（squad）**。每个 squad 走完整链路：
 源码调查 → 站点复勘 → 适配器设计 → Lead 冻结 `site-spec.md` → 实现 + QA 并行 → 独立评审 → Lead 集成回归。
