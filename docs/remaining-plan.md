@@ -346,6 +346,12 @@ W0 的 commit 必须串行在一切之前。
 - 判定：20% < 60% → **M2 全量激活 682 profile 的路线关闭，M3 一并关闭**；保留 4 个已验证 profile 和 verify 工具链。
 - 产出：`docs/p13-m2/pilot-report.md`（20 行原始记录 + 归因 + 决策）。
 
+### H1 首次回归抽样（native 主线） — 完成 15 站
+
+- 对矩阵里 40 个 LIVE 中带 `series_url` 的 15 个站跑 `tools/site-probe`（代理、3 worker、60 s）：
+  **14/15 解析通过**（章节数与页数均 >0）。
+- 唯一失败：kewnscans.org 末章探测 `no pages found`；该站 ch1 已实测 80 页并可下载，属探测目标问题，不是适配器回归。
+
 ### 下一步
 
 - **主线转 native + H1**：对 54 个已启用适配器做定期复验，替代"扩大 profile 数量"。
