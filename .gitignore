@@ -22,3 +22,6 @@ hrefs.txt
 # project-level agent skill: ship it with the repo even though the binary name above is ignored
 !.dsh/skills/manga-downloader/
 !.dsh/skills/manga-downloader/**
+
+# local run logs
+*.log
