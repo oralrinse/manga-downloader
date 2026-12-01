@@ -17,13 +17,13 @@ L7 rows:
   komikstation.org: 57 pages, 5255400 B, 09629e56ef9be9b4…, cbz_on_disk=yes, l8=no
   komiku.org: 56 pages, 3535850 B, f1c8e8198f9e7861…, cbz_on_disk=archived, l8=yes
   madarascans.net: 24 pages, 27637749 B, fb4db50bdb3ecec4…, cbz_on_disk=yes, l8=no
-  mangahere.cc: 42 pages, 8888884 B, 90019e38899a9ec1…, cbz_on_disk=archived, l8=yes
+  mangahere.cc: 42 pages, 8888884 B, 90019e38899a9ec1…, cbz_on_disk=yes, l8=yes
   mangahot.org: 8 pages, 2963611 B, 34dd88136e1a9bf8…, cbz_on_disk=yes, l8=no
   mangalib.me: 52 pages, 17663892 B, cc50ad66ee522b14…, cbz_on_disk=yes, l8=yes
   mangapark1.com: 26 pages, 10706949 B, fa097532ef7d443b…, cbz_on_disk=yes, l8=yes
   mangaread.org: 33 pages, 23014573 B, 666a235ff6a1ad4a…, cbz_on_disk=yes, l8=yes
   manhua.zaimanhua.com: 17 pages, 4449152 B, 56635b81250e76dc…, cbz_on_disk=yes, l8=no
-  manhuaplus.com: 12 pages, 3368571 B, 0c5b9dea28216c70…, cbz_on_disk=archived, l8=yes
+  manhuaplus.com: 12 pages, 3368571 B, 0c5b9dea28216c70…, cbz_on_disk=yes, l8=yes
   rackusreads.com: 72 pages, 20732403 B, 0b88ef3b43cdb6a8…, cbz_on_disk=yes, l8=yes
   renrensm.com: 24 pages, 2514378 B, 1f2f2bd6fff7a57a…, cbz_on_disk=yes, l8=no
   renrensm.org: 24 pages, 2516860 B, 59e965805e63e724…, cbz_on_disk=yes, l8=no
