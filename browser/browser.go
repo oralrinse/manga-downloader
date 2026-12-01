@@ -349,13 +349,64 @@ func teardown() {
 	browserCtx, allocCtx = nil, nil
 }
 
-// timeouts for the first render attempt. The headless probe is kept short:
-// a page behind a challenge will never pass headless, so instead of making the
+// headlessProbeTimeout bounds the first render attempt. It is kept short: a
+// page behind a challenge will never pass headless, so instead of making the
 // user wait we escalate to a visible browser as soon as it times out.
-const (
-	headlessProbeTimeout = 30 * time.Second
-	visibleTimeout       = 5 * time.Minute
-)
+const headlessProbeTimeout = 30 * time.Second
+
+// visibleTimeout is the budget for a visible-browser attempt. It is a variable
+// because an unattended run (a sweep, a batch download, an agent) can never
+// solve a challenge by hand: for those, setting it to zero makes the browser
+// fail fast instead of opening a window and blocking for minutes.
+var visibleTimeout = 5 * time.Minute
+
+// defaultVisibleTimeout is what a visible attempt gets when the caller asked
+// for a visible browser explicitly but disabled the escalation budget.
+const defaultVisibleTimeout = 5 * time.Minute
+
+// SetVisibleTimeout sets the budget for a visible-browser attempt. Zero
+// disables the headless→visible escalation, so a challenge fails immediately
+// instead of opening a window nobody can solve.
+func SetVisibleTimeout(d time.Duration) {
+	mu.Lock()
+	defer mu.Unlock()
+	if d < 0 {
+		d = 0
+	}
+	visibleTimeout = d
+}
+
+// visibleBudget is the timeout for an attempt that should run in a visible
+// window. Callers must hold mu.
+func visibleBudget() time.Duration {
+	if visibleTimeout <= 0 {
+		return defaultVisibleTimeout
+	}
+	return visibleTimeout
+}
+
+// shouldEscalate reports whether a challenge failure should be retried in a
+// visible window. Callers must hold mu.
+func shouldEscalate(err error) bool {
+	if visible || visibleTimeout <= 0 {
+		return false
+	}
+	var ce *challengeError
+	return errors.As(err, &ce)
+}
+
+// challengeFailure annotates a challenge error with the reason the page could
+// not be read, depending on whether escalation was available.
+func challengeFailure(err error) error {
+	var ce *challengeError
+	if !errors.As(err, &ce) {
+		return err
+	}
+	if !visible && visibleTimeout <= 0 {
+		return fmt.Errorf("%w: the page needs a visible browser, and escalation is disabled (--browser-visible-timeout 0)", err)
+	}
+	return fmt.Errorf("%w: the challenge may not have been solved in time", err)
+}
 
 // challengeError is returned when the wait selector never shows up, which
 // almost always means the page sits behind a challenge (e.g. cloudflare) that
@@ -454,7 +505,7 @@ func GetReaderHTML(seriesURL, tabSelector, paginationSelector, linkSelector, img
 
 	t := timeout
 	if t <= 0 {
-		t = visibleTimeout
+		t = visibleBudget()
 	}
 	ctx, cancel := context.WithTimeout(browserCtx, t)
 	defer cancel()
@@ -620,7 +671,7 @@ func GetAPIResponses(pageURL, waitSelector, urlSubstr, nextSelector string, maxC
 	if t <= 0 {
 		t = headlessProbeTimeout
 		if visible {
-			t = visibleTimeout
+			t = visibleBudget()
 		}
 	}
 
@@ -629,22 +680,18 @@ func GetAPIResponses(pageURL, waitSelector, urlSubstr, nextSelector string, maxC
 		return res, nil
 	}
 
-	var ce *challengeError
-	if errors.As(err, &ce) && !visible {
+	if shouldEscalate(err) {
 		color.Yellow("%s didn't load in a headless browser (likely a challenge).", hostOf(pageURL))
 		color.Yellow("opening a visible browser window — solve the challenge there if one appears...")
 		if rerr := goVisible(); rerr != nil {
 			return nil, rerr
 		}
-		if res, err = captureAPI(pageURL, waitSelector, urlSubstr, nextSelector, maxClicks, visibleTimeout); err == nil {
+		if res, err = captureAPI(pageURL, waitSelector, urlSubstr, nextSelector, maxClicks, visibleBudget()); err == nil {
 			return res, nil
 		}
 	}
 
-	if errors.As(err, &ce) {
-		return nil, fmt.Errorf("%w: the challenge may not have been solved in time", err)
-	}
-	return nil, err
+	return nil, challengeFailure(err)
 }
 
 // captureAPI performs a single render capturing the response bodies whose URL
@@ -783,7 +830,7 @@ func getHTML(url, waitSelector string, timeout time.Duration, preActions []chrom
 	if t <= 0 {
 		t = headlessProbeTimeout
 		if visible {
-			t = visibleTimeout
+			t = visibleBudget()
 		}
 	}
 
@@ -792,23 +839,18 @@ func getHTML(url, waitSelector string, timeout time.Duration, preActions []chrom
 		return html, nil
 	}
 
-	var ce *challengeError
-	if errors.As(err, &ce) && !visible {
+	if shouldEscalate(err) {
 		color.Yellow("%s didn't load in a headless browser (likely a challenge).", hostOf(url))
 		color.Yellow("opening a visible browser window — solve the challenge there if one appears...")
 		if rerr := goVisible(); rerr != nil {
 			return "", rerr
 		}
-		if html, err = render(url, waitSelector, visibleTimeout, preActions); err == nil {
+		if html, err = render(url, waitSelector, visibleBudget(), preActions); err == nil {
 			return html, nil
 		}
 	}
 
-	if errors.As(err, &ce) {
-		// visible (or just escalated to it) and still no luck
-		return "", fmt.Errorf("%w: the challenge may not have been solved in time", err)
-	}
-	return "", err
+	return "", challengeFailure(err)
 }
 
 // render performs a single navigation in the shared browser, reusing its

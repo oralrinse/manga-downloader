@@ -4,8 +4,10 @@ package browser
 
 import (
 	"errors"
+	"fmt"
 	"strings"
 	"testing"
+	"time"
 )
 
 // TestGuardNavigationRefusesPrivateTargets is the S-05 wiring test: every
@@ -120,5 +122,69 @@ func TestPrivateHostAuthorizationIsScopedToOneHost(t *testing.T) {
 	}
 	if _, err := AuthorizePrivateHost("not-a-url"); err == nil {
 		t.Error("AuthorizePrivateHost accepted a URL without a host")
+	}
+}
+
+// TestVisibleEscalationPolicy pins the unattended-run behaviour: with the
+// budget set to zero a challenge must fail immediately (and say why) instead of
+// opening a window and blocking for minutes.
+func TestVisibleEscalationPolicy(t *testing.T) {
+	challenge := &challengeError{url: "https://example.com/series", selector: "#chapters"}
+	wrapped := fmt.Errorf("opening chapter list: %w", challenge)
+
+	mu.Lock()
+	previous := visibleTimeout
+	mu.Unlock()
+	t.Cleanup(func() {
+		mu.Lock()
+		visibleTimeout = previous
+		mu.Unlock()
+	})
+
+	SetVisibleTimeout(5 * time.Minute)
+	mu.Lock()
+	escalates := shouldEscalate(wrapped)
+	mu.Unlock()
+	if !escalates {
+		t.Fatal("a challenge with a positive budget should escalate to a visible window")
+	}
+	if err := challengeFailure(wrapped); !strings.Contains(err.Error(), "may not have been solved in time") {
+		t.Fatalf("unexpected failure text with escalation available: %v", err)
+	}
+
+	SetVisibleTimeout(0)
+	mu.Lock()
+	escalates = shouldEscalate(wrapped)
+	mu.Unlock()
+	if escalates {
+		t.Fatal("a zero budget must not escalate to a visible window")
+	}
+	err := challengeFailure(wrapped)
+	if !strings.Contains(err.Error(), "--browser-visible-timeout 0") {
+		t.Fatalf("headless-only failure should name the flag: %v", err)
+	}
+	if !errors.Is(err, error(challenge)) {
+		t.Fatalf("the challenge error must stay wrapped for errors.As: %v", err)
+	}
+
+	// a plain (non-challenge) error is never annotated or escalated
+	plain := errors.New("connection refused")
+	mu.Lock()
+	escalates = shouldEscalate(plain)
+	mu.Unlock()
+	if escalates {
+		t.Fatal("a non-challenge error must not open a browser window")
+	}
+	if got := challengeFailure(plain); got != plain {
+		t.Fatalf("challengeFailure wrapped a plain error: %v", got)
+	}
+
+	// negative budgets clamp to zero rather than meaning "unlimited"
+	SetVisibleTimeout(-time.Minute)
+	mu.Lock()
+	got := visibleTimeout
+	mu.Unlock()
+	if got != 0 {
+		t.Fatalf("negative budget = %v, want 0", got)
 	}
 }

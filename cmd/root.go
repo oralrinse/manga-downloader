@@ -201,6 +201,9 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	// ensure the shared Chrome process (if any) is killed on exit
 	defer browser.Close()
 	browser.SetVisible(settings.BrowserVisible)
+	// --browser-visible-timeout 0 means "headless only": a challenge fails
+	// immediately instead of opening a window an unattended run can't solve
+	browser.SetVisibleTimeout(settings.BrowserVisibleTimeout)
 
 	// route every plain-HTTP request (and the shared browser) through a proxy
 	// before anything is fetched; some sites/CDNs are only reachable through one
@@ -816,6 +819,7 @@ func init() {
 	rootCmd.Flags().StringVarP(&settings.Format, "format", "f", packer.FormatCBZ, "output format: cbz or raw (a folder with the images)")
 	rootCmd.Flags().StringVar(&settings.ConvertImages, "convert-images", grabber.ConvertImagesDefault, `comma-separated source image formats to convert to jpeg for e-reader compatibility: "avif", "webp" or "none"`)
 	rootCmd.Flags().BoolVar(&settings.BrowserVisible, "browser-visible", false, "open the browser window from the start (it opens automatically anyway when a headless attempt hits a challenge)")
+	rootCmd.Flags().DurationVar(&settings.BrowserVisibleTimeout, "browser-visible-timeout", 5*time.Minute, "how long a visible-browser attempt may run; 0 disables the headless→visible escalation so challenges fail fast in unattended runs")
 	rootCmd.Flags().StringVarP(&settings.Proxy, "proxy", "x", "", `HTTP/SOCKS5 proxy used for all requests (and the browser), e.g. "socks5h://127.0.0.1:10808"; socks5h resolves hostnames through the proxy`)
 	rootCmd.Flags().Uint8VarP(&settings.Retry, "retry", "r", 1, "number of retries for failed page downloads, hard-limited to 3 (0 disables retrying)")
 	rootCmd.Flags().BoolP("version", "v", false, "show version information (alias of the version command)")

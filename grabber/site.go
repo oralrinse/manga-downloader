@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
@@ -47,6 +48,10 @@ type Settings struct {
 	// BrowserVisible shows the browser window for sites that need one, so
 	// interactive challenges (e.g. cloudflare) can be solved manually
 	BrowserVisible bool
+	// BrowserVisibleTimeout bounds a visible-browser attempt. Zero disables the
+	// automatic headless→visible escalation, so a challenge fails immediately
+	// instead of blocking an unattended run (sweeps, batches, agents)
+	BrowserVisibleTimeout time.Duration
 	// Proxy, when set, routes every HTTP request (and the shared browser) through
 	// the given HTTP/SOCKS5 proxy, e.g. "socks5h://127.0.0.1:10808". Needed from
 	// mainland networks to reach overseas sites/CDNs
