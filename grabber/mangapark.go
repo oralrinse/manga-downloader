@@ -67,11 +67,16 @@ type MangaparkChapter struct {
 // The blob also carries a `slug_hash` ("rowdy-reunion.NTFztg") that the site's
 // own chapter links now use, but `slug:` is matched before it and the bare
 // slug still works for both the API and the reader URLs, so it's ignored.
-// mangaparkHostRe matches every host the site has used. It is anchored and
-// hostname-only so a lookalike (mangapark1.com.evil.test) cannot claim the
-// adapter. mangapark.tv joined in Dec 2026, when mangapark1's front page
-// started advertising it as the new home and the old name began redirecting.
-var mangaparkHostRe = regexp.MustCompile(`(?i)^(www\.)?mangapark1?\.(to|page|tv|com)$`)
+// mangaparkHostRe matches the hosts that serve the MangaPark reader app. It is
+// anchored and hostname-only so a lookalike (mangapark1.com.evil.test) cannot
+// claim the adapter.
+//
+// mangapark.tv is deliberately absent: it is a separate Cloudflare zone running
+// WordPress + Madara (own NS pair, own certificate, /manhwa/<slug>/chapter-N/
+// URLs, no /get-chapter-list endpoint), so this adapter's JSON contract does not
+// exist there. Claiming it here only produced a five-minute wait for a
+// #chapter-list element that never appears.
+var mangaparkHostRe = regexp.MustCompile(`(?i)^(www\.)?mangapark1?\.(to|page|com)$`)
 
 var mangaparkSeriesDataRe = regexp.MustCompile(`(?s)window\.seriesData\s*=\s*\{.*?title:\s*"([^"]*)".*?slug:\s*"([^"]*)"`)
 

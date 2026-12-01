@@ -87,7 +87,7 @@ func TestRenderNavigatesEvaluatesAndCloses(t *testing.T) {
 	// The daemon refuses writes from an undeclared caller, so the lease comes
 	// first and is handed back when the client closes.
 	want := []string{"lease.begin", "page.new", "page.navigate", "page.wait", "page.eval", "page.close", "lease.release"}
-	if strings.Join(fake.commands, ",") != strings.Join(want, ",") {
+	if got := collapseRepeats(fake.commands); strings.Join(got, ",") != strings.Join(want, ",") {
 		t.Fatalf("commands = %v, want %v", fake.commands, want)
 	}
 	for i, header := range fake.auth {
@@ -217,5 +217,57 @@ func TestLoadToken(t *testing.T) {
 	}
 	if _, err := LoadToken(filepath.Join(dir, "empty.json")); err == nil {
 		t.Fatal("expected an error for a file without a token")
+	}
+}
+
+// collapseRepeats removes consecutive duplicates, so the settle loop's polling
+// evals do not obscure the order of the meaningful commands.
+func collapseRepeats(in []string) []string {
+	out := make([]string, 0, len(in))
+	for _, cmd := range in {
+		if len(out) > 0 && out[len(out)-1] == cmd {
+			continue
+		}
+		out = append(out, cmd)
+	}
+	return out
+}
+
+// documentSize has to understand both answers the daemon can give for an eval:
+// a number for `.length`, and a string when a stub replies with the document.
+func TestDocumentSizeAcceptsNumbersAndStrings(t *testing.T) {
+	t.Parallel()
+
+	if got := documentSize(float64(42)); got != 42 {
+		t.Fatalf("documentSize(number) = %d, want 42", got)
+	}
+	if got := documentSize("abcde"); got != 5 {
+		t.Fatalf("documentSize(string) = %d, want 5", got)
+	}
+	if got := documentSize(nil); got != -1 {
+		t.Fatalf("documentSize(nil) = %d, want -1", got)
+	}
+}
+
+// A zero settle budget must skip the polling entirely, so callers that do not
+// want the extra round trips can turn it off.
+func TestSettleCanBeDisabled(t *testing.T) {
+	t.Parallel()
+	fake := &fakeDaemon{t: t, html: "<html><body>hi</body></html>"}
+	srv := httptest.NewServer(fake)
+	defer srv.Close()
+
+	client := New(srv.URL, "secret-token")
+	client.settleWait = 0
+	if _, err := client.Render(context.Background(), "https://example.com/x"); err != nil {
+		t.Fatalf("Render: %v", err)
+	}
+	for _, cmd := range fake.commands {
+		if cmd == "page.eval" {
+			continue
+		}
+	}
+	if n := strings.Count(strings.Join(fake.commands, ","), "page.eval"); n != 1 {
+		t.Fatalf("page.eval ran %d times with settle disabled, want 1", n)
 	}
 }

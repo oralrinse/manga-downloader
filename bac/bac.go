@@ -42,6 +42,10 @@ type Client struct {
 	mu     sync.Mutex
 	pageID string
 	leased bool
+
+	// settleWait bounds how long Render waits for a page to stop growing after
+	// its first paint. Zero disables the wait.
+	settleWait time.Duration
 }
 
 // New builds a client. baseURL may be empty for DefaultURL.
@@ -49,10 +53,17 @@ func New(baseURL, token string) *Client {
 	if baseURL == "" {
 		baseURL = DefaultURL
 	}
+	settle := 10 * time.Second
+	if raw := os.Getenv("BAC_SETTLE"); raw != "" {
+		if d, err := time.ParseDuration(raw); err == nil {
+			settle = d
+		}
+	}
 	return &Client{
-		base:  strings.TrimRight(baseURL, "/"),
-		token: token,
-		hc:    &http.Client{Timeout: 120 * time.Second},
+		base:       strings.TrimRight(baseURL, "/"),
+		token:      token,
+		hc:         &http.Client{Timeout: 120 * time.Second},
+		settleWait: settle,
 	}
 }
 
@@ -214,6 +225,10 @@ func (c *Client) Render(ctx context.Context, rawURL string) (string, error) {
 		"pageId":    c.pageID,
 	}, nil)
 
+	if err := c.settle(ctx); err != nil {
+		return "", err
+	}
+
 	var out struct {
 		Value string `json:"value"`
 	}
@@ -227,6 +242,64 @@ func (c *Client) Render(ctx context.Context, rawURL string) (string, error) {
 		return "", fmt.Errorf("BAC rendered %s but returned an empty document", rawURL)
 	}
 	return out.Value, nil
+}
+
+// documentSize accepts both shapes the daemon can return for an eval: a number
+// for `.length`, or the string itself when a stub answers every eval with the
+// document.
+func documentSize(value any) int {
+	switch v := value.(type) {
+	case float64:
+		return int(v)
+	case string:
+		return len(v)
+	default:
+		return -1
+	}
+}
+
+// settle waits until the document stops growing, so lists that a page fills
+// with a later XHR are present before the HTML is read. Madara sites are the
+// reason this exists: their series page ships an empty #manga-chapters-holder
+// and fills it from admin-ajax afterwards, so reading too early yields a page
+// with no chapter links at all.
+func (c *Client) settle(ctx context.Context) error {
+	const (
+		settlePoll    = 700 * time.Millisecond
+		settleStableN = 2
+	)
+	if c.settleWait <= 0 {
+		return nil
+	}
+	var out struct {
+		Value any `json:"value"`
+	}
+	stable, last := 0, -1
+	deadline := time.Now().Add(c.settleWait)
+	for time.Now().Before(deadline) {
+		if err := c.command(ctx, "page.eval", map[string]any{
+			"expression": "document.documentElement.outerHTML.length",
+			"pageId":     c.pageID,
+		}, &out); err != nil {
+			return err
+		}
+		size := documentSize(out.Value)
+		if size == last && size > 0 {
+			stable++
+			if stable >= settleStableN {
+				return nil
+			}
+		} else {
+			stable = 0
+			last = size
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(settlePoll):
+		}
+	}
+	return nil
 }
 
 // Close closes the client's dedicated page and releases the AI lease it took.
