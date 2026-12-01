@@ -99,6 +99,16 @@ func newTransport(pu *url.URL, allowPrivate bool) *http.Transport {
 		MaxIdleConns:           maxIdleConns,
 		MaxIdleConnsPerHost:    maxIdleConnsPerHost,
 		MaxResponseHeaderBytes: 1 << 20,
+		// Every branch below installs a custom DialContext (host policy,
+		// proxy, SOCKS5). net/http treats that as "this transport does its own
+		// dialing" and silently disables HTTP/2 unless this flag is set, which
+		// left every request speaking HTTP/1.1 - unlike any browser. Some CDNs
+		// rate-limit the HTTP/1.1 profile hard: WordPress.com (files.wordpress.com,
+		// behind manhuaplus.com) answered 429 to 5 of 6 HTTP/1.1 image requests
+		// from the same proxy and 6/6 over HTTP/2. The custom dialers still run
+		// for the TCP connection, so the first-hop/redirect host policy and the
+		// DNS-rebinding pinning are unchanged.
+		ForceAttemptHTTP2: true,
 	}
 
 	if pu == nil {

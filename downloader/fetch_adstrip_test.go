@@ -56,6 +56,58 @@ func TestValidateImageClassifiesAdStrip(t *testing.T) {
 	}
 }
 
+// bannerPNG is a non-uniform image of the given size: a gradient with noise,
+// i.e. what a watermark banner looks like after decoding. komiku.org splices
+// 928x60 KOMIKU.ORG watermarks between pages; because they carry text the
+// uniform-colour test cannot see them, so only their shape gives them away.
+func bannerPNG(t testing.TB, w, h int) []byte {
+	t.Helper()
+	img := image.NewRGBA(image.Rect(0, 0, w, h))
+	for x := 0; x < w; x++ {
+		for y := 0; y < h; y++ {
+			img.Set(x, y, color.RGBA{uint8(x * 7), uint8(y * 11), uint8((x ^ y) * 3), 0xff})
+		}
+	}
+	var buf bytes.Buffer
+	if err := png.Encode(&buf, img); err != nil {
+		t.Fatalf("encoding the banner fixture: %v", err)
+	}
+	return buf.Bytes()
+}
+
+// TestValidateImageClassifiesBannerShapedAdStrip pins the shape rule: a wide
+// or tall thin image is a banner (skippable), while an icon and a real page
+// are not.
+func TestValidateImageClassifiesBannerShapedAdStrip(t *testing.T) {
+	cases := []struct {
+		name        string
+		w, h        int
+		wantStrip   bool
+		wantFailure bool
+	}{
+		{"komiku 928x60 watermark", 928, 60, true, true},
+		{"vertical 60x928 banner", 60, 928, true, true},
+		{"96x96 icon", 96, 96, false, true},
+		{"real page 640x960", 640, 960, false, false},
+		{"webtoon slice 800x8000", 800, 8000, false, false},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			data := bannerPNG(t, tc.w, tc.h)
+			err := ValidateImage(data, "image/png")
+			if tc.wantFailure && err == nil {
+				t.Fatalf("%dx%d was accepted as a page", tc.w, tc.h)
+			}
+			if !tc.wantFailure && err != nil {
+				t.Fatalf("%dx%d was rejected: %v", tc.w, tc.h, err)
+			}
+			if got := errors.Is(err, ErrAdStrip); got != tc.wantStrip {
+				t.Fatalf("%dx%d: ErrAdStrip = %v, want %v (err = %v)", tc.w, tc.h, got, tc.wantStrip, err)
+			}
+		})
+	}
+}
+
 // solidImage is a single-colour image of the given size.
 func solidImage(t testing.TB, w, h int) image.Image {
 	t.Helper()
@@ -159,5 +211,37 @@ func TestFetchChapterAdStripKeepsProgressHonest(t *testing.T) {
 	}
 	if got := downloaded.Load(); got != 2 {
 		t.Fatalf("progress counted %d pages, want 2 (the strip is not a page)", got)
+	}
+}
+
+// TestFetchChapterSkipsBannerShapedAdStrip: a text-carrying banner (komiku.org)
+// is skipped exactly like a solid one, and the chapter still succeeds.
+func TestFetchChapterSkipsBannerShapedAdStrip(t *testing.T) {
+	page := testPNG(t)
+	banner := bannerPNG(t, 928, 60)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "image/png")
+		if r.URL.Path == "/banner" {
+			_, _ = w.Write(banner)
+			return
+		}
+		_, _ = w.Write(page)
+	}))
+	defer server.Close()
+
+	site := newFakeSite(t, server.URL)
+	ch := pageChapter(server.URL+"/p1", server.URL+"/banner", server.URL+"/p3")
+
+	files, err := FetchChapterContext(context.Background(), site, ch, func(int, int, error) {})
+	if err != nil {
+		t.Fatalf("a spliced banner must not fail the chapter: %v", err)
+	}
+	if len(files) != 2 {
+		t.Fatalf("expected 2 real pages, got %d", len(files))
+	}
+	for _, f := range files {
+		if bytes.Equal(f.Data, banner) {
+			t.Fatal("the banner was archived as a page")
+		}
 	}
 }

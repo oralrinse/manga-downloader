@@ -85,8 +85,11 @@ func (m Mangahere) BaseUrl() string {
 
 // FetchTitle fetches and returns the manga title
 func (m *Mangahere) FetchTitle() (string, error) {
+	// Same age-consent flag as FetchChapters: the gated response has no series
+	// markup at all, so without it the title selector matches nothing.
 	body, err := http.GetText(http.RequestParams{
-		URL: m.seriesURL(),
+		URL:     m.seriesURL(),
+		Headers: map[string]string{"Cookie": "isAdult=1"},
 	})
 	if err != nil {
 		return "", err
@@ -108,6 +111,14 @@ func (m *Mangahere) FetchTitle() (string, error) {
 func (m Mangahere) FetchChapters() (chapters Filterables, errs []error) {
 	body, err := http.GetText(http.RequestParams{
 		URL: m.seriesURL(),
+		// The series page is age-gated server-side: without the site's own
+		// click-through flag it serves a 16 KiB #checkAdult notice with no
+		// chapter list at all, which reads as "this series has no chapters".
+		// isAdult=1 is what comic.js sets from the "I am 18" button
+		// ($.cookie("isAdult", 1)) - it is a consent flag, not a session or an
+		// authorization token, and the reader/chapterfun.ashx responses are
+		// byte-identical with and without it. Only this page needs it.
+		Headers: map[string]string{"Cookie": "isAdult=1"},
 	})
 	if err != nil {
 		return nil, []error{err}
@@ -119,6 +130,10 @@ func (m Mangahere) FetchChapters() (chapters Filterables, errs []error) {
 
 	doc, err := goquery.NewDocumentFromReader(strings.NewReader(body))
 	if err != nil {
+		return nil, []error{err}
+	}
+
+	if err = mangahereAgeGated(doc); err != nil {
 		return nil, []error{err}
 	}
 
@@ -151,6 +166,21 @@ var (
 	mangahereImageCountRe = regexp.MustCompile(`var\s+imagecount\s*=\s*(\d+)`)
 	mangahereKeyRe        = regexp.MustCompile(`id="dm5_key"\s+value="([^"]*)"`)
 )
+
+// mangahereAgeGated turns the age-consent interstitial into an explicit error.
+// The site serves it instead of the series page when the isAdult consent cookie
+// is missing; the response is a normal 200 with a #checkAdult notice and no
+// chapter rows, which used to surface as the misleading "this series has no
+// chapters".
+func mangahereAgeGated(doc *goquery.Document) error {
+	if doc.Find("#checkAdult").Length() == 0 {
+		return nil
+	}
+	if doc.Find(".detail-main-list li a").Length() > 0 {
+		return nil
+	}
+	return errors.New("mangahere: the series page answered with its age-consent notice (#checkAdult) instead of the chapter list; the isAdult consent cookie was not honoured")
+}
 
 // FetchChapter fetches a chapter and its pages
 func (m Mangahere) FetchChapter(f Filterable) (*Chapter, error) {

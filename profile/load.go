@@ -19,6 +19,9 @@ import (
 //go:embed data/profiles-v1.json.gz
 var embeddedFS embed.FS
 
+//go:embed data/overrides-v1.json
+var embeddedOverrides []byte
+
 const maxPayload = 32 << 20
 
 var (
@@ -35,9 +38,75 @@ func Embedded() (*Set, error) {
 			embeddedErr = err
 			return
 		}
-		embeddedSet, embeddedErr = Parse(data)
+		set, err := Parse(data)
+		if err != nil {
+			embeddedErr = err
+			return
+		}
+		if err := ApplyOverrides(set, embeddedOverrides); err != nil {
+			embeddedErr = err
+			return
+		}
+		embeddedSet = set
 	})
 	return embeddedSet, embeddedErr
+}
+
+// OverrideBundle is a curated correction list for the generated bundle: the
+// bundled profiles are produced from upstream rule repositories, so a site fix
+// found during live verification cannot be written back into the generator.
+// Keeping overrides in a separate, reviewable file lets a fixed selector ship
+// with the binary instead of living in one machine's overlay.
+type OverrideBundle struct {
+	SchemaVersion int               `json:"schema_version"`
+	GeneratedAt   string            `json:"generated_at,omitempty"`
+	Note          string            `json:"note,omitempty"`
+	Profiles      []ProfileOverride `json:"profiles"`
+}
+
+// ProfileOverride replaces the selectors and/or limits of one bundled profile.
+type ProfileOverride struct {
+	ID        string     `json:"profile_id"`
+	Reason    string     `json:"reason,omitempty"`
+	Source    string     `json:"source,omitempty"`
+	Selectors *Selectors `json:"selectors,omitempty"`
+	Limits    *Limits    `json:"limits,omitempty"`
+}
+
+// ApplyOverrides applies the overrides in data to set. An override that names
+// an unknown profile is an error rather than a silent no-op: a stale or
+// misspelled profile_id would otherwise look applied while changing nothing.
+func ApplyOverrides(set *Set, data []byte) error {
+	if set == nil {
+		return errors.New("cannot apply profile overrides to a nil set")
+	}
+	trimmed := bytes.TrimSpace(data)
+	if len(trimmed) == 0 {
+		return nil
+	}
+	dec := json.NewDecoder(bytes.NewReader(trimmed))
+	dec.DisallowUnknownFields()
+	var ob OverrideBundle
+	if err := dec.Decode(&ob); err != nil {
+		return fmt.Errorf("invalid profile overrides: %w", err)
+	}
+	index := make(map[string]int, len(set.Profiles))
+	for i, p := range set.Profiles {
+		index[p.ID] = i
+	}
+	for _, o := range ob.Profiles {
+		i, ok := index[o.ID]
+		if !ok {
+			return fmt.Errorf("profile override names unknown profile %q", o.ID)
+		}
+		if o.Selectors != nil {
+			set.Profiles[i].Selectors = *o.Selectors
+		}
+		if o.Limits != nil {
+			set.Profiles[i].Limits = *o.Limits
+		}
+	}
+	return nil
 }
 
 // LoadFile parses a profile bundle from disk.

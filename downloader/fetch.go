@@ -21,6 +21,13 @@ import (
 // attempt number). It's a package-level var so tests can shrink it.
 var retryDelay = time.Second
 
+// imageAcceptHeader is the Accept sent when fetching a page image. It lists
+// image types first and only falls back to */*, because some CDNs pick the
+// response representation from Accept: WordPress.com (files.wordpress.com,
+// behind manhuaplus.com) returns the HTML attachment page for an HTML-first
+// Accept even though the URL is a .jpg.
+const imageAcceptHeader = "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"
+
 // File represents a downloaded file
 type File struct {
 	Data []byte
@@ -84,6 +91,13 @@ launch:
 				URL:     resolvePageURL(site.BaseUrl(), page.URL),
 				Referer: site.BaseUrl(),
 				Context: pageCtx,
+				// A page download is not a navigation, so it must not advertise
+				// HTML first. Some CDNs content-negotiate on Accept: WordPress.com
+				// (files.wordpress.com, used by manhuaplus.com) answers an
+				// HTML-first Accept with the attachment page - HTTP 200,
+				// text/html, ~19 KiB - instead of the JPEG, which the image
+				// validator then rejects as "html page instead of image".
+				Headers: map[string]string{"Accept": imageAcceptHeader},
 			}
 			// An explicitly self-hosted profile (or a test fixture) may opt in
 			// to loopback/RFC1918 image hosts. It is opt-in through the Site, so

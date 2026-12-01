@@ -1,13 +1,19 @@
-# grabber/testdata/mangahere
+# mangahere test fixtures
 
-- Source host: www.mangahere.cc
-- Used by: `grabber/mangahere_p14_test.go`
-- Contents: `series.html` — trimmed series page carrying `.detail-main-list` and 1234 chapter links; `parking.html` — the 1,602 B parking page the site serves to non-browser TLS fingerprints.
-- Why it exists: Covers the gate that refuses to treat a parking page as an empty chapter list, and the URL normalisation to `www.mangahere.cc`.
+Source host: `www.mangahere.cc` (fetched 2026-12-01 through the local HTTP proxy; the
+direct connection gets the `parking.mangahere.cc` app-download interstitial because of
+TLS fingerprinting).
 
-Trimmed excerpt of the real page fetched during P14 (2026-11-30): only the markup/JSON the adapter reads is kept, client-side scripts and unrelated sections are removed, and no cookies, tokens or account data were captured.
-
-| file | bytes | sha256 |
+| file | bytes | what it is |
 |---|---|---|
-| `parking.html` | 755 | `513b6a5f4339c7e62bda2b025dc48fb5d5ed57f599f838f72917dc3cebe726f3` |
-| `series.html` | 852 | `b9320e06be5d46b68ad2826c6592342c65a6226cd51e455fe6d1cbca8ca1566f` |
+| `series.html` | 852 | trimmed series-page skeleton: title element + one `.detail-main-list` row. Not a real capture; enough to pin the selectors. |
+| `parking.html` | 755 | the app-download interstitial (`mangazoneapp.com/download`), used by `TestMangahereGateDetected`. |
+| `age-gated.html` | 16350 | **real capture** of what the series page returns without the `isAdult=1` consent cookie: HTTP 200, `#checkAdult` notice, zero `.detail-main-list` rows. Used by `TestMangahereAgeGatedFixture`. |
+
+`age-gated.html` sha256 `753f1b8bf13b172d056b2084c376d6a1adcfb33f7782a2e3946c3a7feb6e0383`; it
+contains no cookies, tokens or user data — only the public age notice.
+
+Why the consent cookie is not an access-control bypass: `isAdult=1` is the flag the site's own
+`comic.js` sets from its "I am 18 or older" button (`$.cookie("isAdult", 1); location.reload()`).
+It is a self-declared age acknowledgement, not a login, subscription or captcha. The reader and
+`chapterfun.ashx` responses are byte-identical with and without it.

@@ -228,6 +228,15 @@ func validateImage(data []byte, meta imageContext) error {
 		if err != nil {
 			return fail("decode failed: "+err.Error(), false)
 		}
+		// A banner is not a page: komiku.org splices 928x60 KOMIKU.ORG
+		// watermarks between pages. Unlike renrensm.com's solid-grey bar these
+		// have text on them, so the uniform-colour test cannot see them, and
+		// the size floor would reject the whole chapter instead of skipping
+		// the banner. Shape is the reliable signal: real pages are never four
+		// times longer than they are wide with an edge under adStripEdge.
+		if bannerShaped(cfg.Width, cfg.Height) {
+			return failStrip(fmt.Sprintf("banner-shaped image (%dx%d) spliced into the page list", cfg.Width, cfg.Height))
+		}
 		if problem := checkDimensions(cfg.Width, cfg.Height); problem != "" {
 			return fail(problem, false)
 		}
@@ -277,6 +286,20 @@ func checkDimensions(w, h int) string {
 		return fmt.Sprintf("decode failed: image dimensions %dx%d exceed the %d megapixel limit", w, h, maxImagePixels/1_000_000)
 	}
 	return ""
+}
+
+// bannerShaped reports whether the dimensions are those of a banner ad rather
+// than a page: one edge at or under adStripEdge and the other at least four
+// times longer. komiku.org inserts 928x60 KOMIKU.ORG watermarks between pages;
+// they decode cleanly and are not a single colour, so only their shape gives
+// them away. Real pages - including very tall webtoon slices - are never that
+// thin.
+func bannerShaped(w, h int) bool {
+	min, max := w, h
+	if min > max {
+		min, max = max, min
+	}
+	return min > 0 && min <= adStripEdge && max >= 4*min
 }
 
 // uniformImageProblem returns a failure class when the decoded image is a

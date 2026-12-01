@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-01",
+  "note": "Curated selector/limit corrections for profiles in profiles-v1.json.gz. The bundle itself is generated from the upstream rule repositories and must not be edited by hand, so site fixes discovered during live verification land here. Applied after the embedded bundle and before any user overlay; a user overlay entry still wins. Every profile_id must exist in the bundle (a typo is a hard error, not a silent no-op).",
+  "profiles": [
+    {
+      "profile_id": "auto-mangareader-komiku.org",
+      "reason": "komiku.org renders a schema.org table (#Daftar_Chapter rows with itemprop=itemListElement) and reader pages in #Baca_Komik with img.ww; the family defaults (#chapterlist, #readerarea) match nothing on this theme. max_chapters is raised because one-piece has 1219 rows and the stock 1000 cap drops the oldest chapters (rows run newest first).",
+      "source": "P16 live verification, 2026-12-01",
+      "selectors": {
+        "chapter_list": "#Daftar_Chapter tr[itemprop=\"itemListElement\"]",
+        "chapter_link": "a[href]",
+        "page_image": "#Baca_Komik img.ww"
+      },
+      "limits": {
+        "max_chapters": 2000
+      }
+    }
+  ]
+}
