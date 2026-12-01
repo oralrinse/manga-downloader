@@ -3,6 +3,7 @@
 package grabber
 
 import (
+	"bytes"
 	"encoding/json"
 	"net/url"
 	"regexp"
@@ -159,14 +160,7 @@ func (m *PlainHTML) Test() (bool, error) {
 		// manhuaplus prunes old chapters (pruned URLs soft-404 to the series
 		// page with HTTP 200); the list is still complete for what's
 		// downloadable, so nothing to work around here.
-		{
-			Title:        "h1",
-			Rows:         "li.wp-manga-chapter",
-			Chapter:      "a",
-			ChapterTitle: "a",
-			Link:         "a",
-			Image:        "div.reading-content img",
-		},
+		madaraAjaxSelector,
 		// mangastream/themesia WordPress themes reachable over plain HTTP
 		// (same markup as the cloudflare-gated sushiscan.net in
 		// plainhtmlbrowser.go): silentquill.net, lagoonscans.com,
@@ -326,6 +320,16 @@ func (m *PlainHTML) Test() (bool, error) {
 	}
 
 	if m.rows == nil {
+		// Some Madara themes ship the series page with an empty
+		// #manga-chapters-holder and fetch the list from /ajax/chapters after
+		// load. Accept the page so FetchChapters can ask for the list; a site
+		// that genuinely has no chapters still ends up reporting none.
+		if holder := m.doc.Find("#manga-chapters-holder"); holder.Length() > 0 &&
+			m.doc.Find(madaraAjaxSelector.Title).Length() > 0 {
+			m.site = madaraAjaxSelector
+			m.rows = holder.Find("li.madara-chapters-not-loaded")
+			return true, nil
+		}
 		return false, nil
 	}
 
@@ -385,8 +389,55 @@ func parseChapterNumber(text string) (float64, bool) {
 	return number, true
 }
 
+// madaraChapterRows is the row selector the Madara entry of the selector table
+// uses. Some Madara themes ship the series page without any chapter markup and
+// fill the list afterwards from /ajax/chapters; without this fallback those
+// sites look like "no chapters found" even though the list is one request away.
+const madaraChapterRows = "li.wp-manga-chapter"
+
+// madaraAjaxSelector is the Madara reading theme entry: title in the page's
+// <h1>, chapters as <li class="wp-manga-chapter"> rows, reader images inside
+// div.reading-content. Hoisted out of the selector table because Test has to
+// reference it when a page carries the list holder but no rows yet.
+var madaraAjaxSelector = SiteSelector{
+	Title:        "h1",
+	Rows:         madaraChapterRows,
+	Chapter:      "a",
+	ChapterTitle: "a",
+	Link:         "a",
+	Image:        "div.reading-content img",
+}
+
+// fetchMadaraAjaxRows asks a Madara series page for its chapter list when the
+// document itself carried none. It only runs for the Madara selector entry, and
+// any problem is treated as "no chapters": the page may genuinely have none
+// (coin-locked or login-only series), and a failed fallback must not turn a
+// parse into an error the caller cannot act on.
+func (m *PlainHTML) fetchMadaraAjaxRows() {
+	if m.site.Rows != madaraChapterRows || m.rows == nil || m.rows.Length() > 0 {
+		return
+	}
+	endpoint := strings.TrimSuffix(m.URL, "/") + "/ajax/chapters"
+	body, err := http.PostBytes(http.RequestParams{
+		URL:     endpoint,
+		Referer: m.URL,
+		Headers: map[string]string{"X-Requested-With": "XMLHttpRequest"},
+	}, 4<<20)
+	if err != nil {
+		return
+	}
+	doc, err := goquery.NewDocumentFromReader(bytes.NewReader(body))
+	if err != nil {
+		return
+	}
+	if rows := doc.Find(madaraChapterRows); rows.Length() > 0 {
+		m.rows = rows
+	}
+}
+
 // FetchChapters returns a slice of chapters
 func (m PlainHTML) FetchChapters() (chapters Filterables, errs []error) {
+	m.fetchMadaraAjaxRows()
 	m.rows.Each(func(i int, s *goquery.Selection) {
 		// an empty Chapter/ChapterTitle selector means the row itself carries
 		// the text (i.e. mangapill, where each chapter row is a plain <a>
