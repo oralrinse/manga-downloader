@@ -215,3 +215,14 @@ other is "what we actually verified".
   right now", not "a hash was once written down".
 - `www.` is stripped when deriving a domain: `www.twmanga.com` and
   `twmanga.com` are one row, never two.
+### Alias hosts seen during the 2026-12-01 pool sweep
+
+- `nightsup.net` — its home page ends up on `https://qimanga.com/` (same
+  catalogue, no separate reader), so it is an alias of the LIVE `qimanga.com`,
+  not a new site. It is deliberately absent from the matrix: adding a row would
+  count one content source twice, the same reason `mangapark.page` carries
+  `ALIAS` and `genztoons.org`/`genzupdates.com` share one CBZ hash.
+
+- `violetscans.com` — the profile bundle names it, but every series URL it serves
+  redirects to `violetmanga.com` (already LIVE since p18), so the sweep hit was
+  a second door into an existing site, not a new one.
