@@ -33,9 +33,11 @@ type FmteamChapter struct {
 	ReadUrl string
 }
 
-// Test returns true if the URL is a fmteam.fr comic URL
+// Test returns true if the URL is a fmteam.fr comic URL. The site links its
+// comics as /manga/<slug> while its own reader routes resolve the /comics/
+// alias too, so both shapes are accepted.
 func (f *Fmteam) Test() (bool, error) {
-	re := regexp.MustCompile(`fmteam\.fr/comics/`)
+	re := regexp.MustCompile(`(?i)^https?://(www\.)?fmteam\.fr/(comics|manga)/`)
 	return re.MatchString(f.URL), nil
 }
 
@@ -122,9 +124,10 @@ func (f Fmteam) FetchChapter(fl Filterable) (*Chapter, error) {
 }
 
 // seriesSlug returns the series slug from the URL (i.e. "batuque" for
-// https://fmteam.fr/comics/batuque)
+// https://fmteam.fr/comics/batuque, and for the /manga/ spelling the site
+// links today)
 func (f Fmteam) seriesSlug() (string, error) {
-	re := regexp.MustCompile(`/comics/([^/?#]+)`)
+	re := regexp.MustCompile(`/(?:comics|manga)/([^/?#]+)`)
 	matches := re.FindStringSubmatch(f.URL)
 	if len(matches) != 2 {
 		return "", fmt.Errorf("could not find series slug in url %s", f.URL)

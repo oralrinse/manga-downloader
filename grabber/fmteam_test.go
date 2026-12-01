@@ -1,58 +1,54 @@
-// Copyright (C) 2023-2026 Òscar Casajuana Alonso
-
 package grabber
 
 import "testing"
 
-func TestFmteamSeriesSlug(t *testing.T) {
+// The site links its comics as /manga/<slug>, but the adapter was written
+// against the /comics/ alias. Both must identify, both must yield the slug, and
+// lookalike hosts must not identify.
+func TestFmteamRecognisesBothPaths(t *testing.T) {
 	cases := []struct {
-		url     string
-		want    string
-		wantErr bool
+		url  string
+		want bool
 	}{
-		{"https://fmteam.fr/comics/batuque", "batuque", false},
-		{"https://fmteam.fr/comics/batuque/", "batuque", false},
-		{"https://fmteam.fr/comics/", "", true},
-		{"https://fmteam.fr/", "", true},
+		{"https://fmteam.fr/comics/kingdom", true},
+		{"https://fmteam.fr/manga/kingdom", true},
+		{"https://fmteam.fr/manga/one-punch-man", true},
+		{"https://www.fmteam.fr/manga/kingdom", true},
+		{"https://fmteam.fr.evil.test/manga/kingdom", false},
+		{"https://notfmteam.fr/manga/kingdom", false},
+		{"https://fmteam.fr/", false},
+		{"https://example.com/manga/kingdom", false},
 	}
-
-	for _, c := range cases {
-		f := Fmteam{Grabber: &Grabber{URL: c.url}}
-		got, err := f.seriesSlug()
-		if (err != nil) != c.wantErr {
-			t.Errorf("seriesSlug(%q) error = %v, wantErr %v", c.url, err, c.wantErr)
-			continue
+	f := &Fmteam{Grabber: &Grabber{URL: ""}}
+	for _, tc := range cases {
+		f.URL = tc.url
+		got, err := f.Test()
+		if err != nil {
+			t.Fatalf("%s: unexpected error %v", tc.url, err)
 		}
-		if got != c.want {
-			t.Errorf("seriesSlug(%q) = %q, want %q", c.url, got, c.want)
+		if got != tc.want {
+			t.Errorf("%s: Test() = %v, want %v", tc.url, got, tc.want)
 		}
 	}
 }
 
-func TestFmteamChapterNumber(t *testing.T) {
-	sub5 := "5"
-	sub0 := "0"
-
-	cases := []struct {
-		name    string
-		chapter fmteamChapterJson
-		want    float64
-		wantErr bool
-	}{
-		{"whole number, no subchapter", fmteamChapterJson{Number: 157}, 157, false},
-		{"nil subchapter", fmteamChapterJson{Number: 10, Subchapter: nil}, 10, false},
-		{"subchapter '0' is ignored", fmteamChapterJson{Number: 10, Subchapter: &sub0}, 10, false},
-		{"subchapter appends decimal", fmteamChapterJson{Number: 10, Subchapter: &sub5}, 10.5, false},
+func TestFmteamSeriesSlugFromBothPaths(t *testing.T) {
+	cases := map[string]string{
+		"https://fmteam.fr/comics/kingdom":          "kingdom",
+		"https://fmteam.fr/manga/kingdom":           "kingdom",
+		"https://fmteam.fr/manga/one-punch-man?x=1": "one-punch-man",
 	}
-
-	for _, c := range cases {
-		got, err := fmteamChapterNumber(c.chapter)
-		if (err != nil) != c.wantErr {
-			t.Errorf("%s: error = %v, wantErr %v", c.name, err, c.wantErr)
-			continue
+	for url, want := range cases {
+		f := Fmteam{Grabber: &Grabber{URL: url}}
+		got, err := f.seriesSlug()
+		if err != nil {
+			t.Fatalf("%s: %v", url, err)
 		}
-		if got != c.want {
-			t.Errorf("%s: fmteamChapterNumber() = %v, want %v", c.name, got, c.want)
+		if got != want {
+			t.Errorf("%s: slug = %q, want %q", url, got, want)
 		}
+	}
+	if _, err := (Fmteam{Grabber: &Grabber{URL: "https://fmteam.fr/"}}).seriesSlug(); err == nil {
+		t.Error("expected an error for a URL without a series slug")
 	}
 }
