@@ -1,12 +1,13 @@
 # 剩余工作计划（2026-11-30 重基线）
 
-> **状态（2026-12-01，P16 执行轮之后）**：本文是 11-30 15:30 的计划快照，其中的
-> "34 LIVE""40 LIVE / 6 PARTIAL / 89 行"等数字已被 P14–P16 实测取代，**不要再引用**。
+> **状态（2026-12-01，P18 执行轮之后）**：本文是 11-30 15:30 的计划快照，其中的
+> "34 LIVE""40 LIVE / 6 PARTIAL / 89 行"等数字已被 P14–P18 实测取代，**不要再引用**。
 > 当前唯一权威数字见 `docs/site-integration/inventory/site-test-matrix.csv`
 > （由 `tools/site-matrix/gen_matrix.py` 生成，汇总见同目录 `matrix-summary.txt`）：
-> **24 LIVE（其中 12-01 轮新增 3 个，p15 14 个，p14 7 个）/ 29
-> LIVE_HISTORICAL_2026-11-29 / 17 BLOCKED / 1 IDENTIFIED / 24 UNREACHABLE /
-> 1 ALIAS**，L8 = 18。
+> **25 LIVE（p18 22 个、p16 2 个、p15 1 个）/ 29 LIVE_HISTORICAL_2026-11-29 /
+> 17 BLOCKED / 1 IDENTIFIED / 24 UNREACHABLE / 1 ALIAS**，L8 = 23。
+> 矩阵的 `latest_result` 列记录每行最新一次尝试：目前唯一被标红的是
+> `bluesolo.org`（P15 有归档，P18 直连与代理均 523）。
 > W0–W5 与 G1/G2 门禁的结论仍然成立：G1 因 PARTIAL≠0 未达标，G2 pilot 4/20 = 20%
 > 低于 60% 门槛，因此 M2 全量激活与 M3 保持关闭。
 

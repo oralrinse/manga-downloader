@@ -148,3 +148,35 @@ sha256。本轮三个站点两遍产出**整包字节相同**的归档，等价�
 只执行了文档化的 profiles verify + profiles enable 两步——这是本轮唯一
 依赖运行时状态（本地 overlay）才可复现的站点，`docs/profile-overrides.md`
 写明了复现命令。
+
+## L8 独立复跑（2026-12-01，P18 执行轮）
+
+本轮把矩阵里 24 个 LIVE 全部在**当前代码**上重跑（22 个由三个并行 Agent
+执行，manhuaplus.com 与 komiku.org 已在 P16 于同一代码版本验证过，未重复）。
+每个站点至少一章真实下载并通过 `tools/verify-cbz`；有归档 run1 的站点按
+页名集合 + 逐页 sha256 比对，整包字节相同则视为页级全同。原始记录见
+`raw/regression-2026-12-01.jsonl`。
+
+本轮**首次**拿到第二批次证据、因此升入 L8 的 5 行：
+
+| 站点 | 页数（两遍） | 页名集合一致 | 差异页 | CBZ sha256（前 12） |
+|---|---|---|---|---|
+| komikstation.org | 57 / 57 | 是 | 0 | 09629e56ef9b |
+| madarascans.net | 24 / 24 | 是 | 0 | fb4db50bdb3e |
+| mangahot.org | 8 / 8 | 是 | 0 | 34dd88136e1a |
+| manhua.zaimanhua.com | 17 / 17 | 是 | 0 | 56635b81250e |
+| genztoons.org | 26 / 26 | 是 | 0 | 3f3c6a51dd48 |
+
+`genztoons.org` 是 `genzupdates.com` 现在的规范域名，两者产出的 CBZ 逐字节
+相同；原生适配器在 P18 接受新域名后直连即可下载（不再需要代理）。
+
+**仍然不宣称 L8**：`renrensm.com` / `renrensm.org`（两 CDN 镜像随机重编码，
+页名相同但字节不同）；`mangaread.org`（本轮只有一个批次——站点按请求的
+`Accept` 返回 webp 并重新编码，同一章两次下载字节不同。它的 L8 来自更早
+的批次，是历史事实，不代表现在可逐字节复现）。
+
+**本轮回归失败**：`bluesolo.org` 直连与代理都返回 `523`（Cloudflare origin
+unreachable）。矩阵保留其 P15 的 L7/L8 证据，但 `latest_result` 明确记为
+`blocked @ p18-2026-12-01`，汇总里单列 "LIVE but last attempt failed"。
+
+到这轮为止 **L8 = 23**。

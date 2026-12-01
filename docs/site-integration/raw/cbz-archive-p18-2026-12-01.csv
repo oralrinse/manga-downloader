@@ -1,0 +1,25 @@
+domain,adapter,cbz_sha256,bytes,archive_name,archive_dir,verify_exit,note
+genztoons.org,GenzToon,3f3c6a51dd4842449786ea0e0e399414f8a568749f1685c777ddff2090bc10e6,35998944,genztoons-org-3f3c6a51dd48.cbz,p18-20261201,0,sha256 recomputed after copy
+genzupdates.com,genztoon,3f3c6a51dd4842449786ea0e0e399414f8a568749f1685c777ddff2090bc10e6,35998944,genzupdates-com-3f3c6a51dd48.cbz,p18-20261201,0,sha256 recomputed after copy
+guya.cubari.moe,"guya (native HTTP, same adapter as guya.moe; cubari host canonicalised)",ce45bce47aaad154856a771cf9d7ce175667971f1a4adf25712ee497ffb4fbd8,5209578,guya-cubari-moe-ce45bce47aaa.cbz,p18-20261201,0,sha256 recomputed after copy
+guya.moe,guya (native HTTP; content resolved through cubari media host),ce45bce47aaad154856a771cf9d7ce175667971f1a4adf25712ee497ffb4fbd8,5209578,guya-moe-ce45bce47aaa.cbz,p18-20261201,0,sha256 recomputed after copy
+hivetoons.org,hivetoons,5a076e6dc31815f3b0997425aa5a423c583f9435e025a02e6358f8e56612d16f,25082468,hivetoons-org-5a076e6dc318.cbz,p18-20261201,0,sha256 recomputed after copy
+kewnscans.org,keyoapp,4ce5c2b934cd6936e2e3beb417b48eb40131a67dc5d8b4b0a6181f4537c29a67,85408118,kewnscans-org-4ce5c2b934cd.cbz,p18-20261201,0,sha256 recomputed after copy
+komikstation.org,tcb,09629e56ef9be9b4c62e81f47df010dd3d28c1f6f32d3b6d0b7d46b9f57043e4,5255400,komikstation-org-09629e56ef9b.cbz,p18-20261201,0,sha256 recomputed after copy
+madarascans.net,plain-html,fb4db50bdb3ecec432bd16b5e1392257ab7e5495fefb948ce253a4a18660f3ae,27637749,madarascans-net-fb4db50bdb3e.cbz,p18-20261201,0,sha256 recomputed after copy
+mangahere.cc,mangahere,90019e38899a9ec142c564907319865789f2f264492931dc2de090c0d63ca7f1,8888884,mangahere-cc-90019e38899a.cbz,p18-20261201,0,sha256 recomputed after copy
+mangahot.org,tcb,34dd88136e1a9bf8234f476308a6b46520aa6304632c49e1c53f65c7b2c0fe59,2963611,mangahot-org-34dd88136e1a.cbz,p18-20261201,0,sha256 recomputed after copy
+mangalib.me,mangalib,cc50ad66ee522b1443a4a225b227ee1a92a86e8647c27de9f19b282c8307dafc,17663892,mangalib-me-cc50ad66ee52.cbz,p18-20261201,0,sha256 recomputed after copy
+mangapark1.com,mangapark (native HTTP + headless browser for /get-chapter-list),fa097532ef7d443b67263a525b45cc7df7a7dfd162cde5363b41374293197795,10706949,mangapark1-com-fa097532ef7d.cbz,p18-20261201,0,sha256 recomputed after copy
+mangaread.org,declarative profile family madara,24343f730877aa2c6d90ab4e93ae3e80eaf3ee5272f4bf24bc3969557c57a0d3,19232957,mangaread-org-24343f730877.cbz,p18-20261201,0,sha256 recomputed after copy
+manhua.zaimanhua.com,zaimanhua (native API provider),56635b81250e76dc45f028d956b15f9519082bd145780677fe024f33ac485a33,4449152,manhua-zaimanhua-com-56635b81250e.cbz,p18-20261201,0,sha256 recomputed after copy
+rackusreads.com,declarative profile family mangathemesia,0b88ef3b43cdb6a89ada3f5e3c241e205a482c165d5d1b7e4be6294f98f530db,20732403,rackusreads-com-0b88ef3b43cd.cbz,p18-20261201,0,sha256 recomputed after copy
+renrensm.com,renrensm,533500903f82b11bccb0c5d2eff0dc82c5b4532d501887d6cfb2560ae5228e61,2518185,renrensm-com-533500903f82.cbz,p18-20261201,0,sha256 recomputed after copy
+renrensm.org,renrensm,30610121bc993f07f30bc7536dc37a2317ee10daf1745c70af18138eb9ed9754,2520363,renrensm-org-30610121bc99.cbz,p18-20261201,0,sha256 recomputed after copy
+rokaricomics.com,declarative profile family mangareader,461f44402a5e74454a7577a3c583e883667eb7100a55001cdd2e3be5b7641b9c,31172792,rokaricomics-com-461f44402a5e.cbz,p18-20261201,0,sha256 recomputed after copy
+stonescape.xyz,stonescape,3104482677d3191f9d170a6350a54b90f3d3d25bebcee0950841c27fc91ae5c5,48211649,stonescape-xyz-3104482677d3.cbz,p18-20261201,0,sha256 recomputed after copy
+twbzmg.com,baozimh,ccf7bd0ca00f7634e42c4858ad9efa46460382a4b580f256d5e86437c822f67e,658218,twbzmg-com-ccf7bd0ca00f.cbz,p18-20261201,0,sha256 recomputed after copy
+twbzmg.com,Baozimh,f7a04505a350ad59770d089f5dfd643d18b8133346569c83727f3860c0a74d1a,229096,twbzmg-com-f7a04505a350.cbz,p18-20261201,0,sha256 recomputed after copy
+twmanga.com,baozimh,f7a04505a350ad59770d089f5dfd643d18b8133346569c83727f3860c0a74d1a,229096,twmanga-com-f7a04505a350.cbz,p18-20261201,0,sha256 recomputed after copy
+twmanga.com,baozimh,ccf7bd0ca00f7634e42c4858ad9efa46460382a4b580f256d5e86437c822f67e,658218,twmanga-com-ccf7bd0ca00f.cbz,p18-20261201,0,sha256 recomputed after copy
+violetmanga.com,declarative profile family mangathemesia,c02cd9c803853ad30013764c1f070e277a2b873a75a7281470e8931a475ed7d0,7960900,violetmanga-com-c02cd9c80385.cbz,p18-20261201,0,sha256 recomputed after copy

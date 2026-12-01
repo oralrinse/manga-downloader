@@ -1,37 +1,39 @@
 # 逐站端到端打通：最终报告（2026-11-29，squad-per-site 模式）
 
-> **当前权威数字（2026-12-01，P16 执行轮）**
+> **当前权威数字（2026-12-01，P18 执行轮）**
 >
 > 本目录的 `inventory/site-test-matrix.csv` 是唯一权威矩阵，由
 > `tools/site-matrix/gen_matrix.py` 从 `raw/downloads-*.jsonl` 与
 > `raw/regression-*.jsonl` 生成（汇总见 `inventory/matrix-summary.txt`），
 > 请勿手工编辑或另立第二套统计。生成器的 `--check` 在 CSV 过期时失败。
 >
-> 当前 96 行：**LIVE_DOWNLOAD_VERIFIED 24 / LIVE_HISTORICAL_2026-11-29 29 /
+> 当前 97 行：**LIVE_DOWNLOAD_VERIFIED 25 / LIVE_HISTORICAL_2026-11-29 29 /
 > BLOCKED 17 / UNREACHABLE 24 / IDENTIFIED 1 / ALIAS 1**；
-> **L8 = 18**；L7 行对应 22 个不同 CBZ 哈希（guya.moe 与 guya.cubari.moe、
-> twbzmg.com 与 twmanga.com 各为同字节镜像对）。
+> **L8 = 23**；L7 行对应 22 个不同 CBZ 哈希（guya.moe 与 guya.cubari.moe、
+> twbzmg.com 与 twmanga.com、genztoons.org 与 genzupdates.com 各为同字节镜像对）。
 >
-> 24 个 LIVE 的轮次拆分：**p16（本轮）3 个**（manhuaplus.com、mangahere.cc、
-> komiku.org）、p15 14 个、p14 7 个。矩阵的 `round` 与 `evidence_date` 列记录
-> 每行证据来自哪一轮，`matrix-summary.txt` 也按轮次拆分——早轮证据仍是真实
-> 能力，但不算作本轮的成果。
+> 25 个 LIVE 的轮次拆分：**p18（本轮）22 个**、p16 2 个、p15 1 个。矩阵的
+> `round` 与 `evidence_date` 列记录每行证据来自哪一轮，`matrix-summary.txt`
+> 也按轮次拆分——早轮证据仍是真实能力，但不算作本轮的成果。
 >
-> P16 轮（2026-12-01）相对 P15 的变化：
-> - `manhuaplus.com` 首次打通：站点由 domain-agnostic `Tcb` 适配器命中，
->   图片 URL 一直是对的；失败原因是章节页请求沿用了 HTML-first 的
->   `Accept`，WordPress.com 据此把 JPEG 地址内容协商成附件 HTML 页，
->   外加仓库 transport 只说 HTTP/1.1（自定义拨号器会静默关闭 h2）被限流 429。
->   修 `downloader/fetch.go`（图片 Accept）与 `http/proxy.go`
->   （`ForceAttemptHTTP2`）后 ch599/ch600 各 12 页全部通过校验。
-> - `komiku.org` 首次打通：MangaReader 家族的两个选择器在该主题上都不匹配，
->   页面其实是服务端渲染的 schema.org 表格。修法落在
->   `profile/data/overrides-v1.json`（编译进二进制、不改生成包），
->   干净 checkout 只需 `profiles verify` + `profiles enable` 两步即可复现。
-> - `mangahere.cc` 由 BLOCKED 转 LIVE：系列页对无 cookie 访客返回年龄确认页
->   （16,350 B、0 章），带站点自己的 `isAdult=1` 确认标志才返回 570 章；
->   适配器现在显式发送该标志，并在未生效时给出可诊断的错误而不是"没有章节"。
-> - 三者都在两个独立批次里产出**字节相同**的 CBZ，因此同时计入 L8。
+> P18 轮（2026-12-01）相对 P16 的变化：
+> - 22 个 LIVE 在**当前代码**上重跑真实章节并通过独立 CBZ 校验
+>   （`raw/downloads-2026-12-01.jsonl`）。其中 **5 个首次拿到第二个独立
+>   批次**（`raw/regression-2026-12-01.jsonl`）而升入 L8：
+>   komikstation.org、madarascans.net、mangahot.org、manhua.zaimanhua.com、
+>   genztoons.org；其余 L8 站是早轮已经达成的，本轮只是复跑确认。
+> - `genztoons.org` 作为新行进入矩阵：这是 genzupdates.com 现在的规范域名
+>   （同一内容源、同一批图片字节）。原生适配器在 P18 接受新域名后可直接
+>   直连下载，不再需要代理，也不再依赖通用 plain-html 兜底。
+> - `bluesolo.org` 保留 LIVE（P15 有归档），但本轮直连与代理都返回
+>   `523`（Cloudflare origin unreachable）；矩阵新增的 `latest_result` 列
+>   把这一行标成 `blocked @ p18-2026-12-01`，汇总里单列
+>   "LIVE but last attempt failed"，不允许用旧证据冒充当前可用。
+> - 仍停在 L7 的两组：`renrensm.com` / `renrensm.org`（两个 CDN 镜像随机
+>   重编码，页名相同但字节不同，不做像素容差就不宣称 L8）、
+>   `mangaread.org`（本轮只拿到一个批次：站点按请求的 `Accept` 返回 webp
+>   并重新编码，同一章两次下载字节不同。它的 L8 标记来自更早的批次，
+>   当时字节确实相同——那个 L8 是历史事实，不代表现在还能逐字节复现）。
 >
 > 证据分级（全仓统一口径）：
 > - **L7 = `LIVE_DOWNLOAD_VERIFIED`**：CLI 走完 网站 → 详情 → 完整目录 →
@@ -45,7 +47,10 @@
 >   LIVE，也不当作独立内容源。
 > - `BLOCKED` 表示有明确外部阻断（Cloudflare/验证码/停车页/站点停运），
 >   `IDENTIFIED` 表示已知域名但仅有首页级证据。
+> - `latest_result` 列记录该域名**最新一次**尝试的结果与轮次；它不改变
+>   L7/L8 的历史含义，但能立刻看出哪一行的最近一次尝试已经失败。
 >
+
 > 本文以下内容为 **2026-11-29 23:00 的历史快照**，保留以追溯当时的统计口径
 > （当时把 33 站 CBZ 记为 LIVE，与今日口径不同，勿混用）。
 

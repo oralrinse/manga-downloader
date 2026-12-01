@@ -47,11 +47,16 @@ ERRORS = os.path.join(ERR, "site-errors.csv")
 SUMMARY = os.path.join(INV, "matrix-summary.txt")
 ARCHIVE_GLOB = "cbz-archive-*.csv"
 
-CURRENT_ROUND = "p16-2026-12-01"
+CURRENT_ROUND = "p18-2026-12-01"
 # Every round that produced real CLI evidence. Rows are LIVE when one of
 # these rounds has a record, but the summary reports the per-round split so
 # that earlier rounds are never counted as this round's work.
-VERIFIED_ROUNDS = {"p14-2026-11-30", "p15-2026-11-30", "p16-2026-12-01"}
+VERIFIED_ROUNDS = {
+    "p14-2026-11-30",
+    "p15-2026-11-30",
+    "p16-2026-12-01",
+    "p18-2026-12-01",
+}
 CURRENT_ROUND_DATE = "2026-12-01"
 
 ADAPTER_NAMES = {
@@ -64,7 +69,7 @@ ADAPTER_NAMES = {
 
 MATRIX_FIELDS = [
     "domain", "adapter", "family", "baseline_status", "status", "l7", "l8",
-    "evidence_level", "evidence_date", "round", "runs", "last_run",
+    "evidence_level", "evidence_date", "round", "latest_result", "runs", "last_run",
     "pages_downloaded", "cbz_bytes", "cbz_sha256", "cbz_on_disk",
     "verify_exit", "network", "overlay_required", "source", "notes",
 ]
@@ -192,10 +197,47 @@ def l8_domains() -> dict[str, dict]:
     return out
 
 
+def latest_marks(recs: list[dict]) -> dict[str, dict]:
+    """Newest observation per domain, whatever its outcome.
+
+    best_records() keeps the *strongest* evidence, which is what L7/L8 mean.
+    A site that succeeded in P15 and answers 523 in P18 is still a verified
+    site, but the matrix must not pretend the last attempt worked: this
+    records the newest attempt so the row can say "LIVE, regressed on
+    <date>" instead of silently showing the old success.
+    """
+    out: dict[str, dict] = {}
+    for rec in recs:
+        dom = domain_of(rec)
+        if not dom:
+            continue
+        ts = rec.get("timestamp", "")
+        prev = out.get(dom)
+        if prev is not None and ts < prev["timestamp"]:
+            continue
+        status = (rec.get("status") or "").upper()
+        if rec.get("verify_exit") == 0 and int(rec.get("pages_downloaded") or 0) > 0:
+            outcome = "downloaded"
+        elif status:
+            outcome = status.lower()
+        elif rec.get("exit") not in (None, 0):
+            outcome = f"failed (exit {rec.get('exit')})"
+        else:
+            outcome = "unknown"
+        out[dom] = {
+            "timestamp": ts,
+            "round": record_round(rec),
+            "outcome": outcome,
+            "error": (rec.get("error") or "")[:160],
+        }
+    return out
+
+
 def main() -> int:
     archive = load_archive()
     recs = load_jsonl("downloads-*.jsonl")
     by_domain = best_records(recs)
+    latest = latest_marks(recs)
     stable = l8_domains()
     baseline = list(csv.DictReader(open(BASELINE, encoding="utf-8")))
 
@@ -234,6 +276,10 @@ def main() -> int:
             status = base.get("status", "IDENTIFIED")
 
         l8 = dom in stable and status == "LIVE_DOWNLOAD_VERIFIED"
+        mark = latest.get(dom)
+        latest_result = f"{mark['outcome']} @ {mark['round']}" if mark else ""
+        if mark and mark["outcome"] not in ("downloaded",) and status == "LIVE_DOWNLOAD_VERIFIED":
+            latest_result += " (verified earlier; last attempt did not download)"
         rows.append({
             "domain": base["domain"],
             "adapter": adapter_name(rec) if current else base.get("adapter", ""),
@@ -245,6 +291,7 @@ def main() -> int:
             "evidence_level": level,
             "evidence_date": (rec.get("timestamp", "")[:10] if current else "2026-11-29"),
             "round": record_round(rec) if current else "2026-11-29",
+            "latest_result": latest_result,
             "runs": hit["runs"] if hit else 0,
             "last_run": rec.get("timestamp", "") if current else "",
             "pages_downloaded": rec.get("pages_downloaded", "") if current else base.get("pages", ""),
@@ -267,13 +314,17 @@ def main() -> int:
         if not current:
             continue
         status = "LIVE_DOWNLOAD_VERIFIED" if level == 7 else ("BLOCKED" if rec.get("status") == "BLOCKED" else ("PARTIAL" if level >= 5 else "IDENTIFIED"))
+        mark = latest.get(dom)
+        latest_result = f"{mark['outcome']} @ {mark['round']}" if mark else ""
+        if mark and mark["outcome"] != "downloaded" and status == "LIVE_DOWNLOAD_VERIFIED":
+            latest_result += " (verified earlier; last attempt did not download)"
         rows.append({
             "domain": dom, "adapter": adapter_name(rec), "family": "",
             "baseline_status": "NOT_IN_BASELINE", "status": status,
             "l7": "yes" if status == "LIVE_DOWNLOAD_VERIFIED" else "no",
             "l8": "yes" if dom in stable and status == "LIVE_DOWNLOAD_VERIFIED" else "no",
             "evidence_level": level, "evidence_date": rec.get("timestamp", "")[:10],
-            "round": record_round(rec), "runs": hit["runs"], "last_run": rec.get("timestamp", ""),
+            "round": record_round(rec), "latest_result": latest_result, "runs": hit["runs"], "last_run": rec.get("timestamp", ""),
             "pages_downloaded": rec.get("pages_downloaded", ""), "cbz_bytes": rec.get("cbz_bytes", ""),
             "cbz_sha256": rec.get("cbz_sha256", ""), "cbz_on_disk": cbz_state(rec, archive),
             "verify_exit": rec.get("verify_exit", ""), "network": rec.get("network", ""),
@@ -315,6 +366,15 @@ def main() -> int:
         f"IDENTIFIED: {counts.get('IDENTIFIED', 0)}  UNREACHABLE: {counts.get('UNREACHABLE', 0)}",
         f"L8 (two independent runs, identical page hashes): {l8}",
         f"distinct CBZ hashes among L7 rows: {len(fresh_hashes)}",
+    ]
+    # A verified site whose newest attempt failed is a regression, not a
+    # capability. Keep it LIVE (the archive is real) but say so here.
+    regressed = [r for r in rows
+                 if r["l7"] == "yes" and "last attempt did not download" in r["latest_result"]]
+    if regressed:
+        summary.append("LIVE but last attempt failed: " + ", ".join(
+            f"{r['domain']} ({r['latest_result'].split(' (')[0]})" for r in regressed))
+    summary += [
         "",
         "L7 rows:",
     ]
