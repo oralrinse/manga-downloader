@@ -7,12 +7,12 @@
 > `raw/regression-*.jsonl` 生成（汇总见 `inventory/matrix-summary.txt`），
 > 请勿手工编辑或另立第二套统计。生成器的 `--check` 在 CSV 过期时失败。
 >
-> 当前 131 行：**LIVE_DOWNLOAD_VERIFIED 57 / LIVE_HISTORICAL_2026-11-29 28 /
+> 当前 136 行：**LIVE_DOWNLOAD_VERIFIED 62 / LIVE_HISTORICAL_2026-11-29 28 /
 > BLOCKED 24 / UNREACHABLE 20 / IDENTIFIED 1**；
-> **L8 = 55**；L7 行对应 54 个不同 CBZ 哈希（guya.moe 与 guya.cubari.moe、
+> **L8 = 60**；L7 行对应 59 个不同 CBZ 哈希（guya.moe 与 guya.cubari.moe、
 > twbzmg.com 与 twmanga.com、genztoons.org 与 genzupdates.com 各为同字节镜像对）。
 >
-> 57 个 LIVE 的轮次拆分：**p19（本轮）32 个**、p18 22 个、p16 2 个、p15 1 个。矩阵的
+> 62 个 LIVE 的轮次拆分：**p19（本轮）37 个**、p18 22 个、p16 2 个、p15 1 个。矩阵的
 > `round` 与 `evidence_date` 列记录每行证据来自哪一轮，`matrix-summary.txt`
 > 也按轮次拆分——早轮证据仍是真实能力，但不算作本轮的成果。
 >
