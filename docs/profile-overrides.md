@@ -17,7 +17,11 @@ Precedence, lowest to highest:
 3. `~/.config/manga-downloader/profiles.json` (the local overlay)
 
 An override may set `selectors` and/or `limits`; a field it does not set keeps
-the bundled value.
+the bundled value. Merging is field by field, so an override that sets only
+`max_chapters` cannot zero `max_images` (a zero there makes `profiles activate`
+reject every image URL, since that path does not re-normalise limits). Numbers
+therefore cannot be reset to zero by an override: omit them, or put a small
+positive value in the generated bundle instead.
 
 ## What an override does not do
 

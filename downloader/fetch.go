@@ -125,8 +125,11 @@ launch:
 				// An inline banner ad spliced between pages is not a page and
 				// not a chapter failure: skip it, but never let a chapter be
 				// made of nothing but strips (that is a placeholder wall).
+				// Half the pages is already too much: a chapter that lost half
+				// of its art is not a download, so the guard trips at >= 50%,
+				// not only above it.
 				if errors.Is(err, ErrAdStrip) {
-					if int(atomic.AddInt32(&adStrips, 1)) > len(chapter.Pages)/2 {
+					if int(atomic.AddInt32(&adStrips, 1))*2 >= len(chapter.Pages) {
 						select {
 						case errChan <- fmt.Errorf("page %d: chapter is mostly inline ad strips: %w", page.Number, err):
 						default:

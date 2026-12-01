@@ -73,9 +73,67 @@ type ProfileOverride struct {
 	Limits    *Limits    `json:"limits,omitempty"`
 }
 
+// mergeSelectors copies only the selectors the override actually sets, so a
+// curated override for one site cannot silently drop the rest of a profile's
+// selectors (or the family defaults it relies on).
+func mergeSelectors(dst *Selectors, src Selectors) {
+	if src.Title != "" {
+		dst.Title = src.Title
+	}
+	if src.ChapterList != "" {
+		dst.ChapterList = src.ChapterList
+	}
+	if src.ChapterLink != "" {
+		dst.ChapterLink = src.ChapterLink
+	}
+	if src.PageImage != "" {
+		dst.PageImage = src.PageImage
+	}
+	if src.SearchItem != "" {
+		dst.SearchItem = src.SearchItem
+	}
+	if src.SearchTitle != "" {
+		dst.SearchTitle = src.SearchTitle
+	}
+	if src.SearchPath != "" {
+		dst.SearchPath = src.SearchPath
+	}
+}
+
+// mergeLimits copies only the limits the override sets. This matters: Limits
+// carries "unset is zero" values that Active()/ValidateBundle() normalize back
+// to defaults, but grabber.NewProfileAdapterForProfile (the path behind
+// `profiles activate`) does not normalize, and a MaxImages of 0 there would
+// reject every image URL.
+func mergeLimits(dst *Limits, src Limits) {
+	if src.MaxChapters != 0 {
+		dst.MaxChapters = src.MaxChapters
+	}
+	if src.MaxPages != 0 {
+		dst.MaxPages = src.MaxPages
+	}
+	if src.MaxImages != 0 {
+		dst.MaxImages = src.MaxImages
+	}
+	if src.MaxBodyBytes != 0 {
+		dst.MaxBodyBytes = src.MaxBodyBytes
+	}
+	if src.TimeoutSeconds != 0 {
+		dst.TimeoutSeconds = src.TimeoutSeconds
+	}
+	if src.MaxRedirects != 0 {
+		dst.MaxRedirects = src.MaxRedirects
+	}
+	if src.AllowPrivateHosts {
+		dst.AllowPrivateHosts = true
+	}
+}
+
 // ApplyOverrides applies the overrides in data to set. An override that names
 // an unknown profile is an error rather than a silent no-op: a stale or
 // misspelled profile_id would otherwise look applied while changing nothing.
+// Only the fields present in an override are changed; everything else keeps the
+// bundled value.
 func ApplyOverrides(set *Set, data []byte) error {
 	if set == nil {
 		return errors.New("cannot apply profile overrides to a nil set")
@@ -100,10 +158,10 @@ func ApplyOverrides(set *Set, data []byte) error {
 			return fmt.Errorf("profile override names unknown profile %q", o.ID)
 		}
 		if o.Selectors != nil {
-			set.Profiles[i].Selectors = *o.Selectors
+			mergeSelectors(&set.Profiles[i].Selectors, *o.Selectors)
 		}
 		if o.Limits != nil {
-			set.Profiles[i].Limits = *o.Limits
+			mergeLimits(&set.Profiles[i].Limits, *o.Limits)
 		}
 	}
 	return nil

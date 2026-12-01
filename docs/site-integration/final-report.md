@@ -12,6 +12,11 @@
 > **L8 = 18**；L7 行对应 22 个不同 CBZ 哈希（guya.moe 与 guya.cubari.moe、
 > twbzmg.com 与 twmanga.com 各为同字节镜像对）。
 >
+> 24 个 LIVE 的轮次拆分：**p16（本轮）3 个**（manhuaplus.com、mangahere.cc、
+> komiku.org）、p15 14 个、p14 7 个。矩阵的 `round` 与 `evidence_date` 列记录
+> 每行证据来自哪一轮，`matrix-summary.txt` 也按轮次拆分——早轮证据仍是真实
+> 能力，但不算作本轮的成果。
+>
 > P16 轮（2026-12-01）相对 P15 的变化：
 > - `manhuaplus.com` 首次打通：站点由 domain-agnostic `Tcb` 适配器命中，
 >   图片 URL 一直是对的；失败原因是章节页请求沿用了 HTML-first 的

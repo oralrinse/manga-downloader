@@ -14,6 +14,8 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+
+	"github.com/gen2brain/avif"
 )
 
 // adStripPNG is a solid-colour banner shaped like the 720x83 strip renrensm.com
@@ -153,6 +155,60 @@ func TestFetchChapterSkipsInlineAdStrips(t *testing.T) {
 		if bytes.Equal(f.Data, strip) {
 			t.Fatal("the ad strip was archived as a page")
 		}
+	}
+}
+
+// TestValidateImageClassifiesAVIFBanner: AVIF pages skip the pixel-level
+// placeholder check (WASM decode cost), but the banner-shape rule only needs
+// the header, so a thin AVIF artwork banner must be skippable rather than a
+// fatal dimension error.
+func TestValidateImageClassifiesAVIFBanner(t *testing.T) {
+	img := image.NewRGBA(image.Rect(0, 0, 928, 60))
+	for x := 0; x < 928; x++ {
+		for y := 0; y < 60; y++ {
+			img.Set(x, y, color.RGBA{uint8(x * 5), uint8(y * 13), 0x40, 0xff})
+		}
+	}
+	var buf bytes.Buffer
+	if err := avif.Encode(&buf, img, avif.Options{Quality: 60, Speed: 10}); err != nil {
+		t.Fatalf("encoding the AVIF banner fixture: %v", err)
+	}
+	err := ValidateImage(buf.Bytes(), "image/avif")
+	if err == nil {
+		t.Fatal("a thin AVIF banner was accepted as a page")
+	}
+	if !errors.Is(err, ErrAdStrip) {
+		t.Fatalf("error = %v, want ErrAdStrip", err)
+	}
+}
+
+// TestFetchChapterRejectsHalfAdStrips: losing half of a chapter is not a
+// download. The guard trips at >= 50%, including exactly half.
+func TestFetchChapterRejectsHalfAdStrips(t *testing.T) {
+	page := testPNG(t)
+	strip := adStripPNG(t)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "image/png")
+		if strings.HasSuffix(r.URL.Path, "ad") {
+			_, _ = w.Write(strip)
+			return
+		}
+		_, _ = w.Write(page)
+	}))
+	defer server.Close()
+
+	site := newFakeSite(t, server.URL)
+	ch := pageChapter(server.URL+"/p1", server.URL+"/a-ad", server.URL+"/p3", server.URL+"/b-ad")
+
+	files, err := FetchChapterContext(context.Background(), site, ch, func(int, int, error) {})
+	if err == nil {
+		t.Fatalf("a chapter that lost half its pages must fail, got %d files", len(files))
+	}
+	if files != nil {
+		t.Fatalf("expected no files, got %d", len(files))
+	}
+	if !strings.Contains(err.Error(), "ad strips") {
+		t.Fatalf("error = %v, want the ad-strip classification", err)
 	}
 }
 

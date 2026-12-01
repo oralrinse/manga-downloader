@@ -51,8 +51,12 @@ func TestEmbeddedOverridesAreStrict(t *testing.T) {
 	}
 }
 
-func TestApplyOverridesReplacesSelectorsAndLimits(t *testing.T) {
-	set := &Set{Profiles: []Profile{{ID: "auto-test-site", Selectors: Selectors{ChapterList: "old"}}}}
+func TestApplyOverridesMergesFieldByField(t *testing.T) {
+	set := &Set{Profiles: []Profile{{
+		ID:        "auto-test-site",
+		Selectors: Selectors{ChapterList: "old", SearchPath: "search/"},
+		Limits:    Limits{MaxImages: 300, TimeoutSeconds: 15},
+	}}}
 	data := []byte(`{"schema_version":1,"profiles":[{"profile_id":"auto-test-site","selectors":{"chapter_list":"new","page_image":"img"},"limits":{"max_chapters":42}}]}`)
 	if err := ApplyOverrides(set, data); err != nil {
 		t.Fatalf("ApplyOverrides(): %v", err)
@@ -63,9 +67,48 @@ func TestApplyOverridesReplacesSelectorsAndLimits(t *testing.T) {
 	if got := set.Profiles[0].Selectors.PageImage; got != "img" {
 		t.Fatalf("page_image = %q, want img", got)
 	}
+	// Fields the override does not mention must survive: replacing the whole
+	// struct would zero them, and a zero MaxImages makes the `profiles activate`
+	// path reject every image URL (grabber/generic.go).
+	if got := set.Profiles[0].Selectors.SearchPath; got != "search/" {
+		t.Fatalf("search_path = %q, want the bundled value to survive", got)
+	}
 	if got := set.Profiles[0].Limits.MaxChapters; got != 42 {
 		t.Fatalf("max_chapters = %d, want 42", got)
 	}
+	if got := set.Profiles[0].Limits.MaxImages; got != 300 {
+		t.Fatalf("max_images = %d, want the bundled 300 to survive", got)
+	}
+	if got := set.Profiles[0].Limits.TimeoutSeconds; got != 15 {
+		t.Fatalf("timeout_seconds = %d, want the bundled 15 to survive", got)
+	}
+}
+
+// TestEmbeddedKomikuOverrideKeepsBundledLimits: the shipped komiku override
+// sets max_chapters only; every other limit must keep the value the generator
+// produced, because `profiles activate` does not normalize zero limits.
+func TestEmbeddedKomikuOverrideKeepsBundledLimits(t *testing.T) {
+	set, err := Embedded()
+	if err != nil {
+		t.Fatalf("Embedded(): %v", err)
+	}
+	for i := range set.Profiles {
+		p := &set.Profiles[i]
+		if p.ID != "auto-mangareader-komiku.org" {
+			continue
+		}
+		if p.Limits.MaxChapters != 2000 {
+			t.Fatalf("max_chapters = %d, want 2000", p.Limits.MaxChapters)
+		}
+		if p.Limits.MaxImages == 0 {
+			t.Fatal("max_images is 0: `profiles activate` would reject every image URL")
+		}
+		if p.Limits.MaxPages == 0 || p.Limits.MaxBodyBytes == 0 || p.Limits.TimeoutSeconds == 0 {
+			t.Fatalf("limits were zeroed: %+v", p.Limits)
+		}
+		return
+	}
+	t.Fatal("auto-mangareader-komiku.org is missing from the embedded bundle")
 }
 
 // TestApplyOverridesRejectsUnknownProfile: a stale override must fail loudly.

@@ -220,6 +220,13 @@ func validateImage(data []byte, meta imageContext) error {
 		// uniform-colour check is deliberately NOT done for AVIF: the WASM
 		// decoder has no cheap partial decode, and a full decode of every AVIF
 		// page would cost seconds per chapter.
+		//
+		// The banner-shape rule, however, only needs the header, and without it
+		// a thin artwork banner is a *fatal* size error instead of a skippable
+		// strip (AVIF readers such as genzupdates.com do splice banners).
+		if bannerShaped(cfg.Width, cfg.Height) {
+			return failStrip(fmt.Sprintf("banner-shaped image (%dx%d) spliced into the page list", cfg.Width, cfg.Height))
+		}
 		if problem := checkDimensions(cfg.Width, cfg.Height); problem != "" {
 			return fail(problem, false)
 		}
