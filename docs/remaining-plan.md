@@ -5,7 +5,7 @@
 > 当前唯一权威数字见 `docs/site-integration/inventory/site-test-matrix.csv`
 > （由 `tools/site-matrix/gen_matrix.py` 生成，汇总见同目录 `matrix-summary.txt`）：
 > **39 LIVE（p19 14 个、p18 22 个、p16 2 个、p15 1 个）/ 28 LIVE_HISTORICAL_2026-11-29 /
-> 19 BLOCKED / 1 IDENTIFIED / 21 UNREACHABLE**，L8 = 23。
+> 19 BLOCKED / 1 IDENTIFIED / 21 UNREACHABLE**，L8 = 37（p19 的 14 个 LIVE 站点全部完成了第二次独立复跑）。
 > 矩阵的 `latest_result` 列记录每行最新一次尝试：目前唯一被标红的是
 > `bluesolo.org`（P15 有归档，P18 直连与代理均 523）。
 > W0–W5 与 G1/G2 门禁的结论仍然成立：G1 因 PARTIAL≠0 未达标，G2 pilot 4/20 = 20%

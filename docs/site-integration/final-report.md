@@ -9,7 +9,7 @@
 >
 > 当前 114 行：**LIVE_DOWNLOAD_VERIFIED 39 / LIVE_HISTORICAL_2026-11-29 28 /
 > BLOCKED 19 / UNREACHABLE 21 / IDENTIFIED 1**；
-> **L8 = 23**；L7 行对应 36 个不同 CBZ 哈希（guya.moe 与 guya.cubari.moe、
+> **L8 = 37**；L7 行对应 36 个不同 CBZ 哈希（guya.moe 与 guya.cubari.moe、
 > twbzmg.com 与 twmanga.com、genztoons.org 与 genzupdates.com 各为同字节镜像对）。
 >
 > 39 个 LIVE 的轮次拆分：**p19（本轮）14 个**、p18 22 个、p16 2 个、p15 1 个。矩阵的
