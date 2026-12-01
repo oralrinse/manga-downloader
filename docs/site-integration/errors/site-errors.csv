@@ -11,7 +11,6 @@ cn.bzmgcn.com,Baozimh,BLOCKED,direct,2026-11-30T22:00:48+08:00,"Error fetching t
 comix.to,Comix,BLOCKED,direct+proxy,2026-11-30T19:08:27+08:00,"headless browser load failed: ""comix.to didn't load in a headless browser (likely a challenge)""; the adapter then opens a visible browser window for a human -> not possible non-interactively; CLI exit 124 (timeout 180) / ""Interrupted: nothing was downloaded""",downloads-p14-2026-11-30.jsonl
 dragontea.ink,,UNREACHABLE,audited-2026-11-29,,no adapter matched,site-baseline-2026-11-29
 edscanlation.fr,Keyoapp,BLOCKED,proxy,2026-11-30T18:57:44+08:00,"DNS NXDOMAIN: Google DoH and Cloudflare DoH both status 3, no answers/no reachable authority. https via proxy: curl (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL. http via proxy: HTTP 503.",downloads-p14-2026-11-30.jsonl
-flamecomics.xyz,,UNREACHABLE,audited-2026-11-29,,no adapter matched,site-baseline-2026-11-29
 fmteam.fr,,UNREACHABLE,audited-2026-11-29,,no adapter matched,site-baseline-2026-11-29
 kappabeast.com,,UNREACHABLE,audited-2026-11-29,,no adapter matched,site-baseline-2026-11-29
 kencomics.com,Kencomics,BLOCKED,direct,2026-11-30T19:02:30+08:00,Errors fetching chapters: no chapter list found,downloads-p14-2026-11-30.jsonl
@@ -32,9 +31,9 @@ mycomic.com,grabber/mycomic.go,BLOCKED,direct,2026-11-30T22:05:40+08:00,"receive
 necroscans.com,Keyoapp,BLOCKED,proxy,2026-11-30T18:58:17+08:00,"DNS SERVFAIL (No Reachable Authority at delegation): Google DoH and Cloudflare DoH both status 2, no answers/no reachable authority. https via proxy: curl (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL. http via proxy: HTTP 503.",downloads-p14-2026-11-30.jsonl
 reaper-scans.fr,Keyoapp,UNREACHABLE,audited-2026-11-29,,homepage returns 4 bytes; domain no longer serves a site,site-baseline-2026-11-29
 rezoscans.com,Keyoapp,BLOCKED,proxy,2026-11-30T18:58:35+08:00,"DNS NXDOMAIN: Google DoH and Cloudflare DoH both status 3, no answers/no reachable authority. https via proxy: curl (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL. http via proxy: HTTP 503.",downloads-p14-2026-11-30.jsonl
-setsuscans.com,,UNREACHABLE,audited-2026-11-29,,no adapter matched,site-baseline-2026-11-29
+setsuscans.com,plain-html-browser,BLOCKED,direct,2026-12-01T22:02:00+08:00,"headless load failed, CLI then opened a VISIBLE browser window and blocked waiting for a human until the 150s timeout killed it (same through the proxy); site serves a challenge that headless cannot pass",downloads-p19-2026-12-01.jsonl
 starboundscans.com,Keyoapp,BLOCKED,proxy,2026-11-30T18:58:52+08:00,"DNS NXDOMAIN: Google DoH and Cloudflare DoH both status 3, no answers/no reachable authority. https via proxy: curl (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL. http via proxy: HTTP 503.",downloads-p14-2026-11-30.jsonl
-sushiscan.net,,UNREACHABLE,audited-2026-11-29,,no adapter matched,site-baseline-2026-11-29
+sushiscan.net,,BLOCKED,direct,2026-12-01T21:39:00+08:00,"image host c1.sushiscan.net / c.sushiscan.net returns HTTP 403 text/html (4547 B Cloudflare block) to Go, and the same 403 with a browser UA + referer and through the proxy; Chrome itself loads the image (1920x2897), so the gate is a Cloudflare clearance cookie our image fetches do not have",downloads-p19-2026-12-01.jsonl
 taiyo.moe,Taiyo,BLOCKED,direct,2026-11-30T22:04:55+08:00,"Errors fetching chapters:
 invalid character '<' looking for beginning of value",downloads-p15-2026-11-30.jsonl
 team-shadowi.com,Teamshadowi,BLOCKED,direct+proxy,2026-11-30T19:08:27+08:00,"HTTP/2 403 from server: cloudflare, cf-ray a6295ccc988c8b78-HKG, body 5664 B ""Attention Required! | Cloudflare"" for curl and for the Go client (""Error fetching title: received 403 response code from https://team-shadowi.com/"")",downloads-p14-2026-11-30.jsonl

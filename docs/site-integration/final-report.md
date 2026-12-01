@@ -1,22 +1,38 @@
 # 逐站端到端打通：最终报告（2026-11-29，squad-per-site 模式）
 
-> **当前权威数字（2026-12-01，P18 执行轮）**
+> **当前权威数字（2026-12-01，P19 执行轮）**
 >
 > 本目录的 `inventory/site-test-matrix.csv` 是唯一权威矩阵，由
 > `tools/site-matrix/gen_matrix.py` 从 `raw/downloads-*.jsonl` 与
 > `raw/regression-*.jsonl` 生成（汇总见 `inventory/matrix-summary.txt`），
 > 请勿手工编辑或另立第二套统计。生成器的 `--check` 在 CSV 过期时失败。
 >
-> 当前 97 行：**LIVE_DOWNLOAD_VERIFIED 25 / LIVE_HISTORICAL_2026-11-29 29 /
-> BLOCKED 17 / UNREACHABLE 24 / IDENTIFIED 1 / ALIAS 1**；
-> **L8 = 23**；L7 行对应 22 个不同 CBZ 哈希（guya.moe 与 guya.cubari.moe、
+> 当前 101 行：**LIVE_DOWNLOAD_VERIFIED 31 / LIVE_HISTORICAL_2026-11-29 28 /
+> BLOCKED 19 / UNREACHABLE 21 / IDENTIFIED 1**；
+> **L8 = 23**；L7 行对应 28 个不同 CBZ 哈希（guya.moe 与 guya.cubari.moe、
 > twbzmg.com 与 twmanga.com、genztoons.org 与 genzupdates.com 各为同字节镜像对）。
 >
-> 25 个 LIVE 的轮次拆分：**p18（本轮）22 个**、p16 2 个、p15 1 个。矩阵的
+> 31 个 LIVE 的轮次拆分：**p19（本轮）6 个**、p18 22 个、p16 2 个、p15 1 个。矩阵的
 > `round` 与 `evidence_date` 列记录每行证据来自哪一轮，`matrix-summary.txt`
 > 也按轮次拆分——早轮证据仍是真实能力，但不算作本轮的成果。
 >
-> P18 轮（2026-12-01）相对 P16 的变化：
+> P19 轮（2026-12-01）的变化：
+> - **flamecomics.xyz 复活**：矩阵此前把它标成 UNREACHABLE 且写着“没有适配器
+>   匹配”，但原生 `grabber/flamecomics.go` 一直存在，读页面里的 `__NEXT_DATA__`，
+>   不需要浏览器。第 1 章 29 页直连下载、`verify-cbz` 通过——旧结论是探测口径
+>   错了，不是站点坏了。
+> - **四个 Profile 家族站点首次进矩阵**（都是既有 plain-html 适配器直接吃下，
+>   零代码改动）：anikiga.com（Madara，47 页）、animeshinigami.com（Madara，25 页）、
+>   beyondtheataraxia.com（Madara，21 页，需代理）、en-thunderscans.com
+>   （MangaThemesia，26 页）。它们的 Profile 一直躺在 682 条里，只是从没人验证过。
+> - **mgeko.cc 重新回到当前 LIVE**：上一轮它是 `LIVE_HISTORICAL_2026-11-29`
+>   （P13 时期的证据），本轮在当前代码上重跑第 1 章 21 页并通过校验。
+> - **sushiscan.net 与 setsuscans.com 记为 BLOCKED 并写明原因**：前者浏览器能渲染、
+>   CLI 也能解析 406 页，但图片主机对 Go 客户端一律 403（Chrome 能取到是因为持有
+>   Cloudflare clearance cookie）；后者 headless 过不去，CLI 会打开可见浏览器等
+>   人工处理，最终被 150s 超时终止。两者都没有做任何挑战绕过。
+>
+> P18 轮（2026-12-01）相对 P16 的变化（保留为历史）：
 > - 22 个 LIVE 在**当前代码**上重跑真实章节并通过独立 CBZ 校验
 >   （`raw/downloads-2026-12-01.jsonl`）。其中 **5 个首次拿到第二个独立
 >   批次**（`raw/regression-2026-12-01.jsonl`）而升入 L8：

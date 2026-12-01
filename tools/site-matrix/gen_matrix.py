@@ -47,7 +47,7 @@ ERRORS = os.path.join(ERR, "site-errors.csv")
 SUMMARY = os.path.join(INV, "matrix-summary.txt")
 ARCHIVE_GLOB = "cbz-archive-*.csv"
 
-CURRENT_ROUND = "p18-2026-12-01"
+CURRENT_ROUND = "p19-2026-12-01"
 # Every round that produced real CLI evidence. Rows are LIVE when one of
 # these rounds has a record, but the summary reports the per-round split so
 # that earlier rounds are never counted as this round's work.
@@ -56,6 +56,7 @@ VERIFIED_ROUNDS = {
     "p15-2026-11-30",
     "p16-2026-12-01",
     "p18-2026-12-01",
+    "p19-2026-12-01",
 }
 CURRENT_ROUND_DATE = "2026-12-01"
 

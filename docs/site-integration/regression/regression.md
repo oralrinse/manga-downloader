@@ -149,6 +149,23 @@ sha256。本轮三个站点两遍产出**整包字节相同**的归档，等价�
 依赖运行时状态（本地 overlay）才可复现的站点，`docs/profile-overrides.md`
 写明了复现命令。
 
+## L8 独立复跑（2026-12-01，P19 执行轮）
+
+本轮没有新增 L8：6 个新 LIVE 都只有一个批次。`flamecomics.xyz` 上一次
+被记成 UNREACHABLE，所以它连“旧批次”都没有，谈不上两次独立成功。
+
+| 站点 | 批次 1 | 批次 2 | 结果 |
+|---|---|---|---|
+| flamecomics.xyz | p19 29 页 | — | 仍 L7 |
+| anikiga.com | p19 47 页 | — | 仍 L7 |
+| animeshinigami.com | p19 25 页 | — | 仍 L7 |
+| beyondtheataraxia.com | p19 21 页（代理） | — | 仍 L7 |
+| en-thunderscans.com | p19 26 页 | — | 仍 L7 |
+| mgeko.cc | p19 21 页 | 更早的 P13 批次（不同代码版本） | 不计 L8 |
+
+判据不变：两次独立运行、页名集合相同且逐页 sha256 相同才算 L8
+（`tools/site-matrix/compare_runs.py`）。
+
 ## L8 独立复跑（2026-12-01，P18 执行轮）
 
 本轮把矩阵里 24 个 LIVE 全部在**当前代码**上重跑（22 个由三个并行 Agent
