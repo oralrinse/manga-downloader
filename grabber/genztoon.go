@@ -39,15 +39,22 @@ type GenzToonChapter struct {
 	URL string
 }
 
-// genzToonHostRe matches genzupdates.com and its subdomains
-var genzToonHostRe = regexp.MustCompile(`(?i)(^|\.)genzupdates\.com$`)
+// genzToonHostRe matches the Genz Toon domains and their subdomains.
+//
+// The catalogue moved to genztoons.org during P18: genzupdates.com answers a
+// 403 to a plain Go client and redirects browsers to the .org name, which
+// serves the same markup (and the same images, byte for byte). Both domains
+// are accepted because old links and the P14/P15 evidence still point at
+// genzupdates.com, and the .com keeps redirecting rather than 404ing.
+var genzToonHostRe = regexp.MustCompile(`(?i)(^|\.)(genzupdates\.com|genztoons\.org)$`)
 
 // genzToonUidRe extracts the uid used to build a page's image URL from the
 // inline reader script, i.e. `https://cdn.meowing.org/uploads/${uid}`
 var genzToonImageBaseRe = regexp.MustCompile(`https://([\w.-]+)/uploads/\$\{uid\}`)
 
-// Test returns true if the URL is a genzupdates.com URL. It only checks the
-// hostname (no fetch) so it can be tried early without extra requests.
+// Test returns true if the URL is a Genz Toon URL (genzupdates.com or its
+// current canonical name genztoons.org). It only checks the hostname (no
+// fetch) so it can be tried early without extra requests.
 func (g *GenzToon) Test() (bool, error) {
 	u, err := url.Parse(g.URL)
 	if err != nil {

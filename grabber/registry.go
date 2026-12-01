@@ -82,7 +82,7 @@ var adapters = []Adapter{
 		Domains: []string{"fmteam.fr"},
 		New:     func(g *Grabber) Site { return NewFmteam(g) }},
 	{ID: "genztoon", Name: "GenzToon", Ecosystem: "native", Mode: "http",
-		Domains: []string{"genzupdates.com"},
+		Domains: []string{"genzupdates.com", "genztoons.org"},
 		New:     func(g *Grabber) Site { return NewGenzToon(g) }},
 	{ID: "hivetoons", Name: "HiveToons", Ecosystem: "native", Mode: "http",
 		Domains: []string{"hivetoons.org"},
