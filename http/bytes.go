@@ -5,6 +5,7 @@ package http
 import (
 	"fmt"
 	"io"
+	"strings"
 )
 
 // GetBytes performs a GET and returns the body, refusing to buffer more than
@@ -28,6 +29,22 @@ func readBounded(method string, params RequestParams, maxBytes int64) ([]byte, e
 	if maxBytes <= 0 {
 		maxBytes = 1 << 20
 	}
+	// A page that a headless browser can render is still a page: honour the
+	// opt-in renderer here too, otherwise every adapter built on GetBytes (the
+	// declarative profile families) ignores --bac-render and keeps seeing the
+	// challenge page. POSTs stay on the wire: a rendered POST makes no sense.
+	if method == "GET" {
+		if _, ok := rendererFor(params.GetURL()); ok {
+			text, err := render(params.GetURL(), params.AllowPrivateHosts)
+			if err != nil {
+				return nil, fmt.Errorf("rendering %s: %w", shortURL(params.GetURL()), err)
+			}
+			if int64(len(text)) > maxBytes {
+				return nil, fmt.Errorf("%w for %s (%d bytes, limit %d)", ErrBodyTooLarge, shortURL(params.GetURL()), len(text), maxBytes)
+			}
+			return []byte(text), nil
+		}
+	}
 	body, err := request(method, params)
 	if err != nil {
 		return nil, err
@@ -42,4 +59,20 @@ func readBounded(method string, params RequestParams, maxBytes int64) ([]byte, e
 		return nil, fmt.Errorf("%w for %s (%d bytes, limit %d)", ErrBodyTooLarge, shortURL(params.URL), len(data), maxBytes)
 	}
 	return data, nil
+}
+
+// GetReader returns a stream for a GET whose body the caller hands straight to
+// a parser. It is the reader-shaped twin of GetText/GetBytes, and like both it
+// honours an armed renderer: without that, adapters that parse directly from
+// http.Get would keep reading the challenge page even when --bac-render was
+// requested for the URL.
+func GetReader(params RequestParams) (io.ReadCloser, error) {
+	if _, ok := rendererFor(params.GetURL()); ok {
+		text, err := render(params.GetURL(), params.AllowPrivateHosts)
+		if err != nil {
+			return nil, fmt.Errorf("rendering %s: %w", shortURL(params.GetURL()), err)
+		}
+		return io.NopCloser(strings.NewReader(text)), nil
+	}
+	return request("GET", params)
 }

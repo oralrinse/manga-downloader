@@ -43,7 +43,7 @@ type PlainHTMLChapter struct {
 
 // Test returns true if the URL is a valid grabber URL
 func (m *PlainHTML) Test() (bool, error) {
-	body, err := http.Get(http.RequestParams{
+	body, err := http.GetReader(http.RequestParams{
 		URL: m.URL,
 	})
 	if err != nil {
@@ -463,7 +463,7 @@ func (m PlainHTML) resolveURL(href string) string {
 // FetchChapter fetches a chapter and its pages
 func (m PlainHTML) FetchChapter(f Filterable) (*Chapter, error) {
 	mchap := f.(*PlainHTMLChapter)
-	body, err := http.Get(http.RequestParams{
+	body, err := http.GetReader(http.RequestParams{
 		URL: mchap.URL,
 	})
 	if err != nil {

@@ -41,6 +41,7 @@ type Client struct {
 	// navigations would otherwise interleave between concurrent chapters.
 	mu     sync.Mutex
 	pageID string
+	leased bool
 }
 
 // New builds a client. baseURL may be empty for DefaultURL.
@@ -151,9 +152,24 @@ func (c *Client) command(ctx context.Context, name string, args map[string]any, 
 }
 
 // ensurePage navigates the client's dedicated page, creating one on first use.
+//
+// Opening a page is a write on the daemon, and the daemon refuses writes unless
+// the caller has declared itself as the AI session first, so the lease is taken
+// here rather than left to the operator.
 func (c *Client) ensurePage(ctx context.Context) error {
 	if c.pageID != "" {
 		return nil
+	}
+	if !c.leased {
+		task := fmt.Sprintf("manga-downloader-%d-%d", os.Getpid(), time.Now().Unix())
+		begin := map[string]any{
+			"reason": "manga-downloader page rendering (opt-in --bac-render URLs)",
+			"taskId": task,
+		}
+		if err := c.command(ctx, "lease.begin", begin, nil); err != nil {
+			return fmt.Errorf("BAC refused the AI lease needed to render pages: %w", err)
+		}
+		c.leased = true
 	}
 	var page struct {
 		ID string `json:"id"`
@@ -213,14 +229,22 @@ func (c *Client) Render(ctx context.Context, rawURL string) (string, error) {
 	return out.Value, nil
 }
 
-// Close closes the client's dedicated page, if one was opened.
+// Close closes the client's dedicated page and releases the AI lease it took.
 func (c *Client) Close(ctx context.Context) error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	if c.pageID == "" {
-		return nil
+	var firstErr error
+	if c.pageID != "" {
+		firstErr = c.command(ctx, "page.close", map[string]any{"pageId": c.pageID}, nil)
+		c.pageID = ""
 	}
-	err := c.command(ctx, "page.close", map[string]any{"pageId": c.pageID}, nil)
-	c.pageID = ""
-	return err
+	if c.leased {
+		// Releasing is best effort: a stale lease expires on its own, and this
+		// runs from a deferred cleanup where the ctx may already be cancelled.
+		_ = c.command(context.WithoutCancel(ctx), "lease.release", map[string]any{
+			"note": "manga-downloader finished rendering",
+		}, nil)
+		c.leased = false
+	}
+	return firstErr
 }

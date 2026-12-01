@@ -84,7 +84,9 @@ func TestRenderNavigatesEvaluatesAndCloses(t *testing.T) {
 		t.Fatalf("Close: %v", err)
 	}
 
-	want := []string{"page.new", "page.navigate", "page.wait", "page.eval", "page.close"}
+	// The daemon refuses writes from an undeclared caller, so the lease comes
+	// first and is handed back when the client closes.
+	want := []string{"lease.begin", "page.new", "page.navigate", "page.wait", "page.eval", "page.close", "lease.release"}
 	if strings.Join(fake.commands, ",") != strings.Join(want, ",") {
 		t.Fatalf("commands = %v, want %v", fake.commands, want)
 	}

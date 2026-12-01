@@ -151,3 +151,64 @@ func TestRendererConfiguredReflectsState(t *testing.T) {
 		t.Fatal("ClearRenderer left it configured")
 	}
 }
+
+// TestGetBytesUsesRendererForMatchingPrefix extends the hook to the byte
+// helpers: the declarative profile families fetch HTML through GetBytes, so a
+// renderer that only covered GetText left every profile page on the filtered
+// client.
+func TestGetBytesUsesRendererForMatchingPrefix(t *testing.T) {
+	var hits int32
+	srv := countingServer(t, "<html>challenge</html>", &hits)
+
+	SetRenderer(func(ctx context.Context, rawURL string) (string, error) {
+		return "<html><body>rendered " + rawURL + "</body></html>", nil
+	}, []string{srv.URL + "/manga/"})
+	t.Cleanup(ClearRenderer)
+
+	data, err := GetBytes(RequestParams{
+		URL:               srv.URL + "/manga/kingdom/",
+		AllowPrivateHosts: true,
+		Timeout:           5 * time.Second,
+	}, 1<<20)
+	if err != nil {
+		t.Fatalf("GetBytes: %v", err)
+	}
+	if !strings.Contains(string(data), "rendered") {
+		t.Fatalf("data = %q, want the rendered document", data)
+	}
+	if got := atomic.LoadInt32(&hits); got != 0 {
+		t.Fatalf("plain HTTP client was used %d times, want 0", got)
+	}
+}
+
+// TestPostBytesKeepsTheWire: a rendered POST would not be a POST, so POSTs must
+// always go out through the client even when the prefix matches.
+func TestPostBytesKeepsTheWire(t *testing.T) {
+	var hits int32
+	srv := countingServer(t, `{"ok":true}`, &hits)
+
+	var rendered atomic.Int32
+	SetRenderer(func(ctx context.Context, rawURL string) (string, error) {
+		rendered.Add(1)
+		return "<html></html>", nil
+	}, []string{srv.URL + "/ajax/"})
+	t.Cleanup(ClearRenderer)
+
+	data, err := PostBytes(RequestParams{
+		URL:               srv.URL + "/ajax/chapters",
+		AllowPrivateHosts: true,
+		Timeout:           5 * time.Second,
+	}, 1<<20)
+	if err != nil {
+		t.Fatalf("PostBytes: %v", err)
+	}
+	if string(data) != `{"ok":true}` {
+		t.Fatalf("data = %q, want the plain body", data)
+	}
+	if rendered.Load() != 0 {
+		t.Fatalf("renderer was called %d times for a POST, want 0", rendered.Load())
+	}
+	if got := atomic.LoadInt32(&hits); got != 1 {
+		t.Fatalf("plain POST hits = %d, want 1", got)
+	}
+}
