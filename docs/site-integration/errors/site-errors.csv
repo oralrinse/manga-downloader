@@ -19,7 +19,6 @@ kenscans.com,Kencomics,BLOCKED,direct,2026-11-30T22:04:40+08:00,"Errors fetching
 no chapter list found",downloads-p15-2026-11-30.jsonl
 laidbackscans.org,Keyoapp,BLOCKED,proxy,2026-11-30T18:57:58+08:00,"DNS NXDOMAIN: Google DoH and Cloudflare DoH both status 3, no answers/no reachable authority. https via proxy: curl (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL. http via proxy: HTTP 503.",downloads-p14-2026-11-30.jsonl
 mangafire.to,,UNREACHABLE,audited-2026-11-29,,no adapter matched,site-baseline-2026-11-29
-mangahere.cc,Mangahere,BLOCKED,proxy,2026-11-30T22:08:20+08:00,No chapters found,downloads-p15-2026-11-30.jsonl
 mangahub.com,,UNREACHABLE,audited-2026-11-29,,no adapter matched,site-baseline-2026-11-29
 mangakakalot.com,,UNREACHABLE,audited-2026-11-29,,"received 403 response code from https://mangakakalot.com/ (content-type ""text/html; charset=UTF-8"")",site-baseline-2026-11-29
 manganelo.com,,UNREACHABLE,audited-2026-11-29,,"received 403 response code from https://manganelo.com/ (content-type ""text/html; charset=UTF-8"")",site-baseline-2026-11-29

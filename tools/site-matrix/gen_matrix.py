@@ -44,9 +44,9 @@ ERRORS = os.path.join(ERR, "site-errors.csv")
 SUMMARY = os.path.join(INV, "matrix-summary.txt")
 ARCHIVE_GLOB = "cbz-archive-*.csv"
 
-CURRENT_ROUND = "p15-2026-11-30"
-CURRENT_ROUNDS = {"p14-2026-11-30", "p15-2026-11-30"}
-CURRENT_ROUND_DATE = "2026-11-30"
+CURRENT_ROUND = "p16-2026-12-01"
+CURRENT_ROUNDS = {"p14-2026-11-30", "p15-2026-11-30", "p16-2026-12-01"}
+CURRENT_ROUND_DATE = "2026-12-01"
 
 ADAPTER_NAMES = {
     "mangapark": "Mangapark", "mangitto": "Mangitto", "keyoapp": "Keyoapp",
@@ -94,7 +94,11 @@ def record_round(rec: dict) -> str:
     if rec.get("round"):
         return rec["round"]
     ts = (rec.get("timestamp") or "")[:10]
-    return "p14-2026-11-30" if ts >= CURRENT_ROUND_DATE else "2026-11-29"
+    if ts >= "2026-12-01":
+        return "p16-2026-12-01"
+    if ts >= "2026-11-30":
+        return "p14-2026-11-30"
+    return "2026-11-29"
 
 
 def level_of(rec: dict) -> int:

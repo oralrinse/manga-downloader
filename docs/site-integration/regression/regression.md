@@ -131,3 +131,20 @@ python3 tools/site-matrix/compare_runs.py <run1.cbz> <run2.cbz>
 `pica.18senlin.xyz` / `picc.18senlin.xyz` 两个 CDN 镜像间随机分发，两遍
 分别有 12/24、15/24 页字节不同（解码后像素等价，是 CDN 重编码）。除非引入像素
 容差比较——那会把"同图不同编码"也算通过，口径太松——否则只能保持 L7。
+
+## L8 独立复跑（2026-12-01，P16 执行轮）
+
+同一站点用**不同进程、不同批次**再跑一次（不复用旧 CBZ），比对页名集合与逐页
+sha256。本轮三个站点两遍产出**整包字节相同**的归档，等价于页级全同。
+原始记录见 `raw/regression-p16-20261201.jsonl`。
+
+| 站点 | 页数（两遍） | 页名集合一致 | 差异页 | CBZ sha256（前 12） |
+|---|---|---|---|---|
+| mangahere.cc | 42 / 42 | 是 | 0 | 90019e38899a |
+| manhuaplus.com | 12 / 12 | 是 | 0 | 0c5b9dea2821 |
+| komiku.org | 20 / 20 | 是 | 0 | a9cf10d1c458 |
+
+到这轮为止 **L8 = 18**。komiku.org 的第二遍在空的 `XDG_CONFIG_HOME` 下运行，
+只执行了文档化的 profiles verify + profiles enable 两步——这是本轮唯一
+依赖运行时状态（本地 overlay）才可复现的站点，`docs/profile-overrides.md`
+写明了复现命令。

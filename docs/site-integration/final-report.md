@@ -1,28 +1,32 @@
 # 逐站端到端打通：最终报告（2026-11-29，squad-per-site 模式）
 
-> **当前权威数字（2026-11-30，P14 + P15 执行轮）**
+> **当前权威数字（2026-12-01，P16 执行轮）**
 >
 > 本目录的 `inventory/site-test-matrix.csv` 是唯一权威矩阵，由
 > `tools/site-matrix/gen_matrix.py` 从 `raw/downloads-*.jsonl` 与
 > `raw/regression-*.jsonl` 生成（汇总见 `inventory/matrix-summary.txt`），
 > 请勿手工编辑或另立第二套统计。生成器的 `--check` 在 CSV 过期时失败。
 >
-> 当前 96 行：**LIVE_DOWNLOAD_VERIFIED 21 / LIVE_HISTORICAL_2026-11-29 29 /
-> BLOCKED 18 / IDENTIFIED 3 / UNREACHABLE 24 / ALIAS 1**；
-> 21 行对应 19 个不同 CBZ 哈希（guya.moe 与 guya.cubari.moe、
-> twbzmg.com 与 twmanga.com 各为同字节镜像对），即 **17 个内容源**；
-> **L8 = 15**（两次独立批次，页名集合与逐页 sha256 全同）。
+> 当前 96 行：**LIVE_DOWNLOAD_VERIFIED 24 / LIVE_HISTORICAL_2026-11-29 29 /
+> BLOCKED 17 / UNREACHABLE 24 / IDENTIFIED 1 / ALIAS 1**；
+> **L8 = 18**；L7 行对应 22 个不同 CBZ 哈希（guya.moe 与 guya.cubari.moe、
+> twbzmg.com 与 twmanga.com 各为同字节镜像对）。
 >
-> P15 轮（2026-11-30 晚）相对 P14 的变化：
-> - 新增 3 个从未收录的可下载站点 `mangahot.org`、`komikstation.org`、
->   `madarascans.net`——零代码改动，走的是既有 family/plain-html 路径；
-> - `manhua.zaimanhua.com` 用当天 15:44 更新的章节复跑，证明适配器服务当前内容；
-> - 8 个 P14 L7 站点补齐第二次独立批次 → L8 从 7 升到 15；
-> - `cn.bzmgcn.com` / `mangapark.to` / `mangahere.cc` / `mycomic.com` 归入
->   BLOCKED 并写明证据；`mangapark.page` 标为 **ALIAS**——它对每条路径都
->   301 到 `mangapark1.com`，产出的 CBZ sha256 与后者完全相同，不是独立站；
-> - `renrensm.com` / `renrensm.org` 仍是 L7 而非 L8：同章 24 页在两个 CDN
->   镜像间随机分发，逐页字节不同但像素等价，不做像素容差就不宣称 L8。
+> P16 轮（2026-12-01）相对 P15 的变化：
+> - `manhuaplus.com` 首次打通：站点由 domain-agnostic `Tcb` 适配器命中，
+>   图片 URL 一直是对的；失败原因是章节页请求沿用了 HTML-first 的
+>   `Accept`，WordPress.com 据此把 JPEG 地址内容协商成附件 HTML 页，
+>   外加仓库 transport 只说 HTTP/1.1（自定义拨号器会静默关闭 h2）被限流 429。
+>   修 `downloader/fetch.go`（图片 Accept）与 `http/proxy.go`
+>   （`ForceAttemptHTTP2`）后 ch599/ch600 各 12 页全部通过校验。
+> - `komiku.org` 首次打通：MangaReader 家族的两个选择器在该主题上都不匹配，
+>   页面其实是服务端渲染的 schema.org 表格。修法落在
+>   `profile/data/overrides-v1.json`（编译进二进制、不改生成包），
+>   干净 checkout 只需 `profiles verify` + `profiles enable` 两步即可复现。
+> - `mangahere.cc` 由 BLOCKED 转 LIVE：系列页对无 cookie 访客返回年龄确认页
+>   （16,350 B、0 章），带站点自己的 `isAdult=1` 确认标志才返回 570 章；
+>   适配器现在显式发送该标志，并在未生效时给出可诊断的错误而不是"没有章节"。
+> - 三者都在两个独立批次里产出**字节相同**的 CBZ，因此同时计入 L8。
 >
 > 证据分级（全仓统一口径）：
 > - **L7 = `LIVE_DOWNLOAD_VERIFIED`**：CLI 走完 网站 → 详情 → 完整目录 →
