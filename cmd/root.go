@@ -17,6 +17,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/elboletaire/manga-downloader/bac"
 	"github.com/elboletaire/manga-downloader/browser"
 	"github.com/elboletaire/manga-downloader/downloader"
 	"github.com/elboletaire/manga-downloader/grabber"
@@ -252,6 +253,15 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	// P0-1: those phases used to ignore it entirely).
 	mangahttp.SetRunContext(ctx)
 	defer mangahttp.SetRunContext(nil)
+
+	if bacEnabled {
+		_, cleanupBAC, bacErr := setupBAC(ctx)
+		if bacErr != nil {
+			errorf("Error setting up BAC rendering: %s", bacErr)
+			return exitFailure
+		}
+		defer cleanupBAC()
+	}
 
 	s, errs := newSite(getUrlArg(args), &settings)
 	if len(errs) > 0 {
@@ -820,6 +830,14 @@ func init() {
 	// does not download everything again. Off by default: an explicit download
 	// request should produce a fresh archive unless asked otherwise.
 	rootCmd.Flags().BoolVar(&resumeDownloads, "resume", false, "skip chapters whose archive already exists and is intact (single-chapter mode)")
+	// BAC integration: render specific pages in the local Browser Automation
+	// Core daemon when the plain HTTP client is filtered or gets an empty SPA
+	// shell. Opt-in by design - --bac-render lists the URL prefixes that are
+	// allowed to take the slower path.
+	rootCmd.Flags().BoolVar(&bacEnabled, "bac", false, "render --bac-render URLs in the local BAC browser instead of plain HTTP")
+	rootCmd.Flags().StringVar(&bacURL, "bac-url", bac.DefaultURL, "BAC daemon base URL")
+	rootCmd.Flags().StringVar(&bacTokenFile, "bac-token-file", "", "BAC daemon.json holding the bearer token (default: $BAC_DAEMON_JSON)")
+	rootCmd.Flags().StringVar(&bacRender, "bac-render", "", `comma-separated URL prefixes to render through BAC, e.g. "https://taiyo.moe/series/,https://www.mangahere.cc/manga/"`)
 	// set as persistent, so version command does not complain about the -o flag set via docker
 	rootCmd.PersistentFlags().StringVarP(&settings.OutputDir, "output-dir", "o", "./", "output directory for the downloaded files")
 }

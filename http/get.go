@@ -35,6 +35,21 @@ func Get(params Params) (body io.ReadCloser, err error) {
 // response cut short by a reset connection used to be parsed as a complete
 // (shorter) HTML document, which silently truncated chapter lists (P14 P0-2).
 func GetText(params Params) (text string, err error) {
+	// A renderer, when one is installed for this URL, replaces the plain HTTP
+	// fetch entirely: that is the whole point of it (a fingerprint-filtered or
+	// JavaScript-only page never answers this client usefully).
+	if _, ok := rendererFor(params.GetURL()); ok {
+		allowPrivate := false
+		if rp, isRP := params.(RequestParams); isRP {
+			allowPrivate = rp.AllowPrivateHosts
+		}
+		html, renderErr := render(params.GetURL(), allowPrivate)
+		if renderErr != nil {
+			return "", fmt.Errorf("rendering %s: %w", shortURL(params.GetURL()), renderErr)
+		}
+		return html, nil
+	}
+
 	body, err := Get(params)
 	if err != nil {
 		return "", err
