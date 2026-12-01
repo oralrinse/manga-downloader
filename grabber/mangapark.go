@@ -67,6 +67,12 @@ type MangaparkChapter struct {
 // The blob also carries a `slug_hash` ("rowdy-reunion.NTFztg") that the site's
 // own chapter links now use, but `slug:` is matched before it and the bare
 // slug still works for both the API and the reader URLs, so it's ignored.
+// mangaparkHostRe matches every host the site has used. It is anchored and
+// hostname-only so a lookalike (mangapark1.com.evil.test) cannot claim the
+// adapter. mangapark.tv joined in Dec 2026, when mangapark1's front page
+// started advertising it as the new home and the old name began redirecting.
+var mangaparkHostRe = regexp.MustCompile(`(?i)^(www\.)?mangapark1?\.(to|page|tv|com)$`)
+
 var mangaparkSeriesDataRe = regexp.MustCompile(`(?s)window\.seriesData\s*=\s*\{.*?title:\s*"([^"]*)".*?slug:\s*"([^"]*)"`)
 
 // mangaparkComicSlugRe and mangaparkTitleRe extract the same two values from
@@ -91,8 +97,12 @@ const mangaparkSeriesWait = `#chapter-list`
 
 // Test returns true if the URL is a mangapark URL
 func (m *Mangapark) Test() (bool, error) {
-	re := regexp.MustCompile(`mangapark1?\.(to|page)|mangapark1\.com`)
-	return re.MatchString(m.URL), nil
+	u, err := url.Parse(m.URL)
+	if err != nil {
+		return false, nil
+	}
+
+	return mangaparkHostRe.MatchString(u.Hostname()), nil
 }
 
 // FetchTitle fetches and returns the manga title

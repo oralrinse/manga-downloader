@@ -61,7 +61,7 @@ var adapters = []Adapter{
 		Domains: []string{"mgeko.cc"},
 		New:     func(g *Grabber) Site { return NewMgeko(g) }},
 	{ID: "mangapark", Name: "MangaPark", Ecosystem: "native", Mode: "http",
-		Domains: []string{"mangapark.page", "mangapark.to", "mangapark1.com"},
+		Domains: []string{"mangapark.page", "mangapark.to", "mangapark1.com", "mangapark.tv"},
 		New:     func(g *Grabber) Site { return NewMangapark(g) }},
 	{ID: "guya", Name: "Guya", Ecosystem: "native", Mode: "http",
 		Domains: []string{"guya.moe", "guya.cubari.moe", "danke.moe"},
