@@ -4,7 +4,7 @@
 > "34 LIVE""40 LIVE / 6 PARTIAL / 89 行"等数字已被 P14–P19 实测取代，**不要再引用**。
 > 当前唯一权威数字见 `docs/site-integration/inventory/site-test-matrix.csv`
 > （由 `tools/site-matrix/gen_matrix.py` 生成，汇总见同目录 `matrix-summary.txt`）：
-> **35 LIVE（p19 10 个、p18 22 个、p16 2 个、p15 1 个）/ 28 LIVE_HISTORICAL_2026-11-29 /
+> **39 LIVE（p19 14 个、p18 22 个、p16 2 个、p15 1 个）/ 28 LIVE_HISTORICAL_2026-11-29 /
 > 19 BLOCKED / 1 IDENTIFIED / 21 UNREACHABLE**，L8 = 23。
 > 矩阵的 `latest_result` 列记录每行最新一次尝试：目前唯一被标红的是
 > `bluesolo.org`（P15 有归档，P18 直连与代理均 523）。
