@@ -4,31 +4,31 @@ LIVE_DOWNLOAD_VERIFIED (any recorded round): 39
   by round: p14-2026-11-30=0, p15-2026-11-30=1, p16-2026-12-01=2, p18-2026-12-01=22, p19-2026-12-01=14, current round p19-2026-12-01=14
 LIVE_HISTORICAL_2026-11-29: 28
 BLOCKED: 24  PARTIAL: 0  IDENTIFIED: 1  UNREACHABLE: 21
-L8 (two independent runs, identical page hashes): 23
+L8 (two independent runs, identical page hashes): 37
 distinct CBZ hashes among L7 rows: 36
 LIVE but last attempt failed: bluesolo.org (blocked @ p18-2026-12-01)
 
 L7 rows:
-  anikiga.com: 47 pages, 26597881 B, 3ecfb209a1ad9192…, cbz_on_disk=archived, l8=no
-  animeshinigami.com: 25 pages, 14921210 B, 20286d84d2d0696e…, cbz_on_disk=archived, l8=no
-  beyondtheataraxia.com: 21 pages, 8548630 B, 533b36fcb2f814d6…, cbz_on_disk=archived, l8=no
+  anikiga.com: 47 pages, 26597881 B, 3ecfb209a1ad9192…, cbz_on_disk=archived, l8=yes
+  animeshinigami.com: 25 pages, 14921210 B, 20286d84d2d0696e…, cbz_on_disk=archived, l8=yes
+  beyondtheataraxia.com: 21 pages, 8548630 B, 533b36fcb2f814d6…, cbz_on_disk=archived, l8=yes
   bluesolo.org: 18 pages, 40142929 B, bcb74f5668af48e3…, cbz_on_disk=yes, l8=yes
-  en-thunderscans.com: 26 pages, 19092454 B, 8ad726a0cce9a869…, cbz_on_disk=archived, l8=no
-  flamecomics.xyz: 29 pages, 11218257 B, 4a04c27b29e7853e…, cbz_on_disk=archived, l8=no
+  en-thunderscans.com: 26 pages, 19092454 B, 8ad726a0cce9a869…, cbz_on_disk=archived, l8=yes
+  flamecomics.xyz: 29 pages, 11218257 B, 4a04c27b29e7853e…, cbz_on_disk=archived, l8=yes
   genztoons.org: 26 pages, 35998944 B, 3f3c6a51dd484244…, cbz_on_disk=archived, l8=yes
   genzupdates.com: 26 pages, 35998944 B, 3f3c6a51dd484244…, cbz_on_disk=archived, l8=yes
   guya.cubari.moe: 5 pages, 5209578 B, ce45bce47aaad154…, cbz_on_disk=archived, l8=yes
   guya.moe: 5 pages, 5209578 B, ce45bce47aaad154…, cbz_on_disk=archived, l8=yes
   hivetoons.org: 29 pages, 25082468 B, 5a076e6dc31815f3…, cbz_on_disk=archived, l8=yes
-  houseofotakusv2.xyz: 52 pages, 8973815 B, 872a915274bbc23f…, cbz_on_disk=archived, l8=no
-  infrafandub.com: 17 pages, 24507315 B, 05b088c041e8d557…, cbz_on_disk=archived, l8=no
-  inventariooculto.com: 58 pages, 15547155 B, 130deff6b9c112bf…, cbz_on_disk=archived, l8=no
+  houseofotakusv2.xyz: 52 pages, 8973815 B, 872a915274bbc23f…, cbz_on_disk=archived, l8=yes
+  infrafandub.com: 17 pages, 24507315 B, 05b088c041e8d557…, cbz_on_disk=archived, l8=yes
+  inventariooculto.com: 58 pages, 15547155 B, 130deff6b9c112bf…, cbz_on_disk=archived, l8=yes
   kewnscans.org: 31 pages, 85408118 B, 4ce5c2b934cd6936…, cbz_on_disk=archived, l8=yes
-  kingofshojo.com: 21 pages, 5364913 B, bd1df609a9691e4e…, cbz_on_disk=archived, l8=no
+  kingofshojo.com: 21 pages, 5364913 B, bd1df609a9691e4e…, cbz_on_disk=archived, l8=yes
   komikstation.org: 57 pages, 5255400 B, 09629e56ef9be9b4…, cbz_on_disk=archived, l8=yes
   komiku.org: 56 pages, 3535850 B, f1c8e8198f9e7861…, cbz_on_disk=archived, l8=yes
-  lagoonscans.com: 14 pages, 22030014 B, 26c51bace7c2f47e…, cbz_on_disk=archived, l8=no
-  lavascans.com: 22 pages, 34194356 B, 3beed208e93484fa…, cbz_on_disk=archived, l8=no
+  lagoonscans.com: 14 pages, 22030014 B, 26c51bace7c2f47e…, cbz_on_disk=archived, l8=yes
+  lavascans.com: 22 pages, 34194356 B, 3beed208e93484fa…, cbz_on_disk=archived, l8=yes
   madarascans.net: 24 pages, 27637749 B, fb4db50bdb3ecec4…, cbz_on_disk=archived, l8=yes
   mangahere.cc: 42 pages, 8888884 B, 90019e38899a9ec1…, cbz_on_disk=archived, l8=yes
   mangahot.org: 8 pages, 2963611 B, 34dd88136e1a9bf8…, cbz_on_disk=archived, l8=yes
@@ -36,10 +36,10 @@ L7 rows:
   mangapark1.com: 26 pages, 10706949 B, fa097532ef7d443b…, cbz_on_disk=archived, l8=yes
   mangaread.org: 33 pages, 19232957 B, 24343f730877aa2c…, cbz_on_disk=archived, l8=yes
   manhua.zaimanhua.com: 17 pages, 4449152 B, 56635b81250e76dc…, cbz_on_disk=archived, l8=yes
-  manhuanext.com: 136 pages, 11787603 B, 4e31b2fbfb296242…, cbz_on_disk=archived, l8=no
+  manhuanext.com: 136 pages, 11787603 B, 4e31b2fbfb296242…, cbz_on_disk=archived, l8=yes
   manhuaplus.com: 12 pages, 3368571 B, 0c5b9dea28216c70…, cbz_on_disk=yes, l8=yes
-  mgeko.cc: 21 pages, 10923522 B, 0597923094e0d763…, cbz_on_disk=archived, l8=no
-  ngomik.cc: 65 pages, 8331734 B, f8b396ada1170df5…, cbz_on_disk=archived, l8=no
+  mgeko.cc: 21 pages, 10923522 B, 0597923094e0d763…, cbz_on_disk=archived, l8=yes
+  ngomik.cc: 65 pages, 8331734 B, f8b396ada1170df5…, cbz_on_disk=archived, l8=yes
   rackusreads.com: 72 pages, 20732403 B, 0b88ef3b43cdb6a8…, cbz_on_disk=archived, l8=yes
   renrensm.com: 24 pages, 2518185 B, 533500903f82b11b…, cbz_on_disk=archived, l8=no
   renrensm.org: 24 pages, 2520363 B, 30610121bc993f07…, cbz_on_disk=archived, l8=no
