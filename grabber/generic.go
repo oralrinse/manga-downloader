@@ -546,6 +546,35 @@ func parseProfileChapterNumber(title string) (float64, bool) {
 		}
 	}
 	matches := anyNumRe.FindAllString(title, -1)
+	// Trailing dates are chapter metadata, not chapter numbers: themes publish
+	// labels like "Black Clover 1 - 2024" or "Capítulo 66 outubro 1, 2026", and
+	// reading the last number made every chapter a year (P23 hit this on
+	// 108read.com, P24 on mangastep.com: "Only chapters 2024 and up are
+	// listed"). Drop a year-looking number only when another number survives,
+	// so titles that legitimately end in a number keep their old reading.
+	droppedYear := false
+	if len(matches) > 1 {
+		kept := matches[:0]
+		for _, m := range matches {
+			if n, err := strconv.ParseFloat(m, 64); err == nil && n >= 1970 && n <= 2100 {
+				droppedYear = true
+				continue
+			}
+			kept = append(kept, m)
+		}
+		if len(kept) > 0 {
+			matches = kept
+		} else {
+			droppedYear = false
+		}
+	}
+	if droppedYear && len(matches) > 0 {
+		// With the date gone the label leads: "Capítulo 66 outubro 1, 2026"
+		// must read as chapter 66, not as the leftover day/month number.
+		if n, err := strconv.ParseFloat(matches[0], 64); err == nil {
+			return n, true
+		}
+	}
 	if len(matches) > 0 {
 		if n, err := strconv.ParseFloat(matches[len(matches)-1], 64); err == nil {
 			return n, true
