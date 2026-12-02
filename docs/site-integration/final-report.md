@@ -12,7 +12,7 @@
 > **L8 = 83**；L7 行对应 82 个不同 CBZ 哈希（guya.moe 与 guya.cubari.moe、
 > twbzmg.com 与 twmanga.com、genztoons.org 与 genzupdates.com 各为同字节镜像对）。
 >
-> 85 个 LIVE 的轮次拆分：**p19（本轮）39 个**、p18 22 个、p16 2 个、p15 1 个。矩阵的
+> 85 个 LIVE 的轮次拆分：**p19（本轮）20 个**、p18 22 个、p16 2 个、p15 1 个。矩阵的
 > `round` 与 `evidence_date` 列记录每行证据来自哪一轮，`matrix-summary.txt`
 > 也按轮次拆分——早轮证据仍是真实能力，但不算作本轮的成果。
 >
