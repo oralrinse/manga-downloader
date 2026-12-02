@@ -47,7 +47,7 @@ ERRORS = os.path.join(ERR, "site-errors.csv")
 SUMMARY = os.path.join(INV, "matrix-summary.txt")
 ARCHIVE_GLOB = "cbz-archive-*.csv"
 
-CURRENT_ROUND = "p19-2026-12-01"
+CURRENT_ROUND = "p21-2026-12-02"
 # Every round that produced real CLI evidence. Rows are LIVE when one of
 # these rounds has a record, but the summary reports the per-round split so
 # that earlier rounds are never counted as this round's work.
@@ -57,8 +57,10 @@ VERIFIED_ROUNDS = {
     "p16-2026-12-01",
     "p18-2026-12-01",
     "p19-2026-12-01",
+    "p20-2026-12-02",
+    "p21-2026-12-02",
 }
-CURRENT_ROUND_DATE = "2026-12-01"
+CURRENT_ROUND_DATE = "2026-12-02"
 
 ADAPTER_NAMES = {
     "mangapark": "Mangapark", "mangitto": "Mangitto", "keyoapp": "Keyoapp",
@@ -106,6 +108,8 @@ def record_round(rec: dict) -> str:
     if rec.get("round"):
         return rec["round"]
     ts = (rec.get("timestamp") or "")[:10]
+    if ts >= "2026-12-02":
+        return "p21-2026-12-02"
     if ts >= "2026-12-01":
         return "p16-2026-12-01"
     if ts >= "2026-11-30":
