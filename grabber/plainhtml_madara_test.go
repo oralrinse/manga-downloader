@@ -123,3 +123,65 @@ func TestPlainHTMLSkipsAjaxWhenRowsArePresent(t *testing.T) {
 		t.Fatalf("ajax hits = %d, want 0", got)
 	}
 }
+
+// madaraAjaxStatusServer serves the holder page plus an ajax endpoint with a
+// chosen status. Used to pin the difference between "no chapters" and "the
+// request was refused".
+func madaraAjaxStatusServer(t *testing.T, status int, body string) *httptest.Server {
+	t.Helper()
+	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasSuffix(r.URL.Path, "/ajax/chapters") {
+			w.WriteHeader(status)
+			_, _ = w.Write([]byte(body))
+			return
+		}
+		_, _ = w.Write([]byte(madaraSeriesPage))
+	}))
+}
+
+func madaraHolderAdapter(t *testing.T, srv *httptest.Server) *PlainHTML {
+	t.Helper()
+	g := &Grabber{URL: srv.URL + "/manga/jinx/", Settings: &Settings{}}
+	p := NewPlainHTML(g)
+	p.URL = srv.URL + "/manga/jinx/"
+	if ok, err := p.Test(); err != nil || !ok {
+		t.Fatalf("Test = %v, %v", ok, err)
+	}
+	return p
+}
+
+// An empty but successful answer means the series really has no chapters; that
+// must stay a silent "nothing to do", not an error.
+func TestPlainHTMLMadaraEmptyAjaxIsNotAnError(t *testing.T) {
+	srv := madaraAjaxStatusServer(t, http.StatusOK, `<ul></ul>`)
+	defer srv.Close()
+
+	chapters, errs := madaraHolderAdapter(t, srv).FetchChapters()
+	if len(chapters) != 0 {
+		t.Fatalf("chapters = %d, want 0", len(chapters))
+	}
+	if len(errs) != 0 {
+		t.Fatalf("empty ajax answer produced errors: %v", errs)
+	}
+}
+
+// A refused request must be reported as such, naming the status and endpoint,
+// instead of being flattened into "no chapters found".
+func TestPlainHTMLMadaraAjaxRefusalIsReported(t *testing.T) {
+	srv := madaraAjaxStatusServer(t, http.StatusForbidden, `<html>forbidden</html>`)
+	defer srv.Close()
+
+	chapters, errs := madaraHolderAdapter(t, srv).FetchChapters()
+	if len(chapters) != 0 {
+		t.Fatalf("chapters = %d, want 0", len(chapters))
+	}
+	if len(errs) == 0 {
+		t.Fatal("a 403 from the ajax endpoint was reported as an empty chapter list")
+	}
+	msg := errs[0].Error()
+	for _, want := range []string{"403", "/ajax/chapters"} {
+		if !strings.Contains(msg, want) {
+			t.Fatalf("error %q does not mention %q", msg, want)
+		}
+	}
+}

@@ -5,6 +5,7 @@ package grabber
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"net/url"
 	"regexp"
 	"strconv"
@@ -409,13 +410,16 @@ var madaraAjaxSelector = SiteSelector{
 }
 
 // fetchMadaraAjaxRows asks a Madara series page for its chapter list when the
-// document itself carried none. It only runs for the Madara selector entry, and
-// any problem is treated as "no chapters": the page may genuinely have none
-// (coin-locked or login-only series), and a failed fallback must not turn a
-// parse into an error the caller cannot act on.
-func (m *PlainHTML) fetchMadaraAjaxRows() {
+// document itself carried none. It only runs for the Madara selector entry.
+//
+// A response that parses but carries no rows is not an error: the series may
+// genuinely have no chapters (coin-locked, login-only, or not yet published).
+// A request that never produced a usable answer is an error, because "the site
+// answered 403" and "this series has no chapters" are different facts and the
+// caller must be able to tell them apart.
+func (m *PlainHTML) fetchMadaraAjaxRows() error {
 	if m.site.Rows != madaraChapterRows || m.rows == nil || m.rows.Length() > 0 {
-		return
+		return nil
 	}
 	endpoint := strings.TrimSuffix(m.URL, "/") + "/ajax/chapters"
 	body, err := http.PostBytes(http.RequestParams{
@@ -424,20 +428,23 @@ func (m *PlainHTML) fetchMadaraAjaxRows() {
 		Headers: map[string]string{"X-Requested-With": "XMLHttpRequest"},
 	}, 4<<20)
 	if err != nil {
-		return
+		return fmt.Errorf("madara chapter list request failed for %s: %w", endpoint, err)
 	}
 	doc, err := goquery.NewDocumentFromReader(bytes.NewReader(body))
 	if err != nil {
-		return
+		return fmt.Errorf("madara chapter list response from %s is not HTML: %w", endpoint, err)
 	}
 	if rows := doc.Find(madaraChapterRows); rows.Length() > 0 {
 		m.rows = rows
 	}
+	return nil
 }
 
 // FetchChapters returns a slice of chapters
 func (m PlainHTML) FetchChapters() (chapters Filterables, errs []error) {
-	m.fetchMadaraAjaxRows()
+	if err := m.fetchMadaraAjaxRows(); err != nil {
+		errs = append(errs, err)
+	}
 	m.rows.Each(func(i int, s *goquery.Selection) {
 		// an empty Chapter/ChapterTitle selector means the row itself carries
 		// the text (i.e. mangapill, where each chapter row is a plain <a>
