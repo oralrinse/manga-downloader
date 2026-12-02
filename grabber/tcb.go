@@ -119,24 +119,46 @@ func (t *Tcb) FetchTitle() (string, error) {
 // FetchChapters returns a slice of chapters
 func (t Tcb) FetchChapters() (chapters Filterables, errs []error) {
 	t.chaps.Each(func(i int, s *goquery.Selection) {
-		// fetch title (usually "Chapter N")
+		// fetch title (usually "Chapter N"). Themes wrap the label in a nested
+		// element next to a thumbnail (e.g. <a><div><img></div><div>Capítulo
+		// 66</div></a>), and stripping every child used to erase the label,
+		// leaving an empty string for strconv. Keep the unstripped text as a
+		// fallback instead of failing the whole series over one row.
 		link := s.Find("a")
+		href := resolveTcbChapterURL(t.BaseUrl(), link.AttrOr("href", ""))
+		full := strings.Join(strings.Fields(link.Text()), " ")
 		if len(link.Children().Nodes) > 0 {
 			link.Children().Remove()
 		}
-		title := strings.TrimSpace(link.Text())
+		title := strings.Join(strings.Fields(link.Text()), " ")
 		re := regexp.MustCompile(`(\d+\.?\d*)`)
+		if re.FindString(title) == "" {
+			title = full
+		}
 		ns := re.FindString(title)
+		if ns == "" && href != "" {
+			// last resort: the number usually lives in the reader URL
+			if segs := strings.Split(strings.TrimRight(href, "/"), "/"); len(segs) > 0 {
+				ns = re.FindString(segs[len(segs)-1])
+			}
+		}
 		num, err := strconv.ParseFloat(ns, 64)
-		if err != nil {
+		switch {
+		case err == nil:
+		case href == "":
+			// without a URL the row cannot be downloaded at all
 			errs = append(errs, err)
+		default:
+			// A row we cannot number is still readable: keep it as chapter 0
+			// rather than discarding every other chapter of the series.
+			num = 0
 		}
 		chapter := &TcbChapter{
 			Chapter{
 				Title:  title,
 				Number: num,
 			},
-			s.Find("a").AttrOr("href", ""),
+			href,
 		}
 
 		chapters = append(chapters, chapter)
@@ -221,4 +243,26 @@ func (t Tcb) FetchChapter(f Filterable) (*Chapter, error) {
 	}
 
 	return chapter, nil
+}
+
+// resolveTcbChapterURL turns the href found on a chapter row into an absolute
+// URL. Madara themes are inconsistent here: some emit absolute links, others
+// (manga1st.online among them) emit site-relative ones, and passing those
+// through untouched made the downloader fail with
+// `blocked URL scheme "": only http and https are allowed` for every chapter of
+// an otherwise perfectly readable series.
+func resolveTcbChapterURL(base, href string) string {
+	href = strings.TrimSpace(href)
+	if href == "" {
+		return ""
+	}
+	ref, err := url.Parse(href)
+	if err != nil {
+		return href
+	}
+	parsedBase, err := url.Parse(strings.TrimSpace(base))
+	if err != nil || parsedBase.Scheme == "" {
+		return href
+	}
+	return parsedBase.ResolveReference(ref).String()
 }

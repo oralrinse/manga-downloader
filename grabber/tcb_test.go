@@ -136,8 +136,10 @@ func TestTcbFallsBackToSeriesDOMWhenAjaxChaptersIsMissing(t *testing.T) {
 	if chapters[0].GetNumber() != 2 || chapters[1].GetNumber() != 1 {
 		t.Fatalf("chapter numbers = %v, %v", chapters[0].GetNumber(), chapters[1].GetNumber())
 	}
-	if got := chapters[0].(*TcbChapter).URL; got != "/manga/fallback/2/" {
-		t.Fatalf("chapter url = %q", got)
+	// Relative hrefs must be resolved against the series URL: the downloader
+	// rejects scheme-less URLs outright, which used to break whole series.
+	if want := srv.URL + "/manga/fallback/2/"; chapters[0].(*TcbChapter).URL != want {
+		t.Fatalf("chapter url = %q, want %q", chapters[0].(*TcbChapter).URL, want)
 	}
 }
 
@@ -162,5 +164,64 @@ func TestTcbRejectsNonMadaraPageWithMangaPath(t *testing.T) {
 	}
 	if ok {
 		t.Fatal("Test() = true for a non-Madara page")
+	}
+}
+
+func TestResolveTcbChapterURL(t *testing.T) {
+	const base = "https://manga1st.online"
+	tests := []struct {
+		name string
+		href string
+		want string
+	}{
+		{"absolute", "https://manga1st.online/manga/x/chapter-243/", "https://manga1st.online/manga/x/chapter-243/"},
+		{"root relative", "/manga/x/chapter-243/", "https://manga1st.online/manga/x/chapter-243/"},
+		{"dot relative", "./chapter-243/", "https://manga1st.online/chapter-243/"},
+		{"empty", "", ""},
+		{"garbage base", "/a/", "/a/"},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			b := base
+			if tc.name == "garbage base" {
+				b = ""
+			}
+			if got := resolveTcbChapterURL(b, tc.href); got != tc.want {
+				t.Errorf("resolveTcbChapterURL(%q, %q) = %q, want %q", b, tc.href, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestTcbFetchChaptersResolvesRelativeHref(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/manga/x/", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`<h1>Relative Manga</h1>
+<li class="wp-manga-chapter"><a href="/manga/x/chapter-2/">Chapter 2</a></li>
+<li class="wp-manga-chapter"><a href="/manga/x/chapter-1/">Chapter 1</a></li>`))
+	})
+	mux.HandleFunc("/manga/x/ajax/chapters", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+
+	g := &Grabber{URL: srv.URL + "/manga/x/", Settings: &Settings{}}
+	tcb := NewTcb(g)
+	if ok, err := tcb.Test(); err != nil || !ok {
+		t.Fatalf("Test() = %v, %v", ok, err)
+	}
+	chapters, errs := tcb.FetchChapters()
+	if len(errs) != 0 {
+		t.Fatalf("FetchChapters errs = %v", errs)
+	}
+	if len(chapters) != 2 {
+		t.Fatalf("chapters = %d, want 2", len(chapters))
+	}
+	for _, c := range chapters {
+		tc := c.(*TcbChapter)
+		if !strings.HasPrefix(tc.URL, srv.URL+"/manga/x/") {
+			t.Errorf("chapter URL %q was not resolved against the base", tc.URL)
+		}
 	}
 }

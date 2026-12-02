@@ -69,6 +69,11 @@ var genericSpecs = map[string]genericSpec{
 		chapterSel: "#chapterlist > ul > li, #en-chapters > li.chapter-item",
 		linkSel:    "a[href]",
 		imageSel:   "div#readerarea img, .container-reader-chapter > div > img",
+		// Several MangaReader installs pair the MangaReader chapter list with
+		// the MangaThemesia reader, so the chapter page carries an empty
+		// #readerarea and the page list only inside ts_reader.run({...}).
+		// This is a fallback that runs solely when the DOM yields no images.
+		tsReader:   true,
 		searchItem: ".manga-item, .listupd .bs",
 		searchLink: "a[href]",
 	},
@@ -184,6 +189,14 @@ func (a *ProfileAdapter) Test() (bool, error) {
 		return false, fmt.Errorf("profile %s: %w", p.ID, err)
 	}
 	chapters := a.parseChapters(doc)
+	if len(chapters) == 0 && a.family == profile.FamilyMadara {
+		// Madara ships a "chapter list is loaded via AJAX" mode: the series
+		// page carries no chapter rows at all and the theme fills the list by
+		// POSTing to <series>/ajax/chapters. Without this fallback such a site
+		// is readable in a browser but reports "no chapters found" here, which
+		// is what P24 hit on eight candidates.
+		chapters = a.madaraAjaxChapters()
+	}
 	if len(chapters) == 0 {
 		return false, fmt.Errorf("profile %s: no chapters found on %s", p.ID, u.Hostname())
 	}
@@ -242,10 +255,49 @@ func (a *ProfileAdapter) FetchChapters() (Filterables, []error) {
 		return nil, []error{err}
 	}
 	parsed := a.parseChapters(doc)
+	if len(parsed) == 0 && a.family == profile.FamilyMadara {
+		parsed = a.madaraAjaxChapters()
+	}
 	if len(parsed) == 0 {
 		return nil, []error{errors.New("profile: no chapters found")}
 	}
 	return parsed, nil
+}
+
+// madaraAjaxChapters fetches the chapter list from the Madara AJAX endpoint and
+// parses it with the family selectors. It is a fallback only: callers ask for it
+// when the series page itself produced no rows.
+func (a *ProfileAdapter) madaraAjaxChapters() Filterables {
+	ajaxURL, ok := madaraAjaxChaptersURL(a.URL)
+	if !ok {
+		return nil
+	}
+	body, err := a.fetchDocBytes(ajaxURL, a.prof.BaseURL, url.Values{})
+	if err != nil {
+		return nil
+	}
+	adoc, err := goquery.NewDocumentFromReader(bytes.NewReader(body))
+	if err != nil {
+		return nil
+	}
+	return a.parseChapters(adoc)
+}
+
+// madaraAjaxChaptersURL turns a Madara series URL into its chapter AJAX
+// endpoint: <series>/ajax/chapters. The series path is theme-specific
+// (/manga/<slug>/, /comic/<slug>/, /series/<slug>/), but the AJAX route is the
+// same relative suffix everywhere, so the path itself is the base. Pages with
+// no series path are refused instead of guessing an endpoint.
+func madaraAjaxChaptersURL(seriesURL string) (string, bool) {
+	u, err := url.Parse(seriesURL)
+	if err != nil || u.Host == "" {
+		return "", false
+	}
+	path := strings.Trim(u.Path, "/")
+	if path == "" {
+		return "", false
+	}
+	return u.Scheme + "://" + u.Host + "/" + path + "/ajax/chapters", true
 }
 
 // FetchChapter walks the chapter's pages and collects validated image URLs.

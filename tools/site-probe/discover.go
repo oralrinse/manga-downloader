@@ -20,7 +20,13 @@ var hrefRe = regexp.MustCompile(`(?i)<a\b[^>]*\bhref\s*=\s*["']?([^"'>\s]+)`)
 // detailPathRe matches the URL shapes the four families use for a series page:
 // /manga/<slug>/, /comic/<slug>/, /manhua/<slug>/, /series/<slug>/,
 // /title/<id>/<slug>/, /book/<id>/, /manga-<slug>/.
-var detailPathRe = regexp.MustCompile(`(?i)^/(manga|mangas|comic|comics|manhua|manhwa|series|title|book|books|manga-[^/]+|comic-[^/]+|manhwa-[^/]+)(/[^/?#]+)(/[^/?#]+)?/?$`)
+//
+// P24 added the shapes found while triaging the sites discovery missed entirely:
+// /webtoon/<slug>/ (trmanga, toongod), /title-detail/<id>/ (baetoon),
+// /obra/<id>/ (Portuguese themes), /detail/<id> and the same set behind a
+// two-letter language prefix (/en/manga/<slug>/). listingPathRe still rejects
+// the bare catalogue paths these prefixes expose.
+var detailPathRe = regexp.MustCompile(`(?i)^(?:/[a-z]{2}(?:-[a-z]{2})?)?/(manga|mangas|comic|comics|manhua|manhwa|manhwas|series|title|titles|book|books|webtoon|webtoons|obra|obras|title-detail|manga-detail|detail|manga-[^/]+|comic-[^/]+|manhwa-[^/]+)(/[^/?#]+)(/[^/?#]+)?/?$`)
 
 // listingPathRe and nonDetailRe reject index pages that share the detail
 // prefix, e.g. /series/, /manga/, /manga-list.html. Without this filter the

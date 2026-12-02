@@ -461,8 +461,11 @@ func TestTSReaderFlagFamilyIsolation(t *testing.T) {
 	want := map[string]bool{
 		profile.FamilyMangaThemesia: true,
 		profile.FamilyMadara:        false,
-		profile.FamilyMangaReader:   false,
-		profile.FamilyFoolSlide:     false,
+		// P24: several MangaReader installs render the chapter list with the
+		// MangaReader theme and the reader with the MangaThemesia one, so the
+		// fallback is required there too (it only runs when the DOM is empty).
+		profile.FamilyMangaReader: true,
+		profile.FamilyFoolSlide:   false,
 	}
 	seen := map[string]bool{}
 	for family, spec := range genericSpecs {
@@ -479,5 +482,116 @@ func TestTSReaderFlagFamilyIsolation(t *testing.T) {
 		if !seen[family] {
 			t.Errorf("genericSpecs has no %q entry", family)
 		}
+	}
+}
+
+// TestProfileAdapterMangaReaderFallsBackToTSReader covers the mixed install
+// found in P24 (up-manga.com): the series page is a MangaReader chapter list,
+// the chapter page ships an empty #readerarea and only the ts_reader payload
+// carries the page URLs. Without the fallback such a site lists 221 chapters
+// and then downloads none.
+func TestProfileAdapterMangaReaderFallsBackToTSReader(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/manga/x/", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`<h1>Reader Manga</h1>
+<div id="chapterlist"><ul><li><a href="/manga/x/1/">Chapter 1</a></li></ul></div>`))
+	})
+	mux.HandleFunc("/manga/x/1/", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`<div id="readerarea"></div>
+<script>ts_reader.run({"sources":[{"images":["https:\/\/cdn.example\/mr-1.jpg","https:\/\/cdn.example\/mr-2.jpg"]}]});</script>`))
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+
+	a := newTestAdapter(t, srv.URL, profile.FamilyMangaReader, srv.URL+"/manga/x/")
+	if ok, err := a.Test(); err != nil || !ok {
+		t.Fatalf("Test() = %v, %v", ok, err)
+	}
+	ch, err := fetchOnlyChapter(t, a)
+	if err != nil {
+		t.Fatal(err)
+	}
+	requirePages(t, ch, []string{"https://cdn.example/mr-1.jpg", "https://cdn.example/mr-2.jpg"})
+}
+
+func TestMadaraAjaxChaptersURL(t *testing.T) {
+	tests := []struct {
+		in   string
+		want string
+		ok   bool
+	}{
+		{"https://site.example/manga/one-piece/", "https://site.example/manga/one-piece/ajax/chapters", true},
+		{"https://site.example/manga/one-piece", "https://site.example/manga/one-piece/ajax/chapters", true},
+		{"https://site.example/comic/batman-bad-seeds-2026/", "https://site.example/comic/batman-bad-seeds-2026/ajax/chapters", true},
+		{"https://site.example/series/solo/", "https://site.example/series/solo/ajax/chapters", true},
+		{"https://site.example/?s=x", "", false},
+		{"not a url", "", false},
+	}
+	for _, tc := range tests {
+		got, ok := madaraAjaxChaptersURL(tc.in)
+		if ok != tc.ok || got != tc.want {
+			t.Errorf("madaraAjaxChaptersURL(%q) = %q, %v; want %q, %v", tc.in, got, ok, tc.want, tc.ok)
+		}
+	}
+}
+
+// TestProfileAdapterMadaraFallsBackToAjaxChapters pins the P24 gap: a Madara
+// series page without chapter rows must still resolve its chapters through the
+// AJAX endpoint instead of reporting "no chapters found".
+func TestProfileAdapterMadaraFallsBackToAjaxChapters(t *testing.T) {
+	var ajaxHits int
+	mux := http.NewServeMux()
+	mux.HandleFunc("/manga/ajax-x/", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`<h1>Ajax Manga</h1><div class="listing-chapters_wrap"></div>`))
+	})
+	mux.HandleFunc("/manga/ajax-x/ajax/chapters", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			t.Errorf("ajax chapters hit with %s, want POST", r.Method)
+		}
+		ajaxHits++
+		_, _ = w.Write([]byte(`<li class="wp-manga-chapter"><a href="/manga/ajax-x/2/">Chapter 2</a></li>
+<li class="wp-manga-chapter"><a href="/manga/ajax-x/1/">Chapter 1</a></li>`))
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+
+	a := newTestAdapter(t, srv.URL, profile.FamilyMadara, srv.URL+"/manga/ajax-x/")
+	if ok, err := a.Test(); err != nil || !ok {
+		t.Fatalf("Test() = %v, %v", ok, err)
+	}
+	chapters, errs := a.FetchChapters()
+	if len(errs) != 0 {
+		t.Fatalf("FetchChapters errs = %v", errs)
+	}
+	if len(chapters) != 2 || ajaxHits != 1 {
+		t.Fatalf("chapters = %d, ajax hits = %d; want 2 and 1", len(chapters), ajaxHits)
+	}
+	if chapters[0].GetNumber() != 2 {
+		t.Errorf("first chapter number = %v, want 2", chapters[0].GetNumber())
+	}
+}
+
+// TestProfileAdapterMangaThemesiaSkipsMadaraAjax makes sure the fallback is
+// Madara-only: a Themesia site whose list is genuinely empty must not start
+// POSTing Madara endpoints.
+func TestProfileAdapterMangaThemesiaSkipsMadaraAjax(t *testing.T) {
+	var ajaxHits int
+	mux := http.NewServeMux()
+	mux.HandleFunc("/manga/empty-x/", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`<h1 class="entry-title">Empty</h1><div id="chapterlist"></div>`))
+	})
+	mux.HandleFunc("/manga/empty-x/ajax/chapters", func(w http.ResponseWriter, r *http.Request) {
+		ajaxHits++
+		_, _ = w.Write([]byte(`<li class="wp-manga-chapter"><a href="/manga/empty-x/1/">Chapter 1</a></li>`))
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+
+	a := newTestAdapter(t, srv.URL, profile.FamilyMangaThemesia, srv.URL+"/manga/empty-x/")
+	if ok, _ := a.Test(); ok {
+		t.Fatal("themesia accepted a series page with no chapters")
+	}
+	if ajaxHits != 0 {
+		t.Errorf("themesia hit the Madara ajax endpoint %d times", ajaxHits)
 	}
 }

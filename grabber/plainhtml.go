@@ -506,6 +506,18 @@ func (m PlainHTML) FetchChapters() (chapters Filterables, errs []error) {
 		if m.site.Link != "" {
 			u = s.Find(m.site.Link).AttrOr("href", "")
 		}
+		if u == "" {
+			// Some themes put the link on a nested anchor while the configured
+			// Link selector points at a wrapper that carries no href (e.g. a
+			// Madara list where the row is <li><div><a href=...>). Fall back to
+			// the first anchor that actually has one.
+			u = s.Find("a[href]").First().AttrOr("href", "")
+		}
+		if u == "" {
+			// a row with no destination cannot be downloaded; skipping it beats
+			// emitting a chapter whose URL trips "blocked URL scheme"
+			return
+		}
 		u = m.resolveURL(u)
 
 		number, ok := parseChapterNumber(chapterText)

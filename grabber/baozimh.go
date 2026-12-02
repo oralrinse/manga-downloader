@@ -113,13 +113,23 @@ func baozimhChapterNumber(text string) (float64, bool) {
 // /__gatekeeper_challenge/ "正在验证浏览器" proof-of-work page on every path,
 // while twbzmg.com serves the very same series/reader HTML without it - so a
 // URL copied from the reader's address bar is the reliable entry point.
+//
+// The cn.* hosts are the simplified-Chinese front-ends of the same backend:
+// P24 compared three different works and found identical chapter counts,
+// identical chapter slots and byte-identical CBZ pages between cn.bzmanga.com,
+// cn.webmota.com, cn.dinnerku.com, cn.kukuc.co and www.twmanga.com/twbzmg.com,
+// while cn.czmanga.com is a 301 to www.twmanga.com. They are listed so a URL
+// taken from one of those front-ends is recognised instead of falling through
+// to the generic plain-HTML adapter.
 func (m *Baozimh) Test() (bool, error) {
 	u, err := url.Parse(m.URL)
 	if err != nil {
 		return false, err
 	}
 	switch strings.TrimPrefix(u.Hostname(), "www.") {
-	case "baozimh.com", "bzmgcn.com", "cn.bzmgcn.com", "twmanga.com", "cnbzmg.com", "twbzmg.com":
+	case "baozimh.com", "bzmgcn.com", "cn.bzmgcn.com", "twmanga.com", "cnbzmg.com",
+		"twbzmg.com", "cn.twbzmg.com", "cn.bzmanga.com", "cn.webmota.com",
+		"cn.dinnerku.com", "cn.kukuc.co", "cn.czmanga.com":
 		return true, nil
 	}
 	return false, nil
