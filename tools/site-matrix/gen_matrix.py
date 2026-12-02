@@ -369,7 +369,8 @@ def main() -> int:
         + str(sum(1 for row in rows if row["l7"] == "yes" and row["round"] == CURRENT_ROUND)),
         f"LIVE_HISTORICAL_2026-11-29: {counts.get('LIVE_HISTORICAL_2026-11-29', 0)}",
         f"BLOCKED: {counts.get('BLOCKED', 0)}  PARTIAL: {counts.get('PARTIAL', 0)}  "
-        f"IDENTIFIED: {counts.get('IDENTIFIED', 0)}  UNREACHABLE: {counts.get('UNREACHABLE', 0)}",
+        f"IDENTIFIED: {counts.get('IDENTIFIED', 0)}  UNREACHABLE: {counts.get('UNREACHABLE', 0)}  "
+        f"ALIAS: {counts.get('ALIAS', 0)}",
         f"L8 (two independent runs, identical page hashes): {l8}",
         f"distinct CBZ hashes among L7 rows: {len(fresh_hashes)}",
     ]

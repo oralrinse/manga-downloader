@@ -32,9 +32,9 @@ and the per-site reports are copied verbatim into `docs/p22/site-reports/`.
 | utoon.us | WordPress "mangaverse" theme: 10 rows static, rest via `admin-ajax` `mangaverse_load_more`; images in `data-src`, 1×1 GIF in `src` | **LIVE + L8** | L8 | existing `grabber/utoon.go` was correct; the earlier UNREACHABLE was a probe artifact (301 → `/en/` → `www.`) |
 | s2read.com | stock WordPress + Madara; Cloudflare challenges the egress IP, not the site | **LIVE + L8** | L8 | onboarded as a data record (`sites-v1.json`) — no parser code |
 | omegascans.org | Next.js App Router: series page has no chapter list, reader has no `<img>`, page URLs in the flight payload, chapters from a public JSON API, newest chapter paid | **LIVE + L8** | L8 | new `grabber/flight.go` + `grabber/omegascans.go` |
-| procomic.net | Next.js App Router, cross-host (`procomic.pro`), page URLs only as `appImages[].desktop` on `app.` host, `images[]` host always 403 | **BLOCKED (preview)** | L5 | every public payload carries 3 pages per chapter; a 54-chapter series exposes 16 rows and no cursor |
+| procomic.net | Next.js App Router, cross-host (`procomic.pro`), page URLs only as `appImages[].desktop` on `app.` host, `images[]` host always 403 | **NOT VERIFIED (preview-limited)** | L5 | images *are* downloadable (3 per chapter on `app.`) but every public chapter is a 3-page preview, so no full chapter exists to verify; 54-chapter series exposes 16 rows and no cursor |
 | linkmanga.com | stock Madara behind a Cloudflare managed challenge (every HTML page except `/` is 403; BAC also blocked) | **BLOCKED (CF)** | L1 | only home (30 cards), an admin-ajax `<select>` of 159 chapter options and a 476k-URL sitemap are reachable; image names are not derivable |
-| taiyo.moe | REST API + member-gated reader (`/media/…`, `/chapters/…` → `/auth/sign-in`) | **BLOCKED (login)** | L1 | `api.taiyo.moe`/`cdn.taiyo.moe` are open, but the site gates reading; not pursued by rule |
+| taiyo.moe | REST API + member-gated reader (`/media/…`, `/chapters/…` → `/auth/sign-in`) | **NOT VERIFIED (login wall, API open)** | L1 | the site gates reading while `api.taiyo.moe`/`cdn.taiyo.moe` are open — technically downloadable with a REST family, but out of P22's scope by rule |
 | woopread.com | Next.js novel site, text only (`div[data-paragraph-index]`), `robots.txt: Disallow: /` | **DROP** | — | not a manga source |
 
 Matrix movement (`gen_matrix.py`, gate exit 0):
@@ -142,6 +142,10 @@ Details: `docs/p22/verification.md`.
   is the right answer rather than "render harder".
 - procomic's cursor, AVIF packaging and cross-host rewrite were documented, not
   implemented. That is deliberate: it is a preview, not a site.
+- After the independent audit, five P3 metadata/labelling issues were corrected
+  (record method string, adapter labels, provenance path, two verdict labels, the
+  matrix ALIAS count); no page count, byte size, archive or hash changed. See
+  `verification.md` §8.
 
 ## 10. Suggested next step
 

@@ -145,3 +145,20 @@ L8: 86   distinct CBZ hashes among L7 rows: 85
 - `omegascans.org` paywall boundary: the newest chapter is paid; the adapter
   skips it and the test pins the skip, but no "paid chapter becomes free later"
   re-download was executed (only the pure-function clock test).
+
+## 8. Corrections after the independent audit
+
+The read-only audit (`audits/manga-downloader-p22-20261202/audit/final-audit.md`,
+verdict: substantiated) raised five P3 metadata/labelling defects. Disposition:
+
+| finding | disposition |
+|---|---|
+| `regression-p22…jsonl` said "two clean-clone builds" while the tool does one clean-clone build per HEAD and two runs | corrected in all three p22 rows; `two-runs.py` now emits the accurate method string, and `adapter` is an explicit `--adapter` argument instead of a hardcoded "plain-html (theme family)" |
+| `sites-v1.json` provenance pointed at a non-existent `docs/p22/s2read.md` | corrected to `docs/p22/site-reports/s2read-com.md` and `docs/p22/verification.md` |
+| `final-report.md` labelled procomic "BLOCKED (preview)" and taiyo "BLOCKED (login)" although their own reports call them downloadable/technically-feasible | relabelled "NOT VERIFIED (preview-limited)" and "NOT VERIFIED (login wall, API open)" |
+| `matrix-summary.txt` category counts summed to 154 of 155 rows (one ALIAS row uncounted) | the summary now prints `ALIAS: 1`, so the categories sum to `rows` |
+| p22 download records carried the boilerplate adapter "plain-html (theme family)" for sites that use a native adapter or a Madara profile | corrected to `native (utoon)`, `madara (profile)`, `native (omegascans)`; matrix regenerated and `--check` green |
+
+Measurements (page counts, byte sizes, archives, hashes) were not touched — only
+record metadata. `gen_matrix.py --check` exits 0 after the correction.
+

@@ -15,7 +15,7 @@
       },
       "provenance": {
         "repos": ["https://github.com/elboletaire/manga-downloader"],
-        "files": ["docs/p22/s2read.md"]
+        "files": ["docs/p22/site-reports/s2read-com.md", "docs/p22/verification.md"]
       },
       "license": "unknown",
       "authorization_status": "not-required",

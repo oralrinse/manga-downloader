@@ -1,4 +1,4 @@
 domain,adapter,cbz_sha256,bytes,archive_name,archive_dir,verify_exit,note
-utoon.us,plain-html (theme family),c7f1f8464dba6356a882bd068b248f62b0e43937f017ce0c04f3fe4a569d6087,7180828,utoon-us-c7f1f8464dba.cbz,p22-20261202,0,pool sweep
-s2read.com,plain-html (theme family),dfb1a7e88644b1aa06388dc1daedbf0fdeadff807cf79da6602d0c674cb2ebcd,2410824,s2read-com-dfb1a7e88644.cbz,p22-20261202,0,pool sweep via proxy
-omegascans.org,plain-html (theme family),db7d3b7e2c722edd4ed542fbaada0755bed2c1ab28ff681549ac74503972ceb8,32739882,omegascans-org-db7d3b7e2c72.cbz,p22-20261202,0,pool sweep via proxy
+utoon.us,native (utoon),c7f1f8464dba6356a882bd068b248f62b0e43937f017ce0c04f3fe4a569d6087,7180828,utoon-us-c7f1f8464dba.cbz,p22-20261202,0,pool sweep
+s2read.com,madara (profile),dfb1a7e88644b1aa06388dc1daedbf0fdeadff807cf79da6602d0c674cb2ebcd,2410824,s2read-com-dfb1a7e88644.cbz,p22-20261202,0,pool sweep via proxy
+omegascans.org,native (omegascans),db7d3b7e2c722edd4ed542fbaada0755bed2c1ab28ff681549ac74503972ceb8,32739882,omegascans-org-db7d3b7e2c72.cbz,p22-20261202,0,pool sweep via proxy

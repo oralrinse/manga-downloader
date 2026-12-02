@@ -3,7 +3,7 @@ rows: 155
 LIVE_DOWNLOAD_VERIFIED (any recorded round): 88
   by round: p14-2026-11-30=0, p15-2026-11-30=1, p16-2026-12-01=2, p18-2026-12-01=22, p19-2026-12-01=20, p20-2026-12-02=19, p21-2026-12-02=21, p22-2026-12-02=3, current round p22-2026-12-02=3
 LIVE_HISTORICAL_2026-11-29: 22
-BLOCKED: 24  PARTIAL: 0  IDENTIFIED: 0  UNREACHABLE: 20
+BLOCKED: 24  PARTIAL: 0  IDENTIFIED: 0  UNREACHABLE: 20  ALIAS: 1
 L8 (two independent runs, identical page hashes): 86
 distinct CBZ hashes among L7 rows: 85
 LIVE but last attempt failed: bluesolo.org (blocked @ p18-2026-12-01)
