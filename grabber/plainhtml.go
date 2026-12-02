@@ -355,17 +355,78 @@ func (m *PlainHTML) Test() (bool, error) {
 			Link:  "a",
 			Image: "#mangareader img",
 		},
+		// toongod.cc: custom PHP theme, plain-HTTP catalogue. The reading area
+		// also carries sidebar cover thumbnails inside .reading-content, but
+		// they are remote-host thumbnails and get dropped by the banner filter.
+		{
+			Title:        "h1.main-info-title",
+			Rows:         "ul.chapter-list li",
+			Link:         "a",
+			Chapter:      "span.chapter-name",
+			ChapterTitle: "span.chapter-name",
+			Image:        "div.reading-content img",
+		},
+		// wamanga.ru: SvelteKit reader. Chapter rows are swiper slides, the
+		// number lives in the row, and page <img> tags carry no src — the real
+		// address is in data-source (read by the generic collector).
+		{
+			Title:   "h1.title-info-name",
+			Rows:    "div.title-info-chapters swiper-slide",
+			Link:    `a[href*="glava-"]`,
+			Chapter: "div.chapters-minimal-preview-number",
+			Image:   "img.reader-page",
+		},
+		// karikari.app: Next.js catalogue. The chapter list is rendered
+		// server-side under #sec-capitulos and the reader tags its pages with
+		// alt="Page N".
+		{
+			Title:   "h1",
+			Rows:    `section#sec-capitulos a[href^="/ler/"]`,
+			Link:    `a[href^="/ler/"]`,
+			Chapter: "p.kk-body-strong",
+			Image:   `img[alt^="Page "]`,
+		},
+		// hxy4.com: 布丁漫画 theme. Rows are "第1话" labels, the reader keeps a
+		// 1x1 gif in src and the page address in data-original, and one chapter
+		// spans several reader pages behind `<a id="nextPage">`.
+		{
+			Title: "h1",
+			Rows:  "ul#detail-list-select li",
+			Link:  "a",
+			Image: "img.lazy",
+		},
 	}
 
 	// for the same priority reasons, we need to iterate over the selectors
 	// using a simple `,` joining all selectors would return missmatches
-	for _, selector := range selectors {
-		rows := m.doc.Find(selector.Rows)
-		if rows.Length() > 0 {
+	//
+	// Matching rows is not enough to accept an entry: several themes share
+	// generic class names (ul.chapter-list, #chapters), and an earlier entry can
+	// match rows whose links the site renders elsewhere. That used to end in
+	// "empty chapter list" for a page a later entry describes correctly, so the
+	// first entry that yields at least one usable chapter wins, and an entry
+	// that merely matched rows is only kept as a fallback.
+	var (
+		fallback     *SiteSelector
+		fallbackRows *goquery.Selection
+	)
+	for i := range selectors {
+		rows := m.doc.Find(selectors[i].Rows)
+		if rows.Length() == 0 {
+			continue
+		}
+		if m.rowsYieldChapters(rows, selectors[i]) {
 			m.rows = rows
-			m.site = selector
+			m.site = selectors[i]
 			break
 		}
+		if fallback == nil {
+			fallback, fallbackRows = &selectors[i], rows
+		}
+	}
+	if m.rows == nil && fallback != nil {
+		m.rows = fallbackRows
+		m.site = *fallback
 	}
 
 	if m.rows == nil {
@@ -419,10 +480,22 @@ var volumeNumberRe = regexp.MustCompile(`(?i)\bvol(?:ume|umen)?\.?\s*(\d+\.?\d*)
 // contains "chapter-<number>".
 var urlChapterNumberRe = regexp.MustCompile(`(?i)chapter[-_](\d+\.?\d*)`)
 
+// chineseChapterRe matches the Chinese numbering used by most Chinese
+// catalogues: "第1话", "第 12 話", "第3章", "第 4 集". The numeric chapter
+// keywords above never appear in those labels, so without this the number
+// falls through to the reader URL and comes back as the site's internal
+// chapter id (hxy4.com: 第1话 -> /chapter/1653628 -> "chapter 1653628").
+var chineseChapterRe = regexp.MustCompile(`第\s*(\d+(?:\.\d+)?)\s*[话話章集回]`)
+
 // parseChapterNumber extracts the chapter number from a chapter title, falling
 // back to a volume number. Returns false if no number could be found (these
 // are usually site announcements rather than actual chapters).
 func parseChapterNumber(text string) (float64, bool) {
+	if match := chineseChapterRe.FindStringSubmatch(text); len(match) > 1 {
+		if number, err := strconv.ParseFloat(match[1], 64); err == nil {
+			return number, true
+		}
+	}
 	match := chapterNumberRe.FindStringSubmatch(text)
 	if len(match) == 0 {
 		// only checked as fallback so "Vol.2 Chapter 15" still prefers the chapter
@@ -494,51 +567,11 @@ func (m PlainHTML) FetchChapters() (chapters Filterables, errs []error) {
 		errs = append(errs, err)
 	}
 	m.rows.Each(func(i int, s *goquery.Selection) {
-		// an empty Chapter/ChapterTitle selector means the row itself carries
-		// the text (i.e. mangapill, where each chapter row is a plain <a>
-		// with no dedicated child element for the chapter number)
-		chapterText := textWithoutNoise(s)
-		if m.site.Chapter != "" {
-			chapterText = textWithoutNoise(s.Find(m.site.Chapter))
-		}
-
-		u := s.AttrOr("href", "")
-		if m.site.Link != "" {
-			u = s.Find(m.site.Link).AttrOr("href", "")
-		}
-		if u == "" {
-			// Some themes put the link on a nested anchor while the configured
-			// Link selector points at a wrapper that carries no href (e.g. a
-			// Madara list where the row is <li><div><a href=...>). Fall back to
-			// the first anchor that actually has one.
-			u = s.Find("a[href]").First().AttrOr("href", "")
-		}
-		if u == "" {
-			// a row with no destination cannot be downloaded; skipping it beats
-			// emitting a chapter whose URL trips "blocked URL scheme"
-			return
-		}
-		u = m.resolveURL(u)
-
-		number, ok := parseChapterNumber(chapterText)
-		if !ok {
-			// fall back to extracting the number from the reader URL itself
-			match := urlChapterNumberRe.FindStringSubmatch(u)
-			if len(match) > 0 {
-				if n, err := strconv.ParseFloat(match[1], 64); err == nil {
-					number = n
-					ok = true
-				}
-			}
-		}
+		u, number, ok := m.rowChapter(s)
 		if !ok {
 			return
 		}
-
-		if !strings.HasPrefix(u, "http") {
-			u = m.BaseUrl() + u
-		}
-		title := chapterText
+		title := rowChapterText(s, m.site)
 		if m.site.ChapterTitle != "" {
 			title = textWithoutNoise(s.Find(m.site.ChapterTitle))
 		}
@@ -555,6 +588,108 @@ func (m PlainHTML) FetchChapters() (chapters Filterables, errs []error) {
 	})
 
 	return
+}
+
+// rowChapterText returns the text a row uses for its chapter label. An empty
+// Chapter selector means the row itself carries the text (i.e. mangapill, where
+// each chapter row is a plain <a> with no dedicated child element for the
+// chapter number).
+func rowChapterText(s *goquery.Selection, site SiteSelector) string {
+	if site.Chapter == "" {
+		return textWithoutNoise(s)
+	}
+	return textWithoutNoise(s.Find(site.Chapter))
+}
+
+// rowChapter reads one catalogue row into its reader URL and chapter number.
+// A row with no destination is not a chapter: emitting it would only trip
+// "blocked URL scheme" later, so ok is false instead.
+func (m PlainHTML) rowChapter(s *goquery.Selection) (u string, number float64, ok bool) {
+	u = s.AttrOr("href", "")
+	if m.site.Link != "" {
+		u = s.Find(m.site.Link).AttrOr("href", "")
+	}
+	if u == "" {
+		// Some catalogues make the row itself the anchor while the Link
+		// selector also matches it (karikari.app: Rows and Link both point at
+		// the same <a>, so Find() looks inside the anchor and finds nothing).
+		u = s.AttrOr("href", "")
+	}
+	if u == "" {
+		// Some themes put the link on a nested anchor while the configured
+		// Link selector points at a wrapper that carries no href (e.g. a
+		// Madara list where the row is <li><div><a href=...>). Fall back to
+		// the first anchor that actually has one.
+		u = s.Find("a[href]").First().AttrOr("href", "")
+	}
+	if u == "" {
+		return "", 0, false
+	}
+	u = m.resolveURL(u)
+
+	number, ok = chapterNumberFromRow(rowChapterText(s, m.site), u)
+	if !ok {
+		return "", 0, false
+	}
+
+	if !strings.HasPrefix(u, "http") {
+		u = m.BaseUrl() + u
+	}
+	return u, number, true
+}
+
+// bareNumberRe matches a row label that is nothing but the chapter number, as
+// wamanga.ru does ("134" in its own element, with the word "глава" beside it).
+var bareNumberRe = regexp.MustCompile(`^\s*(\d+(?:\.\d+)?)\s*$`)
+
+// trailingNumberRe matches a reader URL whose last path segment ends in the
+// chapter number, as up-manga.com does ("...-ตอนที่-221/") and wamanga.ru too
+// (".../glava-134").
+var trailingNumberRe = regexp.MustCompile(`(?:[-_/])(\d+(?:\.\d+)?)/?(?:\.html?)?$`)
+
+// chapterNumberFromRow resolves a row's chapter number from the label first and
+// from the reader URL only afterwards, so "Chapter 52" always wins over a
+// numeric suffix elsewhere in the URL.
+func chapterNumberFromRow(text, url string) (float64, bool) {
+	if n, ok := parseChapterNumber(text); ok {
+		return n, true
+	}
+	if match := bareNumberRe.FindStringSubmatch(text); len(match) > 0 {
+		if n, err := strconv.ParseFloat(match[1], 64); err == nil {
+			return n, true
+		}
+	}
+	if match := urlChapterNumberRe.FindStringSubmatch(url); len(match) > 0 {
+		if n, err := strconv.ParseFloat(match[1], 64); err == nil {
+			return n, true
+		}
+	}
+	if match := trailingNumberRe.FindStringSubmatch(url); len(match) > 0 {
+		if n, err := strconv.ParseFloat(match[1], 64); err == nil {
+			return n, true
+		}
+	}
+	return 0, false
+}
+
+// rowsYieldChapters reports whether a candidate entry can actually turn this
+// page's rows into chapters. Used by Test to skip entries that match rows but
+// describe a different theme's markup.
+func (m PlainHTML) rowsYieldChapters(rows *goquery.Selection, site SiteSelector) bool {
+	if rows == nil || rows.Length() == 0 {
+		return false
+	}
+	probe := m
+	probe.site = site
+	usable := false
+	rows.EachWithBreak(func(_ int, s *goquery.Selection) bool {
+		if _, _, ok := probe.rowChapter(s); ok {
+			usable = true
+			return false
+		}
+		return true
+	})
+	return usable
 }
 
 // resolveURL turns a possibly-relative href into an absolute URL, resolved
@@ -593,37 +728,92 @@ func (m PlainHTML) FetchChapter(f Filterable) (*Chapter, error) {
 		return nil, err
 	}
 
-	return m.chapterFromDoc(f, doc), nil
+	chapter := m.chapterFromDoc(f, doc)
+	m.appendPaginatedPages(chapter, doc, mchap.URL)
+
+	return chapter, nil
 }
 
-// chapterFromDoc builds a Chapter from an already parsed reader page
-func (m PlainHTML) chapterFromDoc(f Filterable, doc *goquery.Document) *Chapter {
-	pimages := getPlainHTMLImageURLFromPage(m.site.Image, doc, m.chapterPageURL(f))
-	pcount := len(pimages)
+// readerPaginationLimit caps how many extra reader pages a single chapter may
+// span. A reader that never stops offering a "next page" link must not turn one
+// chapter into hundreds of requests.
+const readerPaginationLimit = 60
 
-	chapter := &Chapter{
-		Title:      f.GetTitle(),
-		Number:     f.GetNumber(),
-		PagesCount: int64(pcount),
-		Language:   "en",
+// appendPaginatedPages follows a reader's own "next page" link and appends the
+// images found there. Chinese readers (hxy4.com) split one chapter over several
+// reader pages, five images each, linked by `<a id="nextPage" href="?page=N">`;
+// without following that link the chapter is archived with a fifth of its
+// pages, which is worse than failing.
+//
+// The walk stays on the reader's own host, stops on a repeated URL, and keeps
+// whatever it already collected if a later page cannot be fetched: a partial
+// page list still validates as a chapter, while aborting the whole chapter
+// because page 9 failed would lose the eight that worked.
+func (m PlainHTML) appendPaginatedPages(chapter *Chapter, doc *goquery.Document, pageURL string) {
+	next := strings.TrimSpace(doc.Find("a#nextPage[href]").First().AttrOr("href", ""))
+	if next == "" {
+		return
 	}
+	base, err := url.Parse(pageURL)
+	if err != nil {
+		return
+	}
+	seen := map[string]bool{pageURL: true}
+	for i := 0; next != "" && i < readerPaginationLimit; i++ {
+		ref, err := url.Parse(next)
+		if err != nil {
+			return
+		}
+		target := base.ResolveReference(ref)
+		key := target.String()
+		if seen[key] || target.Hostname() != base.Hostname() {
+			return
+		}
+		seen[key] = true
 
-	for i, img := range pimages {
+		body, err := http.GetReader(http.RequestParams{URL: key, Referer: pageURL})
+		if err != nil {
+			return
+		}
+		nextDoc, err := goquery.NewDocumentFromReader(body)
+		body.Close()
+		if err != nil {
+			return
+		}
+		m.appendPageImages(chapter, nextDoc, key)
+		next = strings.TrimSpace(nextDoc.Find("a#nextPage[href]").First().AttrOr("href", ""))
+		base = target
+	}
+}
+
+// appendPageImages appends the page images of one reader page to the chapter,
+// numbering them after the pages already collected.
+func (m PlainHTML) appendPageImages(chapter *Chapter, doc *goquery.Document, pageURL string) {
+	for _, img := range getPlainHTMLImageURLFromPage(m.site.Image, doc, pageURL) {
 		if img == "" {
 			// this error is not critical and is not from our side, so just log it out
-			color.Yellow("page %d of %s has no URL to fetch from 😕 (will be ignored)", i, chapter.GetTitle())
+			color.Yellow("page %d of %s has no URL to fetch from 😕 (will be ignored)", len(chapter.Pages), chapter.GetTitle())
 			continue
 		}
 		if !strings.HasPrefix(img, "http") {
 			img = m.BaseUrl() + img
 		}
-
-		page := Page{
-			Number: int64(i),
+		chapter.Pages = append(chapter.Pages, Page{
+			Number: int64(len(chapter.Pages)),
 			URL:    img,
-		}
-		chapter.Pages = append(chapter.Pages, page)
+		})
 	}
+	chapter.PagesCount = int64(len(chapter.Pages))
+}
+
+// chapterFromDoc builds a Chapter from an already parsed reader page
+func (m PlainHTML) chapterFromDoc(f Filterable, doc *goquery.Document) *Chapter {
+	chapter := &Chapter{
+		Title:    f.GetTitle(),
+		Number:   f.GetNumber(),
+		Language: "en",
+	}
+	m.appendPageImages(chapter, doc, m.chapterPageURL(f))
 
 	return chapter
 }
@@ -884,8 +1074,28 @@ func getPlainHTMLImageURLFromPage(selector string, doc *goquery.Document, pageUR
 		if src == "" || strings.HasPrefix(src, "data:image") {
 			src = s.AttrOr("data-src", "")
 		}
+		if src == "" {
+			// SvelteKit themes (wamanga.ru) ship pages with no src at all and
+			// put the real address in data-source, filled in by the reader.
+			src = s.AttrOr("data-source", "")
+		}
+		if src == "" {
+			// lazy-loading readers (hxy4.com and the Chinese themes it shares)
+			// keep a 1x1 gif in src and the real address in data-original.
+			src = s.AttrOr("data-original", "")
+		}
 		imgs = append(imgs, strings.Trim(src, " \n\r\t")) // trim whitespaces
 	})
+
+	if len(imgs) == 0 {
+		// Some WordPress themes (up-manga.com) never render page <img> tags: the
+		// ordered page list lives in a ts_reader.run({...}) payload instead.
+		// Reuse the parser the profile adapters already use rather than growing
+		// a second copy of it here.
+		if urls, err := tsReaderImages(html); err == nil && len(urls) > 0 {
+			return urls
+		}
+	}
 
 	return imgs
 }

@@ -1,0 +1,39 @@
+feat(plainhtml): follow reader pagination and read lazy image attributes
+
+Six more sites now download through the curated selector table, and the four
+that needed new primitives changed the generic parser rather than the table.
+
+Table entries (each verified with a real chapter download and verify-cbz):
+- toongod.cc: ul.chapter-list rows, span.chapter-name, div.reading-content img
+- wamanga.ru: swiper chapter slides, glava- links, img.reader-page whose URL
+  only exists in data-source
+- karikari.app: the row itself is the chapter anchor, so Rows and Link are the
+  same selector
+- hxy4.com: ul#detail-list-select rows, img.lazy pages in data-original, and a
+  25 page chapter split over five reader pages
+
+up-manga.com needed no entry: the existing #chapterlist rule already matched, it
+was only the chapter numbering that failed.
+
+Generic fixes, so the next site of the same shape does not need code:
+- Test() now picks the first entry that yields at least one chapter instead of
+  the first entry that matches rows. Generic class names (ul.chapter-list,
+  #chapters) were letting a wrong entry win and produce "empty chapter list".
+- rowChapter() is shared by that probe and FetchChapters so both parse the row
+  the same way; it handles rows that are anchors themselves, wraps without an
+  href, and rows with no link at all.
+- chapterNumberFromRow() falls back from the label to a bare number to the
+  chapter-N segment to the trailing number of the path.
+- Chinese chapter labels (第N话/話/章) are read before those fallbacks, so
+  hxy4's 第1话 is not read as the site's internal chapter id.
+- Reader pagination: a chapter whose pages are split over <a id="nextPage">
+  links is followed, same host only, de-duplicated, capped at 60 pages, and the
+  pages collected so far are kept if a later page fails.
+- Image URL resolution walks src, then data-src, data-source and data-original
+  when src is empty or a data: placeholder. The placeholder rule for data: URIs
+  is unchanged; the banner test caught that regression when I first dropped the
+  empty entry.
+
+Round p24-20261203 now holds 22 CBZ, 17 of them with two-run L8 evidence
+(l8=17 in regression-p24-20261203.jsonl). The matrix reads 215 rows, 148 live,
+142 with L8.
