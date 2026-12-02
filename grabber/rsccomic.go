@@ -144,6 +144,9 @@ func rscComicDownloadablePages(baseURL string, pages []rscComicPage) []Page {
 	for _, p := range pages {
 		src := strings.TrimSpace(p.ImageURL)
 		if src == "" {
+			src = strings.TrimSpace(p.URL)
+		}
+		if src == "" {
 			continue
 		}
 		if !strings.HasPrefix(src, "http") {
@@ -276,4 +279,9 @@ type rscComicSeriesPage struct {
 // rscComicPage is a single page of a chapter, as embedded in the reader
 type rscComicPage struct {
 	ImageURL string `json:"imageUrl"`
+	// readcomicsonline.lol runs the same App Router reader but names the page
+	// URL "url" and serves absolute CDN links instead of site-relative
+	// /uploads paths (P24). Accepting both costs nothing: imageUrl always wins
+	// when present, so the elftoon/kaynscans/witchtoons payloads are untouched.
+	URL string `json:"url"`
 }

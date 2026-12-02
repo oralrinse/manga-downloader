@@ -1,0 +1,20 @@
+feat(grabber): read the readcomicsonline page array, add the Readcomics adapter
+
+readcomicsonline.lol runs the same Next.js App Router reader as the elftoon
+family, but names each page entry "url" (an absolute CDN link) instead of
+"imageUrl" (a site-relative /uploads path). rscComicPage now accepts both keys
+and rscComicDownloadablePages falls back to url when imageUrl is empty, so the
+elftoon/kaynscans/witchtoons payloads keep their exact behaviour.
+
+The new Readcomics adapter only supplies the site identity: the series page
+renders its chapter list as plain <a href="/comic/<slug>/<n>"> anchors, so
+FetchChapters scrapes those (deduped, ascending, scoped to the current slug and
+rewritten to absolute URLs) and FetchTitle reads the page's first <h1>. Reader
+pages still come from the inherited flight parser, because the DOM renders 6 of
+42 pages.
+
+Evidence (round p24-20261203, binary ed719c1991556bc1, proxy):
+  Absolute Superman ch.1 -> 42 pages, 25,920,622 B,
+  sha256 9f483de9d07130c9d4359f3e49e32d9dd1b981b0f2959e7a2ad1c96c48c0bfaa,
+  two independent runs, both verify-cbz exit 0, 42/42 page names equal,
+  differing_pages=0, whole-archive sha identical.
