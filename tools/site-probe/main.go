@@ -279,7 +279,7 @@ func main() {
 			w = sink
 		}
 		enc := json.NewEncoder(w)
-		for _, r := range discoverAll(list, *timeout, *limitN) {
+		for r := range discoverParallel(list, *timeout, *limitN, *workers) {
 			_ = enc.Encode(r)
 		}
 		return

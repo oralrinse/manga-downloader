@@ -110,39 +110,3 @@ type discoverResult struct {
 	Candidates []string `json:"candidates,omitempty"`
 	Count      int      `json:"count"`
 }
-
-func discoverAll(urls []string, timeout time.Duration, limit int) []discoverResult {
-	res := make([]discoverResult, 0, len(urls))
-	fallbacks := []string{"manga/", "comic/", "series/", "manhua/", "manga-list/"}
-	for _, u := range urls {
-		cands, err := discover(u, timeout, limit)
-		// Many homepages are JS shells that link nowhere; try the usual
-		// catalog paths before declaring the site has no reachable titles.
-		if err == nil && len(cands) == 0 {
-			seen := map[string]struct{}{}
-			root := strings.TrimSuffix(u, "/") + "/"
-			for _, p := range fallbacks {
-				more, e2 := discover(root+p, timeout, limit)
-				if e2 != nil {
-					continue
-				}
-				for _, m := range more {
-					if _, ok := seen[m]; ok {
-						continue
-					}
-					seen[m] = struct{}{}
-					cands = append(cands, m)
-				}
-				if len(cands) >= limit {
-					break
-				}
-			}
-		}
-		r := discoverResult{URL: u, Candidates: cands, Count: len(cands)}
-		if err != nil {
-			r.Error = err.Error()
-		}
-		res = append(res, r)
-	}
-	return res
-}
