@@ -133,39 +133,6 @@ func (t *Teamshadowi) fetchData() (*teamshadowiPublicData, error) {
 	return t.data, nil
 }
 
-// nextFPushRe matches the string literal argument of every
-// `self.__next_f.push([1,"..."])` call in a Next.js App Router page: the
-// site streams its rendered page (including all fetched data) as a series
-// of these escaped JSON string chunks. Since inner quotes are always
-// backslash-escaped, the first unescaped `"])` is guaranteed to be the
-// real end of the string literal.
-var nextFPushRe = regexp.MustCompile(`(?s)self\.__next_f\.push\(\[1,"(.*?)"\]\)`)
-
-// nextFlightStream concatenates every `self.__next_f.push([1,"..."])` chunk
-// of a Next.js App Router page back into the single RSC stream they encode.
-// The payload of interest is regularly split across chunks, so it can only be
-// searched once they're joined.
-func nextFlightStream(html string) (string, error) {
-	matches := nextFPushRe.FindAllStringSubmatch(html, -1)
-	if len(matches) == 0 {
-		return "", errors.New("no __next_f payload found in the page (is the URL a series page?)")
-	}
-
-	var stream strings.Builder
-	for _, m := range matches {
-		var chunk string
-		// each captured group is a JSON-escaped string (Next.js serializes
-		// it with JSON.stringify), so wrapping it back in quotes and
-		// decoding it as a JSON string unescapes \", \\, \/, \n, \uXXXX...
-		if err := json.Unmarshal([]byte(`"`+m[1]+`"`), &chunk); err != nil {
-			continue
-		}
-		stream.WriteString(chunk)
-	}
-
-	return stream.String(), nil
-}
-
 // parseTeamshadowiPublicData extracts the `"publicData":{...}` JSON object
 // embedded in the page's Next.js RSC stream and unmarshals it
 func parseTeamshadowiPublicData(html string) (*teamshadowiPublicData, error) {
@@ -185,61 +152,6 @@ func parseTeamshadowiPublicData(html string) (*teamshadowiPublicData, error) {
 	}
 
 	return data, nil
-}
-
-// extractBalancedJSON finds the given key marker in s and returns the JSON
-// object or array that follows it, matching delimiters while respecting
-// quoted strings (the marker sits inside a much larger, non-JSON RSC stream,
-// so a naive "find the last }" wouldn't work)
-func extractBalancedJSON(s, marker string) (string, error) {
-	idx := strings.Index(s, marker)
-	if idx == -1 {
-		return "", fmt.Errorf("marker %q not found in the page data", marker)
-	}
-
-	start := idx + len(marker)
-	for start < len(s) && s[start] != '{' && s[start] != '[' {
-		start++
-	}
-	if start >= len(s) {
-		return "", fmt.Errorf("no JSON object found after marker %q", marker)
-	}
-
-	open, close := byte('{'), byte('}')
-	if s[start] == '[' {
-		open, close = '[', ']'
-	}
-
-	depth := 0
-	inString := false
-	escaped := false
-	for i := start; i < len(s); i++ {
-		c := s[i]
-		if inString {
-			switch {
-			case escaped:
-				escaped = false
-			case c == '\\':
-				escaped = true
-			case c == '"':
-				inString = false
-			}
-			continue
-		}
-		switch c {
-		case '"':
-			inString = true
-		case open:
-			depth++
-		case close:
-			depth--
-			if depth == 0 {
-				return s[start : i+1], nil
-			}
-		}
-	}
-
-	return "", fmt.Errorf("unbalanced JSON object after marker %q", marker)
 }
 
 // teamshadowiPublicData is the JSON payload embedded in team-shadowi.com

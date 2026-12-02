@@ -1,0 +1,2 @@
+# Fixtures are captured page bytes: keep them verbatim (no eol conversion).
+grabber/testdata/** -text
