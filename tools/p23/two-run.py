@@ -52,11 +52,26 @@ def page_hashes(cbz: Path) -> dict[str, str]:
     return out
 
 
+def cbz_page_count(cbz: Path) -> int:
+    """Count archive entries that are files, i.e. the real page count.
+
+    tools/verify-cbz only prints ``OK <path>`` on success, so its output
+    carries no page number; the archive itself is the only honest source.
+    """
+    try:
+        with zipfile.ZipFile(cbz) as z:
+            return sum(1 for n in z.namelist() if not n.endswith("/"))
+    except (OSError, zipfile.BadZipFile):
+        return 0
+
+
 def verify(cbz: Path, verifier: str) -> tuple[int, int]:
     p = subprocess.run([verifier, str(cbz)], capture_output=True, text=True)
     text = (p.stdout or "") + (p.stderr or "")
     m = re.search(r"pages[=:] ?(\d+)", text)
-    return p.returncode, int(m.group(1)) if m else 0
+    if m:
+        return p.returncode, int(m.group(1))
+    return p.returncode, cbz_page_count(cbz)
 
 
 def run_once(binary: str, job: dict, outdir: Path, args) -> tuple[Path | None, int, str]:

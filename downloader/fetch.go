@@ -68,6 +68,9 @@ func FetchChapterContext(ctx context.Context, site grabber.Site, chapter *grabbe
 	// adStrips counts pages dropped because they were inline banner ads (see
 	// ErrAdStrip): they leave a nil in res, which is filtered out below.
 	var adStrips int32
+	// placeholders counts pages dropped because they were site-side
+	// placeholder cards (see ErrPlaceholder); same nil-in-res treatment.
+	var placeholders int32
 
 launch:
 	for i, page := range chapter.Pages {
@@ -129,9 +132,27 @@ launch:
 				// of its art is not a download, so the guard trips at >= 50%,
 				// not only above it.
 				if errors.Is(err, ErrAdStrip) {
-					if int(atomic.AddInt32(&adStrips, 1))*2 >= len(chapter.Pages) {
+					dropped := int(atomic.AddInt32(&adStrips, 1)) + int(atomic.LoadInt32(&placeholders))
+					if dropped*2 >= len(chapter.Pages) {
 						select {
 						case errChan <- fmt.Errorf("page %d: chapter is mostly inline ad strips: %w", page.Number, err):
+						default:
+						}
+						cancelPages()
+						return
+					}
+					onprogress(0, idx, nil)
+					return
+				}
+				// A site-side placeholder card (a solid grey block that is not
+				// page-shaped) is the same deal: dropping one keeps a readable
+				// chapter, but a chapter of nothing but cards is a placeholder
+				// wall. The guard counts both kinds of skip together.
+				if errors.Is(err, ErrPlaceholder) {
+					dropped := int(atomic.AddInt32(&placeholders, 1)) + int(atomic.LoadInt32(&adStrips))
+					if dropped*2 >= len(chapter.Pages) {
+						select {
+						case errChan <- fmt.Errorf("page %d: chapter is mostly placeholder cards: %w", page.Number, err):
 						default:
 						}
 						cancelPages()
@@ -193,7 +214,7 @@ launch:
 		return res[i].Page < res[j].Page
 	})
 
-	if n := atomic.LoadInt32(&adStrips); n > 0 {
+	if n := atomic.LoadInt32(&adStrips) + atomic.LoadInt32(&placeholders); n > 0 {
 		kept := res[:0]
 		for _, f := range res {
 			if f != nil {

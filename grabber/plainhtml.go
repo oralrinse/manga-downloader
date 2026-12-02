@@ -307,6 +307,54 @@ func (m *PlainHTML) Test() (bool, error) {
 			ChapterTitle: ".text-sm.truncate",
 			Image:        "img.myImage, #pages img",
 		},
+		// manhwagalaxy.com: chapter rows are <li> wrappers whose anchor carries
+		// the "Chapter N" text, so the row itself is not the link. The reader
+		// page ships every page's real URL twice (src and data-src are the same
+		// file), no JS array involved.
+		{
+			Title:        "h1",
+			Rows:         "ul.row-content-chapter li",
+			Chapter:      "a.chapter-name",
+			ChapterTitle: "a.chapter-name",
+			Link:         "a",
+			Image:        "div.read-content img",
+		},
+		// lector-mangas.lat: rows carry their number in a data-chapter-num
+		// attribute but the visible label says "Capítulo N" (Spanish), so the
+		// Chapter selector must read that text - the URL uses "capitulo-N",
+		// which urlChapterNumberRe does not match.
+		{
+			Title:        "h1.info-title",
+			Rows:         "#chapters-list div[data-chapter-num]",
+			Chapter:      ".d-flex.justify-space-between",
+			ChapterTitle: ".d-flex.justify-space-between",
+			Link:         "a",
+			Image:        "div.reader-page-wrap img",
+		},
+		// nyxscans.com: same Astro reader family as sanascans/asurascans, but the
+		// prefetch attribute is data-start-prefetch (and a bare one also matches
+		// the whole nav, hence the href filter). Chapter 1 is only reachable from
+		// the "Start Reading" call to action, and the newest chapter is
+		// coin-locked: the row keeps its href but the reader has no pages.
+		{
+			Title:        `h1[itemprop="name"]`,
+			Rows:         `a[data-start-prefetch][href*="/chapter-"]`,
+			Chapter:      ".font-medium",
+			ChapterTitle: ".font-medium",
+			Image:        "img[data-reader-page-image]",
+		},
+		// mangafox.fun & mangaonline.fun: plain-HTTP catalogues of the MangaHub
+		// engine (mangahub.us serves the same markup). mangahub.io itself stays
+		// on plain-html-browser because it is behind a managed challenge, but
+		// these hosts answer plain HTTP. Many chapter rows carry a second,
+		// legacy <a> (chapter-<bignum>); Link:"a" takes the first match per row,
+		// which is always the canonical URL, so the list is not doubled.
+		{
+			Title: "h1",
+			Rows:  "#chapters-tab li.list-group-item",
+			Link:  "a",
+			Image: "#mangareader img",
+		},
 	}
 
 	// for the same priority reasons, we need to iterate over the selectors

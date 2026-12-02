@@ -128,7 +128,18 @@ def main() -> int:
         rec["activate_tail"] = act_text.splitlines()[-4:]
         if rc != 0:
             rec["status"] = "ACTIVATE_FAILED"
-            rec["notes"] = act_text.splitlines()[-1] if act_text else "activate failed"
+            # The failure line is printed *before* cobra dumps the flag usage,
+            # so taking the last line records cobra's help text instead of the
+            # reason. Prefer the first line that actually states the problem.
+            reason = ""
+            for line in act_text.splitlines():
+                stripped = line.strip()
+                if stripped.startswith("Error:") or "verification failed" in stripped:
+                    reason = stripped
+                    break
+            if reason.startswith("Error:"):
+                reason = reason[len("Error:"):].strip()
+            rec["notes"] = reason or (act_text.splitlines()[-1] if act_text else "activate failed")
             rec["elapsed_s"] = round(time.time() - started, 1)
             _append(ledger, rec)
             print(f"{rec['status']:16s} {site:32s} {rec['notes'][:80]}", flush=True)

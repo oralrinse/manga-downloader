@@ -66,6 +66,15 @@ const (
 	// is never this narrow on both axes.
 	adStripEdge = 120
 
+	// placeholderAspect marks a uniform-colour image as a site-side
+	// placeholder card rather than a blank page: when it is as wide as it is
+	// tall (or wider), it cannot be a manga page, which is always portrait.
+	// Every observed card - nyxscans.com 800x348, the Baozimh family
+	// (twmanga.com) 970x126 - is landscape. A real blank page (a white spread,
+	// a page of pure black) is page-shaped and stays fatal, so this rule does
+	// not weaken the solid-colour check that caught those.
+	placeholderAspect = 1.0
+
 	// imageHeadBytes is how many leading bytes the diagnostic error records.
 	imageHeadBytes = 16
 )
@@ -74,6 +83,16 @@ const (
 // banner: an inline advertisement between pages, not content. Callers may skip
 // such a page instead of failing the chapter, but must not silently keep it.
 var ErrAdStrip = errors.New("inline ad strip")
+
+// ErrPlaceholder marks an image that decoded fine but is a site-side
+// placeholder card: a solid-colour block that is not portrait, i.e. not shaped
+// like any page. Some sites (nyxscans.com, the Baozimh family on twmanga.com)
+// put one such card in an otherwise complete chapter; failing the whole
+// chapter for it loses a readable chapter, while keeping it would archive a
+// grey rectangle as art. Callers may skip it, under the same
+// "mostly skipped" guard as ErrAdStrip, so a chapter made only of cards still
+// fails.
+var ErrPlaceholder = errors.New("site placeholder image")
 
 // ImageValidationError reports why a downloaded body was rejected as a page.
 // It deliberately carries the diagnosable facts (URL, HTTP status, declared
@@ -102,12 +121,23 @@ type ImageValidationError struct {
 
 	// adStrip marks a thin uniform-colour banner (see ErrAdStrip).
 	adStrip bool
+
+	// placeholder marks a non-portrait uniform-colour card (see
+	// ErrPlaceholder).
+	placeholder bool
 }
 
-// Is reports whether the error is the ad-strip classification, so callers can
-// skip that page with errors.Is(err, ErrAdStrip) without matching strings.
+// Is reports whether the error is the ad-strip or the site-placeholder
+// classification, so callers can skip that page with errors.Is(err, ErrAdStrip)
+// or errors.Is(err, ErrPlaceholder) without matching strings.
 func (e *ImageValidationError) Is(target error) bool {
-	return target == ErrAdStrip && e.adStrip
+	if target == ErrAdStrip {
+		return e.adStrip
+	}
+	if target == ErrPlaceholder {
+		return e.placeholder
+	}
+	return false
 }
 
 // Error implements error.
@@ -179,6 +209,13 @@ func validateImage(data []byte, meta imageContext) error {
 	failStrip := func(class string) error {
 		e := fail(class, false).(*ImageValidationError)
 		e.adStrip = true
+		return e
+	}
+	// failPlaceholder classifies a solid-colour, non-portrait image as a
+	// site-side placeholder card (see ErrPlaceholder).
+	failPlaceholder := func(class string) error {
+		e := fail(class, false).(*ImageValidationError)
+		e.placeholder = true
 		return e
 	}
 
@@ -259,9 +296,17 @@ func validateImage(data []byte, meta imageContext) error {
 		// check, but it is not manga content. A solid-colour *strip* is
 		// different: sites such as renrensm.com splice a thin banner ad
 		// between pages, so it is reported as skippable instead of fatal.
+		// A solid-colour *card* is a third case: nyxscans.com and the Baozimh
+		// family embed one landscape placeholder in an otherwise complete
+		// chapter. Manga pages are always portrait, so a non-portrait solid
+		// image cannot be a blank page and is skippable; a page-shaped blank
+		// (white spread, black page) stays fatal and keeps the old behaviour.
 		if problem := uniformImageProblem(img); problem != "" {
 			if cfg.Width <= adStripEdge || cfg.Height <= adStripEdge {
 				return failStrip(problem + " shaped like an inline ad banner")
+			}
+			if float64(cfg.Height) <= placeholderAspect*float64(cfg.Width) {
+				return failPlaceholder(fmt.Sprintf("%s in a %dx%d non-portrait frame, i.e. a site placeholder card", problem, cfg.Width, cfg.Height))
 			}
 			return fail(problem, false)
 		}

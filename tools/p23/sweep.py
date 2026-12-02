@@ -39,6 +39,10 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 
 TZ = timezone(timedelta(hours=8))
 
+# The CLI paints a live progress line with cursor-up escapes; left in place they
+# make every recorded tail start with "\x1b[1A\x1b[J" and defeat text matching.
+ansi_re = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
 # Series-link shapes seen across the declarative families. Ordered by how
 # specific they are, so a site exposing /manga/<slug>/ never loses to a loose
 # /comic/ match from a sidebar.
@@ -234,13 +238,22 @@ def download_once(series: str, chapter: str, outdir: Path, args, rec: dict) -> d
     rec["elapsed_s"] = round(time.time() - started, 1)
     rec["exit_code"] = rc
     rec["chapter"] = chapter
-    tail = (out + err).strip().splitlines()[-6:]
+    clean = ansi_re.sub("", out + err).strip()
+    tail = clean.splitlines()[-6:]
     rec["cli_tail"] = tail
 
     cbzs = sorted(outdir.glob("*.cbz"), key=lambda f: f.stat().st_mtime, reverse=True)
     if not cbzs:
         rec["status"] = "FAILED"
-        rec["notes"] = "no cbz produced"
+        # "no cbz produced" alone is useless when triaging: keep the first line
+        # the downloader printed that actually states the failure.
+        reason = ""
+        for line in clean.splitlines():
+            text = line.strip()
+            if text.lower().startswith(("error", "no chapter", "panic", "could not")):
+                reason = text
+                break
+        rec["notes"] = reason or (tail[-1].strip() if tail else "no cbz produced")
         return rec
     cbz = cbzs[0]
     vrc, vout = verify(cbz, args.verifier)
