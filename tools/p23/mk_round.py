@@ -92,10 +92,11 @@ def find_cbz(site: str, name: str) -> str:
             hits.sort(key=lambda p: (site not in p, len(p)))
             return hits[0]
     # last resort: the sweeps wrote their output into many ad-hoc directories
-    hits = glob.glob(os.path.join("/tmp/p23", "**", glob.escape(name)), recursive=True)
-    if hits:
-        hits.sort(key=lambda p: (site not in p, len(p)))
-        return hits[0]
+    for root in ("/tmp/p23", "/tmp/p23-native", "/tmp/p24", "/tmp/p24-fn"):
+        hits = glob.glob(os.path.join(root, "**", glob.escape(name)), recursive=True)
+        if hits:
+            hits.sort(key=lambda p: (site not in p, len(p)))
+            return hits[0]
     return ""
 
 
