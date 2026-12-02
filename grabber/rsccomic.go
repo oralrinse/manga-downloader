@@ -118,21 +118,7 @@ func (r *rscComic) FetchChapter(f Filterable) (*Chapter, error) {
 		Language: "en",
 	}
 
-	for _, p := range pages {
-		src := strings.TrimSpace(p.ImageURL)
-		if src == "" {
-			continue
-		}
-		// page URLs are relative and signed (?sig=...&exp=...), valid for
-		// about an hour, which is plenty since they're downloaded right away
-		if !strings.HasPrefix(src, "http") {
-			src = r.BaseUrl() + src
-		}
-		chapter.Pages = append(chapter.Pages, Page{
-			Number: int64(len(chapter.Pages) + 1),
-			URL:    src,
-		})
-	}
+	chapter.Pages = rscComicDownloadablePages(r.BaseUrl(), pages)
 
 	if len(chapter.Pages) == 0 {
 		// the platform coin-locks its most recent chapters; those still list
@@ -144,6 +130,31 @@ func (r *rscComic) FetchChapter(f Filterable) (*Chapter, error) {
 	chapter.PagesCount = int64(len(chapter.Pages))
 
 	return chapter, nil
+}
+
+// rscComicDownloadablePages turns a reader payload's pages into the download
+// list, in payload order. Pages the site redacted carry an empty imageUrl (a
+// coin-locked or preview-only chapter ships every page that way), so they are
+// dropped instead of packing an empty or truncated archive; an empty result is
+// what makes FetchChapter fail loudly. Page URLs are relative; on some tenants
+// they are signed (?sig=...&exp=...) and expire in about an hour, which is
+// plenty since they are downloaded right away.
+func rscComicDownloadablePages(baseURL string, pages []rscComicPage) []Page {
+	downloadable := make([]Page, 0, len(pages))
+	for _, p := range pages {
+		src := strings.TrimSpace(p.ImageURL)
+		if src == "" {
+			continue
+		}
+		if !strings.HasPrefix(src, "http") {
+			src = baseURL + src
+		}
+		downloadable = append(downloadable, Page{
+			Number: int64(len(downloadable) + 1),
+			URL:    src,
+		})
+	}
+	return downloadable
 }
 
 // rscComicChapterPages extracts the reader's `"pages":[...]` array out of a

@@ -37,6 +37,7 @@ var wantAdapterOrder = []struct {
 	{"genztoon", "*grabber.GenzToon", "http"},
 	{"hivetoons", "*grabber.Hivetoons", "http"},
 	{"kaynscan", "*grabber.Kaynscan", "http"},
+	{"elftoon", "*grabber.Elftoon", "http"},
 	{"hijala", "*grabber.Hijala", "api"},
 	{"mangaball", "*grabber.Mangaball", "api"},
 	{"mangataro", "*grabber.Mangataro", "http"},
