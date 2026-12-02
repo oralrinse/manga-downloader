@@ -292,3 +292,61 @@ func TestLimitsMaxImagesDefaultAndRange(t *testing.T) {
 		t.Fatal("max_images out of range accepted")
 	}
 }
+
+// TestOverlayAcceptsBundleEnabledProfileWithoutStoreEvidence pins the fix for a
+// real regression: once a curated record is enabled by the shipped bundle, a
+// local store that does not mention it must still load. Store evidence is
+// required for the decisions the store itself makes, not for the bundle.
+func TestOverlayAcceptsBundleEnabledProfileWithoutStoreEvidence(t *testing.T) {
+	b := Bundle{SchemaVersion: SchemaVersion, GeneratedAt: "2026-01-01T00:00:00Z", Profiles: []Profile{
+		{
+			SchemaVersion: SchemaVersion, ID: "auto-madara-curated.com", Family: FamilyMadara,
+			Domains: []string{"curated.com"}, BaseURL: "https://curated.com", License: "GPL-3.0",
+			Metadata:            Metadata{Name: "Curated", Language: "en"},
+			AuthorizationStatus: AuthDocumented, VerificationStatus: VerifyLive, Enabled: true,
+			Provenance: Provenance{Repos: []string{"p22"}, Files: []string{"docs/p22/site-reports/curated.md"}},
+		},
+		{
+			SchemaVersion: SchemaVersion, ID: "auto-mangareader-other.net", Family: FamilyMangaReader,
+			Domains: []string{"other.net"}, BaseURL: "https://other.net", License: "GPL-3.0",
+			Metadata:            Metadata{Name: "Other", Language: "es"},
+			AuthorizationStatus: AuthUnknown, VerificationStatus: VerifyUnverified,
+		},
+	}}
+	if err := ValidateBundle(&b); err != nil {
+		t.Fatal(err)
+	}
+	base := &Set{SchemaVersion: b.SchemaVersion, GeneratedAt: b.GeneratedAt, Profiles: b.Profiles, Digest: "base"}
+
+	ov := EmptyOverlay()
+	if err := ov.Set("auto-mangareader-other.net", Decision{
+		Authorization: AuthDocumented, Verification: VerifyFixture, Enabled: boolPtr(true),
+		Evidence: "doc.md", VerificationEvidence: "evidence.json",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	set, err := ov.Apply(base, "/tmp/store.json")
+	if err != nil {
+		t.Fatalf("store rejected because of a bundle-enabled record: %v", err)
+	}
+	if len(set.Enabled()) != 2 {
+		t.Fatalf("enabled = %d, want 2", len(set.Enabled()))
+	}
+	if p, ok := set.Find("auto-madara-curated.com"); !ok || !p.Enabled {
+		t.Fatal("curated profile lost")
+	}
+}
+
+// TestOverlayStillRequiresEvidenceForStoreEnabled is the other half: turning a
+// profile on through the store without an evidence trail must keep failing.
+func TestOverlayStillRequiresEvidenceForStoreEnabled(t *testing.T) {
+	ov := EmptyOverlay()
+	if err := ov.Set("auto-madara-example.com", Decision{
+		Authorization: AuthDocumented, Verification: VerifyFixture, Enabled: boolPtr(true),
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ov.Apply(testSet(t), "/tmp/store.json"); err == nil || !strings.Contains(err.Error(), "no evidence trail") {
+		t.Fatalf("err = %v, want no evidence trail", err)
+	}
+}

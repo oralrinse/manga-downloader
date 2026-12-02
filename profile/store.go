@@ -187,7 +187,12 @@ func (o *Overlay) Apply(base *Set, path string) (*Set, error) {
 		if d.Limits != nil {
 			p.Limits = *d.Limits
 		}
-		if p.Enabled && (d.Evidence == "" || d.VerificationEvidence == "") {
+		// Evidence is required for a profile the store itself enables: the
+		// decision to turn a site on is what has to be justified locally.
+		// Profiles that are already enabled by the shipped bundle (curated
+		// verified records) carry their provenance in the bundle, and a store
+		// that does not mention them must not be rejected.
+		if p.Enabled && d.Enabled != nil && *d.Enabled && (d.Evidence == "" || d.VerificationEvidence == "") {
 			missingEvidence = append(missingEvidence, id)
 		}
 	}

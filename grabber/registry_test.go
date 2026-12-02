@@ -53,6 +53,7 @@ var wantAdapterOrder = []struct {
 	{"mkissa", "*grabber.Mkissa", "browser"},
 	{"witchtoons", "*grabber.Witchtoons", "http"},
 	{"mangahere", "*grabber.Mangahere", "http"},
+	{"omegascans", "*grabber.Omegascans", "http"},
 	{"plain-html", "*grabber.PlainHTML", "generic"},
 	{"inmanga", "*grabber.Inmanga", "api"},
 	{"mangadex", "*grabber.Mangadex", "api"},
