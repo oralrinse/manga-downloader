@@ -58,6 +58,16 @@ func SetProxy(raw string) error {
 	return nil
 }
 
+// ResetProxy drops the session proxy and returns every subsequent request to a
+// direct connection. It exists for callers that mutate the global session (and
+// for tests that must not leak a proxy into the next case); command-line code
+// configures the proxy once from the flags.
+func ResetProxy() {
+	session.Lock()
+	session.proxyURL = nil
+	session.Unlock()
+}
+
 // transportFor returns the shared *http.Transport for the given private-host
 // policy, routing through the session proxy when one was set.
 func transportFor(allowPrivate bool) *http.Transport {

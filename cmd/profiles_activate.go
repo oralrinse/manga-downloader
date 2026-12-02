@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/elboletaire/manga-downloader/http"
 	"github.com/elboletaire/manga-downloader/profile"
 	"github.com/spf13/cobra"
 )
@@ -27,6 +28,7 @@ var (
 	activateVerifyEvid string
 	activateNote       string
 	activateDryRun     bool
+	activateProxy      string
 )
 
 var profilesActivateCmd = &cobra.Command{
@@ -102,6 +104,18 @@ itself. Nothing is enabled when verification fails.`,
 			// This copy is used for the fetch chain only. The stored decision
 			// never gains allow_private_hosts from activation.
 			target.Limits.AllowPrivateHosts = true
+		}
+		if activateProxy != "" {
+			// Same escape hatch as "profiles verify": sites that refuse this
+			// machine's egress IP outright (a plain 403 on the series page, not
+			// a captcha or a login wall) can only be verified through the
+			// proxy the user already uses for downloads. The proxy is a
+			// transport, never an authorization: it does not bypass a captcha,
+			// a login wall, an age gate or a paywall, and the fetch chain that
+			// must pass is exactly the anonymous one.
+			if err := http.SetProxy(activateProxy); err != nil {
+				return err
+			}
 		}
 		ev, err := verifyProfile(target, seriesURL, activateChapters, activateImages, fixture)
 		if err != nil {
@@ -258,5 +272,6 @@ func init() {
 	profilesActivateCmd.Flags().StringVar(&activateVerifyEvid, "verification-evidence", "", "verification evidence output path")
 	profilesActivateCmd.Flags().StringVar(&activateNote, "note", "", "free-form note kept with the decision")
 	profilesActivateCmd.Flags().BoolVar(&activateDryRun, "dry-run", false, "validate without writing the store")
+	profilesActivateCmd.Flags().StringVar(&activateProxy, "proxy", "", "route every verification request through this proxy (http, https, socks5 or socks5h)")
 	profilesCmd.AddCommand(profilesActivateCmd)
 }

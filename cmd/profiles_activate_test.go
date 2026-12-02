@@ -4,14 +4,17 @@ package cmd
 
 import (
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
+	mangahttp "github.com/elboletaire/manga-downloader/http"
 	"github.com/elboletaire/manga-downloader/profile"
 )
 
@@ -80,7 +83,7 @@ func resetActivateGlobals(t *testing.T) {
 	saved := []any{
 		activateID, activateURL, activateAuth, activateChapters, activateImages,
 		activateFixture, activateEvidence, activateVerifyEvid, activateNote, activateDryRun,
-		profilesFile, profilesJSON,
+		activateProxy, profilesFile, profilesJSON,
 	}
 	t.Cleanup(func() {
 		activateID = saved[0].(string)
@@ -93,13 +96,18 @@ func resetActivateGlobals(t *testing.T) {
 		activateVerifyEvid = saved[7].(string)
 		activateNote = saved[8].(string)
 		activateDryRun = saved[9].(bool)
-		profilesFile = saved[10].(string)
-		profilesJSON = saved[11].(bool)
+		activateProxy = saved[10].(string)
+		profilesFile = saved[11].(string)
+		profilesJSON = saved[12].(bool)
+		// The activation path mutates the process-wide HTTP session when it is
+		// given a proxy, so a case that set one must not leak it forward.
+		mangahttp.ResetProxy()
 	})
 	activateID, activateURL, activateAuth = "", "", ""
 	activateChapters, activateImages = 1, 2
 	activateFixture, activateDryRun = false, false
 	activateEvidence, activateVerifyEvid, activateNote = "", "", ""
+	activateProxy = ""
 	profilesFile, profilesJSON = "", false
 }
 
@@ -320,5 +328,86 @@ func TestProfilesActivateDocumentedRequiresEvidence(t *testing.T) {
 	err := profilesActivateCmd.RunE(profilesActivateCmd, nil)
 	if err == nil || !strings.Contains(err.Error(), "human-written --evidence") {
 		t.Fatalf("documented authorization without evidence accepted: %v", err)
+	}
+}
+
+// TestProfilesActivateRejectsInvalidProxy pins the validation that runs before
+// any request: a malformed --proxy must fail the command, not silently verify
+// over a direct connection that the site would refuse.
+func TestProfilesActivateRejectsInvalidProxy(t *testing.T) {
+	resetActivateGlobals(t)
+	srv := fixtureMadaraServer(t)
+	defer srv.Close()
+	dir := t.TempDir()
+	t.Setenv("MANGA_DOWNLOADER_PROFILE_STORE", filepath.Join(dir, "store", "profiles.json"))
+	profilesFile = writeActivationBundle(t, dir, srv.URL)
+
+	activateID = "fixture-activation"
+	activateURL = srv.URL + "/manga/activated/"
+	activateAuth = profile.AuthTestFixture
+	activateProxy = "socks4://127.0.0.1:1080"
+	err := profilesActivateCmd.RunE(profilesActivateCmd, nil)
+	if err == nil || !strings.Contains(err.Error(), "unsupported proxy scheme") {
+		t.Fatalf("bad proxy accepted: %v", err)
+	}
+	if _, statErr := os.Stat(profile.StorePath()); statErr == nil {
+		t.Fatal("store written despite a rejected proxy")
+	}
+}
+
+// TestProfilesActivateRoutesThroughProxy proves --proxy is actually used: a
+// forward proxy counts the requests, and the fixture chain still passes through
+// it. Without routing, the counter stays at zero.
+func TestProfilesActivateRoutesThroughProxy(t *testing.T) {
+	resetActivateGlobals(t)
+	srv := fixtureMadaraServer(t)
+	defer srv.Close()
+
+	var seen int32
+	proxySrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		atomic.AddInt32(&seen, 1)
+		// A proxy receives an absolute-form request URI; RoundTrip expects
+		// exactly that, so hand the request straight back to the transport.
+		// RequestURI must be cleared: the client transport rejects it.
+		out := r.Clone(r.Context())
+		out.RequestURI = ""
+		resp, err := http.DefaultTransport.RoundTrip(out)
+		if err != nil {
+			w.WriteHeader(http.StatusBadGateway)
+			return
+		}
+		defer resp.Body.Close()
+		for k, vs := range resp.Header {
+			for _, v := range vs {
+				w.Header().Add(k, v)
+			}
+		}
+		w.WriteHeader(resp.StatusCode)
+		_, _ = io.Copy(w, resp.Body)
+	}))
+	defer proxySrv.Close()
+
+	dir := t.TempDir()
+	t.Setenv("MANGA_DOWNLOADER_PROFILE_STORE", filepath.Join(dir, "store", "profiles.json"))
+	profilesFile = writeActivationBundle(t, dir, srv.URL)
+
+	activateID = "fixture-activation"
+	activateURL = srv.URL + "/manga/activated/"
+	activateAuth = profile.AuthTestFixture
+	activateProxy = proxySrv.URL
+	if err := profilesActivateCmd.RunE(profilesActivateCmd, nil); err != nil {
+		t.Fatalf("activate through proxy: %v", err)
+	}
+	if got := atomic.LoadInt32(&seen); got == 0 {
+		t.Fatal("proxy saw no request: the fetch chain went direct")
+	}
+
+	ov, err := profile.LoadOverlay(profile.StorePath())
+	if err != nil {
+		t.Fatal(err)
+	}
+	d, ok := ov.Profiles["fixture-activation"]
+	if !ok || d == nil || d.Enabled == nil || !*d.Enabled {
+		t.Fatal("profile not enabled through the proxy path")
 	}
 }
