@@ -1,0 +1,17 @@
+chore(p24): archive the blob batch and sync the round numbers
+
+The blob batch (xcomic family, fffdm) and the widened discovery set added five
+more sites with L8 evidence: xcomic.me (33 pages), www.fffdm.com (104 and 12
+pages on two chapters), trmanga.com (35), narasininja.net (13) and inkwelt.xyz
+(163 pages, ~16 minutes per run).
+
+Round p24-20261203 now holds 28 archived CBZ, all re-verified with the p24l
+build: 23 new domains for the round, of which two are byte-identical aliases
+(twbzmg.com of twmanga.com, hxy10.com of hxy4.com), so 21 independent new
+sources. The matrix is 221 rows / 154 download-verified / 147 with L8.
+
+tools/p24/sync_report.py now derives the headline numbers in docs/p24/report.md
+from the generated matrix, so the prose cannot drift from the ledger again.
+
+Also records two aliases found while chasing that branch: hxy10.com (same
+chapter bytes as hxy4) and inkrush.site, which 301s to inkwelt.xyz.

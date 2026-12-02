@@ -8,26 +8,11 @@ Round `p24-20261203`. Everything below comes from the generated matrix
 
 | measure | before p24 | after p24 |
 |---|---|---|
-| matrix rows | 199 (p23 close: 209 with p23's later rows) | 215 |
-| live (download verified) | 132 | 148 |
-| with L8 | 126 | 142 |
-| archived CBZ, round | 45 (p23) | 22 (p24) |
-| distinct archived sha256 | 125 | 142 |
-
-Round p24 holds 22 live domains. Five of them (`dragontranslation.org`,
-`lectortaurus.com`, `montetaiscanlator.xyz`, `ninjacomics.xyz`, `rosyscans.com`)
-are re-verifications of sites P23 already proved; `twbzmg.com` is a byte-identical
-alias of `www.twmanga.com`. That leaves **16 new independent domains** for the
-round:
-
-amangaplanet.com.tr, borutoexplorer.com.br, elftoon.net, hxy4.com,
-kamisama.com.br, karikari.app, mangastep.com, mangatop.org, manhwaus.net,
-marmota.me, nabicix.com, readcomicsonline.lol, toongod.cc, up-manga.com,
-wamanga.ru, yaoiscan.me.
-
-One of them is Chinese (`hxy4.com`, 布丁漫画). One new native adapter
-(`Readcomics`, native count 52 → 53) and one new flight tenant (`Elftoon`,
-registry golden 51 → 52, delivered by the flight squad and integrated here).
+| matrix rows | 199 (209 once the P23 late rows landed) | 221 |
+| live (download verified) | 132 (136 once the P23 late rows landed) | 154 |
+| with L8 | 126 (130 once the P23 late rows landed) | 147 |
+| archived CBZ, round | 45 (p23) | 28 |
+| distinct archived sha256 | 125 | 148 |
 
 ## Where the candidates came from
 

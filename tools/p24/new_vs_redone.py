@@ -10,8 +10,10 @@ import os
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(REPO, "docs", "site-integration", "raw")
 ALIAS = {
-    # domains proved to be byte-identical aliases of an older site
+    # domains proved to be byte-identical aliases of another site, so they add
+    # reachability but no independent content
     "twbzmg.com": "www.twmanga.com (same chapter bytes, sha ccf7bd0ca00f / 684e8893ca00)",
+    "hxy10.com": "hxy4.com (chapter 40 of /manhua/125930 both give ef736c047ea7, 25 pages, 7,124,251 B)",
 }
 
 
