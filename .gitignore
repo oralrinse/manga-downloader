@@ -25,3 +25,6 @@ hrefs.txt
 
 # local run logs
 *.log
+
+# python bytecode from the investigation scripts
+__pycache__/
