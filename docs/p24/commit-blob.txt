@@ -1,0 +1,29 @@
+feat(plainhtml): read page URLs out of the reader's hydration blob
+
+Two more sites publish their chapter pages only inside a JSON/JS blob, with zero
+(or one) <img> in the reader DOM:
+
+- xcomic.me / xcomic.net (one backend): `<script type="qwik/state">` carries
+  "imageUrls",4,[0,"https://i02.img02.org/....webp",...]; a chapter is 108-150
+  URLs. Downloaded twice: 33 pages, 24,898,199 B, sha256 7414ede6a34fd869.
+- www.fffdm.com: page 1 is <img id="mhpic">, pages 2..n are bare paths in an
+  inline SvelteKit `cont:[...]` array that must be joined with the CDN prefix.
+  12 pages for chapter 1199, sha256 3006fc37fe2be475.
+
+The fallback is bounded on purpose: it only runs when the DOM gave fewer pages
+than the blob, it takes absolute image URLs (webp/jpg/jpeg/png/avif) in document
+order, de-duplicates, caps at 400, and needs at least two. A named array plus a
+CDN prefix is available per entry for the case where the array holds bare paths,
+because widening the generic scan to any JS string would multiply the chance of
+archiving sidebar covers.
+
+The negative check matters as much as the win: toongod.cc chapter 184 produces
+the identical archive (20 entries, 12,583,753 B, sha 4447c92aff6c) with and
+without this change, because the DOM already yields enough pages and the blob
+path is never consulted.
+
+Also fixes tools/p23/sweep.py ignoring the "chapter" field of a --jobs-file
+entry: it downloaded chapter 1 regardless, which is exactly what one needs to
+control when comparing a mirror against another host. Evidence: hxy10.com and
+hxy4.com now both produce sha256 ef736c047ea7 for chapter 40 of the same series,
+so hxy10 is an alias, not a new source.

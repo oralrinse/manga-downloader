@@ -155,7 +155,7 @@ def verify(cbz: Path, verifier: str) -> tuple[int, str]:
     return p.returncode, (p.stdout or "") + (p.stderr or "")
 
 
-def run_one(domain: str, args, ledger: Path, series_override: str = "") -> dict:
+def run_one(domain: str, args, ledger: Path, series_override: str = "", chapter_override: str = "") -> dict:
     outdir = Path(args.outdir) / domain
     rec = {
         "kind": "download",
@@ -202,8 +202,11 @@ def run_one(domain: str, args, ledger: Path, series_override: str = "") -> dict:
     if info.get("failed_step"):
         rec["probe_failed_step"] = info["failed_step"]
         rec["probe_error"] = (info.get("error") or "")[:300]
-    chapter = str(args.chapter)
-    if info.get("first_num") is not None:
+    # An explicit per-job chapter wins over the probe: the probe reports the
+    # first listed chapter, which is not always the one the caller wants to
+    # compare against another mirror.
+    chapter = str(chapter_override or args.chapter)
+    if not chapter_override and info.get("first_num") is not None:
         chapter = fmt_num(info["first_num"])
     retry_chapter = ""
     if info.get("last_num") is not None:
@@ -315,18 +318,18 @@ def main() -> int:
     ap.add_argument("--binary-sha256", default="")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--jobs-file", default="",
-                    help='JSON list of {"site":..., "series_url":...}; skips home-page discovery')
+                    help='JSON list of {"site":..., "series_url":..., "chapter":...}; skips home-page discovery')
     args = ap.parse_args()
 
-    jobs: list[tuple[str, str]] = []
+    jobs: list[tuple[str, str, str]] = []
     if args.jobs_file:
         for j in json.loads(Path(args.jobs_file).read_text(encoding="utf-8")):
-            jobs.append((j["site"], j.get("series_url", "")))
+            jobs.append((j["site"], j.get("series_url", ""), str(j.get("chapter", ""))))
     domains = [d.strip() for d in args.domains.split(",") if d.strip()]
     if args.domains_file:
         domains += [l.strip() for l in Path(args.domains_file).read_text(encoding="utf-8").splitlines()
                     if l.strip() and not l.startswith("#")]
-    jobs += [(d, "") for d in domains]
+    jobs += [(d, "", "") for d in domains]
     if not jobs:
         print("no domains given", file=sys.stderr)
         return 2
@@ -341,11 +344,11 @@ def main() -> int:
     ledger.parent.mkdir(parents=True, exist_ok=True)
     Path(args.outdir).mkdir(parents=True, exist_ok=True)
 
-    for d, series in jobs:
+    for d, series, chapter in jobs:
         if args.dry_run:
             print(f"[dry-run] {d} {series}")
             continue
-        rec = run_one(d, args, ledger, series)
+        rec = run_one(d, args, ledger, series, chapter)
         with ledger.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         print(f"{rec['status']:14s} {d:34s} {rec.get('notes','')}", flush=True)

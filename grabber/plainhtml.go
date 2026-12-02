@@ -35,6 +35,17 @@ type SiteSelector struct {
 	Chapter      string
 	ChapterTitle string
 	Image        string
+	// TitleAttr reads the title from an attribute instead of the element's
+	// text (for sites whose only clean title is a <meta property="og:title">).
+	TitleAttr string
+	// TitleCut trims the title at the first occurrence of this substring
+	// (e.g. the " :: SITE" suffix some Qwik catalogues append).
+	TitleCut string
+	// ImageBlobArray names an inline JS array of page paths used when the
+	// reader DOM carries few/no page images. Entries are joined with
+	// ImageBlobPrefix (or resolved against the reader URL when it is empty).
+	ImageBlobArray  string
+	ImageBlobPrefix string
 }
 
 // PlainHTMLChapter represents a PlainHTML Chapter
@@ -395,6 +406,39 @@ func (m *PlainHTML) Test() (bool, error) {
 			Link:  "a",
 			Image: "img.lazy",
 		},
+		// xcomic.me / xcomic.net / yona.to: one Qwik SSR backend (the latter
+		// two redirect to comik.to). The /title/<id> page only aggregates the
+		// per-source entries and their latest chapters, so the full chapter
+		// list lives on /source/<id>; Rows is scoped to the chapter grid's
+		// columns-1 wrapper so a /title page cannot be mistaken for one (it
+		// would otherwise yield only the five latest chapters). Reader pages
+		// contain no <img> at all: the ordered page URLs sit in a
+		// <script type="qwik/state"> blob as "imageUrls",4,[0,"https://..."].
+		// The bounded script-blob fallback in getPlainHTMLReaderImages reads
+		// them; Image is only a fallback/documentation of the empty DOM.
+		{
+			Title:     `meta[property="og:title"]`,
+			TitleAttr: "content",
+			TitleCut:  " ::",
+			Rows:      `div.columns-1 a[href^="/chapter/"]`,
+			Image:     "img",
+		},
+		// www.fffdm.com (风之动漫, Chinese): SvelteKit. Chapter rows are the
+		// <a> elements themselves inside the chapter grid and link to
+		// "../<series>/<n>/" (the number is parsed from the URL; the visible
+		// label has no "第N话" prefix). The reader page renders only page 1
+		// (<img id="mhpic">); the rest are bare paths in an inline
+		// `cont:[...]` array that must be joined with the site's CDN, hence
+		// the per-entry blob hint: the generic scanner only accepts absolute
+		// URLs, so it cannot see this array.
+		{
+			Title:           "h2.font-semibold",
+			TitleCut:        "漫画",
+			Rows:            `ul.grid a[href^="../"]`,
+			Image:           "#mhpic",
+			ImageBlobArray:  "cont",
+			ImageBlobPrefix: "https://img.fzacg.com/",
+		},
 	}
 
 	// for the same priority reasons, we need to iterate over the selectors
@@ -448,7 +492,17 @@ func (m *PlainHTML) Test() (bool, error) {
 
 // Ttitle returns the manga title
 func (m PlainHTML) FetchTitle() (string, error) {
-	return sanitizeTitle(textWithoutNoise(m.doc.Find(m.site.Title))), nil
+	title := textWithoutNoise(m.doc.Find(m.site.Title))
+	if m.site.TitleAttr != "" {
+		title = m.doc.Find(m.site.Title).AttrOr(m.site.TitleAttr, "")
+	}
+	title = sanitizeTitle(title)
+	if m.site.TitleCut != "" {
+		if i := strings.Index(title, m.site.TitleCut); i > 0 {
+			title = strings.TrimSpace(title[:i])
+		}
+	}
+	return title, nil
 }
 
 // textWithoutNoise returns a selection's text with common non-title noise
@@ -789,7 +843,7 @@ func (m PlainHTML) appendPaginatedPages(chapter *Chapter, doc *goquery.Document,
 // appendPageImages appends the page images of one reader page to the chapter,
 // numbering them after the pages already collected.
 func (m PlainHTML) appendPageImages(chapter *Chapter, doc *goquery.Document, pageURL string) {
-	for _, img := range getPlainHTMLImageURLFromPage(m.site.Image, doc, pageURL) {
+	for _, img := range getPlainHTMLReaderImages(m.site, doc, pageURL) {
 		if img == "" {
 			// this error is not critical and is not from our side, so just log it out
 			color.Yellow("page %d of %s has no URL to fetch from 😕 (will be ignored)", len(chapter.Pages), chapter.GetTitle())
@@ -908,6 +962,14 @@ func hasImageExtension(path string) bool {
 // file) are skipped: they are banners, never pages. Passing an empty pageURL
 // disables that filter.
 func getPlainHTMLImageURLFromPage(selector string, doc *goquery.Document, pageURL string) []string {
+	return getPlainHTMLReaderImages(SiteSelector{Image: selector}, doc, pageURL)
+}
+
+// getPlainHTMLReaderImages is getPlainHTMLImageURLFromPage with the whole
+// selector entry, so the bounded per-site blob hints (ImageBlobArray and
+// ImageBlobPrefix) are available to the fallback at the end.
+func getPlainHTMLReaderImages(site SiteSelector, doc *goquery.Document, pageURL string) []string {
+	selector := site.Image
 	// Check for chapImages JavaScript variable first
 
 	html, _ := doc.Html()
@@ -1097,6 +1159,107 @@ func getPlainHTMLImageURLFromPage(selector string, doc *goquery.Document, pageUR
 		}
 	}
 
+	// Bounded script-blob fallback. Readers in the Qwik/SvelteKit families put
+	// the ordered page URLs in an inline JS/JSON blob and render few or no
+	// <img> tags (xcomic: zero; fffdm: page 1 only). Only accept a blob list
+	// that is plausible as a chapter (>= 2) and larger than what the DOM
+	// already yielded, so a reader whose <img> tags are complete is untouched
+	// and a single stray URL cannot replace a real page list.
+	if len(imgs) < 2 && site.ImageBlobArray != "" {
+		if urls := blobArrayImageURLs(html, site.ImageBlobArray, site.ImageBlobPrefix, pageURL); len(urls) >= 2 && len(urls) > len(imgs) {
+			imgs = urls
+		}
+	}
+	if len(imgs) < 2 {
+		if urls := scriptImageURLs(doc); len(urls) >= 2 && len(urls) > len(imgs) {
+			imgs = urls
+		}
+	}
+
+	return imgs
+}
+
+// scriptImageURLRe matches absolute image URLs inside inline <script> blobs.
+// The character class stops at quotes/backslashes/whitespace so JSON and JS
+// string delimiters do not leak into the URL.
+var scriptImageURLRe = regexp.MustCompile(`(?i)https?://[^\s"'<>\\]+?\.(?:webp|jpg|jpeg|png|avif)(?:[?#][^\s"'<>\\]*)?`)
+
+// scriptImageLimit bounds how many URLs one reader page may contribute from
+// its script blobs. A chapter is at most a few hundred pages; anything past
+// this is a data blob, not a reader.
+const scriptImageLimit = 400
+
+// scriptImageURLs collects absolute image URLs from the page's inline
+// <script> blobs, in document order and de-duplicated. It is a fallback for
+// readers that ship every page URL inside a JS/JSON payload and render no (or
+// almost no) <img> tags. Restricting the scan to <script> keeps ordinary
+// recommendation/sidebar <img> thumbnails out.
+func scriptImageURLs(doc *goquery.Document) []string {
+	seen := map[string]bool{}
+	imgs := []string{}
+	doc.Find("script").EachWithBreak(func(_ int, s *goquery.Selection) bool {
+		text := strings.ReplaceAll(s.Text(), `\/`, `/`)
+		for _, u := range scriptImageURLRe.FindAllString(text, -1) {
+			if seen[u] {
+				continue
+			}
+			seen[u] = true
+			imgs = append(imgs, u)
+			if len(imgs) >= scriptImageLimit {
+				return false
+			}
+		}
+		return true
+	})
+	return imgs
+}
+
+// blobArrayImageURLs reads a named inline JS array of page paths (e.g.
+// fffdm.com's `cont:[...]`) and turns it into absolute URLs, prefixing
+// relative entries with prefix or resolving them against pageURL. The site
+// hint is needed because the generic scanner only accepts absolute URLs and
+// these entries are bare paths.
+func blobArrayImageURLs(html, name, prefix, pageURL string) []string {
+	if name == "" {
+		return nil
+	}
+	re := regexp.MustCompile(`(?s)(?:^|[^\w$])` + regexp.QuoteMeta(name) + `\s*:\s*\[(.*?)\]`)
+	match := re.FindStringSubmatch(html)
+	if len(match) < 2 {
+		return nil
+	}
+	var entries []string
+	if err := json.Unmarshal([]byte("["+match[1]+"]"), &entries); err != nil {
+		return nil
+	}
+	base, _ := url.Parse(pageURL)
+	seen := map[string]bool{}
+	imgs := []string{}
+	for _, entry := range entries {
+		entry = strings.TrimSpace(strings.ReplaceAll(entry, `\/`, `/`))
+		if entry == "" {
+			continue
+		}
+		if !strings.HasPrefix(entry, "http") {
+			switch {
+			case prefix != "":
+				entry = strings.TrimRight(prefix, "/") + "/" + strings.TrimLeft(entry, "/")
+			case base != nil:
+				ref, err := url.Parse(entry)
+				if err != nil {
+					continue
+				}
+				entry = base.ResolveReference(ref).String()
+			default:
+				continue
+			}
+		}
+		if seen[entry] {
+			continue
+		}
+		seen[entry] = true
+		imgs = append(imgs, entry)
+	}
 	return imgs
 }
 
