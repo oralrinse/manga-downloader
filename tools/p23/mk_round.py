@@ -64,6 +64,11 @@ def sha256_file(path: str) -> str:
     return h.hexdigest()
 
 
+def excluded_by_flag(site: str, extra: set[str]) -> bool:
+    s = site.lower()
+    return any(s == e or s.endswith("." + e) for e in extra)
+
+
 def is_adult(site: str) -> bool:
     s = (site or "").lower()
     return any(w in s for w in ADULT_WORDS)
@@ -145,6 +150,9 @@ def main() -> int:
     ap.add_argument("--repo-root", default=".")
     ap.add_argument("--verifier", default="/tmp/p20-scripts/bin/7149d71/verify-cbz")
     ap.add_argument("--git-head", default="7149d71a14ffab5f76a7f0ed49eafe1faae98e71")
+    ap.add_argument("--exclude", default="",
+                    help="comma-separated domains to leave out of the round even if a "
+                         "ledger recorded a verified download (adult content, aliases)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -152,6 +160,13 @@ def main() -> int:
     round_dir = os.path.join(args.archive_root, args.round)
     dirs = args.ledger_dir or ["/tmp/p23"]
     live = load_live_many([d for d in dirs if os.path.isdir(d)])
+    extra = {e.strip().lower() for e in args.exclude.split(",") if e.strip()}
+    if extra:
+        dropped = sorted(s for s in live if excluded_by_flag(s, extra))
+        for s in dropped:
+            del live[s]
+        if dropped:
+            print("excluded by flag: " + ", ".join(dropped))
     print(f"live (non-adult) sites: {len(live)}")
 
     downloads: list[dict] = []
