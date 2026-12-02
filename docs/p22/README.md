@@ -28,8 +28,8 @@ verified end-to-end (L7 + L8), two blocked by external conditions, one dropped.
 | 12 | Two-run SHA comparison | `verification.md` |
 | 13 | Regression record | `verification.md` |
 | 14 | Git record | `final-report.md` §7 |
-| 15 | Independent audit | `audit/final-audit.md` (in the P22 audit directory) |
-| 16 | SHA256SUMS | `artifacts/manga-downloader-cbz/p22-20261202/SHA256SUMS.txt` |
+| 15 | Independent audit | `audit/final-audit.md` (in the P22 audit directory); verdict substantiated, five P3 corrections applied (see `verification.md` §8) |
+| 16 | SHA256SUMS | `artifacts/manga-downloader-cbz/p22-20261202/SHA256SUMS.txt` (3 CBZ) + `SHA256SUMS.txt` in the audit directory (101 evidence files) |
 
 The evidence sources (raw captures, probe logs, BAC renders) live outside the
 repository in `H:\PersonalComputerSoftware\Code\audits\manga-downloader-p22-20261202\`;
@@ -42,9 +42,9 @@ they are referenced, not copied, except the fixtures pinned into `testdata`.
 | utoon.us | WordPress "mangaverse" theme (AJAX load-more, `data-src`) | **LIVE + L8** (29 pages, 7,180,828 B, `c7f1f8464dba…`) | re-verified; native adapter was already correct |
 | s2read.com | WordPress + Madara (stock selectors, CF challenge on the egress IP) | **LIVE + L8** (7 pages, 2,410,824 B, `dfb1a7e88644…`) | one JSON profile record, zero parser code |
 | omegascans.org | Next.js App Router: no chapter list in DOM, no `<img>` in reader | **LIVE + L8** (9 pages, 32,739,882 B, `db7d3b7e2c72…`) | new flight parser + native adapter |
-| procomic.net | Next.js App Router, cross-host, preview-only payload | **BLOCKED (preview)** | 3 pages per chapter on the public payload |
+| procomic.net | Next.js App Router, cross-host, preview-only payload | **NOT VERIFIED (preview-limited)** | 3 pages per chapter on the public payload |
 | linkmanga.com | Madara behind Cloudflare managed challenge | **BLOCKED (CF)** | everything except `/` is 403, BAC too |
-| taiyo.moe | REST API + member-gated reader | **BLOCKED (login)** | API/CDN public, reader pages redirect to sign-in |
+| taiyo.moe | REST API + member-gated reader | **NOT VERIFIED (login wall, API open)** | API/CDN public, reader pages redirect to sign-in |
 | woopread.com | Next.js novel site (text, no page images) | **DROP** | not a manga site; `robots.txt` disallows `/` |
 
 Matrix after P22 (generated, `gen_matrix.py --check` exit 0): **155 rows, LIVE 88
