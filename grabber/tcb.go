@@ -3,6 +3,7 @@
 package grabber
 
 import (
+	"fmt"
 	"net/url"
 	"regexp"
 	"strconv"
@@ -40,25 +41,55 @@ func (t *Tcb) Test() (bool, error) {
 	mid := re.FindStringSubmatch(t.URL)[1]
 	uri, _ := url.JoinPath(t.BaseUrl(), "manga", mid, "ajax", "chapters")
 
-	rbody, err := http.Post(http.RequestParams{
+	// Madara publishes the same chapter list twice: through the admin-ajax
+	// endpoint (one small POST, only the chapter rows) and inside the series
+	// page itself. Ask ajax first, but do not treat a failure as "not a Madara
+	// site": plenty of installs have the endpoint 404, reject the POST or
+	// answer with an empty list while the series page still lists every
+	// chapter in li.wp-manga-chapter (astramanga.org, 108read.com, ...). Those
+	// sites used to fall through to PlainHTML, which then reported "no
+	// chapters found" for a page that plainly shows them.
+	ajaxErr := error(nil)
+	if rbody, err := http.Post(http.RequestParams{
 		URL:     uri,
+		Referer: t.BaseUrl(),
+	}); err != nil {
+		ajaxErr = err
+	} else {
+		body, err := goquery.NewDocumentFromReader(rbody)
+		if err != nil {
+			ajaxErr = err
+		} else {
+			// Scope to actual chapter rows: some Madara themes (e.g.
+			// gdscans.com) group chapters under "Volume N" <li> wrappers, and
+			// a bare "li" match would pick up those volume headers (and their
+			// empty list-wrapper <li>) as bogus duplicate chapters alongside
+			// the real ones.
+			t.chaps = body.Find("li.wp-manga-chapter")
+			if t.chaps.Length() > 0 {
+				return true, nil
+			}
+		}
+	}
+
+	// Fallback: the series page's own chapter list. Only the DOM is read, so
+	// this cannot be gamed into claiming a page that is not Madara-shaped.
+	rbody, err := http.Get(http.RequestParams{
+		URL:     t.URL,
 		Referer: t.BaseUrl(),
 	})
 	if err != nil {
+		if ajaxErr != nil {
+			return false, fmt.Errorf("ajax chapters: %w; series page: %w", ajaxErr, err)
+		}
 		return false, err
 	}
-
+	defer rbody.Close()
 	body, err := goquery.NewDocumentFromReader(rbody)
 	if err != nil {
 		return false, err
 	}
-
-	// Scope to actual chapter rows: some Madara themes (e.g. gdscans.com)
-	// group chapters under "Volume N" <li> wrappers, and a bare "li" match
-	// would pick up those volume headers (and their empty list-wrapper <li>)
-	// as bogus duplicate chapters alongside the real ones.
 	t.chaps = body.Find("li.wp-manga-chapter")
-
 	return t.chaps.Length() > 0, nil
 }
 

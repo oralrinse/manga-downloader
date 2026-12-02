@@ -3,6 +3,8 @@
 package grabber
 
 import (
+	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 
@@ -86,5 +88,79 @@ func TestTcbFetchChaptersSkipsVolumeWrappers(t *testing.T) {
 		if !seen {
 			t.Fatalf("expected chapter number %v not found", num)
 		}
+	}
+}
+
+// TestTcbFallsBackToSeriesDOMWhenAjaxChaptersIsMissing covers the Madara
+// installs whose admin-ajax chapter endpoint answers 404 (astramanga.org,
+// 108read.com, ...) while the series page itself lists every chapter. Before
+// the fallback those sites were claimed by no adapter at all and the run ended
+// with "no chapters found" on a page that plainly shows them.
+func TestTcbFallsBackToSeriesDOMWhenAjaxChaptersIsMissing(t *testing.T) {
+	var ajaxHits, pageHits int
+	mux := http.NewServeMux()
+	mux.HandleFunc("/manga/fallback/", func(w http.ResponseWriter, r *http.Request) {
+		pageHits++
+		_, _ = w.Write([]byte(`<html><body><h1>Fallback</h1>
+<ul><li class="wp-manga-chapter"><a href="/manga/fallback/2/">Chapter 2</a></li>
+<li class="wp-manga-chapter"><a href="/manga/fallback/1/">Chapter 1</a></li></ul>
+</body></html>`))
+	})
+	mux.HandleFunc("/manga/fallback/ajax/chapters", func(w http.ResponseWriter, r *http.Request) {
+		ajaxHits++
+		http.NotFound(w, r)
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+
+	g := &Grabber{URL: srv.URL + "/manga/fallback/", Settings: &Settings{}}
+	tcb := NewTcb(g)
+	ok, err := tcb.Test()
+	if err != nil {
+		t.Fatalf("Test() error: %v", err)
+	}
+	if !ok {
+		t.Fatal("Test() = false, want true via the series DOM fallback")
+	}
+	if ajaxHits != 1 || pageHits != 1 {
+		t.Fatalf("ajax hits = %d, page hits = %d, want 1 and 1", ajaxHits, pageHits)
+	}
+
+	chapters, errs := tcb.FetchChapters()
+	if len(errs) > 0 {
+		t.Fatalf("unexpected errors: %v", errs)
+	}
+	if len(chapters) != 2 {
+		t.Fatalf("chapters = %d, want 2", len(chapters))
+	}
+	if chapters[0].GetNumber() != 2 || chapters[1].GetNumber() != 1 {
+		t.Fatalf("chapter numbers = %v, %v", chapters[0].GetNumber(), chapters[1].GetNumber())
+	}
+	if got := chapters[0].(*TcbChapter).URL; got != "/manga/fallback/2/" {
+		t.Fatalf("chapter url = %q", got)
+	}
+}
+
+// TestTcbRejectsNonMadaraPageWithMangaPath pins the other side of the fallback:
+// a /manga/x/ page that is not Madara must still be rejected, so the fallback
+// cannot swallow unrelated sites.
+func TestTcbRejectsNonMadaraPageWithMangaPath(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/manga/notmadara/", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`<html><body><h1>Not Madara</h1><div class="chapters"><a href="/manga/notmadara/1/">ch 1</a></div></body></html>`))
+	})
+	mux.HandleFunc("/manga/notmadara/ajax/chapters", func(w http.ResponseWriter, r *http.Request) {
+		http.NotFound(w, r)
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+
+	g := &Grabber{URL: srv.URL + "/manga/notmadara/", Settings: &Settings{}}
+	ok, err := NewTcb(g).Test()
+	if err != nil {
+		t.Fatalf("Test() error: %v", err)
+	}
+	if ok {
+		t.Fatal("Test() = true for a non-Madara page")
 	}
 }
