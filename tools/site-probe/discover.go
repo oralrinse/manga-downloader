@@ -26,7 +26,7 @@ var hrefRe = regexp.MustCompile(`(?i)<a\b[^>]*\bhref\s*=\s*["']?([^"'>\s]+)`)
 // /obra/<id>/ (Portuguese themes), /detail/<id> and the same set behind a
 // two-letter language prefix (/en/manga/<slug>/). listingPathRe still rejects
 // the bare catalogue paths these prefixes expose.
-var detailPathRe = regexp.MustCompile(`(?i)^(?:/[a-z]{2}(?:-[a-z]{2})?)?/(manga|mangas|comic|comics|manhua|manhwa|manhwas|series|title|titles|book|books|webtoon|webtoons|obra|obras|title-detail|manga-detail|detail|manga-[^/]+|comic-[^/]+|manhwa-[^/]+)(/[^/?#]+)(/[^/?#]+)?/?$`)
+var detailPathRe = regexp.MustCompile(`(?i)^(?:/index\.php)?(?:/[a-z]{2}(?:-[a-z]{2})?)?/(manga|mangas|comic|comics|manhua|manhwa|manhwas|series|serie|seri|title|titles|book|books|webtoon|webtoons|obra|obras|title-detail|manga-detail|detail|work|works|read|komik|komiks|truyen|truyen-tranh|creations|manga-[^/]+|comic-[^/]+|manhwa-[^/]+)(/[^/?#]+)(/[^/?#]+)?/?$`)
 
 // listingPathRe and nonDetailRe reject index pages that share the detail
 // prefix, e.g. /series/, /manga/, /manga-list.html. Without this filter the

@@ -1,0 +1,20 @@
+feat(site-probe): find the series-page shapes discovery was dropping
+
+Discovery missed whole URL families: /work/, /works/, /read/, /komik/, /seri/,
+/truyen[-tranh]/, /creations/ and any catalogue behind index.php. On the 304
+frontier hosts that had no series link after the P23 pass, the widened regex
+finds candidates on 86 hosts instead of 57, and loses none
+(tools/p24/disc_compare.py).
+
+The gains are the languages and platforms the old list never covered: five
+Vietnamese /truyen-tranh/ sites, four /komik/ Indonesian sites, three /read/
+readers, /works/ and /creations/ creative platforms, and /index.php/comic/.
+
+detailPathRe is deliberately generous: a wrong candidate only costs one probe
+request (the adapter decides), while a missing shape silently drops a site.
+The chapter/genre/product/news exclusions stay, and tools/site-probe/discover_test.go
+pins both directions, including the catalogue paths that must stay out.
+
+This commit also lands the round report, the P24 fingerprint rows, and the
+scripts used to tell new domains apart from re-verified ones
+(tools/p24/new_vs_redone.py, round_rows.py, disc_compare.py).
