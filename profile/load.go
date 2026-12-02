@@ -22,6 +22,9 @@ var embeddedFS embed.FS
 //go:embed data/overrides-v1.json
 var embeddedOverrides []byte
 
+//go:embed data/sites-v1.json
+var embeddedSites []byte
+
 const maxPayload = 32 << 20
 
 var (
@@ -40,6 +43,10 @@ func Embedded() (*Set, error) {
 		}
 		set, err := Parse(data)
 		if err != nil {
+			embeddedErr = err
+			return
+		}
+		if err := mergeCuratedSites(set, embeddedSites); err != nil {
 			embeddedErr = err
 			return
 		}
@@ -164,6 +171,67 @@ func ApplyOverrides(set *Set, data []byte) error {
 			mergeLimits(&set.Profiles[i].Limits, *o.Limits)
 		}
 	}
+	return nil
+}
+
+// CuratedSites are the site profiles this project verified itself. The
+// generated bundle comes from upstream rule repositories, which do not know
+// about sites discovered and proven here, so a verified site would otherwise
+// have to wait for an upstream release (or live in one machine's overlay).
+// Keeping them in their own reviewable file makes "a new site is data, not
+// code" true: the family adapters stay untouched.
+type CuratedSites struct {
+	SchemaVersion int       `json:"schema_version"`
+	GeneratedAt   string    `json:"generated_at,omitempty"`
+	Note          string    `json:"note,omitempty"`
+	Profiles      []Profile `json:"profiles"`
+}
+
+// mergeCuratedSites applies the curated site records to a parsed generated
+// bundle. A curated record either adds a site the upstream bundle does not know
+// about, or replaces the same-id candidate the generator emitted for a site we
+// have since verified. Replacing an already enabled profile is an error: that
+// would silently change behaviour an operator turned on.
+func mergeCuratedSites(set *Set, data []byte) error {
+	if set == nil {
+		return errors.New("cannot merge curated sites into a nil set")
+	}
+	trimmed := bytes.TrimSpace(data)
+	if len(trimmed) == 0 {
+		return nil
+	}
+	dec := json.NewDecoder(bytes.NewReader(trimmed))
+	dec.DisallowUnknownFields()
+	var curated CuratedSites
+	if err := dec.Decode(&curated); err != nil {
+		return fmt.Errorf("invalid curated sites: %w", err)
+	}
+	if dec.More() {
+		return errors.New("invalid curated sites: trailing data")
+	}
+	if curated.SchemaVersion != set.SchemaVersion {
+		return fmt.Errorf("curated sites schema_version %d does not match bundle %d", curated.SchemaVersion, set.SchemaVersion)
+	}
+	index := make(map[string]int, len(set.Profiles))
+	for i, p := range set.Profiles {
+		index[p.ID] = i
+	}
+	for _, p := range curated.Profiles {
+		if i, ok := index[p.ID]; ok {
+			if set.Profiles[i].Enabled {
+				return fmt.Errorf("curated site %q would replace an already enabled profile", p.ID)
+			}
+			set.Profiles[i] = p
+			continue
+		}
+		set.Profiles = append(set.Profiles, p)
+		index[p.ID] = len(set.Profiles) - 1
+	}
+	combined := Bundle{SchemaVersion: set.SchemaVersion, Profiles: set.Profiles}
+	if err := ValidateBundle(&combined); err != nil {
+		return fmt.Errorf("invalid curated sites: %w", err)
+	}
+	set.Profiles = combined.Profiles
 	return nil
 }
 

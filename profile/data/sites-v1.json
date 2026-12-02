@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-02",
+  "note": "Sites verified by this project, outside the generated upstream bundle. A record here replaces the same-id unverified candidate the generator emitted, or adds a site the generator never saw. Enable only with evidence recorded in docs/p22/.",
+  "profiles": [
+    {
+      "schema_version": 1,
+      "profile_id": "auto-madara-s2read.com",
+      "family": "madara",
+      "domains": ["s2read.com", "www.s2read.com"],
+      "base_url": "https://s2read.com",
+      "metadata": {
+        "name": "S2Read",
+        "language": "en"
+      },
+      "provenance": {
+        "repos": ["https://github.com/elboletaire/manga-downloader"],
+        "files": ["docs/p22/s2read.md"]
+      },
+      "license": "unknown",
+      "authorization_status": "not-required",
+      "verification_status": "live-verified",
+      "enabled": true,
+      "limits": {
+        "max_images": 300
+      }
+    }
+  ]
+}

@@ -236,8 +236,12 @@ func TestActiveUsesStoreOverride(t *testing.T) {
 	if _, ok := set.Find("auto-madara-1manhwa.com"); !ok {
 		t.Fatal("embedded profile missing from active set")
 	}
-	if len(set.Enabled()) != 1 {
-		t.Fatalf("enabled = %d, want 1", len(set.Enabled()))
+	base, err := Embedded()
+	if err != nil {
+		t.Fatalf("embedded: %v", err)
+	}
+	if got, want := len(set.Enabled()), len(base.Enabled())+1; got != want {
+		t.Fatalf("enabled = %d, want %d (embedded defaults plus the store decision)", got, want)
 	}
 	// A store pointing at an unknown profile fails closed.
 	if err := ov.Set("auto-madara-unknown.example", Decision{Note: "x"}); err != nil {
