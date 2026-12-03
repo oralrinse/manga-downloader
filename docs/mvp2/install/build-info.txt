@@ -1,10 +1,11 @@
-# Embedded build information (go version -m) for the mvp2 release-candidate builds
-# Source: git clone --shared of this repo at b6180b0, built 2026-12-03 in WSL with Go 1.26.5
+# Embedded build information (go version -m) for the final mvp2 release-candidate builds
+# Source: independent clone at c72e3bb, built 2026-12-03 in WSL with Go 1.26.5
+# Paths below are the durable artifact copies, not the throwaway build tree.
 
-## /tmp/mvp2-dist/linux-amd64/manga-downloader
-/tmp/mvp2-dist/linux-amd64/manga-downloader: go1.26.5
+## manga-downloader-linux-amd64
+manga-downloader-linux-amd64: go1.26.5
 	path	github.com/elboletaire/manga-downloader
-	mod	github.com/elboletaire/manga-downloader	v1.9.1-0.20261203053612-b6180b076f94	
+	mod	github.com/elboletaire/manga-downloader	v1.9.1-0.20261203103752-c72e3bb2aaee	
 	dep	github.com/PuerkitoBio/goquery	v1.8.0	h1:PJTF7AmFCFKk1N6V6jmKfrNH9tV5pNE6lZMkG0gta/U=
 	dep	github.com/VividCortex/ewma	v1.2.0	h1:f58SaIzcDXrSy3kWaHNvuJgJ3Nmz59Zji6XoJR/q1ow=
 	dep	github.com/acarl005/stripansi	v0.0.0-20180116102854-5a71ef0e047d	h1:licZJFw2RwpHMqeKTCYkitsPqHNxTmd4SNR5r94FGM8=
@@ -46,14 +47,14 @@
 	build	GOOS=linux
 	build	GOAMD64=v1
 	build	vcs=git
-	build	vcs.revision=b6180b076f94032d01f7fbd8e2a1286a15522a93
-	build	vcs.time=2026-12-03T05:36:12Z
+	build	vcs.revision=c72e3bb2aaeee7ecae358d0f5040d65b45dc7534
+	build	vcs.time=2026-12-03T10:37:52Z
 	build	vcs.modified=false
 
-## /tmp/mvp2-dist/linux-arm64/manga-downloader
-/tmp/mvp2-dist/linux-arm64/manga-downloader: go1.26.5
+## manga-downloader-linux-arm64
+manga-downloader-linux-arm64: go1.26.5
 	path	github.com/elboletaire/manga-downloader
-	mod	github.com/elboletaire/manga-downloader	v1.9.1-0.20261203053612-b6180b076f94	
+	mod	github.com/elboletaire/manga-downloader	v1.9.1-0.20261203103752-c72e3bb2aaee	
 	dep	github.com/PuerkitoBio/goquery	v1.8.0	h1:PJTF7AmFCFKk1N6V6jmKfrNH9tV5pNE6lZMkG0gta/U=
 	dep	github.com/VividCortex/ewma	v1.2.0	h1:f58SaIzcDXrSy3kWaHNvuJgJ3Nmz59Zji6XoJR/q1ow=
 	dep	github.com/acarl005/stripansi	v0.0.0-20180116102854-5a71ef0e047d	h1:licZJFw2RwpHMqeKTCYkitsPqHNxTmd4SNR5r94FGM8=
@@ -95,14 +96,14 @@
 	build	GOOS=linux
 	build	GOARM64=v8.0
 	build	vcs=git
-	build	vcs.revision=b6180b076f94032d01f7fbd8e2a1286a15522a93
-	build	vcs.time=2026-12-03T05:36:12Z
+	build	vcs.revision=c72e3bb2aaeee7ecae358d0f5040d65b45dc7534
+	build	vcs.time=2026-12-03T10:37:52Z
 	build	vcs.modified=false
 
-## /tmp/mvp2-dist/windows-amd64/manga-downloader.exe
-/tmp/mvp2-dist/windows-amd64/manga-downloader.exe: go1.26.5
+## manga-downloader-windows-amd64.exe
+manga-downloader-windows-amd64.exe: go1.26.5
 	path	github.com/elboletaire/manga-downloader
-	mod	github.com/elboletaire/manga-downloader	v1.9.1-0.20261203053612-b6180b076f94	
+	mod	github.com/elboletaire/manga-downloader	v1.9.1-0.20261203103752-c72e3bb2aaee	
 	dep	github.com/PuerkitoBio/goquery	v1.8.0	h1:PJTF7AmFCFKk1N6V6jmKfrNH9tV5pNE6lZMkG0gta/U=
 	dep	github.com/VividCortex/ewma	v1.2.0	h1:f58SaIzcDXrSy3kWaHNvuJgJ3Nmz59Zji6XoJR/q1ow=
 	dep	github.com/acarl005/stripansi	v0.0.0-20180116102854-5a71ef0e047d	h1:licZJFw2RwpHMqeKTCYkitsPqHNxTmd4SNR5r94FGM8=
@@ -145,17 +146,32 @@
 	build	GOOS=windows
 	build	GOAMD64=v1
 	build	vcs=git
-	build	vcs.revision=b6180b076f94032d01f7fbd8e2a1286a15522a93
-	build	vcs.time=2026-12-03T05:36:12Z
+	build	vcs.revision=c72e3bb2aaeee7ecae358d0f5040d65b45dc7534
+	build	vcs.time=2026-12-03T10:37:52Z
 	build	vcs.modified=false
 
-## /tmp/mvp2-dist/verify-cbz
-/tmp/mvp2-dist/verify-cbz: go1.26.5
+## verify-cbz-linux-amd64
+verify-cbz-linux-amd64: go1.26.5
 	path	github.com/elboletaire/manga-downloader/tools/verify-cbz
-	mod	github.com/elboletaire/manga-downloader	v1.9.1-0.20261203053612-b6180b076f94	
+	mod	github.com/elboletaire/manga-downloader	v1.9.1-0.20261203103752-c72e3bb2aaee	
+	dep	github.com/PuerkitoBio/goquery	v1.8.0	h1:PJTF7AmFCFKk1N6V6jmKfrNH9tV5pNE6lZMkG0gta/U=
+	dep	github.com/andybalholm/cascadia	v1.3.1	h1:nhxRkql1kdYCc8Snf7D5/D3spOX+dBgjA6u8x004T2c=
+	dep	github.com/chromedp/cdproto	v0.0.0-20260714215040-dc233986426f	h1:0Z1zcSLEmnj2c2CmJYBqewtS6pxhB39bNWUSEUAWjgk=
+	dep	github.com/chromedp/chromedp	v0.16.0	h1:rOO4deOm4CbZgBCa8mD9g2rDyIoNs0BkgvNrlbp5ouk=
+	dep	github.com/chromedp/sysutil	v1.1.0	h1:PUFNv5EcprjqXZD9nJb9b/c9ibAbxiYo4exNWZyipwM=
+	dep	github.com/fatih/color	v1.13.0	h1:8LOYc1KYPPmyKMuN8QV2DNRWNbLo6LZ0iLs8+mlH53w=
 	dep	github.com/gen2brain/avif	v0.6.0	h1:/8WSgcU+IEF0jhKYsUZ/mzlziFuTeJFpIKBj2siTQps=
+	dep	github.com/go-json-experiment/json	v0.0.0-20260623181947-01eb4420fa68	h1:KZaTBSyshWX3MP5jukJcNSuXDQTO+rNpt0J564dX/eg=
+	dep	github.com/gobwas/httphead	v0.1.0	h1:exrUm0f4YX0L7EBwZHuCF4GDp8aJfVeBrlLQrs6NqWU=
+	dep	github.com/gobwas/pool	v0.2.1	h1:xfeeEhW7pwmX8nuLVlqbzVc7udMDrwetjEv+TZIz1og=
+	dep	github.com/gobwas/ws	v1.4.0	h1:CTaoG1tojrh4ucGPcoJFiAQUAsEWekEWvLy7GsVNqGs=
+	dep	github.com/mattn/go-colorable	v0.1.13	h1:fFA4WZxdEF4tXPZVKMLwD8oUnCTTo08duU7wxecdEvA=
+	dep	github.com/mattn/go-isatty	v0.0.20	h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=
+	dep	github.com/spf13/cobra	v1.6.1	h1:o94oiPyS4KD1mPy2fmcYYHHfCxLqYjJOhGsCHFZtEzA=
+	dep	github.com/spf13/pflag	v1.0.5	h1:iy+VFUOCP1a+8yFto/drg2CJ5u0yRoB7fZw3DKv/JXA=
 	dep	github.com/tetratelabs/wazero	v1.12.0	h1:DuWcpNu/FzgEXgGBDp8J1Spc+CWOvvtvVyjKlaZopYU=
 	dep	golang.org/x/image	v0.44.0	h1:+tDekMZED9+LrtB3G5xzRggpVh9CARjZqROla3R3R+I=
+	dep	golang.org/x/net	v0.55.0	h1:bcvxaJn3e1U6InsFWt1JUq1aSjnRxLzT2rtD2KfkDF8=
 	dep	golang.org/x/sys	v0.47.0	h1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=
 	build	-buildmode=exe
 	build	-compiler=gc
@@ -166,17 +182,33 @@
 	build	GOOS=linux
 	build	GOAMD64=v1
 	build	vcs=git
-	build	vcs.revision=b6180b076f94032d01f7fbd8e2a1286a15522a93
-	build	vcs.time=2026-12-03T05:36:12Z
+	build	vcs.revision=c72e3bb2aaeee7ecae358d0f5040d65b45dc7534
+	build	vcs.time=2026-12-03T10:37:52Z
 	build	vcs.modified=false
 
-## /tmp/mvp2-dist/verify-cbz.exe
-/tmp/mvp2-dist/verify-cbz.exe: go1.26.5
+## verify-cbz-windows-amd64.exe
+verify-cbz-windows-amd64.exe: go1.26.5
 	path	github.com/elboletaire/manga-downloader/tools/verify-cbz
-	mod	github.com/elboletaire/manga-downloader	v1.9.1-0.20261203053612-b6180b076f94	
+	mod	github.com/elboletaire/manga-downloader	v1.9.1-0.20261203103752-c72e3bb2aaee	
+	dep	github.com/PuerkitoBio/goquery	v1.8.0	h1:PJTF7AmFCFKk1N6V6jmKfrNH9tV5pNE6lZMkG0gta/U=
+	dep	github.com/andybalholm/cascadia	v1.3.1	h1:nhxRkql1kdYCc8Snf7D5/D3spOX+dBgjA6u8x004T2c=
+	dep	github.com/chromedp/cdproto	v0.0.0-20260714215040-dc233986426f	h1:0Z1zcSLEmnj2c2CmJYBqewtS6pxhB39bNWUSEUAWjgk=
+	dep	github.com/chromedp/chromedp	v0.16.0	h1:rOO4deOm4CbZgBCa8mD9g2rDyIoNs0BkgvNrlbp5ouk=
+	dep	github.com/chromedp/sysutil	v1.1.0	h1:PUFNv5EcprjqXZD9nJb9b/c9ibAbxiYo4exNWZyipwM=
+	dep	github.com/fatih/color	v1.13.0	h1:8LOYc1KYPPmyKMuN8QV2DNRWNbLo6LZ0iLs8+mlH53w=
 	dep	github.com/gen2brain/avif	v0.6.0	h1:/8WSgcU+IEF0jhKYsUZ/mzlziFuTeJFpIKBj2siTQps=
+	dep	github.com/go-json-experiment/json	v0.0.0-20260623181947-01eb4420fa68	h1:KZaTBSyshWX3MP5jukJcNSuXDQTO+rNpt0J564dX/eg=
+	dep	github.com/gobwas/httphead	v0.1.0	h1:exrUm0f4YX0L7EBwZHuCF4GDp8aJfVeBrlLQrs6NqWU=
+	dep	github.com/gobwas/pool	v0.2.1	h1:xfeeEhW7pwmX8nuLVlqbzVc7udMDrwetjEv+TZIz1og=
+	dep	github.com/gobwas/ws	v1.4.0	h1:CTaoG1tojrh4ucGPcoJFiAQUAsEWekEWvLy7GsVNqGs=
+	dep	github.com/inconshreveable/mousetrap	v1.0.1	h1:U3uMjPSQEBMNp1lFxmllqCPM6P5u/Xq7Pgzkat/bFNc=
+	dep	github.com/mattn/go-colorable	v0.1.13	h1:fFA4WZxdEF4tXPZVKMLwD8oUnCTTo08duU7wxecdEvA=
+	dep	github.com/mattn/go-isatty	v0.0.20	h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=
+	dep	github.com/spf13/cobra	v1.6.1	h1:o94oiPyS4KD1mPy2fmcYYHHfCxLqYjJOhGsCHFZtEzA=
+	dep	github.com/spf13/pflag	v1.0.5	h1:iy+VFUOCP1a+8yFto/drg2CJ5u0yRoB7fZw3DKv/JXA=
 	dep	github.com/tetratelabs/wazero	v1.12.0	h1:DuWcpNu/FzgEXgGBDp8J1Spc+CWOvvtvVyjKlaZopYU=
 	dep	golang.org/x/image	v0.44.0	h1:+tDekMZED9+LrtB3G5xzRggpVh9CARjZqROla3R3R+I=
+	dep	golang.org/x/net	v0.55.0	h1:bcvxaJn3e1U6InsFWt1JUq1aSjnRxLzT2rtD2KfkDF8=
 	dep	golang.org/x/sys	v0.47.0	h1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=
 	build	-buildmode=exe
 	build	-compiler=gc
@@ -187,7 +219,6 @@
 	build	GOOS=windows
 	build	GOAMD64=v1
 	build	vcs=git
-	build	vcs.revision=b6180b076f94032d01f7fbd8e2a1286a15522a93
-	build	vcs.time=2026-12-03T05:36:12Z
+	build	vcs.revision=c72e3bb2aaeee7ecae358d0f5040d65b45dc7534
+	build	vcs.time=2026-12-03T10:37:52Z
 	build	vcs.modified=false
-

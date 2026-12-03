@@ -27,7 +27,7 @@ DOMAIN      ALIASES  ADAPTER  RATING   LANG     SEARCH  DOWNLOAD  STATE       EV
 manwauu.cc  -        MANWA    UNKNOWN  unknown  no      yes       verified    L8 2026-12-03
 ```
 
-- **282 sites** with the repository's evidence file present, **105** in an
+- **284 sites** with the repository's evidence file present, **105** in an
   installation that has only the binary (adapter + embedded catalogue, no
   matrix). A missing evidence file is not an error: the command degrades to
   `identified` instead of pretending those sites were verified.
@@ -56,7 +56,7 @@ manwauu.cc  -        MANWA    UNKNOWN  unknown  no      yes       verified    L8
 $ manga-downloader <series> 3-5,9 …
 Selected 3 of 25 listed chapter(s): 3, 4, 5
 $ manga-downloader <series> 99 …
-Error: No chapters found for the specified ranges "99": the series lists 25 chapter(s), 1..24
+No chapters found for the specified ranges "99": the series lists 25 chapter(s), 1..24
 $ echo $?
 1
 ```

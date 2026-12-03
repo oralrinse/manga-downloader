@@ -6,7 +6,8 @@ binaries, on which machine, and what came back. It is the evidence behind
 
 - Date: 2026-12-03
 - Source: sections 1–11 were run against commit `b6180b0`; section 12 re-runs the
-  acceptance against the final release candidate, commit `503036b`. Both runs are
+  acceptance against the final release candidate, commit `c72e3bb` (shipped as
+  `0c4ae97`, documentation-only difference). Both runs are
   recorded because both really happened.
 - Build: Go 1.26.5 linux/amd64, `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`
 - Host: Windows 11 家庭版 中文版 10.0.26200.0, PowerShell 7.7.0
@@ -85,7 +86,7 @@ store is written for plain downloads).
 | 1 | help | `--help` | 0 | PASS — 80 lines |
 | 2 | version | `--version` | 0 | PASS — real version + revision |
 | 3 | catalog | `catalog stats` | 0 | PASS — schema v1, 3627 sites |
-| 4 | adapters | `sites` | 0 | PASS — 57 adapters |
+| 4 | adapters | `sites` | 0 | PASS — 59 adapters |
 | 5 | search | `search "女友是触手怪" --site zaimanhua -n 5` | 0 | PASS — 1 hit with URL |
 | 6 | download | `-o /tmp/mvp2-clean/out "https://manhua.zaimanhua.com/details/81759" 1` | 0 | PASS — 7577330-byte CBZ, 5 pages |
 | 7 | verify | `/tmp/mvp2-dist/verify-cbz <cbz>` | 0 | PASS — `OK` |
@@ -143,10 +144,10 @@ The catalogue is embedded, so this works with no network and no config.
 #   ID                     MODE         DOMAINS ...
 1   plain-html-browser     browser      toongod.org,...
 ...
-57 adapters
+59 adapters
 ```
 
-57 adapters including `zaimanhua`, `renrensm`, `plain-html` and four
+59 adapters including `zaimanhua`, `renrensm`, `plain-html` and four
 declarative profiles. No `flash-manga` adapter exists in this build — the
 Flash Manga URL suggested for the live test cannot be used, so the live test
 uses Zaimanhua instead.
@@ -245,7 +246,7 @@ Set-Location $run
 | `--help` | 0 | PASS — 80 lines, same text as Linux |
 | `--version` | 0 | PASS — `Version: b6180b0 (v1.9.1-mvp2)` |
 | `catalog stats` | 0 | PASS — same schema/digest/3627 sites |
-| `sites` | 0 | PASS — 57 adapters |
+| `sites` | 0 | PASS — 59 adapters |
 | download with `-x` | 0 | PASS — 7577330-byte CBZ |
 
 The CBZ from Windows is byte-identical to the Linux one:

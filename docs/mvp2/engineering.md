@@ -66,7 +66,7 @@ Python tooling under `tools/mvp2/` and the `docs/mvp2/` evidence set.
 
 ### CLI (`cmd/`)
 
-- **Site directory `sites`** (`cmd/sites.go`, 747 lines): merges the adapter
+- **Site directory `sites`** (`cmd/sites.go`, 745 lines): merges the adapter
   registry, the embedded catalogue and the matrix into one row per canonical
   domain, with `--adapter`, `--content-rating` (incl. `all`), `--language`,
   `--status`, `--json`, `--evidence-csv`. Verification state distinguishes
@@ -231,3 +231,31 @@ Final gates on the closure commit: `gofmt` clean (except the pre-existing
 on all 17 packages, `python3 -m py_compile` on every tracked tool, `verify-cbz`
 38/38 on the archived round CBZ, six representative sites re-downloaded to the
 recorded sha256, and `make_sums.py --check` clean.
+
+## 8. Reader guards added after the independent audit
+
+The MVP-2 audit found two ways a truncated chapter could still be archived, both
+in the Tcb reader:
+
+- `grabber/tcb.go` used to fall back to the chapter URL as the only page when
+  `#single-pager option` produced no URLs. A multi-page reader whose selector we
+  failed to parse therefore became a one-page archive with `lostPages == 0`.
+  Now the fallback applies only when the page carries no pager element at all;
+  a pager that yields no URL is an error (`the reader has a page selector but no
+  page URL could be parsed; refusing to archive it as a single page`).
+- `manhvaReaderPages` returned `PagesCount = len(apiPages)`, so a truncated API
+  response was self-consistent. It now also decodes `pagination.total_pages` and
+  refuses when the declared total differs from the number of URLs returned.
+
+Tests: `TestTcbFetchChapterRefusesUnparsedPager` and
+`TestManhvaReaderRefusesTruncatedPageList` in `grabber/tcb_manhva_test.go`.
+Regression with the rebuilt binary reproduced eight Tcb archives byte for byte
+(flash-manga, hotcabaretscan, inu-manga, kanzenin, manhwaddict, hentai1,
+nhentaiyaoi, yurionair) and mangarama's manhva path (`ac3dbe7a…`), so the guards
+reject only chapters that really lost pages.
+
+`tools/mvp2/regress.sh` also normalises a leading `www.` when it matches evidence
+rows, because three P25 rows record `www.hentai1.io` while the operator types the
+bare domain; without that the tool printed `SKIP (no recorded series_url)` for
+sites that do have archives.
+

@@ -207,16 +207,26 @@ func (t Tcb) FetchChapter(f Filterable) (*Chapter, error) {
 		}
 	}
 
-	// Get all page URLs from the single-pager select
+	// Get all page URLs from the single-pager select. The pager element itself
+	// matters: a multi-page chapter whose <option> list failed to parse must not
+	// fall back to a single URL, because that silently turns a 20-page chapter
+	// into a one-page archive with lostPages == 0 (found by the MVP-2 audit).
+	pager := body.Find("#single-pager")
 	pageURLs := []string{}
-	body.Find("#single-pager option").Each(func(i int, s *goquery.Selection) {
+	pager.Find("option").Each(func(i int, s *goquery.Selection) {
 		if url := s.AttrOr("data-redirect", ""); url != "" {
 			pageURLs = append(pageURLs, url)
 		}
 	})
 
-	// If no pages found in select, this might be a single-page chapter
 	if len(pageURLs) == 0 {
+		if pager.Length() > 0 {
+			return nil, fmt.Errorf(
+				"chapter %q: the reader has a page selector but no page URL could be parsed; refusing to archive it as a single page",
+				f.GetTitle(),
+			)
+		}
+		// No selector at all: this is a genuinely single-page chapter.
 		pageURLs = append(pageURLs, tchap.URL)
 	}
 
@@ -446,7 +456,10 @@ func (t Tcb) manhvaReaderPages(cfg manhvaReaderConfig, pageURL string) ([]Page, 
 	}
 
 	var payload struct {
-		Pages []string `json:"pages"`
+		Pages      []string `json:"pages"`
+		Pagination struct {
+			TotalPages int `json:"total_pages"`
+		} `json:"pagination"`
 	}
 	if err := json.Unmarshal([]byte(text), &payload); err != nil {
 		return nil, fmt.Errorf("manhva reader: %s returned invalid JSON: %w", u.Host+u.Path, err)
@@ -470,6 +483,16 @@ func (t Tcb) manhvaReaderPages(cfg manhvaReaderConfig, pageURL string) ([]Page, 
 	}
 	if len(pages) == 0 {
 		return nil, fmt.Errorf("manhva reader: no page URLs for chapter %q", cfg.ChapterSlug)
+	}
+	// The endpoint states how many pages the chapter has. Comparing against the
+	// list it returned is the only independent check available here: without it a
+	// truncated response is self-consistent and the archive passes every gate
+	// (MVP-2 audit finding).
+	if payload.Pagination.TotalPages > 0 && payload.Pagination.TotalPages != len(pages) {
+		return nil, fmt.Errorf(
+			"manhva reader: chapter %q declares %d page(s) but returned %d; refusing to archive a truncated chapter",
+			cfg.ChapterSlug, payload.Pagination.TotalPages, len(pages),
+		)
 	}
 	return pages, nil
 }

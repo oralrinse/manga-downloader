@@ -97,6 +97,29 @@ goes anywhere public.
     marking an apex dead, since that is exactly the shape that hid three adult
     LIVE sites in P25.1.
 
+17. **The short-chapter marker is self-declared.** `packer/short.go` mints
+    `mangadl-short:v1 pages=N declared=N` from `chapter.PagesCount`, and the Tcb
+    reader derives that number from the same page list it downloaded. A 1–2 page
+    truncation that survives the two guards above would therefore describe itself
+    as a complete short chapter. Only `verify-cbz -min-pages 4` proves otherwise.
+    The marker is honest for reader-declared short chapters (toonhunter) and is
+    not, by itself, proof of completeness — treat a short archive as L7 evidence
+    plus a note, never as a complete chapter.
+18. **Two archives carry a marker from an earlier build.** `azorafly.com` (16
+    pages) and one other row were downloaded before `ShortChapterMinimum = 3`
+    landed, so their zip comment says `pages=16 declared=16`. The bytes are the
+    real evidence; re-running them today produces no comment. Re-download before
+    quoting their comments.
+19. **A progress-bar write sits outside the new mutex.** `cmd/root.go` still
+    renders the mpb bar to `barOutput` (the same writer as `progressOutput` on a
+    terminal) outside `progressMu`. The race detector accepted it because mpb owns
+    its own synchronisation, but the two writers are not serialised against each
+    other; a future refactor should route the bar through one owner.
+20. **Twenty-two one-off `tools/mvp2/_*.py` scripts are still in the tree.** They
+    can rewrite docs, ledgers or sources if run blindly. Only `_revert_flatcard`
+    is documented. They are kept because they are the reproduction trail for this
+    round; a later hygiene pass should either document or delete them.
+
 ## 2. Unresolvable external blocks (do not re-invest)
 
 - **252 blocked sites**: Cloudflare `cf-ray` challenges, `Attention Required!`

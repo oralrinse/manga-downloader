@@ -94,10 +94,14 @@ count, `-min-pages` was not lowered.
 
 ## 5. New sources vs the matrix
 
-`docs/site-integration/inventory/site-test-matrix.csv` already lists `108read.com`, `inu-manga.net`,
+`docs/site-integration/inventory/site-test-matrix.csv` lists `108read.com`, `inu-manga.net`,
 `natsu.one`, `speed-manga.com` as `LIVE_DOWNLOAD_VERIFIED` — with the same sha256 this sweep got for
-chapter 1 (an independent confirmation of those rows), and `hentai20.io` as LIVE, which makes
-`hentai20.ink` a TLD mirror of an already-verified brand. Those five are **not** new.
+chapter 1, and `hentai20.io` as LIVE, which makes `hentai20.ink` a TLD mirror of an already-verified
+brand. Those five are **not** new. Correction after the MVP-2 audit (AUD-011): the 233-row matrix
+that existed at the start of the round contained none of them — they entered it *during* this round
+(108read was this sweep's own first live result, promoted as `mvp2-20261203`). So they are
+independent confirmations of this round's evidence, not pre-existing rows, and the two genuinely
+new sources below are still the correct count for this agent.
 
 New independent sources: **2** (`doujinx-h.com`, `leemiau.com`→`leer.lectovela.com`), both absent
 from the matrix (`grep -icE 'lectovela|leemiau|doujinx'` = 0). A third, `tsundoku.com.br`, is also

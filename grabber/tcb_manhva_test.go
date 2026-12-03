@@ -4,6 +4,7 @@ package grabber
 
 import (
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -325,4 +326,74 @@ func TestTcbFetchChapterReadsEveryPage(t *testing.T) {
 	if len(chapter.Pages) != 2 || chapter.PagesCount != 2 {
 		t.Fatalf("pages = %d, count = %d, want 2/2", len(chapter.Pages), chapter.PagesCount)
 	}
+}
+
+// TestTcbFetchChapterRefusesUnparsedPager covers the MVP-2 audit finding: a
+// multi-page chapter whose page selector exists but whose <option> list carries
+// no data-redirect used to fall back to a single URL, so a 20-page chapter
+// became a one-page archive with lostPages == 0.
+func TestTcbFetchChapterRefusesUnparsedPager(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/manga/series/chapter-1/":
+			fmt.Fprint(w, `<html><body>
+				<select id="single-pager"><option value="1">1</option></select>
+				<div class="reading-content"><img data-src="/p/1.jpg"></div>
+			</body></html>`)
+		default:
+			w.Header().Set("Content-Type", "image/jpeg")
+			w.WriteHeader(http.StatusOK)
+		}
+	}))
+	defer srv.Close()
+
+	g := &Grabber{URL: srv.URL + "/manga/series/", Settings: &Settings{}}
+	site := NewTcb(g)
+	ch := &TcbChapter{
+		Chapter: Chapter{Title: "Series Chapter 1", Number: 1},
+		URL:     srv.URL + "/manga/series/chapter-1/",
+	}
+	_, err := site.FetchChapter(ch)
+	if err == nil {
+		t.Fatal("FetchChapter accepted a chapter whose pager could not be parsed")
+	}
+	if !strings.Contains(err.Error(), "page selector but no page URL") {
+		t.Fatalf("unexpected error: %v", err)
+	}
+}
+
+// TestManhvaReaderRefusesTruncatedPageList covers the second audit finding: the
+// REST endpoint states pagination.total_pages, and a response shorter than that
+// must not be archived as a complete chapter.
+func TestManhvaReaderRefusesTruncatedPageList(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/wp-json/manhva-reader/v1/chapter" {
+			w.Header().Set("Content-Type", "application/json")
+			fmt.Fprintf(w, `{"pages":["%s/p/1.webp","%s/p/2.webp"],"pagination":{"total_pages":5}}`,
+				srvURL(r), srvURL(r))
+			return
+		}
+		http.NotFound(w, r)
+	}))
+	defer srv.Close()
+
+	g := &Grabber{URL: srv.URL + "/manga/series/", Settings: &Settings{}}
+	site := NewTcb(g)
+	cfg := manhvaReaderConfig{
+		Endpoint:    srv.URL + "/wp-json/manhva-reader/v1/chapter",
+		PostID:      7,
+		ChapterSlug: "chapter-1",
+		Token:       "secret-token",
+	}
+	_, err := site.manhvaReaderPages(cfg, srv.URL+"/manga/series/chapter-1/")
+	if err == nil {
+		t.Fatal("manhvaReaderPages accepted a page list shorter than pagination.total_pages")
+	}
+	if !strings.Contains(err.Error(), "declares 5 page(s) but returned 2") {
+		t.Fatalf("unexpected error: %v", err)
+	}
+}
+
+func srvURL(r *http.Request) string {
+	return "http://" + r.Host
 }

@@ -16,17 +16,17 @@ evidence ledgers (`docs/site-integration/raw/*.jsonl`). Rerun it to refresh.
 |---|---:|
 | canonical matrix rows | 270 |
 | LIVE_DOWNLOAD_VERIFIED (all rounds) | 203 |
-| ... GENERAL / ADULT / UNKNOWN | 158 / 38 / 4 |
+| ... GENERAL / ADULT / UNKNOWN | 161 / 38 / 4 |
 | L8 (two independent runs, identical archives) | 196 |
 | distinct CBZ sha256 among LIVE rows | 197 |
 | BLOCKED / HISTORICAL / UNREACHABLE / ALIAS | 24 / 22 / 20 / 1 |
-| **new independent sources this round** | **24** |
-| pages / bytes across those sources | 603 / 357,591,577 |
-| archives written this round | 24 |
+| **new independent sources this round** | **27** |
+| pages / bytes across those sources | 924 / 432,284,813 |
+| archives written this round | 27 |
 
 The matrix grew from 233 rows / 166 LIVE / 159 L8 (end of the MVP round) to
 270 / 203 / 196. Of the 37 new LIVE rows, 12 are the MVP round finally being
-published in the matrix (it had never been merged) and 24 are this round's own
+published in the matrix (it had never been merged) and 27 are this round's own
 downloads.
 
 ## 2. Every site has a closure state
@@ -38,9 +38,10 @@ downloads.
 | CLOSED_BLOCKED | 252 | 401/403/429/451 or Cloudflare/WAF; **not bypassed** |
 | BROKEN | 213 | inventory marks the adapter/rule broken |
 | CLOSED_UNRECOGNISED | 210 | a series URL exists, no adapter identifies it |
-| CLOSED_LIVE | 164 | verified download recorded (an earlier round) |
+| CLOSED_LIVE | 42 | verified download recorded, L7 not claimed |
+| CLOSED_LIVE_L7 | 119 | one verified download recorded this round |
 | CLOSED_UNREACHABLE | 81 | DNS/TLS/connect failure |
-| CLOSED_LIVE_L8 | 37 | verified twice this round, byte-identical |
+| CLOSED_LIVE_L8 | 51 | verified twice, byte-identical archives |
 | CLOSED_NO_CHAPTERS | 29 | series page parsed, chapter list empty |
 | CLOSED_FAILED | 28 | chapter listed, download failed |
 | HISTORICAL | 22 | was LIVE in 2026-11-29, no current record |
@@ -61,6 +62,23 @@ when it is not.
 All at L8: two independent CLI runs, separate output directories, identical
 page names/counts and identical whole-archive sha256, both `verify-cbz` clean.
 Archives live in `artifacts/manga-downloader-cbz/mvp2-20261203/`.
+
+How the 27 is counted, so a reader can re-derive it: `tools/mvp2/report_numbers.py`
+takes the `kind=download` rows of `downloads-mvp2-20261203.jsonl`, drops the hosts
+listed in `docs/mvp2/identity-manual.csv` whose canonical host also has a row of
+its own (the 久久 and baozimh mirrors), and reports the remainder. It is ledger
+arithmetic, not a semantic proof: `tools/mvp2/dedupe.py` independently flags
+sha-collisions and cross-host aliases, but its clean set is not identical to the
+27 because it also sees pre-round rows. A stricter independence proof would need
+full-image comparison across rounds, which only 145 of 203 archives still allow.
+See `docs/mvp2/audit/final-audit.md` (UNVERIFIABLE 4) for that limit.
+
+Where the adapter column reads `–`, the host stopped answering between the
+download and the promotion step (Cloudflare resets the connection), so the
+adapter could not be re-identified; the row carries `adapter_error` in the raw
+ledger instead of a guess. The adapter totals in this table therefore describe
+the identified subset, not all 27 rows. `tools/mvp2/identify` reproduces any
+individual verdict.
 
 | site | adapter | pages | bytes | sha256 |
 |---|---|---:|---:|---|
@@ -159,8 +177,13 @@ rest on *catalogue* evidence, not only on hashes.
   round's 27 downloads are visible as `mvp2-20261203=27` and can never be
   mistaken for older evidence.
 - Six LIVE pairs in the matrix are still the same content on two domains
-  (`drakecomic.net/org`, `genztoons.org/genzupdates.com`, `guya.moe/guya.cubari.moe`,
-  `cnbzmg.com/twmanga.com`, `manhuabug.com/manhuathai.com`, `renrensm.com/.org`).
+  (`aurorascans.com/qimanhwa.com`, `cnbzmg.com/twmanga.com`, `drakecomic.net/.org`,
+  `genztoons.org/genzupdates.com`, `guya.cubari.moe/guya.moe`,
+  `manhuabug.com/manhuathai.com`).
   They are listed rather than deleted: the rows are real evidence, and the
   de-duplicated count is what the reports quote (203 rows → 197 distinct
   archives; alias grouping gives 196 grouped sites in `docs/mvp2/data/stats.json`).
+  `stats.json` reports 198 distinct LIVE hashes because it counts identity
+*groups* rather than matrix rows; the two bases differ by one group that holds
+  two hashes. Both derivations are printed in `stats.json` next to the number,
+  so the difference is auditable rather than mysterious.

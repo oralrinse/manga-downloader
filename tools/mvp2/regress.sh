@@ -32,7 +32,12 @@ for path in sorted(glob.glob("docs/site-integration/raw/downloads-*.jsonl")):
         if not line:
             continue
         rec = json.loads(line)
+        # Evidence rows sometimes record the host with a www. prefix while the
+        # matrix and this script use the bare domain; normalise so a lookup does
+        # not silently skip a site that does have an archive.
         host = (rec.get("host") or "").lower()
+        if host.startswith("www."):
+            host = host[4:]
         if host in want and rec.get("cbz_sha256"):
             rows[host] = rec  # later files win: newest evidence
 for host in sorted(want):
