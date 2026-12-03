@@ -355,3 +355,73 @@ Windows, same candidate, run natively from PowerShell with a throwaway
 Unchanged caveats: the arm64 binary is **build-only** (no arm64 hardware or
 emulator here), and exit codes 3/130 are read from `cmd/root.go` rather than
 observed.
+
+## 13. Release candidate `af36414`
+
+Built from `af364144495b318606338cb2bc802f66f3aa8af0` (tag `v1.9.4-mvp2`) by
+`tools/mvp2/package/build.sh` from an independent `git archive` clone,
+not from the worktree.
+
+```bash
+REV=$(git rev-parse HEAD) VERSION=af36414 TAG=v1.9.4-mvp2 \
+  OUT=/tmp/mvp2-rc5 SRC=/tmp/mvp2-src-af36414 bash tools/mvp2/package/build.sh
+```
+
+| target | bytes | sha256 |
+|---|---:|---|
+| Windows x86-64 | 28,604,928 | `d6a30bf96c813ddb712828888afaa9f7ce487b2dc81593c436a98bf09b7bc57d` |
+| Linux x86-64 | 27,901,925 | `0dc705b913931487316f97cdd4808f5f7b128ba7069845b26b470b965dbb6236` |
+| Linux arm64 | 26,385,527 | `409874da707926d8801b4340c4cc59582d738566ac7bcd1ddefd58a6aadc27fb` |
+| verify-cbz Linux x86-64 | 12,946,369 | `71799d914408d891e605001a602d8a5c7e20f88ed30e51fdea31eba9ecd0aaef` |
+| verify-cbz Windows x86-64 | 13,414,400 | `1c6005b132059b31dee31f10db38563c4b559385c5a813b1a4e63b860568e5c6` |
+
+Clean environment (empty `HOME=/tmp/cleanhome5`, `env -i`, cwd `/tmp/clean5`):
+
+| step | command | result |
+|---|---|---|
+| version | `manga-downloader --version` | `Version: af36414 (v1.9.4-mvp2)`, exit 0 |
+| site directory | `manga-downloader sites` | table prints; `292 site(s) · verified 210 · historical 22 · identified 16 · blocked 24 · unreachable 20` |
+| download | `manga-downloader "https://webtoonoku.org/manhwa/martial-peak/" 1 -f cbz -o dl -x http://127.0.0.1:10808` | exit 0, `Selected 1 of 3839 listed chapter(s): 1`, `Martial Peak 1 - Ch 1.cbz`, sha256 `97c5e5b2c0aa3289…` — the same archive recorded in round `mvp2b-20261203` |
+| verify | `verify-cbz "dl/Martial Peak 1 - Ch 1.cbz"` | `OK`, exit 0 |
+| config written | `ls /tmp/cleanhome5` | 0 entries — nothing was written outside the output directory |
+
+Not exercised on this candidate: Windows native run (the previous candidate's
+native run is recorded in §12 and the Windows binary is hash-identical in
+behaviour only by rebuild), arm64 execution (no arm64 hardware on this machine;
+the ARM binary is build-only and `file(1)` reports a statically linked aarch64
+ELF), profile authentication, and the BAC browser path.
+
+## 13. Release candidate `af36414`
+
+Built from `af364144495b318606338cb2bc802f66f3aa8af0` (tag `v1.9.4-mvp2`) by
+`tools/mvp2/package/build.sh` from an independent `git archive` clone,
+not from the worktree.
+
+```bash
+REV=$(git rev-parse HEAD) VERSION=af36414 TAG=v1.9.4-mvp2 \
+  OUT=/tmp/mvp2-rc5 SRC=/tmp/mvp2-src-af36414 bash tools/mvp2/package/build.sh
+```
+
+| target | bytes | sha256 |
+|---|---:|---|
+| Windows x86-64 | 28,604,928 | `d6a30bf96c813ddb712828888afaa9f7ce487b2dc81593c436a98bf09b7bc57d` |
+| Linux x86-64 | 27,901,925 | `0dc705b913931487316f97cdd4808f5f7b128ba7069845b26b470b965dbb6236` |
+| Linux arm64 | 26,385,527 | `409874da707926d8801b4340c4cc59582d738566ac7bcd1ddefd58a6aadc27fb` |
+| verify-cbz Linux x86-64 | 12,946,369 | `71799d914408d891e605001a602d8a5c7e20f88ed30e51fdea31eba9ecd0aaef` |
+| verify-cbz Windows x86-64 | 13,414,400 | `1c6005b132059b31dee31f10db38563c4b559385c5a813b1a4e63b860568e5c6` |
+
+Clean environment (empty `HOME=/tmp/cleanhome5`, `env -i`, cwd `/tmp/clean5`):
+
+| step | command | result |
+|---|---|---|
+| version | `manga-downloader --version` | `Version: af36414 (v1.9.4-mvp2)`, exit 0 |
+| site directory | `manga-downloader sites` | table prints; `292 site(s) · verified 210 · historical 22 · identified 16 · blocked 24 · unreachable 20` |
+| download | `manga-downloader "https://webtoonoku.org/manhwa/martial-peak/" 1 -f cbz -o dl -x http://127.0.0.1:10808` | exit 0, `Selected 1 of 3839 listed chapter(s): 1`, `Martial Peak 1 - Ch 1.cbz`, sha256 `97c5e5b2c0aa3289…` — the same archive recorded in round `mvp2b-20261203` |
+| verify | `verify-cbz "dl/Martial Peak 1 - Ch 1.cbz"` | `OK`, exit 0 |
+| config written | `ls /tmp/cleanhome5` | 0 entries — nothing was written outside the output directory |
+
+Not exercised on this candidate: Windows native run (the previous candidate's
+native run is recorded in §12 and the Windows binary is hash-identical in
+behaviour only by rebuild), arm64 execution (no arm64 hardware on this machine;
+the ARM binary is build-only and `file(1)` reports a statically linked aarch64
+ELF), profile authentication, and the BAC browser path.

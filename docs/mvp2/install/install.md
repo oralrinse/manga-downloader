@@ -1,28 +1,28 @@
 # Installing and running manga-downloader (mvp2 release candidate)
 
 This is a single static binary. There is nothing to install: copy one file,
-run it, done. This document covers the three release-candidate artifacts. All
+run it, done. This document covers the five release-candidate artifacts. All
 commands and flag combinations below were exercised during acceptance testing
 (see `install-verification.md`); the paths shown are the ones used in that run,
 substitute your own.
 
 | target | artifact | size | sha256 |
 |---|---|---:|---|
-| Windows x86-64 | `manga-downloader-windows-amd64.exe` | 28336128 | `5d38a770c2b3d9613a602c3e13ba3d1fc3032c0cc2298f7d36d5232fcfbf5beb` |
-| Linux x86-64 | `manga-downloader-linux-amd64` | 27636069 | `0657174b957cf492ac950d08ff82be25b9fb193a5a8e8ec8d45a2a473109b556` |
-| Linux arm64 | `manga-downloader-linux-arm64` | 26178823 | `6a78a22d9c98acb29722fc655a1da7c8de5b1e70da9ef60e0b6281a1424c6c4c` |
+| Windows x86-64 | `manga-downloader-windows-amd64.exe` | 28604928 | `d6a30bf96c813ddb712828888afaa9f7ce487b2dc81593c436a98bf09b7bc57d` |
+| Linux x86-64 | `manga-downloader-linux-amd64` | 27901925 | `0dc705b913931487316f97cdd4808f5f7b128ba7069845b26b470b965dbb6236` |
+| Linux arm64 | `manga-downloader-linux-arm64` | 26385527 | `409874da707926d8801b4340c4cc59582d738566ac7bcd1ddefd58a6aadc27fb` |
+| verify-cbz Linux x86-64 | `verify-cbz-linux-amd64` | 12946369 | `71799d914408d891e605001a602d8a5c7e20f88ed30e51fdea31eba9ecd0aaef` |
+| verify-cbz Windows x86-64 | `verify-cbz-windows-amd64.exe` | 13414400 | `1c6005b132059b31dee31f10db38563c4b559385c5a813b1a4e63b860568e5c6` |
 
 Archive verification tool built from the same commit:
-`verify-cbz-linux-amd64` (`eafc3142f7366838865d99764903e90fb9452eb0d0702cafd7a020ab4e494d3b`)
-and `verify-cbz-windows-amd64.exe` (`051f9d1685e4033e101193fe53ba1cfbb8f8bf6c9ab9b10620a5ed42fc17f516`).
+`verify-cbz-linux-amd64` (`71799d914408d891e605001a602d8a5c7e20f88ed30e51fdea31eba9ecd0aaef`)
+and `verify-cbz-windows-amd64.exe` (`1c6005b132059b31dee31f10db38563c4b559385c5a813b1a4e63b860568e5c6`).
 
-Build provenance: commit `b3d5541` (`b3d5541a1aa144cc96f428af9c38e685e2f9e133`), tag stamp `v1.9.3-mvp2`, Go 1.26.5,
-`-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`; all three report
-`vcs.modified=false`. The binaries were built from `b3d5541`, which carries the
-audit follow-up: the only behavioural change since the previous candidate is the
-pair of reader guards described in `engineering.md` §8. The commit carrying these pages
-(`2ee697e`) adds only this documentation and the checksum manifest, so no Go source differs
-between the built revision and the shipped tree. Verify an artifact with `sha256sum` (Linux) or
+Build provenance: commit `af36414` (`af364144495b318606338cb2bc802f66f3aa8af0`), tag stamp `v1.9.4-mvp2`, Go 1.26.5,
+`-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`; all artifacts report
+`vcs.modified=false`. The usage transcripts further down were recorded against
+an earlier candidate; the hash table above is the only description of the
+artifacts in this document. Verify an artifact with `sha256sum` (Linux) or
 `Get-FileHash -Algorithm SHA256` (Windows); full hashes are in
 `sha256sums.txt`, build metadata in `build-info.txt`.
 
