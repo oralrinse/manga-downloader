@@ -31,8 +31,9 @@ the current folder. Everything below is optional refinement.
 ## What you get
 
 - **One self-contained binary.** No runtime, no dependencies, no config file.
-- **[88 supported sites](#supported-sites)**, from big aggregators to small
-  scanlation groups.
+- **[59 adapters](#supported-sites)**: 52 site-specific implementations, three
+  generic runtimes and four declarative profile families, from big aggregators
+  to small scanlation groups.
 - **Chapter ranges** like `1,3,5-10` — download exactly what you're missing.
 - **CBZ or plain folders** of images (`--format raw`).
 - **E-reader friendly**: AVIF pages are converted to JPEG automatically, so
@@ -43,8 +44,13 @@ the current folder. Everything below is optional refinement.
 
 ## Supported sites
 
-Manga Downloader currently supports **88 sites**, from big aggregators like
-MangaDex, MangaFire or MangaPark to individual scanlation groups:
+Manga Downloader ships **59 adapters** today: 52 site-specific ones, plus
+`plain-html` (CSS-selector table), `tcb` (domain-agnostic Madara) and four
+declarative profile families (madara, mangareader, mangathemesia, foolslide).
+The list below is the upstream site list this client grew from, kept because
+it documents the sites people actually use; `manga-downloader sites` is the
+authoritative catalog for this build, because it is generated from the
+verification matrix rather than maintained by hand.
 
 <details>
 <summary><b>Show the full list of supported sites</b></summary>
@@ -415,7 +421,9 @@ downloadable:
 ~~~bash
 manga-downloader status                 # catalog / adapters / profiles / search
 manga-downloader catalog stats          # 3,627 sites / 4,802 rules / 65 repos
-manga-downloader sites                  # 49 native + 4 declarative families
+manga-downloader sites                  # 284 catalog rows, 59 adapters
+manga-downloader sites --content-rating all --status verified
+                                        # filters: rating, status, language, adapter
 manga-downloader profiles list          # 682 candidates, 0 enabled by default
 
 manga-downloader search 火影 --json      # native Zaimanhua searcher
