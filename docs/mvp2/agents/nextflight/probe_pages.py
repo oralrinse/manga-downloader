@@ -24,11 +24,14 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 
 # Chapter-ish anchors: explicit chapter path segment, or a numbering in the text.
+# A segment like /chapter/<x>, /bolum-12 (Türkçe), /read/<x> etc. counts; the
+# separator may be "/" or "-" so slug-style readers (/manga/s/bolum-1) match too.
 CHAPTER_HREF_RE = re.compile(
     r"""(?ix)
-    /(?:chapter|chapters|chap|bolum|bölüm|episode|episodes|ep|read|view|comic|"
-    r"manga|webtoon|series|seri|truyen|truyện|leer|ler|cap|capitulo|capítulo|
-    obra|title|book|band|tome|kapitel|ch)/[^"'#?\s]+
+    /(?:chapter|chapters|chap|bolum|bölüm|episode|episodes|ep|read|reader|view|
+    comic|comics|manga|manhwa|webtoon|series|seri|truyen|truyện|leer|ler|
+    capitulo|capítulo|cap|obra|title|book|band|tome|kapitel|ch)
+    (?:/|[-_])[^"'#?\s]*
     """)
 NUMBER_TEXT_RE = re.compile(
     r"(?i)^\s*(?:chapter|ch\.?|episode|ep\.?|bölüm|bolum|cap(?:ítulo|itulo)?\.?|"
@@ -75,12 +78,18 @@ def normalize(url):
 
 def chapter_anchor_stats(html):
     """Count anchors; a chapter anchor has a chapter-ish href or numbered text."""
-    anchors = re.findall(r"<a\b[^>]*?(?:href=\"([^\"]*)\")?[^>]*>(.*?)</a>", html, re.S | re.I)
+    anchors = re.findall(r"<a\b([^>]*)>(.*?)</a>", html, re.S | re.I)
     total = 0
     chapterish = 0
     numbered_text = 0
     samples = []
-    for href, text in anchors:
+    for attrs, text in anchors:
+        # NOTE: pulling href out of the attribute blob separately.  The old
+        # single-regex form `<a\b[^>]*?(?:href="...")?[^>]*>` let the leading
+        # `[^>]*?` swallow the href, so every anchor looked href-less and the
+        # chapter count came back 0 for every host (fixed 2026-12-03).
+        hm = re.search(r"href=\"([^\"]*)\"", attrs)
+        href = hm.group(1) if hm else None
         total += 1
         plain = re.sub(r"<[^>]+>", " ", text)
         plain = re.sub(r"\s+", " ", plain).strip()

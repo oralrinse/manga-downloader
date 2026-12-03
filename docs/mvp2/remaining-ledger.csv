@@ -2394,7 +2394,7 @@ opiatoon.shop,DEAD,,,,,,,,,DEAD,-,ADULT,,
 oppai.stream,DEAD,,,,,,,,,DEAD,-,GENERAL,,
 orchisasia.org,DEAD,,,,,,,,,DEAD,-,ADULT,,
 orckumangas.com,CLOSED_BLOCKED,lead-sweep,BLOCKED,False,False,0,,orckumangas.com,,QUEUED_ELIGIBLE,C2_RULES,ADULT,,
-oremanga.net,CLOSED_NO_CHAPTERS,lead-sweep,NO_CHAPTERS,False,False,0,,www.oremanga.net," www.oremanga.netpuzzle on 10.255.255.254:53: no such host - error downloading page 4: cancelled - error downloading chapter : network error: page 8: blocked host ""www.oremanga.netpuzzle"": cannot reso",QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://www.oremanga.net/manga/isekai-walking/
+oremanga.net,CLOSED_LIVE_L8,canonical,LIVE,True,True,120,6ea731861158f825c838a5e0c403094b0e86901c78a8231d31269d269f97e6d5,oremanga.net,archived round mvp2c-20261203; raw ledger outranks sweep rows,QUEUED_ELIGIBLE,C2_RULES,GENERAL,plain-html,https://www.oremanga.net/manga/isekai-walking/
 org.tr,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,org.tr,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 origami-orpheans.com,CLOSED_UNREACHABLE,sweep-family,UNREACHABLE,False,False,0,,origami-orpheans.com,home 503; retried -> 503 | home HTTP 503,QUEUED_ELIGIBLE,C1_FAMILY_PROFILE,GENERAL,,
 origami-orpheans.com.br,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,origami-orpheans.com.br,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
@@ -3358,7 +3358,7 @@ yymanhua.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,yymanhua.
 zahard.xyz,BROKEN,,,,,,,,,BROKEN,-,GENERAL,profile-mangareader,
 zaimanhua.com,CLOSED_LIVE_L8,canonical,LIVE,True,True,21,0f6df7363711fba4ac8742acd2412530c81dbdcfff03d30ea6fb63fc2ffa0eff,zaimanhua.com,archived round mvp-20261203; raw ledger outranks sweep rows,CLOSED_LIVE,-,GENERAL,zaimanhua,https://manhua.zaimanhua.com/details/80342
 zamanmanga.com,BROKEN,,,,,,,,,BROKEN,-,GENERAL,profile-madara,
-zazamanga.com,CLOSED_UNRECOGNISED,sweep-probe-a,UNRECOGNISED,False,False,0,,zazamanga.com,Site not recognised,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://www.zazamanga.com/manga/confessional-sex
+zazamanga.com,CLOSED_LIVE_L8,canonical,LIVE,True,True,152,4419cfeb7456e594ba3ea42d5b5a7e162a361ee3be237ac753c5381a500ffee6,zazamanga.com,archived round mvp2c-20261203; raw ledger outranks sweep rows,QUEUED_ELIGIBLE,C2_RULES,GENERAL,tcb,https://www.zazamanga.com/manga/confessional-sex
 zazaza.me,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,zazaza.me,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 zazhimi.net,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,www.zazhimi.net,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 zcymh.com,DEAD,,,,,,,,,DEAD,-,GENERAL,,

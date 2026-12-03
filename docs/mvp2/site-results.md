@@ -14,23 +14,26 @@ evidence ledgers (`docs/site-integration/raw/*.jsonl`). Rerun it to refresh.
 
 | metric | value |
 |---|---:|
-| canonical matrix rows | 277 |
-| LIVE_DOWNLOAD_VERIFIED (all rounds) | 210 |
-| ... GENERAL / ADULT / UNKNOWN | 168 / 38 / 4 |
-| L8 (two independent runs, identical archives) | 203 |
-| distinct CBZ sha256 among LIVE rows | 204 |
+| canonical matrix rows | 279 |
+| LIVE_DOWNLOAD_VERIFIED (all rounds) | 212 |
+| ... GENERAL / ADULT / UNKNOWN | 170 / 38 / 4 |
+| L8 (two independent runs, identical archives) | 204 |
+| distinct CBZ sha256 among LIVE rows | 205 |
 | BLOCKED / HISTORICAL / UNREACHABLE / ALIAS | 24 / 22 / 20 / 1 |
 | **new independent sources, `mvp2-20261203`** | **27** |
 | pages / bytes across those sources | 924 / 432,284,813 |
 | **new independent sources, `mvp2b-20261203`** | **7** |
 | pages / bytes across those 7 | 279 / 54,459,713 |
-| archives written across both rounds | 34 |
+| **new independent sources, `mvp2c-20261203`** | **2** |
+| pages / bytes across those 2 | 272 / 35,509,382 |
+| archives written across the three rounds | 36 |
 
 The matrix grew from 233 rows / 166 LIVE / 159 L8 (end of the MVP round) to
-277 / 210 / 203. Of the 44 new LIVE rows, 12 are the MVP round finally being
+279 / 212 / 204. Of the 46 new LIVE rows, 12 are the MVP round finally being
 published in the matrix (it had never been merged), 27 are the `mvp2` round's
-own downloads, and 7 come from the restarted subtasks (`mvp2b`), which closed
-the two "parser gap" clusters the earlier sweep had only described.
+own downloads, 7 come from the restarted subtasks (`mvp2b`), which closed the
+two "parser gap" clusters the earlier sweep had only described, and 2 (`mvp2c`)
+are sites the recovery round's parser fixes unlocked.
 
 ## 2. Every site has a closure state
 

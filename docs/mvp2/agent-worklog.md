@@ -1,4 +1,22 @@
 
+## 恢复轮（2026-12-03 21:0x–21:5x）
+
+两条只读小队把扫描只描述过、从未验证的簇做完了。
+
+`madara-squad`（`docs/mvp2/agents/madara2/`）抽样 25 个「站点未被识别」的主机，股票 `tcb`
+适配器 **0/25** 命中：1 个是股票 Madara、被 `Test()` 的技术细节挡住（`zazamanga.com`），
+7 个是章节列表只存在于 `window.getChaptersUrl` + `data.last_page` 之后的 Madara，
+6 个是 WordPress 但不是股票 Madara 系列页，10 个不是 WordPress 或已停，1 个在 Cloudflare 后。
+它用 `-overlay` 补丁构建（未改任何共享文件）证明了三份可下载档案——正是这些证据使
+slug 正则修法值得落地，而不是猜测。
+
+`nextflight-squad`（`docs/mvp2/agents/nextflight/`）两处推翻了任务假设：簇是 40 个主机而不是
+31 个；且 `grabber/flight.go` **没有章节列表解码器**，只有 `nextFlightStream`、
+`extractBalancedJSON`、`FlightImages`。40 个今天全部不可用；20 个在解码器存在后可解，
+14 个需要 `__NEXT_DATA__.pageProps` 或锚点推导，6 个纯 JS 或被墙。它用自带静态 harness
+证明 `asuratoons.info`、`yaoiflix.fit` 可下载——这是未来写解码器时优先适配的对象，
+不是「当前二进制能下载」的说法。
+
 ## 重启记录（2026-12-03 20:0x，按用户指示）
 
 上一轮的九个并发 agent 在 17:32 前后集体失败（data-identity、unrecognised-triage、sweep-probe-b、hard-sites、integrity-qa、product-cli、sweep-probe-a）。其中 integrity-qa 与 product-cli 的产出经 Lead 审查后已经并入 `04f8756` / `a19d84e`；sweep-probe-b 的剩余任务被 Lead 自己跑的 `sweep2.py` 全量扫描（1,312 行）取代；data-identity 的产物由审计核对后进入 `docs/mvp2/data/`。

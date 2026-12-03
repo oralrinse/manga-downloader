@@ -10,6 +10,13 @@ The permanent tools are the first group. Everything under "one-off" is kept
 because it is the reproduction trail for a specific commit — not because it is
 part of the product.
 
+Agent scratch that contains `.go` files must live in a directory whose name
+starts with `_` (or outside the module). Go ignores `_`-prefixed directories, so
+a partial `tcb.go` snapshot kept as a `-overlay` input cannot be compiled as a
+package: `docs/mvp2/agents/madara2/_patched/` is the example, and
+`tools/mvp2/_quarantine_overlays.py` is the move that fixed the `undefined:
+Grabber` build break it caused.
+
 ## Permanent tools
 
 | tool | what it does | safe to rerun |

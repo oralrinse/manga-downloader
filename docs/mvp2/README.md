@@ -15,18 +15,19 @@ with the document that matches your question:
 
 ## Headline
 
-- **277** rows in the canonical matrix, **210 LIVE**, **203 at L8**, **204
+- **279** rows in the canonical matrix, **212 LIVE**, **204 at L8**, **205
   distinct archives** among LIVE rows.
-- **34 new independent sources** across the two evidence rounds of this task,
-  all L8: 27 in `mvp2-20261203` and 7 in `mvp2b-20261203`, each proved by two
+- **36 new independent sources** across the three evidence rounds of this task,
+  all L8: 27 in `mvp2-20261203`, 7 in `mvp2b-20261203` and 2 in
+  `mvp2c-20261203`, each proved by two
   independent CLI runs into separate directories with identical page
   names/counts and identical whole-archive sha256, both `verify-cbz` clean.
 - **3,379 sites closed**, **0 unprocessed**: 1,237 dead, 1,057 no series link,
-  252 blocked, 203 unrecognised, 213 broken rule/adapter,
-  219 LIVE (42 earlier rounds, 119 at L7, 58 at L8), 81 unreachable,
+  252 blocked, 202 unrecognised, 213 broken rule/adapter,
+  221 LIVE (42 earlier rounds, 119 at L7, 60 at L8), 81 unreachable,
   28 no chapters, 28 failed, 22 historical, 21 not reachable,
   11 alias, 5 short chapter, 2 not a site.
-- The 210 LIVE rows are not one round's work: the matrix carries a per-round
+- The 212 LIVE rows are not one round's work: the matrix carries a per-round
   split (`p18 … p25`, `mvp`, `mvp2`, `mvp2b`) so an older download can never be
   presented as new work. This task contributed 34 of them.
 - Three more native adapters (`webtoonoku`, `tonarinoyj`, `readfairy`) and one

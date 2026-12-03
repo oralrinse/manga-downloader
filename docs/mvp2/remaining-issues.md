@@ -6,7 +6,7 @@ goes anywhere public.
 
 ## 1. Non-blocking defects and work for a later round
 
-1. **203 sites are recognised by a series URL but not by any adapter.** This is
+1. **202 sites are recognised by a series URL but not by any adapter.** This is
    the honest parser backlog, not a filter artefact. The three clusters with
    evidence are now **closed**, and the restarted subtasks are what closed them
    (`docs/mvp2/agents/{readfairy,plainhtml2,heavy}/`):
@@ -48,7 +48,7 @@ goes anywhere public.
    `guya.moe/guya.cubari.moe`, `cnbzmg.com/twmanga.com`,
    `manhuabug.com/manhuathai.com`, `renrensm.com/.org`). They are labelled, not
    deleted: the rows are historical evidence. Alias grouping gives 196 grouped
-   LIVE sites from 203 rows.
+   LIVE sites from 212 rows.
 7. **The MANWA mirrors carry upstream labels that disagree with each other**
    (`manwari.cc` ADULT, `manwali.cc`/`mwuu.cc`/`manwadz.cc` GENERAL, `manwauu.cc`
    absent). Only `manwauu.cc` was downloaded and verified; the others are marked
@@ -177,3 +177,28 @@ None of these blocks the local delivery. For a public release:
    claims "3,627 sites with content ratings" would be quoting upstream labels,
    not verified classification. The wording in `product-results.md` and
    `site-results.md` keeps the distinction; a release note must keep it too.
+
+21. **One `zazamanga.com` series serves its images from a CDN that refuses us.**
+    `https://cdn.zinmanga1.com//zin/<slug>/1/0.webp` answers 403 `text/html`
+    through the proxy with and without `Referer`, with and without the Fetch
+    Metadata headers, and with either one or two slashes. The *site* downloads
+    fine on another series (`confessional-sex`, 152 pages, L8), so this is a
+    per-CDN block, not an adapter defect: the site's own page embeds those URLs
+    and a browser would load them. Recorded as an external block; no header
+    change is justified by one host.
+22. **`oremanga.net` downloads but loses its chapter title.** The series page
+    lists fewer chapters than the Next.js payload carries, and the reader yields
+    the attribute words `width`/`height`/`blurhash`/`src`/`saver`/`puzzle` as
+    image candidates (now dropped, and the 120 real pages download). The output
+    is named `… - untitled.cbz` because no `SiteSelector` entry supplies a
+    chapter-title selector for this host. Cosmetic, and cheaper to fix with the
+    generic entry than to guess.
+23. **`grabber/flight.go` has no chapter-list decoder.** It exports
+    `nextFlightStream`, `extractBalancedJSON` and `FlightImages` only, so the
+    Next.js cluster reports "site not recognised" even where the payload is
+    plainly decodable: 20 of 40 sampled hosts carry `chapters` /
+    `initialChapters` / `episodes` / `capitulos` / `hasPart` in a Flight stream.
+    Two of them (`asuratoons.info`, `yaoiflix.fit`) were proved downloadable by a
+    static harness, which is what makes a decoder worth writing — as one shared
+    capability, not as per-site adapters. See
+    `docs/mvp2/agents/nextflight/report.md`.

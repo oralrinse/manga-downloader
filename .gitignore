@@ -28,3 +28,10 @@ hrefs.txt
 
 # python bytecode from the investigation scripts
 __pycache__/
+
+# agent scratch: captured pages and payloads stay local
+docs/mvp2/agents/**/pages/
+docs/mvp2/agents/**/raw/
+docs/mvp2/agents/nextflight/runs/
+docs/mvp2/agents/nextflight/proof/
+docs/mvp2/agents/*/bin/

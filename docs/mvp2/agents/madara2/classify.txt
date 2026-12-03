@@ -1,0 +1,624 @@
+== 9grid.cc  bytes=110348
+   title                    Jean Grey (2027) — читать комикс онлайн на русском | NineGrid
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          2
+   first_parent             None
+   cloudflare               False
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {}
+   first_hrefs              ['/read/17610/1', '/read/17610/1']
+
+== bacakomik.pics  bytes=62930
+   title                    Tempat Menyalurkan Birahi Adalah Rumah Nenek – BacaKomik.pics
+   generator                WordPress 7.1.5
+   theme                    hello-elementor
+   wp_content               25
+   wp_includes              2
+   wp_json                  6
+   admin_ajax               0
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          0
+   first_parent             None
+   cloudflare               True
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                True
+   chapter_rows             {'div.chapter-list': 1}
+   first_hrefs              []
+
+== clanmanhwa.com  bytes=182611
+   title                    This Man Is Really a Dog Latest Chap Free On ZinManga
+   generator                Powered by Madara - A powerful manga, novel theme from Mangabooth.com
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 74
+   manga_title              1
+   listing_wrap             1
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          45
+   first_parent             div.add-bookmark
+   cloudflare               False
+   getchaptersurl           True
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {'div.listing-chapters_wrap': 1, 'div.title-list-chapter': 1, 'div.chapter-list': 1, 'div.chapters-loading': 1, 'div.c-chapter-readmore': 1, 'div.list-chapter': 12, 'div.chapter-item': 24}
+   first_hrefs              ['https://www.clanmanhwa.com/manga/this-man-is-really-a-dog/chapter-1', 'https://www.clanmanhwa.com/manga/this-man-is-really-a-dog/chapter-45', '/manga/confessional-sex/chapter-11']
+
+== clanmanhwa  bytes=471
+   title                    Redirecting to http://www.clanmanhwa.com/manga/this-man-is-really-a-dog
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          0
+   first_parent             None
+   cloudflare               False
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {}
+   first_hrefs              []
+
+== diamondfansub.com  bytes=194667
+   title                    My Contractually Married Husband Wants Me Latest Chap Free On ZinManga
+   generator                Powered by Madara - A powerful manga, novel theme from Mangabooth.com
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 75
+   manga_title              0
+   listing_wrap             1
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          26
+   first_parent             div.add-bookmark
+   cloudflare               False
+   getchaptersurl           True
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {'div.listing-chapters_wrap': 1, 'div.title-list-chapter': 1, 'div.chapter-list': 1, 'div.chapters-loading': 1, 'div.c-chapter-readmore': 1, 'div.list-chapter': 12, 'div.chapter-item': 24}
+   first_hrefs              ['https://www.zinmanga.art/manga/my-contractually-married-husband-wants-me/chapter-1', 'https://www.zinmanga.art/manga/my-contractually-married-husband-wants-me/chapter-55', '/manga/confessional-sex/chapter-11']
+
+== eternalmangas.org  bytes=72268
+   title                    Tres pájaros de un tiro — Leer online | EternalMangas
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          0
+   first_parent             None
+   cloudflare               True
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {'div.em-chapter-row': 11}
+   first_hrefs              []
+
+== freemangatop.com  bytes=662
+   title                    None
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          0
+   first_parent             None
+   cloudflare               False
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {}
+   first_hrefs              []
+
+== harimanga.co.uk  bytes=191338
+   title                    That Time I Got Reincarnated as an Evil General in a Hack-and-Slash Game ~Destroy the Bad 
+   generator                Powered by Madara - A powerful manga, novel theme from Mangabooth.com
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 77
+   manga_title              1
+   listing_wrap             1
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          45
+   first_parent             div.add-bookmark
+   cloudflare               False
+   getchaptersurl           True
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {'div.listing-chapters_wrap': 1, 'div.title-list-chapter': 1, 'div.chapter-list': 1, 'div.chapters-loading': 1, 'div.c-chapter-readmore': 1, 'div.list-chapter': 12, 'div.chapter-item': 24}
+   first_hrefs              ['https://www.harimanga.co.uk/manga/that-time-i-got-reincarnated-as-an-evil-general-in-a-hack-and-slash-game-destroy-the-bad-ending/chapter-1', 'https://www.harimanga.co.uk/manga/that-time-i-got-reincarnated-as-an-evil-general-in-a-hack-and-slash-game-destroy-the-bad-ending/chapter-11-4', '/manga/confessional-sex/chapter-11']
+
+== heavenmanga.com  bytes=81483
+   title                    One Piece Español Online | Todos los capítulos de One Piece | One Piece Manga Online
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 5
+   manga_title              1
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          1
+   first_parent             None
+   cloudflare               False
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {}
+   first_hrefs              ['https://www.viz.com/shonenjump/chapters/one-piece']
+
+== kunmanga.co.uk  bytes=191580
+   title                    This Man Is Really a Dog - Read Latest Chapters Online | KunManga
+   generator                Powered by Madara - A powerful manga, novel theme from Mangabooth.com
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 76
+   manga_title              1
+   listing_wrap             1
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          48
+   first_parent             div.add-bookmark
+   cloudflare               False
+   getchaptersurl           True
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {'div.listing-chapters_wrap': 1, 'div.title-list-chapter': 1, 'div.chapter-list': 1, 'div.chapters-loading': 1, 'div.c-chapter-readmore': 1, 'div.list-chapter': 12, 'div.chapter-item': 24}
+   first_hrefs              ['https://www.kunmanga.co.uk/manga/this-man-is-really-a-dog/chapter-1', 'https://www.kunmanga.co.uk/manga/this-man-is-really-a-dog/chapter-45', '/manga/confessional-sex/chapter-11']
+
+== kunmanga.online  bytes=205841
+   title                    That Time I Got Reincarnated as an Evil General in a Hack-and-Slash Game ~Destroy the Bad 
+   generator                Powered by Madara - A powerful manga, novel theme from Mangabooth.com
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 77
+   manga_title              1
+   listing_wrap             1
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          48
+   first_parent             div.add-bookmark
+   cloudflare               False
+   getchaptersurl           True
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {'div.listing-chapters_wrap': 1, 'div.title-list-chapter': 1, 'div.chapter-list': 1, 'div.chapters-loading': 1, 'div.c-chapter-readmore': 1, 'div.list-chapter': 12, 'div.chapter-item': 24}
+   first_hrefs              ['https://www.kunmanga.online/manga/that-time-i-got-reincarnated-as-an-evil-general-in-a-hack-and-slash-game-destroy-the-bad-ending/chapter-1', 'https://www.kunmanga.online/manga/that-time-i-got-reincarnated-as-an-evil-general-in-a-hack-and-slash-game-destroy-the-bad-ending/chapter-11-4', '/manga/confessional-sex/chapter-11']
+
+== luxmanhwa.com  bytes=18850
+   title                    Pregnant, and Gone in Five Months Manhwa – Read Online | Lux
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          56
+   first_parent             None
+   cloudflare               False
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {}
+   first_hrefs              ['/series/pregnant-and-gone-in-five-months/chapter-55', '/series/pregnant-and-gone-in-five-months/chapter-55', '/series/pregnant-and-gone-in-five-months/chapter-54']
+
+== nexcomic.com  bytes=187274
+   title                    Listen to My Lady's Story: Conquest Record of the Villainess Isabella | Nexcomic – Read Ma
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          4
+   first_parent             div.sp-backdrop
+   cloudflare               False
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {'div.sp-chapters': 1}
+   first_hrefs              ['/series/listen-to-my-lady-s-story-conquest-record-of-the-villainess-isabella/chapter-1', '/series/listen-to-my-lady-s-story-conquest-record-of-the-villainess-isabella/chapter-1', '/series/listen-to-my-lady-s-story-conquest-record-of-the-villainess-isabella/chapter-2']
+
+== platinumlilyscan.com  bytes=59621
+   title                    #Gyaru to Gyaru no Yuri | Platinum Lily Scan
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          1
+   first_parent             div.space-y-3
+   cloudflare               False
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {}
+   first_hrefs              ['/series/gyaru-to-gyaru-no-yuri/chapter/1']
+
+== razure.org  bytes=171875
+   title                    I Became the Girl  Nobody Wrote Down – Razure
+   generator                None
+   theme                    webnovel-theme
+   wp_content               72
+   wp_includes              8
+   wp_json                  4
+   admin_ajax               2
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          69
+   first_parent             div.vol-scroll-container
+   cloudflare               False
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {'div.cn-chapters-toolbar': 1, 'div.cn-chapters-scroll-wrap': 1, 'div.cn-chapter-rows': 1, 'div.cn-chapter-thumb': 34, 'div.cn-chapter-main': 34, 'div.cn-chapter-title': 34, 'div.cn-chapter-sub': 34}
+   first_hrefs              ['https://razure.org/i-became-the-girl-nobody-wrote-down-chapter-1/', 'https://razure.org/i-became-the-girl-nobody-wrote-down-chapter-1/', 'https://razure.org/i-became-the-girl-nobody-wrote-down-chapter-2/']
+
+== revivalscans.com  bytes=72224
+   title                    Revival Scans
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          75
+   first_parent             None
+   cloudflare               True
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {'div.series-chapters': 1, 'div.chapter-list': 1, 'div.chapter-item-info': 74, 'div.chapter-item-meta': 74}
+   first_hrefs              ['/read/beautiful-days/29', '/read/beautiful-days/102', '/read/beautiful-days/101']
+
+== rocksmanga.com  bytes=94498
+   title                    Even if I fall into a horror story, I still have to go to work | روكس مانجا
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 1
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          46
+   first_parent             div.actions actions--inline-secondary
+   cloudflare               False
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {}
+   first_hrefs              ['/manga/even-if-i-fall-into-a-horror-story-i-still-have-to-go-to-work/chapter/44', '/manga/even-if-i-fall-into-a-horror-story-i-still-have-to-go-to-work/chapter/44', '/manga/even-if-i-fall-into-a-horror-story-i-still-have-to-go-to-work/chapter/43']
+
+== scantrad-union.com  bytes=95606
+   title                    Although we were transported to an Alternate World | Scantrad Union
+   generator                WordPress 7.1.5
+   theme                    REM
+   wp_content               55
+   wp_includes              9
+   wp_json                  4
+   admin_ajax               6
+   wp_manga                 1
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          3
+   first_parent             None
+   cloudflare               False
+   getchaptersurl           False
+   next_data                False
+   woocommerce              True
+   elementor                False
+   chapter_rows             {'div.chapter-list': 1, 'div.name-chapter': 1}
+   first_hrefs              ['https://scantrad-union.com/read/although-we-were-transported-to-an-alternate-world/chapter-0.00/page-1/', '/read/although-we-were-transported-to-an-alternate-world/chapter-0.00/page-1/#commentaires', 'https://mangadex.org/group/8066/kitsune-no-atelier/chapters/']
+
+== shirodoujin.com  bytes=153834
+   title                    Taming A Female Bully - ShiroDoujin
+   generator                WordPress 7.1.5
+   theme                    Mangazp
+   wp_content               22
+   wp_includes              2
+   wp_json                  3
+   admin_ajax               6
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          93
+   first_parent             div.series-chapters-tools
+   cloudflare               True
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {'div.series-chapters-head': 1, 'div.series-chapters-tools': 1}
+   first_hrefs              ['https://shirodoujin.com/taming-a-female-bully-chapter-95-bahasa-indonesia/', 'https://shirodoujin.com/taming-a-female-bully-chapter-94-bahasa-indonesia/', 'https://shirodoujin.com/taming-a-female-bully-chapter-93-bahasa-indonesia/']
+
+== toon-hub.com  bytes=165382
+   title                    Sing Me Under | Toon Hub
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          3
+   first_parent             None
+   cloudflare               True
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {}
+   first_hrefs              ['/en/comics/sing-me-under/episode-1/', '/en/comics/sing-me-under/episode-1/', '/en/comics/sing-me-under/episode-1/']
+
+== webtoonlib.to  bytes=5552
+   title                    Attention Required! | Cloudflare
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          0
+   first_parent             None
+   cloudflare               True
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {}
+   first_hrefs              []
+
+== woopread.com  bytes=211971
+   title                    I Was Mistaken for a Musical Genius After Selling One Song to a Gang - WoopRead
+   generator                None
+   theme                    None
+   wp_content               18
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          68
+   first_parent             div.mt-4 grid grid-cols-2 gap-2
+   cloudflare               True
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {}
+   first_hrefs              ['/series/i-was-mistaken-for-a-musical-genius-after-selling-one-song-to-a-gang/chapter-1', '/series/i-was-mistaken-for-a-musical-genius-after-selling-one-song-to-a-gang/chapter-66', '/series/i-was-mistaken-for-a-musical-genius-after-selling-one-song-to-a-gang/chapter-66']
+
+== ycscan.com  bytes=909
+   title                    404 Not Found
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 0
+   manga_title              0
+   listing_wrap             0
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          0
+   first_parent             None
+   cloudflare               False
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {}
+   first_hrefs              []
+
+== zazamanga.com  bytes=115977
+   title                    Confessional Sex | ZazaManga
+   generator                None
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 31
+   manga_title              0
+   listing_wrap             2
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     11
+   chapter_anchors          15
+   first_parent             div.chapter-list main version-chap no-volumn
+   cloudflare               False
+   getchaptersurl           False
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {'div.listing-chapters_wrap': 2, 'div.c-chapter-title': 1, 'div.title-list-chapter': 1, 'div.chapter-list': 1, 'div.wp-manga-chapter': 11, 'div.c-chapter-readmore': 1, 'div.chapter': 4}
+   first_hrefs              ['https://www.zazamanga.com/manga/confessional-sex/chapter-11', 'https://www.zazamanga.com/manga/confessional-sex/chapter-10', 'https://www.zazamanga.com/manga/confessional-sex/chapter-9']
+
+== zinmanga.art  bytes=191604
+   title                    My Maid Can’t Keep Her Mouth Shut! Latest Chap Free On ZinManga
+   generator                Powered by Madara - A powerful manga, novel theme from Mangabooth.com
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 75
+   manga_title              1
+   listing_wrap             1
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          26
+   first_parent             div.add-bookmark
+   cloudflare               False
+   getchaptersurl           True
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {'div.listing-chapters_wrap': 1, 'div.title-list-chapter': 1, 'div.chapter-list': 1, 'div.chapters-loading': 1, 'div.c-chapter-readmore': 1, 'div.list-chapter': 12, 'div.chapter-item': 24}
+   first_hrefs              ['https://www.zinmanga.art/manga/my-maid-cant-keep-her-mouth-shut/chapter-0', 'https://www.zinmanga.art/manga/my-maid-cant-keep-her-mouth-shut/chapter-9', '/manga/confessional-sex/chapter-11']
+
+== zinmanga.net  bytes=222868
+   title                    That Time I Got Reincarnated as an Evil General in a Hack-and-Slash Game ~Destroy the Bad 
+   generator                Powered by Madara - A powerful manga, novel theme from Mangabooth.com
+   theme                    None
+   wp_content               0
+   wp_includes              0
+   wp_json                  0
+   admin_ajax               0
+   wp_manga                 75
+   manga_title              1
+   listing_wrap             1
+   chapterlist_id           0
+   li_wp_manga_chapter      0
+   div_wp_manga_chapter     0
+   chapter_anchors          26
+   first_parent             div.add-bookmark
+   cloudflare               False
+   getchaptersurl           True
+   next_data                False
+   woocommerce              False
+   elementor                False
+   chapter_rows             {'div.listing-chapters_wrap': 1, 'div.title-list-chapter': 1, 'div.chapter-list': 1, 'div.chapters-loading': 1, 'div.c-chapter-readmore': 1, 'div.list-chapter': 12, 'div.chapter-item': 24}
+   first_hrefs              ['https://www.zinmanga.net/manga/that-time-i-got-reincarnated-as-an-evil-general-in-a-hack-and-slash-game-destroy-the-bad-ending/chapter-1', 'https://www.zinmanga.net/manga/that-time-i-got-reincarnated-as-an-evil-general-in-a-hack-and-slash-game-destroy-the-bad-ending/chapter-11-4', '/manga/confessional-sex/chapter-11']
+

@@ -1,0 +1,318 @@
+[
+ {
+  "domain": "clanmanhwa.com",
+  "series_url": "https://www.clanmanhwa.com/manga/this-man-is-really-a-dog/",
+  "ledger_notes": "Error: site not recognised: no adapter matches \"https://www.clanmanhwa.com/manga/this-man-is-really-a-dog/\" Run `manga-downloader sites` to see the recognised domains.",
+  "sweep_markers": [
+   "wp_manga"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/manga",
+  "why_selected": "marker:wp_manga; /manga/ trailing slash"
+ },
+ {
+  "domain": "harimanga.co.uk",
+  "series_url": "https://www.harimanga.co.uk/manga/that-time-i-got-reincarnated-as-an-evil-general-in-a-hack-and-slash-game-destroy-the-bad-ending",
+  "ledger_notes": "Site not recognised",
+  "sweep_markers": [
+   "foolslide",
+   "madara_theme",
+   "wp_manga"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/manga",
+  "why_selected": "marker:madara_theme+wp_manga; /manga/ no trailing slash"
+ },
+ {
+  "domain": "heavenmanga.com",
+  "series_url": "https://heavenmanga.com/manga/one-piece",
+  "ledger_notes": "Site not recognised",
+  "sweep_markers": [
+   "foolslide",
+   "wp_manga"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/manga",
+  "why_selected": "marker:wp_manga; /manga/ no trailing slash"
+ },
+ {
+  "domain": "kunmanga.co.uk",
+  "series_url": "https://www.kunmanga.co.uk/manga/this-man-is-really-a-dog",
+  "ledger_notes": "Site not recognised",
+  "sweep_markers": [
+   "foolslide",
+   "madara_theme",
+   "wp_manga"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/manga",
+  "why_selected": "marker:madara_theme+wp_manga; /manga/ no trailing slash"
+ },
+ {
+  "domain": "kunmanga.online",
+  "series_url": "https://www.kunmanga.online/manga/that-time-i-got-reincarnated-as-an-evil-general-in-a-hack-and-slash-game-destroy-the-bad-ending/",
+  "ledger_notes": "Error: site not recognised: no adapter matches \"https://www.kunmanga.online/manga/that-time-i-got-reincarnated-as-an-evil-general-in-a-hack-and-slash-game-destroy-the-bad-ending/\" Run `manga-downloade",
+  "sweep_markers": [
+   "wp_manga"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/manga",
+  "why_selected": "marker:wp_manga; /manga/ trailing slash"
+ },
+ {
+  "domain": "rocksmanga.com",
+  "series_url": "https://rocksmanga.com/manga/even-if-i-fall-into-a-horror-story-i-still-have-to-go-to-work/",
+  "ledger_notes": "Error: site not recognised: no adapter matches \"https://rocksmanga.com/manga/even-if-i-fall-into-a-horror-story-i-still-have-to-go-to-work/\" Run `manga-downloader sites` to see the recognised domains.",
+  "sweep_markers": [
+   "wp_manga",
+   "next"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/manga",
+  "why_selected": "marker:wp_manga; /manga/ trailing slash; rockscans.org moved here"
+ },
+ {
+  "domain": "scantrad-union.com",
+  "series_url": "https://scantrad-union.com/manga/although-we-were-transported-to-an-alternate-world/",
+  "ledger_notes": "Site not recognised",
+  "sweep_markers": [
+   "foolslide",
+   "wp_manga"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/manga",
+  "why_selected": "marker:wp_manga; /manga/ trailing slash"
+ },
+ {
+  "domain": "ycscan.com",
+  "series_url": "https://ycscan.com/manga/love-or-hate/",
+  "ledger_notes": "series_page=HTTPError: HTTP Error 404: Not Found; Errors testing site (a site may be down):\najax chapters: received 404 response code from https://ycscan.com/manga/love-or-hate/ajax/chapters (content-",
+  "sweep_markers": [
+   "foolslide",
+   "madara_theme",
+   "mangastream",
+   "wp_manga"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/manga",
+  "why_selected": "marker:madara_theme+wp_manga; sweep saw 404"
+ },
+ {
+  "domain": "zazamanga.com",
+  "series_url": "https://www.zazamanga.com/manga/confessional-sex",
+  "ledger_notes": "Site not recognised",
+  "sweep_markers": [
+   "foolslide",
+   "madara_theme",
+   "wp_manga"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/manga",
+  "why_selected": "marker:madara_theme; /manga/ no trailing slash"
+ },
+ {
+  "domain": "zinmanga.art",
+  "series_url": "https://www.zinmanga.art/manga/my-maid-cant-keep-her-mouth-shut/",
+  "ledger_notes": "Error: site not recognised: no adapter matches \"https://www.zinmanga.art/manga/my-maid-cant-keep-her-mouth-shut/\" Run `manga-downloader sites` to see the recognised domains.",
+  "sweep_markers": [
+   "wp_manga"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/manga",
+  "why_selected": "marker:wp_manga; /manga/ trailing slash"
+ },
+ {
+  "domain": "freemangatop.com",
+  "series_url": "https://freemangatop.com/manga/magic-lord/",
+  "ledger_notes": "",
+  "sweep_markers": "",
+  "sweep_status": "",
+  "profile_bundle": {
+   "family": "madara",
+   "enabled": false,
+   "verification": "unverified"
+  },
+  "url_shape": "/manga",
+  "why_selected": "profile bundle: family=madara, disabled"
+ },
+ {
+  "domain": "diamondfansub.com",
+  "series_url": "https://www.zinmanga.art/manga/my-contractually-married-husband-wants-me",
+  "ledger_notes": "",
+  "sweep_markers": "",
+  "sweep_status": "",
+  "profile_bundle": {
+   "family": "madara",
+   "enabled": false,
+   "verification": "unverified"
+  },
+  "url_shape": "/manga",
+  "why_selected": "profile bundle: family=madara; ledger URL is a zinmanga.art alias"
+ },
+ {
+  "domain": "zinmanga.net",
+  "series_url": "https://www.zinmanga.net/manga/that-time-i-got-reincarnated-as-an-evil-general-in-a-hack-and-slash-game-destroy-the-bad-ending",
+  "ledger_notes": "binary: Site not recognised; out=Site not recognised",
+  "sweep_markers": "",
+  "sweep_status": "",
+  "profile_bundle": {
+   "family": "madara",
+   "enabled": false,
+   "verification": "unverified"
+  },
+  "url_shape": "/manga",
+  "why_selected": "profile bundle: family=madara, disabled"
+ },
+ {
+  "domain": "woopread.com",
+  "series_url": "https://woopread.com/series/i-was-mistaken-for-a-musical-genius-after-selling-one-song-to-a-gang",
+  "ledger_notes": "binary: Site not recognised; out=Site not recognised",
+  "sweep_markers": "",
+  "sweep_status": "",
+  "profile_bundle": {
+   "family": "madara",
+   "enabled": false,
+   "verification": "unverified"
+  },
+  "url_shape": "/series",
+  "why_selected": "/series/ shape; profile bundle: family=madara"
+ },
+ {
+  "domain": "9grid.cc",
+  "series_url": "https://9grid.cc/series/17610/",
+  "ledger_notes": "Error: site not recognised: no adapter matches \"https://9grid.cc/series/17610/\" Run `manga-downloader sites` to see the recognised domains.",
+  "sweep_markers": [
+   "next"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/series",
+  "why_selected": "/series/<id>/ shape"
+ },
+ {
+  "domain": "bacakomik.pics",
+  "series_url": "https://bacakomik.pics/series/tempat-menyalurkan-birahi-adalah-rumah-nenek/",
+  "ledger_notes": "Site not recognised",
+  "sweep_markers": [
+   "cloudflare"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/series",
+  "why_selected": "/series/ shape, cloudflare marker"
+ },
+ {
+  "domain": "luxmanhwa.com",
+  "series_url": "https://luxmanhwa.com/series/pregnant-and-gone-in-five-months/",
+  "ledger_notes": "Error: site not recognised: no adapter matches \"https://luxmanhwa.com/series/pregnant-and-gone-in-five-months/\" Run `manga-downloader sites` to see the recognised domains.",
+  "sweep_markers": [],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/series",
+  "why_selected": "/series/ shape"
+ },
+ {
+  "domain": "eternalmangas.org",
+  "series_url": "https://eternalmangas.org/series/tres-pajaros-de-un-tiro/",
+  "ledger_notes": "Error: site not recognised: no adapter matches \"https://eternalmangas.org/series/tres-pajaros-de-un-tiro/\" Run `manga-downloader sites` to see the recognised domains.",
+  "sweep_markers": [],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/series",
+  "why_selected": "/series/ shape"
+ },
+ {
+  "domain": "nexcomic.com",
+  "series_url": "https://nexcomic.com/series/listen-to-my-lady-s-story-conquest-record-of-the-villainess-isabella/",
+  "ledger_notes": "Error: site not recognised: no adapter matches \"https://nexcomic.com/series/listen-to-my-lady-s-story-conquest-record-of-the-villainess-isabella/\" Run `manga-downloader sites` to see the recognised do",
+  "sweep_markers": [],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/series",
+  "why_selected": "/series/ shape"
+ },
+ {
+  "domain": "revivalscans.com",
+  "series_url": "https://revivalscans.com/series/beautiful-days/",
+  "ledger_notes": "Error: site not recognised: no adapter matches \"https://revivalscans.com/series/beautiful-days/\" Run `manga-downloader sites` to see the recognised domains.",
+  "sweep_markers": [
+   "next"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/series",
+  "why_selected": "/series/ shape"
+ },
+ {
+  "domain": "platinumlilyscan.com",
+  "series_url": "https://platinumlilyscan.com/series/gyaru-to-gyaru-no-yuri/",
+  "ledger_notes": "Error: site not recognised: no adapter matches \"https://platinumlilyscan.com/series/gyaru-to-gyaru-no-yuri/\" Run `manga-downloader sites` to see the recognised domains.",
+  "sweep_markers": [
+   "next"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/series",
+  "why_selected": "/series/ shape"
+ },
+ {
+  "domain": "webtoonlib.to",
+  "series_url": "https://webtoonlib.to/series/the-ramparts-of-ice-l7mf0mzk/",
+  "ledger_notes": "Error: site not recognised: no adapter matches \"https://webtoonlib.to/series/the-ramparts-of-ice-l7mf0mzk/\" Run `manga-downloader sites` to see the recognised domains.",
+  "sweep_markers": [
+   "next"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/series",
+  "why_selected": "/series/ shape"
+ },
+ {
+  "domain": "razure.org",
+  "series_url": "https://razure.org/series/i-became-the-girl-nobody-wrote-down/",
+  "ledger_notes": "Site not recognised",
+  "sweep_markers": [
+   "foolslide"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/series",
+  "why_selected": "/series/ shape"
+ },
+ {
+  "domain": "shirodoujin.com",
+  "series_url": "https://shirodoujin.com/series/taming-a-female-bully/",
+  "ledger_notes": "Site not recognised",
+  "sweep_markers": [
+   "cloudflare",
+   "foolslide",
+   "mangathemesia"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/series",
+  "why_selected": "/series/ shape, cloudflare+foolslide+mangathemesia markers"
+ },
+ {
+  "domain": "toon-hub.com",
+  "series_url": "https://toon-hub.com/comics/sing-me-under/",
+  "ledger_notes": "Error: site not recognised: no adapter matches \"https://toon-hub.com/comics/sing-me-under/\" Run `manga-downloader sites` to see the recognised domains.",
+  "sweep_markers": [
+   "next"
+  ],
+  "sweep_status": "UNRECOGNISED",
+  "profile_bundle": null,
+  "url_shape": "/comics",
+  "why_selected": "/comics/ shape"
+ }
+]
