@@ -142,23 +142,107 @@ func TestSanitizesControlCharacters(t *testing.T) {
 	}
 }
 
-func TestSearchDefaultsToSFW(t *testing.T) {
+// TestSearchIncludesEveryClassification pins the P25.1 default: the catalog is
+// a complete directory, so an unfiltered search no longer hides adult sites.
+func TestSearchIncludesEveryClassification(t *testing.T) {
 	c, err := Parse(encode(t, fixture()))
 	if err != nil {
 		t.Fatal(err)
 	}
-	got := c.Search(Filter{Query: ""})
-	if len(got) != 2 {
-		t.Fatalf("expected 2 SFW sites, got %d", len(got))
+	got := c.Search(Filter{})
+	if len(got) != 3 {
+		t.Fatalf("unfiltered search returned %d sites, want 3", len(got))
 	}
 	for _, s := range got {
-		if s.NSFW {
-			t.Fatalf("NSFW site leaked: %s", s.ID)
+		if s.ContentRating == "" || s.AccessStatus == "" || s.AgeGate == "" {
+			t.Fatalf("site %s was not classified: %+v", s.ID, s)
 		}
 	}
-	got = c.Search(Filter{IncludeNSFW: true})
-	if len(got) != 3 {
-		t.Fatalf("expected 3 sites with NSFW, got %d", len(got))
+
+	if got := c.Search(Filter{ContentRatings: []string{"adult"}}); len(got) != 1 || got[0].ID != "w00003" {
+		t.Fatalf("adult filter: %+v", got)
+	}
+	if got := c.Search(Filter{ContentRatings: []string{"GENERAL"}}); len(got) != 2 {
+		t.Fatalf("general filter: got %d sites, want 2", len(got))
+	}
+	if got := c.Search(Filter{ContentRatings: []string{"all"}}); len(got) != 3 {
+		t.Fatalf("all filter: got %d sites, want 3", len(got))
+	}
+	// The pre-classification switch is inert rather than harmful.
+	if got := c.Search(Filter{IncludeNSFW: true}); len(got) != 3 {
+		t.Fatalf("IncludeNSFW search: got %d sites, want 3", len(got))
+	}
+}
+
+func TestClassifyDerivesFromUpstreamLabel(t *testing.T) {
+	c, err := Parse(encode(t, fixture()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	byID := map[string]Site{}
+	for _, s := range c.Sites {
+		byID[s.ID] = s
+	}
+	if s := byID["w00001"]; s.ContentRating != ContentGeneral || s.AccessStatus != AccessPublic {
+		t.Fatalf("general/ok site = %+v", s)
+	}
+	if s := byID["w00002"]; s.AccessStatus != AccessCaptcha {
+		t.Fatalf("captcha site access = %q, want CAPTCHA", s.AccessStatus)
+	}
+	if s := byID["w00003"]; s.ContentRating != ContentAdult || s.AccessStatus != AccessPublic {
+		t.Fatalf("adult/ok site = %+v", s)
+	}
+	if s := byID["w00003"]; s.AgeGate != AgeGateUnknown {
+		t.Fatalf("age gate was invented: %q", s.AgeGate)
+	}
+}
+
+// TestClassifyKeepsExplicitClassification covers a newer snapshot that decides
+// the fields itself: the explicit value must survive even when it contradicts
+// the upstream boolean, because the boolean is provenance, not authority.
+func TestClassifyKeepsExplicitClassification(t *testing.T) {
+	old := encode(t, fixture())
+	raw := bytes.Replace(old,
+		[]byte(`"nsfw":true`),
+		[]byte(`"nsfw":true,"content_rating":"TEEN","age_gate":"SELF_ATTEST","access_status":"PAYWALL"`), 1)
+	if bytes.Equal(raw, old) {
+		t.Fatal("fixture did not contain the expected nsfw field")
+	}
+	c, err := Parse(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var adult Site
+	for _, s := range c.Sites {
+		if s.ID == "w00003" {
+			adult = s
+		}
+	}
+	if adult.ContentRating != ContentTeen || adult.AgeGate != AgeGateSelfAttest || adult.AccessStatus != AccessPaywall {
+		t.Fatalf("explicit classification was overwritten: %+v", adult)
+	}
+	if !adult.NSFW {
+		t.Fatal("upstream label was rewritten")
+	}
+}
+
+// TestOldSnapshotWithoutClassificationStillLoads proves backward
+// compatibility: the encoded payload of the old schema has no classification
+// keys at all, and it must still decode and be classified on load.
+func TestOldSnapshotWithoutClassificationStillLoads(t *testing.T) {
+	raw := encode(t, fixture())
+	if bytes.Contains(raw, []byte("content_rating")) {
+		t.Fatal("fixture unexpectedly carries classification keys")
+	}
+	c, err := Parse(raw)
+	if err != nil {
+		t.Fatalf("old snapshot rejected: %v", err)
+	}
+	if len(c.Sites) != 3 {
+		t.Fatalf("sites = %d", len(c.Sites))
+	}
+	if c.Stats().ByContent[ContentAdult] != 1 {
+		t.Fatalf("adult count = %d, want 1", c.Stats().ByContent[ContentAdult])
 	}
 }
 

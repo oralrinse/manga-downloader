@@ -29,6 +29,7 @@ var (
 	activateNote       string
 	activateDryRun     bool
 	activateProxy      string
+	activateAllowAdult bool
 )
 
 var profilesActivateCmd = &cobra.Command{
@@ -89,8 +90,8 @@ itself. Nothing is enabled when verification fails.`,
 		if !fixture && activateAuth == profile.AuthTestFixture {
 			return fmt.Errorf("--authorization test-fixture needs a loopback or private --url; %q is public", host)
 		}
-		if p.Metadata.NSFW && activateAuth != profile.AuthTestFixture {
-			return fmt.Errorf("profile %q is NSFW and cannot be activated live", activateID)
+		if p.Metadata.Adult() && !activateAllowAdult {
+			return fmt.Errorf("profile %q is classified ADULT; pass --allow-adult once you are authorized to use adult content on this machine", activateID)
 		}
 		// "documented" means a human wrote down why this site may be used
 		// (robots.txt, terms). That document cannot be generated from a fetch,
@@ -273,5 +274,7 @@ func init() {
 	profilesActivateCmd.Flags().StringVar(&activateNote, "note", "", "free-form note kept with the decision")
 	profilesActivateCmd.Flags().BoolVar(&activateDryRun, "dry-run", false, "validate without writing the store")
 	profilesActivateCmd.Flags().StringVar(&activateProxy, "proxy", "", "route every verification request through this proxy (http, https, socks5 or socks5h)")
+	profilesActivateCmd.Flags().BoolVar(&activateAllowAdult, "allow-adult", false,
+		"acknowledge that you are authorized to use adult content (required for ADULT-rated profiles)")
 	profilesCmd.AddCommand(profilesActivateCmd)
 }

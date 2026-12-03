@@ -13,6 +13,8 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+
+	"github.com/elboletaire/manga-downloader/content"
 )
 
 // SchemaVersion is the only accepted profile schema.
@@ -89,8 +91,33 @@ type Metadata struct {
 	Name     string `json:"name"`
 	Language string `json:"language,omitempty"`
 	Region   string `json:"region,omitempty"`
-	NSFW     bool   `json:"nsfw,omitempty"`
+	// NSFW is the upstream label as published by the research bundle. It is
+	// preserved verbatim and never rewritten by classification.
+	NSFW bool `json:"nsfw,omitempty"`
+	// ContentRating, AgeGate and AccessStatus are the classified view. They
+	// are optional: a bundle that only carries the boolean still loads, and
+	// Rating() falls back to the boolean. They are deliberately independent
+	// of each other — an ADULT profile may be publicly reachable, and a
+	// GENERAL one may be behind a login.
+	ContentRating string `json:"content_rating,omitempty"`
+	AgeGate       string `json:"age_gate,omitempty"`
+	AccessStatus  string `json:"access_status,omitempty"`
 }
+
+// Rating is the effective content classification: an explicit, recognised
+// content_rating wins, otherwise the upstream boolean decides. Classification
+// says nothing about whether the profile may be fetched or enabled.
+func (m Metadata) Rating() string { return content.Rating(m.ContentRating, m.NSFW) }
+
+// Adult reports whether the profile is classified as adult content. It is a
+// labelling helper only; it must never be used as a usability check.
+func (m Metadata) Adult() bool { return content.IsAdult(m.Rating()) }
+
+// Gate is the normalised age-gate posture (UNKNOWN when nothing was recorded).
+func (m Metadata) Gate() string { return content.AgeGate(m.AgeGate) }
+
+// Access is the normalised access posture (UNKNOWN when nothing was recorded).
+func (m Metadata) Access() string { return content.Access(m.AccessStatus) }
 
 // Provenance points back to the research repository and rule files.
 type Provenance struct {
@@ -181,6 +208,9 @@ func (p *Profile) Validate() error {
 	if p.Metadata.Name == "" || len(p.Metadata.Name) > 256 {
 		return fmt.Errorf("profile %q: invalid name", p.ID)
 	}
+	if err := p.validateClassification(); err != nil {
+		return err
+	}
 	if p.License == "" || len(p.License) > 64 {
 		return fmt.Errorf("profile %q: license is required", p.ID)
 	}
@@ -216,6 +246,43 @@ func (p *Profile) Validate() error {
 		}
 	}
 	return p.Limits.validate(p.ID)
+}
+
+// validateClassification normalises the optional classified fields. Unlike the
+// catalog, which must tolerate whatever an upstream snapshot contains, a
+// profile is authored here: an unrecognised value is a mistake worth refusing,
+// because silently falling back to the boolean would reclassify a site without
+// anyone noticing.
+func (p *Profile) validateClassification() error {
+	m := &p.Metadata
+	if v := strings.ToUpper(strings.TrimSpace(m.ContentRating)); v != "" {
+		switch v {
+		case content.General, content.Teen, content.Adult, content.Unknown:
+			m.ContentRating = v
+		default:
+			return fmt.Errorf("profile %q: invalid content_rating %q", p.ID, m.ContentRating)
+		}
+	}
+	if v := strings.ToUpper(strings.TrimSpace(m.AgeGate)); v != "" {
+		switch v {
+		case content.AgeNone, content.AgeSelfAttest, content.AgeVerified,
+			content.AgeLogin, content.AgeUnknown:
+			m.AgeGate = v
+		default:
+			return fmt.Errorf("profile %q: invalid age_gate %q", p.ID, m.AgeGate)
+		}
+	}
+	if v := strings.ToUpper(strings.TrimSpace(m.AccessStatus)); v != "" {
+		switch v {
+		case content.AccessPublic, content.AccessConsent, content.AccessLogin,
+			content.AccessPaywall, content.AccessCaptcha, content.AccessWAF,
+			content.AccessDead, content.AccessUnknown:
+			m.AccessStatus = v
+		default:
+			return fmt.Errorf("profile %q: invalid access_status %q", p.ID, m.AccessStatus)
+		}
+	}
+	return nil
 }
 
 func (l *Limits) validate(id string) error {

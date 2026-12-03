@@ -29,6 +29,7 @@ import csv
 import gzip
 import json
 import os
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -63,9 +64,22 @@ HEADER = [
     "site_id", "name", "primary_domain", "alt_domains", "category",
     "current_adapter", "family", "profile_ids", "profile_count",
     "profile_enabled", "profile_verified", "broken", "nsfw",
+    "content_rating", "rating_source", "age_gate", "access_status",
     "check_status", "http_status", "final_url", "source_repos",
     "rule_files", "excluded_reason", "notes",
 ]
+
+# Hostname signals for adult content. The upstream `websites.nsfw` flag is not
+# reliable (P25.1 found live adult sites labelled nsfw=0), so a site whose own
+# registrable label says porn/hentai/... is classified ADULT and the row records
+# that the upstream boolean disagreed. This never removes a site; it only stops
+# an adult source from being presented as GENERAL.
+ADULT_HOST_WORDS = (
+    "porn", "hentai", "hxntai", "xxx", "adult", "nsfw", "sex", "ero", "ecchi",
+    "yaoi", "yuri", "doujin", "sukebe", "18plus", "18+", "r18", "lewdx", "lewd",
+)
+
+OVERRIDES_CSV = "docs/site-integration/inventory/content-overrides.csv"
 
 DEFAULT_RESOURCES = "/mnt/h/PersonalComputerSoftware/Code/MangaResources"
 
@@ -114,6 +128,40 @@ def cap_semicolon(items, limit: int = 6) -> str:
     if len(xs) > limit:
         return ";".join(xs[:limit]) + ";..."
     return ";".join(xs)
+
+
+def adult_host_signal(domain: str) -> bool:
+    """True when the registrable label itself declares adult content.
+
+    Token-aware on purpose: 'sussex.example' must not match 'sex'. A trailing
+    digit run is stripped so 'hentai1' matches 'hentai'.
+    """
+    label = (domain or "").split(".")[0].lower()
+    for tok in re.split(r"[^a-z0-9]+", label):
+        tok = re.sub(r"\d+$", "", tok)
+        if tok and tok in ADULT_HOST_WORDS:
+            return True
+    return False
+
+
+def load_overrides(repo: Path, explicit: str | None) -> dict[str, dict]:
+    """Documented per-domain classification overrides.
+
+    The upstream boolean is not authoritative (a live adult site can be stored
+    with nsfw=0), so a curated CSV may state the classification with its
+    evidence. Keys are canonical domains; values are the non-empty columns.
+    """
+    path = Path(explicit) if explicit else repo / OVERRIDES_CSV
+    if not path.exists():
+        return {}
+    out: dict[str, dict] = {}
+    with open(path, encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            dom = (row.get("domain") or "").strip().lower()
+            if not dom:
+                continue
+            out[dom] = {k: (v or "").strip() for k, v in row.items() if k != "domain"}
+    return out
 
 
 def normalize_resources(path: str) -> str:
@@ -167,6 +215,9 @@ def main() -> int:
     ap.add_argument("--sites-json", default=None,
                     help="use a pre-captured `sites --json` file instead of running go")
     ap.add_argument("--out-csv", default=None)
+    ap.add_argument("--overrides", default=None,
+                    help="documented content-classification overrides CSV "
+                         "(default: docs/site-integration/inventory/content-overrides.csv)")
     ap.add_argument("--out-notes", default=None)
     ap.add_argument("--top", type=int, default=40)
     args = ap.parse_args()
@@ -176,6 +227,7 @@ def main() -> int:
     resources = normalize_resources(args.resources)
     out_csv = Path(args.out_csv) if args.out_csv else repo / "docs/site-integration/inventory/site-inventory.csv"
     out_notes = Path(args.out_notes) if args.out_notes else repo / "docs/site-integration/inventory/inventory-notes.md"
+    overrides = load_overrides(repo, args.overrides)
 
     db_path = os.path.join(resources, "database", "manga.db")
     prof_path = repo / "profile/data/profiles-v1.json.gz"
@@ -440,9 +492,49 @@ def main() -> int:
 
         alts = sorted(x for x in (s["raw"] - {key}) if x)
 
-        if nsfw:
-            excluded = "nsfw"
-        elif broken:
+        # Content classification is metadata, not a capability verdict (P25.1).
+        # The upstream boolean is preserved verbatim in `nsfw`; the labels below
+        # describe the content and the access situation so that the matrix can
+        # report them without ever hiding a site again.
+        content_rating = "ADULT" if nsfw else "GENERAL"
+        rating_source = "upstream-nsfw"
+        if not nsfw and adult_host_signal(key):
+            content_rating = "ADULT"
+            rating_source = "hostname"
+        prof_rating = next(
+            (str((p.get("metadata") or {}).get("content_rating") or "").upper()
+             for p in profs if (p.get("metadata") or {}).get("content_rating")),
+            "",
+        )
+        if prof_rating in ("GENERAL", "TEEN", "ADULT", "UNKNOWN"):
+            content_rating = prof_rating
+            rating_source = "profile"
+        age_gate = ((profs[0].get("metadata") or {}).get("age_gate") or "UNKNOWN") if profs else "UNKNOWN"
+        if status == "ok":
+            access_status = "PUBLIC"
+        elif status == "parked":
+            access_status = "DEAD"
+        elif status == "login":
+            access_status = "LOGIN_REQUIRED"
+        elif status == "captcha":
+            access_status = "CAPTCHA"
+        elif status == "error" or not status:
+            access_status = "UNKNOWN"
+        else:
+            access_status = "UNKNOWN"
+
+        ov = overrides.get(key)
+        if ov:
+            if ov.get("content_rating"):
+                content_rating = ov["content_rating"].upper()
+                rating_source = "override"
+            if ov.get("age_gate"):
+                age_gate = ov["age_gate"].upper()
+            if ov.get("access_status"):
+                access_status = ov["access_status"].upper()
+
+        # No content class may exclude a site. Only a proven technical state can.
+        if broken:
             excluded = "broken"
         elif dead:
             excluded = "dead"
@@ -452,6 +544,11 @@ def main() -> int:
             excluded = ""
 
         notes = []
+        if rating_source == "hostname":
+            notes.append("content rating from hostname signal; upstream nsfw=0 disagrees")
+        elif rating_source == "override":
+            note = ov.get("note") if ov else ""
+            notes.append("content classification overridden" + (f": {note}" if note else ""))
         if fallback:
             notes.append("check via provenance fallback (domain not in websites)")
         if len(adapter_ids) > 1:
@@ -475,6 +572,10 @@ def main() -> int:
             "profile_verified": sum(1 for p in profs if p.get("verification_status") != "unverified"),
             "broken": "yes" if broken else "no",
             "nsfw": "yes" if nsfw else "no",
+            "content_rating": content_rating,
+            "rating_source": rating_source,
+            "age_gate": age_gate,
+            "access_status": access_status,
             "check_status": status,
             "http_status": "" if http == "" else str(http),
             "final_url": final_url,
@@ -502,7 +603,7 @@ def main() -> int:
     by_cat = collections.Counter(r["category"] for r in rows)
     by_status = collections.Counter(r["check_status"] or "(none)" for r in rows)
     by_excl = collections.Counter(r["excluded_reason"] or "(none)" for r in rows)
-    eligible = [r for r in rows if r["excluded_reason"] == "" and r["nsfw"] == "no"]
+    eligible = [r for r in rows if r["excluded_reason"] == ""]
     a_eligible = [r for r in eligible if r["category"] == "A"]
     a_eligible.sort(key=lambda r: (r["_adapter_order"], r["primary_domain"]))
     overlap = sum(1 for r in rows if r["current_adapter"] and r["profile_count"] > 0)
@@ -535,11 +636,13 @@ def main() -> int:
         f"total rows: {total}",
         "by category: " + " ".join(f"{k}={by_cat.get(k, 0)}" for k in "ABCDEF"),
         "by check_status: " + ", ".join(f"{k}={v}" for k, v in by_status.most_common()),
-        f"test-eligible rows (excluded_reason empty & nsfw=no): {len(eligible)}",
+        f"test-eligible rows (excluded_reason empty, any content rating): {len(eligible)}",
         "by excluded_reason: " + ", ".join(
             f"{k}={v}" for k, v in by_excl.most_common()),
         f"rows broken=yes: {sum(1 for r in rows if r['broken'] == 'yes')}, "
-        f"nsfw=yes: {sum(1 for r in rows if r['nsfw'] == 'yes')}",
+        f"content_rating: "
+        + ", ".join(f"{k}={v}" for k, v in
+                    collections.Counter(r["content_rating"] for r in rows).most_common()),
         "",
         "dedupe stats:",
         f"  profiles: {len(profiles)} profiles, {len(set(raw_profile_domains))} distinct raw domains, "
@@ -619,15 +722,20 @@ def main() -> int:
         "'org.es' base_domain is rescued explicitly to seinagi.org.es.",
         "When several websites share one base_domain, the row reports the website with the latest "
         "last_checked (tie-break website_id); per-mirror differences are lost.",
-        "excluded_reason precedence is nsfw > broken > dead > no-adapter-no-profile; only one "
-        "reason is recorded per row.",
+        "excluded_reason precedence is broken > dead > no-adapter-no-profile; only one reason is "
+        "recorded per row. Content classification is NEVER an exclusion reason (P25.1), so an "
+        "adult site is excluded only when it is provably broken, dead or has no implementation path.",
         "dead is the task's literal rule: check_status not in {ok, redirect} AND http_status 0 or "
         ">=400. captcha/login/parked snapshots with a 2xx status are therefore NOT dead. A row with "
         "NO check data at all (13 adapter domains absent from websites/check_results) is left "
         "un-excluded rather than called dead: missing evidence is not a dead verdict.",
-        "test-eligible = excluded_reason empty AND nsfw=no. It is a static/upstream-data label, not "
-        "a live reachability or quality claim.",
-        "nsfw uses only profile metadata.nsfw and websites.nsfw; no content classification.",
+        "test-eligible = excluded_reason empty, for every content rating. It is a static/upstream-data "
+        "label, not a live reachability or quality claim.",
+        "nsfw uses only profile metadata.nsfw and websites.nsfw; no content inspection. "
+        "content_rating is the declared classification (ADULT when the upstream label is set, "
+        "GENERAL otherwise -- it is the upstream label restated, not a judgement of the pages). "
+        "age_gate is UNKNOWN unless a profile declares it. access_status summarises the check "
+        "outcome only; it never feeds excluded_reason.",
         "Native category A means 'some registry adapter lists a domain that dedupes to this row'. "
         "The registry `mode` field is a transport mode (http/api/browser/generic/declarative), not "
         "the literal string 'native'; all 49 non-`profile-*` entries are treated as native per the "
@@ -644,12 +752,13 @@ def main() -> int:
     md.append("## Result\n")
     md.append(f"- Total rows: **{total}**")
     md.append("- Rows by category: " + ", ".join(f"**{k}**={by_cat.get(k, 0)}" for k in "ABCDEF"))
-    md.append(f"- Test-eligible rows (`excluded_reason` empty and `nsfw=no`): **{len(eligible)}**")
+    md.append(f"- Test-eligible rows (`excluded_reason` empty, every content rating): **{len(eligible)}**")
     broken_rows = sum(1 for r in rows if r["broken"] == "yes")
-    md.append(f"- Rows `broken=yes`: **{broken_rows}**; "
-              f"`nsfw=yes`: **{sum(1 for r in rows if r['nsfw'] == 'yes')}**. "
-              f"Of the broken rows, {by_excl.get('broken', 0)} are excluded as `broken` and "
-              f"{broken_rows - by_excl.get('broken', 0)} as `nsfw` (higher precedence).")
+    md.append(f"- Content rating: " + ", ".join(
+        f"**{k}**={v}" for k, v in collections.Counter(r["content_rating"] for r in rows).most_common()) +
+        f" (upstream `nsfw=yes`: {sum(1 for r in rows if r['nsfw'] == 'yes')})")
+    md.append(f"- Rows `broken=yes`: **{broken_rows}**, all excluded as `broken`; content class no "
+              f"longer outranks a technical exclusion and no longer creates one.")
     md.append(f"- F (upstream-only) rows: **{f_count}**")
     md.append(f"- Rows with no upstream check data at all: "
               f"**{sum(1 for r in rows if not r['check_status'])}** (left un-excluded, not marked dead)\n")

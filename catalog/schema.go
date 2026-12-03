@@ -11,6 +11,8 @@ import (
 	"strings"
 	"unicode"
 	"unicode/utf8"
+
+	"github.com/elboletaire/manga-downloader/content"
 )
 
 // SchemaVersion is the only snapshot schema this build understands.
@@ -54,10 +56,76 @@ type Site struct {
 	PrimaryEcosystem string   `json:"primary_ecosystem"`
 	Repos            []string `json:"repos"`
 	Files            []string `json:"files"`
-	NSFW             bool     `json:"nsfw"`
-	Status           string   `json:"status"`
-	HTTPStatus       *int     `json:"http_status"`
-	CheckedAt        string   `json:"checked_at"`
+	// NSFW is the upstream label exactly as exported by MangaResources. It is
+	// never rewritten: the classification below is derived from it and can be
+	// overridden by a newer snapshot without losing the original value.
+	NSFW       bool   `json:"nsfw"`
+	Status     string `json:"status"`
+	HTTPStatus *int   `json:"http_status"`
+	CheckedAt  string `json:"checked_at"`
+
+	// ContentRating, AgeGate and AccessStatus separate "what the site
+	// publishes" from "what the site demands" from "whether the site answers".
+	// They are optional on the wire: an older snapshot that only carries the
+	// boolean label still decodes, and Classify fills the gaps at load time.
+	ContentRating string `json:"content_rating,omitempty"`
+	AgeGate       string `json:"age_gate,omitempty"`
+	AccessStatus  string `json:"access_status,omitempty"`
+}
+
+// Content classification. ADULT says nothing about whether the site works, and
+// GENERAL is the upstream "not labelled NSFW" value, not a content inspection.
+// The vocabulary itself lives in the content package so the catalog and the
+// declarative profiles cannot drift apart; these aliases keep the catalog API
+// stable for existing callers.
+const (
+	ContentGeneral = content.General
+	ContentTeen    = content.Teen
+	ContentAdult   = content.Adult
+	ContentUnknown = content.Unknown
+)
+
+// Age-gate postures, in increasing order of what the site demands from a
+// visitor before it shows a series page.
+const (
+	AgeGateNone       = content.AgeNone
+	AgeGateSelfAttest = content.AgeSelfAttest
+	AgeGateVerified   = content.AgeVerified
+	AgeGateLogin      = content.AgeLogin
+	AgeGateUnknown    = content.AgeUnknown
+)
+
+// Access status describes reachability only. It is deliberately orthogonal to
+// ContentRating: an ADULT site with PUBLIC access is technically usable, and a
+// GENERAL site behind a login is not.
+const (
+	AccessPublic  = content.AccessPublic
+	AccessConsent = content.AccessConsent
+	AccessLogin   = content.AccessLogin
+	AccessPaywall = content.AccessPaywall
+	AccessCaptcha = content.AccessCaptcha
+	AccessWAF     = content.AccessWAF
+	AccessDead    = content.AccessDead
+	AccessUnknown = content.AccessUnknown
+)
+
+// Classify fills the three classification fields when the snapshot did not
+// carry them. It is idempotent and it never overwrites a valid explicit value,
+// so a newer exporter that decides these fields itself stays authoritative.
+//
+// The derivation is intentionally conservative: the only content signal we
+// have is the upstream boolean, so nsfw=1 becomes ADULT and nsfw=0 becomes
+// GENERAL (its documented meaning upstream: "not marked NSFW"). There is no
+// "missing" state in the boolean, so a site whose label the upstream importer
+// never resolved can only be recognised through an explicit classification.
+func (s *Site) Classify() {
+	s.ContentRating = content.Rating(s.ContentRating, s.NSFW)
+	s.AgeGate = content.AgeGate(s.AgeGate)
+	if s.AccessStatus == "" {
+		s.AccessStatus = content.AccessFromCheck(s.Status, s.HTTPStatus)
+	} else {
+		s.AccessStatus = content.Access(s.AccessStatus)
+	}
 }
 
 // Rule is one archived adapter/rule file. It is provenance only; the file
@@ -281,6 +349,7 @@ func (c *Catalog) validate() error {
 		if s.HTTPStatus != nil && (*s.HTTPStatus < 100 || *s.HTTPStatus > maxHTTPCode) {
 			return fmt.Errorf("site %s: invalid http_status %d", s.ID, *s.HTTPStatus)
 		}
+		s.Classify()
 	}
 
 	ruleIDs := make(map[string]struct{}, len(c.Rules))
@@ -350,16 +419,14 @@ func sanitizeKeep(s string) string {
 	return strings.TrimSpace(out)
 }
 
-// SortSites orders by usability then name. It is exported for callers that
-// merge additional results.
+// SortSites orders by usability then name. Content classification is not an
+// ordering key: an adult site that answers is as usable as any other, and the
+// old "NSFW last" rule encoded the filter this round removes.
 func SortSites(sites []Site) {
 	sort.SliceStable(sites, func(i, j int) bool {
 		ri, rj := statusRank(sites[i].Status), statusRank(sites[j].Status)
 		if ri != rj {
 			return ri < rj
-		}
-		if sites[i].NSFW != sites[j].NSFW {
-			return !sites[i].NSFW
 		}
 		return sites[i].Name < sites[j].Name
 	})

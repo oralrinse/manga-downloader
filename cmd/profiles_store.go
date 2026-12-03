@@ -39,6 +39,7 @@ var (
 	enableVerifyEvid string
 	enableNote       string
 	enableDryRun     bool
+	enableAllowAdult bool
 	disableID        string
 	disableNote      string
 	storeRestore     bool
@@ -254,8 +255,8 @@ evidence, mismatched evidence and unverified states. It never guesses.`,
 		if !ok {
 			return fmt.Errorf("profile %q not found", enableID)
 		}
-		if p.Metadata.NSFW && enableAuth != profile.AuthTestFixture {
-			return fmt.Errorf("profile %q is NSFW and cannot be enabled", enableID)
+		if p.Metadata.Adult() && !enableAllowAdult {
+			return fmt.Errorf("profile %q is classified ADULT; pass --allow-adult once you are authorized to use adult content on this machine", enableID)
 		}
 		d := decisionFor(ov, enableID)
 		verifyPath := enableVerifyEvid
@@ -670,6 +671,8 @@ func init() {
 	profilesEnableCmd.Flags().StringVar(&enableVerifyEvid, "verification-evidence", "", "verification JSON from profiles verify")
 	profilesEnableCmd.Flags().StringVar(&enableNote, "note", "", "free-form note kept with the decision")
 	profilesEnableCmd.Flags().BoolVar(&enableDryRun, "dry-run", false, "validate without writing the store")
+	profilesEnableCmd.Flags().BoolVar(&enableAllowAdult, "allow-adult", false,
+		"acknowledge that you are authorized to use adult content (required for ADULT-rated profiles)")
 	profilesDisableCmd.Flags().StringVar(&disableID, "id", "", "profile_id to disable")
 	profilesDisableCmd.Flags().StringVar(&disableNote, "note", "", "reason for disabling")
 	profilesStoreCmd.Flags().BoolVar(&storeRestore, "restore-backup", false, "restore profiles.json from profiles.json.bak")

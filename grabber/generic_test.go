@@ -197,15 +197,31 @@ func TestProfileAdapterEmptyListing(t *testing.T) {
 	}
 }
 
-func TestProfileAdapterRejectsNSFW(t *testing.T) {
+// TestProfileAdapterRecognisesAdultProfile pins the P25.1 decision: an adult
+// label must not make a profile invisible to identification. Whether the
+// profile may be used is decided at activation time, not here, so the same
+// markup that identifies a general site identifies an adult one.
+func TestProfileAdapterRecognisesAdultProfile(t *testing.T) {
 	srv := fixtureServer(t)
 	defer srv.Close()
 	set := profileSet(srv.URL, profile.FamilyMadara)
 	set.Profiles[0].Metadata.NSFW = true
+	set.Profiles[0].Metadata.ContentRating = "ADULT"
+	set.Profiles[0].Metadata.AgeGate = "SELF_ATTEST"
 	g := &Grabber{URL: srv.URL + "/manga/one/", Settings: &Settings{}}
 	a := newProfileAdapter(g, profile.FamilyMadara, set, nil)
-	if ok, err := a.Test(); ok || err != nil {
-		t.Fatalf("NSFW profile accepted: %v %v", ok, err)
+	ok, err := a.Test()
+	if err != nil {
+		t.Fatalf("adult profile failed identification: %v", err)
+	}
+	if !ok {
+		t.Fatal("adult profile not recognised")
+	}
+	if a.prof.Metadata.Rating() != "ADULT" {
+		t.Fatalf("rating = %q, want ADULT", a.prof.Metadata.Rating())
+	}
+	if a.prof.Metadata.Gate() != "SELF_ATTEST" {
+		t.Fatalf("age gate = %q, want SELF_ATTEST", a.prof.Metadata.Gate())
 	}
 }
 

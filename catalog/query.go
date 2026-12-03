@@ -8,12 +8,45 @@ import (
 
 // Filter selects sites for offline browsing.
 type Filter struct {
-	Query       string
-	Language    string
-	Ecosystem   string
-	Status      string
+	Query     string
+	Language  string
+	Ecosystem string
+	Status    string
+
+	// ContentRatings narrows the directory to one or more classifications
+	// (GENERAL, TEEN, ADULT, UNKNOWN). Empty, or containing "all", means
+	// every classification: the catalog is a complete directory, not a
+	// pre-filtered feed, so adult sites are listed like any other.
+	ContentRatings []string
+	// IncludeUnknown keeps UNKNOWN-classified sites when ContentRatings
+	// names concrete classes. It has no effect on an unfiltered search.
+	IncludeUnknown bool
+	// IncludeNSFW is the pre-classification switch. It is retained so old
+	// callers keep compiling and keep working, but it can no longer drop
+	// anything: adult sites are included by default now.
 	IncludeNSFW bool
 	Limit       int
+}
+
+// matchRating reports whether a site classification passes the filter. A bare
+// "ALL" (or an empty entry) disables the rating filter entirely.
+func (f Filter) matchRating(rating string) bool {
+	if len(f.ContentRatings) == 0 {
+		return true
+	}
+	for _, want := range f.ContentRatings {
+		w := strings.ToUpper(strings.TrimSpace(want))
+		if w == "" || w == "ALL" {
+			return true
+		}
+		if w == rating {
+			return true
+		}
+		if rating == ContentUnknown && f.IncludeUnknown {
+			return true
+		}
+	}
+	return false
 }
 
 const (
@@ -38,7 +71,7 @@ func (c *Catalog) Search(f Filter) []Site {
 
 	out := make([]Site, 0, limit)
 	for _, s := range c.Sites {
-		if s.NSFW && !f.IncludeNSFW {
+		if !f.matchRating(s.ContentRating) {
 			continue
 		}
 		if status != "" && s.Status != status {
@@ -155,6 +188,9 @@ type Stats struct {
 	Rules         int            `json:"rules"`
 	Repos         int            `json:"repos"`
 	NSFW          int            `json:"nsfw"`
+	ByContent     map[string]int `json:"by_content_rating"`
+	ByAccess      map[string]int `json:"by_access_status"`
+	ByAgeGate     map[string]int `json:"by_age_gate"`
 	ByStatus      map[string]int `json:"by_status"`
 	ByEcosystem   map[string]int `json:"by_ecosystem"`
 	ByLanguage    map[string]int `json:"by_language"`
@@ -172,6 +208,9 @@ func (c *Catalog) Stats() Stats {
 		Sites:         len(c.Sites),
 		Rules:         len(c.Rules),
 		Repos:         len(c.Repos),
+		ByContent:     make(map[string]int),
+		ByAccess:      make(map[string]int),
+		ByAgeGate:     make(map[string]int),
 		ByStatus:      make(map[string]int),
 		ByEcosystem:   make(map[string]int),
 		ByLanguage:    make(map[string]int),
@@ -181,6 +220,9 @@ func (c *Catalog) Stats() Stats {
 	for _, s := range c.Sites {
 		st.ByStatus[s.Status]++
 		st.ByLanguage[s.Language]++
+		st.ByContent[s.ContentRating]++
+		st.ByAccess[s.AccessStatus]++
+		st.ByAgeGate[s.AgeGate]++
 		if s.NSFW {
 			st.NSFW++
 		}

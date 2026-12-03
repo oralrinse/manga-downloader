@@ -40,9 +40,14 @@ var catalogStatsCmd = &cobra.Command{
 		fmt.Printf("schema      v%d\n", st.SchemaVersion)
 		fmt.Printf("generated   %s\n", st.GeneratedAt)
 		fmt.Printf("digest      %s\n", st.Digest)
-		fmt.Printf("sites       %d (%d nsfw)\n", st.Sites, st.NSFW)
+		fmt.Printf("sites       %d (general %d, adult %d, unknown %d)\n",
+			st.Sites, st.ByContent[catalog.ContentGeneral], st.ByContent[catalog.ContentAdult],
+			st.ByContent[catalog.ContentUnknown])
 		fmt.Printf("rules       %d\n", st.Rules)
 		fmt.Printf("repos       %d\n", st.Repos)
+		printCounts("content", st.ByContent)
+		printCounts("access", st.ByAccess)
+		printCounts("age gate", st.ByAgeGate)
 		printCounts("status", st.ByStatus)
 		printCounts("ecosystem", st.ByEcosystem)
 		printCounts("language", st.ByLanguage)
@@ -55,7 +60,9 @@ var (
 	searchLanguage  string
 	searchEcosystem string
 	searchStatus    string
+	searchRatings   []string
 	searchNSFW      bool
+	searchUnknown   bool
 	searchLimit     int
 	searchJSON      bool
 )
@@ -74,12 +81,14 @@ var catalogSearchCmd = &cobra.Command{
 			query = args[0]
 		}
 		sites := c.Search(catalog.Filter{
-			Query:       query,
-			Language:    searchLanguage,
-			Ecosystem:   searchEcosystem,
-			Status:      searchStatus,
-			IncludeNSFW: searchNSFW,
-			Limit:       searchLimit,
+			Query:          query,
+			Language:       searchLanguage,
+			Ecosystem:      searchEcosystem,
+			Status:         searchStatus,
+			ContentRatings: searchRatings,
+			IncludeUnknown: searchUnknown,
+			IncludeNSFW:    searchNSFW,
+			Limit:          searchLimit,
 		})
 		if searchJSON {
 			return json.NewEncoder(os.Stdout).Encode(struct {
@@ -92,15 +101,12 @@ var catalogSearchCmd = &cobra.Command{
 			return nil
 		}
 		tw := tabwriter.NewWriter(os.Stdout, 0, 4, 2, ' ', 0)
-		fmt.Fprintln(tw, "ID\tNAME\tDOMAIN\tLANG\tECOSYSTEM\tSTATUS")
+		fmt.Fprintln(tw, "ID\tNAME\tDOMAIN\tLANG\tECOSYSTEM\tCONTENT\tACCESS\tSTATUS")
 		for _, s := range sites {
 			name := catalog.Sanitize(s.Name, 48)
-			nsfw := ""
-			if s.NSFW {
-				nsfw = " [nsfw]"
-			}
-			fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\t%s%s\n",
-				s.ID, name, s.Domain, s.Language, s.PrimaryEcosystem, s.Status, nsfw)
+			fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n",
+				s.ID, name, s.Domain, s.Language, s.PrimaryEcosystem,
+				s.ContentRating, s.AccessStatus, s.Status)
 		}
 		if err := tw.Flush(); err != nil {
 			return err
@@ -208,9 +214,9 @@ func printSite(s catalog.Site) {
 	fmt.Printf("region       %s\n", s.Region)
 	fmt.Printf("category     %s\n", s.Category)
 	fmt.Printf("ecosystem    %s %v\n", s.PrimaryEcosystem, s.Ecosystems)
-	if s.NSFW {
-		fmt.Printf("nsfw         yes\n")
-	}
+	fmt.Printf("content      %s (upstream nsfw=%t)\n", s.ContentRating, s.NSFW)
+	fmt.Printf("age gate     %s\n", s.AgeGate)
+	fmt.Printf("access       %s\n", s.AccessStatus)
 	status := s.Status
 	if s.HTTPStatus != nil {
 		status = fmt.Sprintf("%s (HTTP %d)", status, *s.HTTPStatus)
@@ -232,7 +238,12 @@ func init() {
 	catalogSearchCmd.Flags().StringVarP(&searchLanguage, "language", "l", "", "filter by language code (prefix match not supported)")
 	catalogSearchCmd.Flags().StringVarP(&searchEcosystem, "ecosystem", "e", "", "filter by ecosystem (mihon, venera, kotatsu, ...)")
 	catalogSearchCmd.Flags().StringVarP(&searchStatus, "status", "s", "", "filter by check status (ok, error, captcha, ...)")
-	catalogSearchCmd.Flags().BoolVar(&searchNSFW, "nsfw", false, "include NSFW sites (excluded by default)")
+	catalogSearchCmd.Flags().StringSliceVar(&searchRatings, "content-rating", nil,
+		"limit results to GENERAL, TEEN, ADULT or UNKNOWN (repeatable or comma separated; default: all)")
+	catalogSearchCmd.Flags().BoolVar(&searchUnknown, "include-unknown", true,
+		"keep UNKNOWN-classified sites when --content-rating names concrete classes")
+	catalogSearchCmd.Flags().BoolVar(&searchNSFW, "nsfw", false,
+		"deprecated: adult sites are included by default; kept so old invocations keep working")
 	catalogSearchCmd.Flags().IntVarP(&searchLimit, "limit", "n", 20, "maximum number of results (max 200)")
 	catalogSearchCmd.Flags().BoolVar(&searchJSON, "json", false, "output JSON")
 	catalogShowCmd.Flags().BoolVar(&catalogShowJSON, "json", false, "output JSON")

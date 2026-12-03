@@ -175,9 +175,12 @@ func (a *ProfileAdapter) Test() (bool, error) {
 	} else {
 		return false, errors.New("no profile set loaded")
 	}
-	if p.Metadata.NSFW {
-		return false, nil
-	}
+	// Content classification is not an identification rule. A profile's adult
+	// label used to short-circuit here, which made every adult site invisible
+	// to the generic families ("Site not recognised") even when the markup was
+	// identical to a general one. Whether an adult profile may be *used* is a
+	// separate, explicit decision taken at activation/enable time; whether it
+	// can be *recognised* depends only on the page.
 	if err := checkAllowedURL(u, p.Limits.AllowPrivateHosts); err != nil {
 		return false, fmt.Errorf("profile %s: %w", p.ID, err)
 	}
