@@ -164,6 +164,19 @@ var overallTimeout time.Duration
 // runRoot stays quiet and fast when it is exercised in-process.
 var progressOutput io.Writer = color.Output
 
+// progressMu serialises writes to progressOutput. Chapter workers run in their
+// own goroutines and each prints a "saved file" line when it finishes, so an
+// unlocked Fprintf interleaves partial lines (and is a data race on any writer
+// that is not an *os.File, such as the bytes.Buffer a test captures into).
+var progressMu sync.Mutex
+
+// printProgress writes one complete line to progressOutput.
+func printProgress(format string, args ...any) {
+	progressMu.Lock()
+	defer progressMu.Unlock()
+	fmt.Fprintf(progressOutput, format, args...)
+}
+
 // errorOutput is where diagnostics go. It is deliberately separate from stdout
 // so a caller can pipe the result stream and still see warnings and failures
 // (P14 audit R-06: everything used to land on stdout).
@@ -428,7 +441,7 @@ func runRoot(cmd *cobra.Command, args []string) int {
 
 	// Say exactly what was selected before any bytes are downloaded, so a
 	// mistyped range is obvious in the log instead of only in the filenames.
-	fmt.Fprintf(progressOutput, "Selected %d of %d listed chapter(s): %s\n", len(chapters), listed, chapterSelectionString(chapters))
+	printProgress("Selected %d of %d listed chapter(s): %s\n", len(chapters), listed, chapterSelectionString(chapters))
 
 	// download chapters
 	wg := sync.WaitGroup{}
@@ -685,7 +698,7 @@ launch:
 					okCount++
 					savedFiles = append(savedFiles, saved)
 					mu.Unlock()
-					fmt.Fprintf(progressOutput, "- %s %s\n", color.GreenString("saved file"), color.HiBlackString(saved))
+					printProgress("- %s %s\n", color.GreenString("saved file"), color.HiBlackString(saved))
 				}
 				if !bar.Completed() {
 					// the bar can no longer reach its total (packing failed or

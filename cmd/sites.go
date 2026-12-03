@@ -531,8 +531,14 @@ func (f siteDirectoryFilter) apply(rows []siteDirectoryRow) ([]siteDirectoryRow,
 		}
 	}
 	for _, rating := range f.ratings {
+		// "all" is the documented way to say "do not filter by content class":
+		// the whole point of the classification work is that a user can ask for
+		// the complete directory without knowing the enum values.
+		if strings.EqualFold(rating, "all") {
+			continue
+		}
 		if normalizeContentRating(rating) == ratingUnknown && !strings.EqualFold(rating, "UNKNOWN") {
-			return nil, fmt.Errorf("unknown --content-rating %q (valid: GENERAL, TEEN, ADULT, UNKNOWN)", rating)
+			return nil, fmt.Errorf("unknown --content-rating %q (valid: GENERAL, TEEN, ADULT, UNKNOWN, all)", rating)
 		}
 	}
 
@@ -553,7 +559,7 @@ func (f siteDirectoryFilter) apply(rows []siteDirectoryRow) ([]siteDirectoryRow,
 		if len(f.languages) > 0 && !matches(f.languages, row.Language) {
 			continue
 		}
-		if len(f.ratings) > 0 && !matches(f.ratings, row.ContentRating) {
+		if len(f.ratings) > 0 && !matches(f.ratings, row.ContentRating) && !matches(f.ratings, "all") {
 			continue
 		}
 		if f.adapter != "" {
