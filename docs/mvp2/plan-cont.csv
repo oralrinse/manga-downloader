@@ -1,0 +1,7 @@
+domain,series_url,chapter,opts
+webtoonoku.org,https://webtoonoku.org/manhwa/martial-peak/,1,--timeout 5m
+readfairytail.com,https://ww9.readfairytail.com/manga/fairy-tail/,545,--timeout 5m
+readkingdom.com,https://readkingdom.com/manga/kingdom/,800,--timeout 5m
+read7deadlysins.com,https://read7deadlysins.com/manga/nanatsu-no-taizai/,100,--timeout 5m
+w85.thetowerofgod.com,https://w85.thetowerofgod.com/,327,--timeout 10m
+w14.maid-sama.com,https://w14.maid-sama.com/,45,--timeout 10m

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>死刑執行官第35話（下拉式）-死刑執行官-大树漫画</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+        <meta name="keywords" content="死刑執行官,死刑執行官第35話（下拉式）,大树漫画">
+        <meta name="description" content="大树漫画提供《死刑執行官》漫画章节第35話下拉式观看！上大树漫画，观看死刑執行官最新章节。">
+        <meta http-equiv="Cache-Control" content="no-transform" />
+        <meta http-equiv="Cache-Control" content="no-siteapp" />
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <link rel="shortcut icon" href="https://www.dashumanhua.com/favicon.ico" type="image/x-icon" />
+        <link rel="stylesheet" href="https://static.taozi.icu/dashuhuwai/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://static.taozi.icu/dashuhuwai/static/css/swiper.min.css">
+    <link rel="stylesheet" href="https://static.taozi.icu/dashuhuwai/static/css/font_924531.css">
+    <link rel="stylesheet" href="https://static.taozi.icu/dashuhuwai/static/css/style.css?v=1.0">
+    <link rel="stylesheet" href="https://static.taozi.icu/dashuhuwai/static/css/mobile.css">
+            <style>
+    .img_info {
+    	position: relative;
+    	top:0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin:  auto;
+        FONT-WEIGHT: normal;
+        text-align: center;
+    }
+    </style>
+</head>
+<body style="padding-top: 60px">
+    <aside class="setnmh-sidebar">
+        <nav class="setnmh-sidebar-menu">
+            <dl style="padding-top: 0">
+                <dt><a href="https://www.dashumanhua.com/">首页</a><i></i></dt>
+                <dt><a href="https://www.dashumanhua.com/category/all/">全部漫画</a><i></i></dt>
+                <dt><a href="https://www.dashumanhua.com/hotcomic.html">排行榜</a><i></i></dt>
+                <dt><a href="https://www.dashumanhua.com/newcomic.html">最新上架</a><i></i></dt>
+                <dt><a href="https://www.dashumanhua.com/updatecomic.html">最近更新</a><i></i></dt>
+            </dl>
+        </nav>
+    </aside>
+    <div class="setnmh-seebookpage" :class="{night:moshi==0}">
+        <header class="setnmh-headsee" :class="{freebottom:!ding}">
+            <div class="container">
+                <div class="setnmh-header1">
+                    <div class="setnmh-mobmenu visible-xs">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="setnmh-logo"><a href="/"><img src="https://www.dashumanhua.com/static/img/logo.png"></a></div>
+                    <div class="setnmh-bookname">
+                        <a href="https://www.dashumanhua.com/">大树漫画</a>
+                        <span class="mhicon icon-jiantou-right"></span>
+                        <a href="https://www.dashumanhua.com/comic/sixingzhixingguan/">
+                            <h1>死刑執行官</h1>
+                        </a>
+                        <span class="mhicon icon-jiantou-right"></span>
+                        <h2>第35話</h2>
+                    </div>
+                    <div class="other">
+                    <span>观看历史</span>
+                    <div class="tandiv">
+                        <dl v-if="bookhistory.length>0">
+                            <dd v-for="item in bookhistory">
+                                <a :href="item.url">
+                                    <div class="text">
+                                        <div class="ti">{{item.title}}</div>
+                                        <div class="ms">读到{{item.cur}} <span class="light">续看</span></div>
+                                    </div>
+                                </a>
+                            </dd>
+                        </dl>
+                        <div v-else style="text-align: center">暂无观看历史</div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </header>
+        <!-- 报错窗口 -->
+        <div id="setnmh-tjerror" class="fade modal">
+            <div class="setnmh-tjerror">
+                <div class="setnmh-tjerrorn">
+                    <div class="setnmh-closes" data-dismiss="modal"><i class="mhicon icon-error"></i></div>
+                    <div class="setnmh-tit">
+                        <p>提交错误</p>
+                    </div>
+                    <div class="setnmh-ht">
+                        <div class="setnmh-ti">错误描述：</div>
+                        <ul>
+                            <li :class="{on:errid==1}" @click="sel(1)"><i class="mhicon icon-gou"></i><input type="radio" value="1">章节缺失</li>
+                            <li :class="{on:errid==2}" @click="sel(2)"><i class="mhicon icon-gou"></i><input type="radio" value="2">漫画图片缺失</li>
+                            <li :class="{on:errid==3}" @click="sel(3)"><i class="mhicon icon-gou"></i><input type="radio" value="3">章节内容错误</li>
+                            <li :class="{on:errid==4}" @click="sel(4)"><i class="mhicon icon-gou"></i><input type="radio" value="4">漫画图片错误</li>
+                            <li :class="{on:errid==5}" @click="sel(5)"><i class="mhicon icon-gou"></i><input type="radio" value="5">其他</li>
+                        </ul>
+                    </div>
+                    <div class="setnmh-ht">
+                        <div class="setnmh-ti"></div>
+                        <div class="setnmh-ip">
+                            <span class="setnmh-ok" @click="tjerror">确定</span>
+                            <span class="setnmh-cancel" @click="reset">取消</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 报错窗口 -->
+        <div class="setnmh-usertipsw">
+            <div class="setnmh-usertips" v-if="is_adult!=0&&is_allow==2" v-cloak></div>
+            <div class="setnmh-usertips" style="text-align: center" v-if="is_allow==1" v-cloak></div>
+        </div>
+        <div class="setnmh-seebox" :style="bookwidth" v-show="is_adult==0" v-if="is_allow==2">
+            <div id="shadouyouAsfile-1"></div>            <div class="loading-box" id="pre-loading"><img alt="" src="https://static.taozi.icu/dashuhuwai/static/img/icon_loading.gif" /></div>
+            <div class="ptview" id="pic-list"></div>
+            <div class="loading-box" id="loading" style="display: none"><img alt="" src="https://static.taozi.icu/dashuhuwai/static/img/icon_loading.gif" /></div>
+        </div>
+        <div class="lasthua" v-if="!setpos && lastpage" >
+            <div class="setnmh-pagedos"style="flex-direction: column;" v-cloak>
+                <div class="vipsx">
+                    <div class="setnmh-nextpage" v-if="bookprev" style="position: relative;">
+                        <div class="tandiv">                        
+                            <a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-33.html">第34話</a>                            
+                        </div>
+                        <a class="tan" :class={disabled1:ismobile} v-if="bookprev" href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-33.html">上一话</a>
+                    </div>
+                    <div class="setnmh-nextpage" v-if="booknext" style="position: relative;">
+                        <div class="tandiv">                        
+                        </div>
+                        <a class="tan" :class={disabled1:ismobile} v-if="booknext" href="#">下一话</a>
+                        <span v-else>已经是最新话啦!</span>
+                    </div>
+                    <div class="setnmh-adderr"><a href="javascript:void(0)" data-toggle="modal" data-target="#setnmh-tjerror"><i class="mhicon icon-gantanhao"></i>报错</a></div>
+                </div>
+            </div>
+        </div>
+        <div class="container setnmh-detailspage" v-show="is_adult==0" v-if="is_allow==2">
+            <div class="aboutmh ">
+                <div class="tktitle">
+                    <div class="titname">
+                        <span>《死刑執行官》漫画介绍</span>
+                    </div>
+                </div>
+                <div class="ms">曾經身爲英雄的徐康宥，在歷經重大轉折後，決心轉職成爲獄警！他將成爲死刑執行官，親手處決那些他送進監獄的惡人們。</div>
+                <div style="margin-bottom:5px;margin-top:5px;">
+                        <div id="shadouyouAsfile-1"></div>                    </div>
+            </div>
+            <div id="setnmh-partothers" class="partothers" v-if="lastpage && havedo" style="display:inherit;">
+                <div id="setnmh-sames">
+                    <div class="thek">
+                        <div class="tktitle">
+                            <div class="titname">
+                                <span>推荐观看</span>
+                            </div>
+                        </div>
+                        <div class="tkcon">
+                            <dl class="cls list">                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/huayujia/read-6.html">第07话</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/huayujia/"><img src="https://res.taozi.icu/5f054529f3686be22c5a95fc023947a487355960" alt="花与颊" title="花与颊" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/huayujia/" title="花与颊">花与颊</a></div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/100tianhouhuisideeyujun/read-1.html">2 全卷</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/100tianhouhuisideeyujun/"><img src="https://res.taozi.icu/39d51bc32b9f5dea6c842d533ca05149c8950dc9" alt="100天后会死的鳄鱼君" title="100天后会死的鳄鱼君" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/100tianhouhuisideeyujun/" title="100天后会死的鳄鱼君">100天后会死的鳄鱼君</a></div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/xiaoduantuiriji/read-2.html">第三话</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/xiaoduantuiriji/"><img src="https://res.taozi.icu/8058c956ed5a3175f483fd83c070a89a5fc941a3" alt="小短腿日记" title="小短腿日记" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/xiaoduantuiriji/" title="小短腿日记">小短腿日记</a></div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/tadexiaomaobing/read-0.html">1.开始</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/tadexiaomaobing/"><img src="https://res.taozi.icu/2674e93e59031e55dd69b5a3beb4f67617913565" alt="ta的小毛病" title="ta的小毛病" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/tadexiaomaobing/" title="ta的小毛病">ta的小毛病</a></div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/ColorfulCueSheet/read-2.html">第03话</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/ColorfulCueSheet/"><img src="https://res.taozi.icu/c8d564019db55201271395d96b4cf2955f9875c5" alt="Colorful CueSheet" title="Colorful CueSheet" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/ColorfulCueSheet/" title="Colorful CueSheet">Colorful CueSheet</a></div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/yiqianyiqiwandeaikuguichenglegaolengxueyuanouxiang/read-12.html">第08话</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/yiqianyiqiwandeaikuguichenglegaolengxueyuanouxiang/"><img src="https://res.taozi.icu/62cdd794d686d858d2c96f924d2f774a38d69fed" alt="以前一起玩的爱哭鬼成了高冷学园偶像" title="以前一起玩的爱哭鬼成了高冷学园偶像" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/yiqianyiqiwandeaikuguichenglegaolengxueyuanouxiang/" title="以前一起玩的爱哭鬼成了高冷学园偶像">以前一起玩的爱哭鬼成了高冷学园偶像</a></div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/meiyoutonghuadeshijie/read-36.html">19 我的朋友卷入了抄袭风波</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/meiyoutonghuadeshijie/"><img src="https://res.taozi.icu/d912c3bfea88a166703c9d7eb8e77518cc8e7709" alt="没有童话的世界" title="没有童话的世界" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/meiyoutonghuadeshijie/" title="没有童话的世界">没有童话的世界</a></div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/chunvlaoshiwuchuketao/read-9.html">第10话</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/chunvlaoshiwuchuketao/"><img src="https://res.taozi.icu/aa627cd4d8000b572d4e1a10c9bd3e2422e286d4" alt="处女老师无处可逃" title="处女老师无处可逃" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/chunvlaoshiwuchuketao/" title="处女老师无处可逃">处女老师无处可逃</a></div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/huizhenchengdezaowanban/read-0.html">短篇</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/huizhenchengdezaowanban/"><img src="https://res.taozi.icu/e9276208feffae584307e76d693e65151576b512" alt="辉针城的早晚班" title="辉针城的早晚班" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/huizhenchengdezaowanban/" title="辉针城的早晚班">辉针城的早晚班</a></div>
+                                    </div>
+                                </dt>                                
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="setnmh-partothers" class="partothers" v-if="lastpage && havedo" style="display:inherit;">
+                <div id="setnmh-sames">
+                    <div class="thek">
+                        <div class="tktitle">
+                            <div class="titname">
+                                <span>热门漫画</span>
+                            </div>
+                        </div>
+                        <div class="tkcon">
+                            <dl class="cls list">                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/qunzixiamianshiyeshou/read-33.html">34话</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/qunzixiamianshiyeshou/"><img src="https://res.taozi.icu/eeb31e9d3d4322e67cdf1a7507b8e8c14def30e5" alt="裙子下面是野兽" title="裙子下面是野兽" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/qunzixiamianshiyeshou/" title="裙子下面是野兽">裙子下面是野兽</a></div>
+                                        <div class="who"><span class="gray">作者：</span>                                        
+                                        </div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/tianhuashukudagongzi/read-220.html">[第26話] 我相信你</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/tianhuashukudagongzi/"><img src="https://res.taozi.icu/866ec3682cd1c82daf70e91f3da5b63123709246" alt="天华书库大公子" title="天华书库大公子" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/tianhuashukudagongzi/" title="天华书库大公子">天华书库大公子</a></div>
+                                        <div class="who"><span class="gray">作者：</span>                                                
+                                                <a href="https://www.dashumanhua.com/author/STUDIO-6412-1.html">STUDIO</a>                                                
+                                                <a href="https://www.dashumanhua.com/author/MIDNIGHT-31509-1.html">MIDNIGHT</a>                                                
+                                                <a href="https://www.dashumanhua.com/author/KHY-34150-1.html">KHY</a>                                                
+                                                <a href="https://www.dashumanhua.com/author/128-34151-1.html">128</a>                                        
+                                        </div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/wode14nanyou/read-123.html">120话 只有我能唤醒棣</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/wode14nanyou/"><img src="https://res.taozi.icu/c23f6ea07bc8a28774f6118dc0891561c997e2aa" alt="我的1/4男友" title="我的1/4男友" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/wode14nanyou/" title="我的1/4男友">我的1/4男友</a></div>
+                                        <div class="who"><span class="gray">作者：</span>                                                
+                                                <a href="https://www.dashumanhua.com/author/liangzhimao-7737-1.html">两只猫</a>                                        
+                                        </div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/maopailianjinshushi/read-69.html">03卷附錄</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/maopailianjinshushi/"><img src="https://res.taozi.icu/7d2ac82c9ebbaf5619975c7cd5d00ac65e0a842c" alt="冒牌炼金术师" title="冒牌炼金术师" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/maopailianjinshushi/" title="冒牌炼金术师">冒牌炼金术师</a></div>
+                                        <div class="who"><span class="gray">作者：</span>                                                
+                                                <a href="https://www.dashumanhua.com/author/wan-17550-1.html">うめ丸</a>                                        
+                                        </div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/yirenzhixia/read-1244.html">第694话</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/yirenzhixia/"><img src="https://res.taozi.icu/dc71c5b99e9a6b7ccee1efac30e3cba86790e4d0" alt="一人之下" title="一人之下" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/yirenzhixia/" title="一人之下">一人之下</a></div>
+                                        <div class="who"><span class="gray">作者：</span>                                                
+                                                <a href="https://www.dashumanhua.com/author/X-4850-1.html">X</a>                                                
+                                                <a href="https://www.dashumanhua.com/author/mier-5885-1.html">米二</a>                                                
+                                                <a href="https://www.dashumanhua.com/author/dongmantang-5899-1.html">动漫堂</a>                                        
+                                        </div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/doupocangqiong/read-589.html">第423回 火天彻地</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/doupocangqiong/"><img src="https://res.taozi.icu/a6c2bf3756a5e71e9175ff0da187f2b630aef850" alt="斗破苍穹" title="斗破苍穹" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/doupocangqiong/" title="斗破苍穹">斗破苍穹</a></div>
+                                        <div class="who"><span class="gray">作者：</span>                                                
+                                                <a href="https://www.dashumanhua.com/author/tiancantudou-6668-1.html">天蚕土豆</a>                                        
+                                        </div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/naodongxueshenghui/read-300.html">第121話</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/naodongxueshenghui/"><img src="https://res.taozi.icu/b6738fea5bb7a9b28836f3c1dfd7cf7c406c80b9" alt="脑洞学生会" title="脑洞学生会" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/naodongxueshenghui/" title="脑洞学生会">脑洞学生会</a></div>
+                                        <div class="who"><span class="gray">作者：</span>                                                
+                                                <a href="https://www.dashumanhua.com/author/-30830-1.html">むちきろ</a>                                        
+                                        </div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/shaosong/read-374.html">145 與宴非短褐</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/shaosong/"><img src="https://res.taozi.icu/f67d73188c7740ade99b3b45d44df46835ee3c05" alt="绍宋" title="绍宋" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/shaosong/" title="绍宋">绍宋</a></div>
+                                        <div class="who"><span class="gray">作者：</span>                                                
+                                                <a href="https://www.dashumanhua.com/author/yuewenmanhua-5835-1.html">阅文漫画</a>                                        
+                                        </div>
+                                    </div>
+                                </dt>                                <dt>
+                                    <div class="gx">                                            
+                                        <a href="https://www.dashumanhua.com/comic/longzu/read-158.html">第71回真人秀，开拍！（下）</a>                                        
+                                    </div>
+                                    <div class="img">
+                                        <a href="https://www.dashumanhua.com/comic/longzu/"><img src="https://res.taozi.icu/c8e9f0edde7dd80e29ef2f2e3a57c6dec3d82407" alt="龙族" title="龙族" referrerPolicy="no-referrer" /></a>
+                                    </div>
+                                    <div class="text">
+                                        <div class="ti"><a href="https://www.dashumanhua.com/comic/longzu/" title="龙族">龙族</a></div>
+                                        <div class="who"><span class="gray">作者：</span>                                                
+                                                <a href="https://www.dashumanhua.com/author/zhiyindongman-5915-1.html">知音动漫</a>                                        
+                                        </div>
+                                    </div>
+                                </dt>                                
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="setnmh-controlbottom" :class="{freebottom:!ding}">
+            <div class="container">
+                <div class="setnmh-controlbottomn">
+                    <div class="zoomarea">
+                        <div class="fullpage" @click="fulls"><i class="mhicon icon-quanping"></i></div>
+                        <div class="zooms">
+                            <span class="add" @click="zoom+=10" :class="{disabled:zoom*jishu*0.01>=maxzoom}"><i class="mhicon icon-jia1"></i></span>
+                            <span class="input"><input type="text" v-model="czoom"></span>
+                            <span class="jian" @click="zoom-=10" :class="{disabled:zoom*jishu*0.01<=minzoom}"><i class="mhicon icon-jian"></i></span>
+                        </div>
+                    </div>
+                    <div class="prev">
+                        <div class="tandiv">                        
+                            <a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-33.html">第34話</a>                        
+                        </div>
+                        <a class="tan" :class={disabled:ismobile,hui:!bookprev} :href="'https://www.dashumanhua.com/comic/'+bookcartoonid+'/read-'+(bookprev-1)+'.html'">上一话</a>
+                    </div>
+                    <div class="huiname">第35話</div>
+                    <div class="next">
+                        <div class="tandiv">                            
+                        </div>
+                        <a class="tan" :class={disabled:ismobile,hui:!booknext} :href="'https://www.dashumanhua.com/comic/'+bookcartoonid+'/read-'+(booknext-1)+'.html'">下一话</a>
+                        <span v-else>已经是最新话啦!</span>
+                    </div>
+                    <div class="controlthree">
+                        <span class="moshi"><i title="白天模式" class="mhicon icon-night light" v-if="moshi==1" @click="moshichuli(0)"></i><i title="夜晚模式" v-else class="mhicon icon-baitian-qing light" @click="moshichuli(1)"></i></span>
+                        <span class="ding" title="固定头部底部栏"><i class="mhicon icon-tuding" :class="{light:ding}" @click="dingchuli"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer id="setnmh-footer">
+            <nav>
+                <dl>
+                    <dt><a href="#">关于我们</a></dt>
+                    <dt><a href="#">联系我们</a></dt>
+                    <dt><a href="#">使用帮助</a></dt>
+                    <dt><a href="https://www.dashumanhua.com/sitemapindex.xml" target="_blank">网站地图</a></dt>
+                </dl>
+            </nav>
+            <div class="setnmh-cp">
+                连载漫画来自网友分享。若喜欢漫画，请支持购买正版！若侵犯到您的权益，请立即联系我们删除。<br>Copyright www.dashumanhua.com 大树漫画 All rights reserved<br /><a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank" rel="nofollow">闽ICP备10010838号</a>            </div>
+        </footer>
+        <div id="setnmh-totop" class="totop">
+            <i class="mhicon icon-uparrow"></i>
+        </div>
+    </div>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/jquery.min.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/jquery.cookie.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/bootstrap.min.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/vue.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/iosOverlay.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/spin.min.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/jquery.danmu.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/comm1.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/jquery.image.js?ver=1.0"></script>
+    <script>
+    $(function() {
+        $(".totop").bind('click', function(event) {
+            $('body,html').animate({
+                scrollTop: 0
+            }, 800);
+        });
+    });
+    </script>
+    <script>
+    var myvue = new Vue({
+        el: '.setnmh-seebookpage',
+        data: {
+            moshi: 1, 
+            zoom: 100, 
+            jishu: 800,
+            maxzoom: 2400,
+            minzoom: 360,
+            ding: false, 
+            full: window.innerWidth,
+            setpos: false, 
+            lasthua: true, 
+            lastpage: true, 
+            havedo: true, 
+            loadpindata: 0,   
+            bookkanpic: [], 
+            bookallpic: '', 
+            booktotalpage: '', 
+            bookcurpage: 1,
+            bookcartoonid: '', //漫画ID
+            bookchapterid: '', //漫画章节ID
+            bookchaptertitle: '', 
+            booktitle: '', //漫画名稱
+            bookprev: '', //漫画ID
+            booknext: '', //漫画ID
+            errid: '', 
+            is_adult: 1, 
+            is_allow: Number("2"),
+            ismobile: false,
+            bookbeforetotal: '',
+            bookaftertotal: '',
+            djtips: false,
+            adclose: 0,
+            ismobile: false,
+            sx: false,
+            bookhistory: ''
+        },
+        mounted() {
+
+            var sizeStore = 0;
+            var clearStorage = [];
+            
+            //console.log((sizeStore / 1024).toFixed(2) + 'kb');
+            if ($.cookie("adwin")) {
+                this.sx = false
+            } else {
+                var cookietime = new Date();
+                cookietime.setTime(cookietime.getTime() + (60 * 60 * 1000 * 12)); //coockie保存12小时
+                $.cookie("adwin", "adwin", { expires: cookietime, path: "/" });
+                this.sx = true
+            }
+
+            var CARTOON_ID = "sixingzhixingguan";
+            var CHAPTER_ID = "34";
+            var TOTAL_PAGE = "1";
+            var PAGE = "1";
+            var NEXT_CHAPTER = "";
+            var PREVIOUS_CHAPTER = "34";
+            this.bookcartoonid = CARTOON_ID
+            this.bookchapterid = Number(CHAPTER_ID)
+            this.booktotalpage = Number(TOTAL_PAGE)
+            this.bookcurpage = Number(PAGE)
+            this.bookprev = Number(PREVIOUS_CHAPTER)
+            this.booknext = Number(NEXT_CHAPTER)
+            this.bookchaptertitle = "第35話"
+            this.booktitle = "死刑執行官"
+            //數據初始 END
+            var is_adult = $.cookie("is_adult") ? $.cookie("is_adult") : "0";
+            this.is_adult = is_adult;
+            var _this = this
+            //this.loadpic(this.bookcurpage)
+            if ($.cookie("moshi")) { //黑夜白天模式
+                this.moshi = $.cookie("moshi")
+            }
+            if ($.cookie("ding")) { //是否固定頭底
+                if ($.cookie("ding") == 'true') {
+                    this.ding = true
+                } else {
+                    this.ding = false
+                }
+            }
+            //移动端下目录的链接失效
+            var sUserAgent = navigator.userAgent.toLowerCase();
+            var bIsIpad = sUserAgent.match(/ipad/i) == "ipad";
+            var bIsIphoneOs = sUserAgent.match(/iphone os/i) == "iphone os";
+            var bIsMidp = sUserAgent.match(/midp/i) == "midp";
+            var bIsUc7 = sUserAgent.match(/rv:1.2.3.4/i) == "rv:1.2.3.4";
+            var bIsUc = sUserAgent.match(/ucweb/i) == "ucweb";
+            var bIsAndroid = sUserAgent.match(/android/i) == "android";
+            var bIsCE = sUserAgent.match(/windows ce/i) == "windows ce";
+            var bIsWM = sUserAgent.match(/windows mobile/i) == "windows mobile";
+            var ismobilepd = false;
+            if (bIsIpad || bIsIphoneOs || bIsMidp || bIsUc7 || bIsUc || bIsAndroid || bIsCE || bIsWM) {
+                this.ismobile = true;
+                ismobilepd = true;
+            }
+            var system = { 
+                win: false, 
+                mac: false, 
+                xll: false, 
+                ipad:false
+            }; 
+    
+            var p = navigator.platform; 
+            system.win = p.indexOf("Win") == 0; 
+            system.mac = p.indexOf("Mac") == 0; 
+            system.x11 = (p == "X11") || (p.indexOf("Linux") == 0);
+            system.ipad = (navigator.userAgent.match(/iPad/i) != null)?true:false; 
+            var syspd = true;
+            if (system.win || system.mac || system.xll) { 
+                var syspd = false;
+            }
+            /*浏览记录 BEGIN*/
+            var pushdata = {
+                url: '/comic/' + this.bookcartoonid + '/read-' + this.bookchapterid + '.html',
+                title: this.booktitle,
+                cur: this.bookchaptertitle
+            }
+            var bookhistory = []
+            if ($.cookie("bookhistory")) {
+                bookhistory = $.parseJSON($.cookie("bookhistory"))
+                var e = bookhistory.every(function(el, inx) {
+                    return el.url.indexOf(_this.bookcartoonid) < 0
+                })
+                if (e == true) {
+                    //如果漫画ID不一样就可以增加
+                    if (bookhistory.length < 10) {
+                        bookhistory.unshift(pushdata)
+                    } else {
+                        bookhistory.unshift(pushdata)
+                        bookhistory.pop()
+                    }
+                    $.cookie("bookhistory", JSON.stringify(bookhistory), { expires: 50000, path: '/' })
+    
+                }
+                var a = bookhistory.filter(function(el) {
+                    return el.url.indexOf(_this.bookcartoonid) > 0
+                });
+                a[0].url = '/comic/' + this.bookcartoonid + '/read-' + this.bookchapterid + '.html'
+                a[0].cur = this.bookchaptertitle
+                $.cookie("bookhistory", JSON.stringify(bookhistory), { expires: 50000, path: '/' })
+                var bookhistory = $.parseJSON($.cookie("bookhistory"))
+                this.bookhistory = bookhistory
+            } else {
+                bookhistory.unshift(pushdata)
+                $.cookie("bookhistory", JSON.stringify(bookhistory), { expires: 50000, path: '/' })
+            }
+            /*浏览记录 END*/
+            /*漫画图片展示*/
+            var stopswitch = 1;
+            var stopMswitch = 1;
+            var banquan = ["https://static.taozi.icu/dashuhuwai/static/images/banquan.jpg"];
+            if(ismobilepd && syspd && stopMswitch == 0)
+            {
+                var picTree = banquan;
+            }
+            else if(ismobilepd == false && stopswitch == 0)
+            {
+                var picTree = banquan;
+            }
+            else if(syspd == false && ismobilepd)
+            {
+                var picTree = banquan;
+            }
+            else
+            {
+                eval(function(p,a,c,k,e,d){e=function(c){return(c<a?'':e(parseInt(c/a)))+((c=c%a)>35?String.fromCharCode(c+29):c.toString(36))};if(!''.replace(/^/,String)){while(c--){d[e(c)]=k[c]||e(c)}k=[function(e){return d[e]}];e=function(){return'\\w+'};c=1};while(c--){if(k[c]){p=p.replace(new RegExp('\\b'+e(c)+'\\b','g'),k[c])}}return p}('14 z=["8://7.6.5/4/3/2/1/y.0","8://7.6.5/4/3/2/1/x.0","8://7.6.5/4/3/2/1/w.0","8://7.6.5/4/3/2/1/v.0","8://7.6.5/4/3/2/1/u.0","8://7.6.5/4/3/2/1/t.0","8://7.6.5/4/3/2/1/s.0","8://7.6.5/4/3/2/1/l.0","8://7.6.5/4/3/2/1/q.0","8://7.6.5/4/3/2/1/p-n.0","8://7.6.5/4/3/2/1/o-m.0","8://7.6.5/4/3/2/1/j.0","8://7.6.5/4/3/2/1/k-a.0","8://7.6.5/4/3/2/1/b.0","8://7.6.5/4/3/2/1/c.0","8://7.6.5/4/3/2/1/d.0","8://7.6.5/4/3/2/1/9.0","8://7.6.5/4/3/2/1/f-g-.0","8://7.6.5/4/3/2/1/h.0","8://7.6.5/4/3/2/1/i.0","8://7.6.5/4/3/2/1/e.0","8://7.6.5/4/3/2/1/A.0","8://7.6.5/4/3/2/1/r.0","8://7.6.5/4/3/2/1/C.0","8://7.6.5/4/3/2/1/D.0","8://7.6.5/4/3/2/1/13.0","8://7.6.5/4/3/2/1/12.0","8://7.6.5/4/3/2/1/B.0","8://7.6.5/4/3/2/1/10.0","8://7.6.5/4/3/2/1/Z.0","8://7.6.5/4/3/2/1/Y.0","8://7.6.5/4/3/2/1/X.0","8://7.6.5/4/3/2/1/W.0","8://7.6.5/4/3/2/1/V.0","8://7.6.5/4/3/2/1/U.0","8://7.6.5/4/3/2/1/T-S.0","8://7.6.5/4/3/2/1/R.0","8://7.6.5/4/3/2/1/Q.0","8://7.6.5/4/3/2/1/P-O.0","8://7.6.5/4/3/2/1/N.0","8://7.6.5/4/3/2/1/M.0","8://7.6.5/4/3/2/1/L.0","8://7.6.5/4/3/2/1/K.0","8://7.6.5/4/3/2/1/J.0","8://7.6.5/4/3/2/1/I.0","8://7.6.5/4/3/2/1/H.0","8://7.6.5/4/3/2/1/G.0","8://7.6.5/4/3/2/1/F.0","8://7.6.5/4/3/2/1/E.0","8://7.6.5/4/3/2/1/11.0"];',62,67,'jpg|3173134|1587|comic|images|com|xiaoqinre|res|https|1742431454ZIaKOKg0NQPjv38E|qHWzFOxVHUeS|1742431459W6T6g2GcE7ffgG6J|17424314577mF1Cdf3NXMFvnHL|1742431456BeGFLhGhQTAqg0mB|17424314466Gc9Mn8WcUac9ftT|1742431452vGhZU6M|dKLHyEA|17424314500jIH_KaVN5yC35wi|1742431448RJGBoCLoUhuSwRGy|1742431462BXBXzy42oHQ2NUvW|1742431460lFf|1742431468BCuIEyDf_4eiGYG6|46||1742431464F2Joe_tDdQ627|1742431465msJN2TelYBy1Hp|1742431467o9ofS4KqP1N91h4I|1742431443hObO9F_fiz_4AkfF|1742431470RWLyNdN_aNsDbww4|17424314729eWK_Chrvvl9U41_|17424314746490HpEO4sCwc8Ig|1742431476ePKAOCCbU9xQNdHw|1742431478_rzHhKq4QBvDCYPp|1742431480MM38aS6DzHWkz6Bz|1742431481zDOEkQV5iqVIfu0M|picTree|1742431444QF4Us2y9j1TTunrz|1742431434NmvJ6b5VkUS1_GIr|1742431441RjbNwA_bYMJj_9nJ|17424314392GRKGJxNCN7hSeRk|1742431387tEXwTzRpjSIiSr_q|1742431389k9DC9_dqQE7Hsrz7|1742431391gpqrnvrsAV6swJxf|1742431393RId7fhdPd8Dj1Ego|17424313959rRBvginKqW_FNw_|1742431396ArkhkVXArK6Ehq9h|1742431398EheE3lQ6Dg74vc2g|174243140046IUbsiN8azLv1i4|17424314010SGRCrHIAxO4iQgg|1742431403SlUQhmyOLjcCwWQM|ZyABAHee|1742431405YQ_y4uL|1742431409fWDBYcQ7He_WgTHY|1742431415zeYcOaPB38aTr523|yWeYsdZmAl|1742431417c6axb|1742431419A3d9WSFlfjv9a0aP|1742431421VjWbfDF5m7J14rzU|1742431423mNm4i0VMZ1OkK3Qf|1742431425mJFuSeMnbWw1xiLc|17424314274EHNiIuCLuETXqoi|1742431431pcAcclPFzQ6rXzro|1742431432_2bqf0qgkPtGxTCy|1742431385OYdce88phCYgY3LO|17424314354DKmvPNn7BPxXqP_|1742431437WQqdwnvcQe6EuK8f|var'.split('|'),0,{}))
+;
+            }
+            
+            var jPicList = $('#pic-list');
+            var sTimer =null;
+            var currentPageIndex = 0;
+            $(window).scroll(function scrollHandler(){
+                clearTimeout(sTimer);
+                sTimer = setTimeout(function()
+                {
+                    if(window.loaded == 1){
+                    	$(window).unbind("scroll", scrollHandler);									
+                    }
+                    var c=document.documentElement.clientHeight || document.body.clientHeight, t=$(document).scrollTop();
+                    if(t+c >= jPicList.offset().top+jPicList.height()){
+                    	loadMore();
+                    }
+                }
+                , 100);
+            });
+            
+            function loadMore() {
+            	if (window.loaded == 1) return;		
+            	if( currentPageIndex < picTree.length ){               
+                          showPic();             
+            	}else{
+            		window.loaded = 1;
+            	}	
+            }
+            
+            var loadPageIndex = -1;
+            var intervalHandle = setInterval(function loadPic(){
+                        if( (currentPageIndex +1) == loadPageIndex ){
+                        	return false;
+                        }
+                        loadPageIndex = currentPageIndex+1;
+                        
+                        if( loadPageIndex >= picTree.length ){
+                        	clearInterval(intervalHandle);
+                        	return ;
+                        }
+                        var c=document.documentElement.clientHeight || document.body.clientHeight, t=$(document).scrollTop();
+                        if(t+c+6000 >= jPicList.offset().top+jPicList.height()){
+                        	//加载图片，加载完之后立即显示
+                            $('#pre-loading').hide();
+                        	$.preLoadImg(picTree[loadPageIndex], function(){ showPic(); });
+                        	//showPic();
+                        }
+            		},
+            		100);
+            var lastPageIndex = -1;
+    	    function showPic(){	
+                if( currentPageIndex == lastPageIndex){
+                	return false;
+                }
+                lastPageIndex = currentPageIndex;
+                var totpg= picTree.length;
+                var num = currentPageIndex + 1;	
+                var imgStr = '<img src="' + picTree[currentPageIndex] + '" referrerPolicy="no-referrer" />';
+                var imgInfo = '<p class="img_info">(' + num + '/' + totpg +')</p>';
+                //jPicList.append(imgInfo);
+                jPicList.append(imgStr);
+                var lastImgObj = $('#pic-list img').last();	
+                lastImgObj.hide();
+        		$('#loading').show();
+        		//自适应大小
+                lastImgObj.imgAutoSize( 0,0,
+                    function(){
+                        $('#pre-loading').hide();
+                        $('#loading').hide();
+                        lastImgObj.show();
+                        
+                        var picxy=document.getElementById("pic-list").getElementsByTagName("img");
+                        var id1='mypic_k' + currentPageIndex;
+                        currentPageIndex++;	
+                    } );                                        
+                
+                }
+            
+            showPic();
+    
+        },
+        watch: {
+             bookcurpage: {
+                immediate: false,
+                handler(value) {
+                    if (value >= this.booktotalpage) {
+                        this.lastpage = true
+                        this.loadpindata += 1
+                    } else {
+                        this.lastpage = false
+                    }
+                }
+            },
+            booknext: {
+                immediate: true,
+                handler(value) {
+                    if (value == 0) {
+                        this.lasthua = true
+                    } else {
+                        this.lasthua = false
+                    }
+                }
+            }
+        },
+        methods: {
+            djapp() {
+                this.adclose = 1
+                this.djtips = false
+            },
+            gotop() {
+                $('body,html').animate({
+                    scrollTop: 0
+                }, 800);
+    
+            },
+            jxread() {
+                this.is_adult = 0
+                $.cookie("is_adult", 0);
+            },
+            sel(index) {
+                this.errid = index
+            },
+            reset() {
+                this.errid = ""
+            },
+            tjerror() {
+                var postdata
+                if ($.cookie('cm_token')) {
+                    postdata = {
+                        content: this.errid,
+                        cartoon_id: this.bookcartoonid,
+                        chapter_id: this.bookchapterid,
+                        token: $.cookie('cm_token')
+                    }
+    
+                } else {
+                    postdata = {
+                        content: this.errid,
+                        cartoon_id: this.bookcartoonid,
+                        chapter_id: this.bookchapterid
+                    }
+                }
+                leeapi('ErrorRepost', 'post', postdata, function(data) {
+                    var code = data.code //1为成功，-1不成功
+                    var msg = data.msg
+                    if (code == 1) {
+                        iosOverlay({
+                            text: msg,
+                            duration: 2000,
+                            icon: "https://static.taozi.icu/dashuhuwai/static/img/check.png"
+                        });
+                        setTimeout(function() {
+                            $('#setnmh-tjerror').modal('hide')
+                        }, 2000)
+                    } else {
+                        codechuli(code, msg)
+                    }
+                })
+            },
+            moshichuli(index) {
+                this.moshi = index
+                $.cookie("moshi", this.moshi)
+            },
+            dingchuli() {
+                this.ding = !this.ding
+                $.cookie("ding", this.ding)
+            },
+            fulls() {
+                var a = this.full / this.jishu
+                this.zoom = Math.floor(a * 100)
+                // console.log(a * 100)
+            },
+
+            
+ 
+        },
+        computed: {
+            bookwidth() {
+                if (this.full < 768) {
+                    return 'width:' + this.full + 'px'
+                } else {
+                    var result = this.jishu * this.zoom * 0.01;
+                    return 'width:' + result + 'px'
+                }
+            },
+            czoom() {
+                return this.zoom + '%'
+            }
+        }
+    })
+    
+    </script>
+                <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XCTF52YMCE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-XCTF52YMCE');
+</script></body>
+</html>

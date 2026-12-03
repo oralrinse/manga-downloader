@@ -6,21 +6,27 @@ goes anywhere public.
 
 ## 1. Non-blocking defects and work for a later round
 
-1. **210 sites are recognised by a series URL but not by any adapter.** This is
-   the honest parser backlog, not a filter artefact. Three clusters have
-   evidence attached (`docs/mvp2/agents/sweep-probe-a/`):
-   - the `readfairytail` network (`readfairytail`, `read7deadlysins`,
-     `readjujutsukaisen`, `readkingdom`): 588 chapter anchors and static
-     `cdn.readfairytail.com` images exist, so a PlainHTML selector entry would
-     probably cover all four;
-   - the `w-number` single-series WordPress network (`w85.thetowerofgod.com`,
-     `w14.maid-sama`, `w22.thebeginningaftertheendmanga`,
-     `w5.theexiledheavyknight`): homepage *is* the series page, chapters under
-     `#Chapters_List`, images on `googleusercontent`;
-   - `hentaireader.org`: `#chapterlist .eplister`, `div.readerarea`, gallery
-     pagination ("Imagenes 1/10").
-   A later round should add those as shared selectors with fixtures, then re-run
-   the 210.
+1. **203 sites are recognised by a series URL but not by any adapter.** This is
+   the honest parser backlog, not a filter artefact. The three clusters with
+   evidence are now **closed**, and the restarted subtasks are what closed them
+   (`docs/mvp2/agents/{readfairy,plainhtml2,heavy}/`):
+   - the `readfairytail` network — **closed**: a new `readfairy` adapter serves
+     all four hosts (551 chapters on Fairy Tail, 47 pages downloaded, L8);
+   - the `w-number` single-series WordPress network — **partly closed**: one
+     appended PlainHTML selector entry covers `w85.thetowerofgod.com` (113
+     pages) and `w14.maid-sama.com` (30 pages), both L8. `w22…` lists only 102
+     of 259 chapters and `w5…` uses a different template, so neither was
+     claimed rather than silently truncating a catalogue;
+   - `hentaireader.org` — **classified blocked-by-runtime**: `#readerarea` is
+     empty in the 200 response and the gallery is built by an obfuscated
+     `reader-blob.js`; the server-derivable CSS-background path would need a
+     capability no `SiteSelector` has, so no code was written.
+   Also closed in the same pass: `webtoonoku.org` (3,839 chapters, new
+   `webtoonoku` adapter) and `tonarinoyj.jp` (static episode JSON, prev-chain
+   walk, new `tonarinoyj` adapter). Classified rather than adapted:
+   `dashumanhua.com` and `manhuagui.com` (packed `eval(...)` readers, zero
+   `<img>` in the response), `pie.co.jp` (its "chapters" link out to
+   `yondemill.jp`/Amazon), `matogrosso.jp` (site says it stopped updating).
 2. **The remaining 1,057 "no series link" and 1,237 "dead" sites are mostly
    rule-collection debris.** Re-probing them costs days and yields nothing; the
    states are recorded so nobody repeats that work by accident.

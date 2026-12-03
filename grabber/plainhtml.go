@@ -613,6 +613,20 @@ func isNavigationBannerImage(img *goquery.Selection, pageURL string) bool {
 	return !hasImageExtension(target.Path)
 }
 
+// isLazyPlaceholderSrc reports whether an <img src> is the shared "not loaded
+// yet" asset that a lazy-loading plugin leaves in the DOM until JavaScript
+// swaps the real address in. Such a placeholder must not win over data-src:
+// a3-lazy-load (the w-number WordPress network) sets src to
+// wp-content/plugins/a3-lazy-load/assets/images/lazy_placeholder.gif for every
+// page and keeps the real URL in data-src, so trusting src would download the
+// same 1x1 gif once per page.
+func isLazyPlaceholderSrc(src string) bool {
+	lower := strings.ToLower(src)
+	return strings.Contains(lower, "lazy_placeholder") ||
+		strings.Contains(lower, "lazy-placeholder") ||
+		strings.Contains(lower, "lazyload-placeholder")
+}
+
 // hasImageExtension reports whether a URL path names an image file, i.e. the
 // link around an <img> points at the image itself and not at a page.
 func hasImageExtension(path string) bool {
@@ -814,7 +828,7 @@ func getPlainHTMLReaderImages(site SiteSelector, doc *goquery.Document, pageURL 
 			return
 		}
 		src := s.AttrOr("src", "")
-		if src == "" || strings.HasPrefix(src, "data:image") {
+		if src == "" || strings.HasPrefix(src, "data:image") || isLazyPlaceholderSrc(src) {
 			src = s.AttrOr("data-src", "")
 		}
 		if src == "" {
@@ -1508,5 +1522,26 @@ var siteSelectors = []SiteSelector{
 		ChapterTitle: "div.uk-flex-none",
 		Link:         `a.uk-button[href*="/chapter-"]`,
 		Image:        "#chapter-content img",
+	},
+	// w-number WordPress network (w85.thetowerofgod.com,
+	// w14.maid-sama.com, ...): each series is its own host and the homepage
+	// IS the series page, so no /manga/<slug>/ path identifies it. The whole
+	// chapter list is the "All Chapters" widget rendered into
+	// div#Chapters_List (nested ul/li, one <a href=".../manga/<slug>-
+	// chapter-N/"> per chapter, newest first); the "Latest Chapters"
+	// sidebar repeats ten of those anchors but lives outside that div.
+	// Reader pages are the theme's Blogger embed: the raw HTML carries each
+	// page twice, once as an a3-lazy-load <img class="lazy"
+	// src=".../lazy_placeholder.gif" data-src="https://1.bp.blogspot.com/
+	// .../s15000/NNN.jpg"> and once as a <noscript> fallback carrying the
+	// same real URL in src. net/html parses <noscript> content as text, so
+	// goquery only ever sees the lazy node; isLazyPlaceholderSrc then makes
+	// data-src win over the shared gif. Other series on the network (w14)
+	// skip the lazy plugin entirely and ship plain <img src>, which the same
+	// selector also collects.
+	{
+		Title: "h1.entry-title",
+		Rows:  `#Chapters_List a[href*="chapter-"]`,
+		Image: "div.entry-content img",
 	},
 }

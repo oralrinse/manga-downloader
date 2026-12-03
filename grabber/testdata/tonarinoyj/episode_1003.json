@@ -1,0 +1,18 @@
+{
+  "readableProduct": {
+    "id": "1003",
+    "number": 3,
+    "title": "第3話 最新",
+    "isPublic": false,
+    "hasPurchased": false,
+    "permalink": "https://tonarinoyj.jp/episode/1003",
+    "prevReadableProductUri": "https://tonarinoyj.jp/episode/1002",
+    "nextReadableProductUri": null,
+    "series": { "id": "777", "title": "テスト連載" },
+    "pageStructure": {
+      "pages": [
+        { "type": "main", "src": "https://cdn-img.tonarinoyj.jp/public/page/2/1003-a", "width": 800, "height": 1137 }
+      ]
+    }
+  }
+}

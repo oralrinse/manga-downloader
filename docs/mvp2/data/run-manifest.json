@@ -1,9 +1,9 @@
 {
   "artifacts": {
     "catalog-mvp2.json.gz": {
-      "bytes": 547661,
+      "bytes": 547658,
       "path": "docs/mvp2/data/catalog-mvp2.json.gz",
-      "sha256": "d49b73c91eb512a9718118380fb7f1719de9a3057e3a55908f91bf724a478623"
+      "sha256": "cf38ff6a3c8597730553742b3a4b1e41efd04b23097e385901fa2ccd5da1c8b3"
     },
     "rating-diff-inventory.csv": {
       "bytes": 413085,
@@ -11,14 +11,14 @@
       "sha256": "70cb1cab8eff7d63cfbd51f84ff821adc7003fa4e921a263b20056cf1110d274"
     },
     "rating-diff.csv": {
-      "bytes": 797265,
+      "bytes": 797253,
       "path": "docs/mvp2/data/rating-diff.csv",
-      "sha256": "f59bf52c5c46d496e75426a68354edb93d2e164c396f1dbad620b7b9fa94b5b0"
+      "sha256": "7d9bb46b4b3c8f0295133cb3c275449ffce5467c4c3e1af1990243de63045d51"
     },
     "realign-summary.json": {
       "bytes": 1452,
       "path": "docs/mvp2/data/realign-summary.json",
-      "sha256": "1810eaddc92e920ef7feacc2e1fb99ba5d72a06f713e2029667cac6e1d999a43"
+      "sha256": "f8e9bf9586266fa61893ee0a1742a5246528fd185abc2dee833b32e200764a04"
     },
     "realign.csv": {
       "bytes": 649121,
@@ -26,14 +26,14 @@
       "sha256": "7eb983f073d70f5d21f8d78b48a1efee38ad11244df76a5e311c76ff5fe01f6b"
     },
     "site-identity.csv": {
-      "bytes": 1080763,
+      "bytes": 1081906,
       "path": "docs/mvp2/data/site-identity.csv",
-      "sha256": "81c99311338402dae4c27445822ffee258678cccfb5d6b74b112b39aedb8675e"
+      "sha256": "e9ae29f59a29a4cc19d2eef5891af7afe9c08fb1b4b5c4ebf839d49441f9dd84"
     },
     "stats.json": {
-      "bytes": 12355,
+      "bytes": 12576,
       "path": "docs/mvp2/data/stats.json",
-      "sha256": "733fea90f2d9239c7da05b57afd3f1accda93a78171b52cca2476cb3de385d7a"
+      "sha256": "6b05f7901edf9de93e9cae2eaf4083d6436d73c260d6645e9d6c82f42a3790d4"
     }
   },
   "attempts": 1,
@@ -55,7 +55,7 @@
       "GENERAL": 3039
     }
   },
-  "generated_at": "2026-12-03T10:35:26+00:00",
+  "generated_at": "2026-12-03T12:23:06+00:00",
   "generated_by": "tools/mvp2/data/build_all.py",
   "identity": {
     "identity_groups": 3428,
@@ -76,11 +76,15 @@
       [
         "jjmhw",
         "inventory names differ: ['', 'mangaxiaosi']"
+      ],
+      [
+        "readfairy",
+        "inventory names differ: ['readfairytailedenszeromangaonline', 'readjujutsukaisenmangaonline', 'readkingdommangaonline', 'readnanatsunotaizai7deadlysinsmangaonline']"
       ]
     ],
     "total_sites": 3425,
     "universe_domains": 4047,
-    "with_matrix": 253
+    "with_matrix": 260
   },
   "inputs": {
     "alias-groups.csv": {
@@ -93,7 +97,7 @@
       "sha256": "c848a4412db9ab901fabbf1d9cb40333d21d0d069c0e1ba211a4f2a854cefa8a"
     },
     "grabber/registry.go": {
-      "sha256": "534ca756067863c519c953a4f0052ac9eaf34d214e0dfa3f839635c7e4e1a6ba"
+      "sha256": "1289cd31693ca607a12be5f1448a657da14aefb9785880ca5c7f5ee63142cd5c"
     },
     "manga.db": {
       "sha256": "ea5d04fb8b78eb08cc1e4d27dbe5b06b5aabad0877f81bd2dff338877b47a17c"
@@ -102,10 +106,10 @@
       "sha256": "1d21b368ddefdc1dc297485ab659d6401a1abd02c5d9be40763df7d395a1b783"
     },
     "site-test-matrix.csv": {
-      "sha256": "02710efb742cbab8914873d23f568da9caad824cc18498b76ee73945a12550b1"
+      "sha256": "4a80cdf7eb53da898104f92ddf950db53862a828c1c2d64ab7fbe5ee9590351a"
     }
   },
-  "matrix_mtime_utc": "2026-12-03T10:35:26.237869+00:00",
+  "matrix_mtime_utc": "2026-12-03T12:23:06.174852+00:00",
   "realign": {
     "misjoin_metrics": {
       "host_not_in_catalog": 107,
@@ -138,14 +142,14 @@
     "adult_sites": 600,
     "alias_sites": 0,
     "blocked_sites": 20,
-    "distinct_cbz_hashes": 219,
-    "distinct_l8_cbz_hashes": 191,
-    "distinct_live_cbz_hashes": 198,
-    "general_live": 152,
+    "distinct_cbz_hashes": 226,
+    "distinct_l8_cbz_hashes": 198,
+    "distinct_live_cbz_hashes": 205,
+    "general_live": 159,
     "general_sites": 2817,
     "historical_sites": 20,
-    "l8_sites": 190,
-    "live_total": 196,
+    "l8_sites": 197,
+    "live_total": 203,
     "total_sites": 3425,
     "unknown_live": 5,
     "unknown_sites": 8,

@@ -31,7 +31,7 @@ the current folder. Everything below is optional refinement.
 ## What you get
 
 - **One self-contained binary.** No runtime, no dependencies, no config file.
-- **[59 adapters](#supported-sites)**: 52 site-specific implementations, three
+- **[62 adapters](#supported-sites)**: 55 site-specific implementations, three
   generic runtimes and four declarative profile families, from big aggregators
   to small scanlation groups.
 - **Chapter ranges** like `1,3,5-10` — download exactly what you're missing.
@@ -44,7 +44,7 @@ the current folder. Everything below is optional refinement.
 
 ## Supported sites
 
-Manga Downloader ships **59 adapters** today: 52 site-specific ones, plus
+Manga Downloader ships **62 adapters** today: 55 site-specific ones, plus
 `plain-html` (CSS-selector table), `tcb` (domain-agnostic Madara) and four
 declarative profile families (madara, mangareader, mangathemesia, foolslide).
 The list below is the upstream site list this client grew from, kept because
@@ -421,7 +421,7 @@ downloadable:
 ~~~bash
 manga-downloader status                 # catalog / adapters / profiles / search
 manga-downloader catalog stats          # 3,627 sites / 4,802 rules / 65 repos
-manga-downloader sites                  # 284 catalog rows, 59 adapters
+manga-downloader sites                  # 292 catalog rows, 62 adapters
 manga-downloader sites --content-rating all --status verified
                                         # filters: rating, status, language, adapter
 manga-downloader profiles list          # 682 candidates, 0 enabled by default

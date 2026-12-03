@@ -1,0 +1,23 @@
+{
+  "readableProduct": {
+    "id": "1001",
+    "number": 1,
+    "title": "第1話 はじまり",
+    "isPublic": true,
+    "hasPurchased": false,
+    "permalink": "https://tonarinoyj.jp/episode/1001",
+    "prevReadableProductUri": null,
+    "nextReadableProductUri": "https://tonarinoyj.jp/episode/1002",
+    "series": { "id": "777", "title": "テスト連載" },
+    "pageStructure": {
+      "readingDirection": "rtl",
+      "pages": [
+        { "type": "other", "hide": "spread" },
+        { "type": "link", "linkPosition": "front" },
+        { "type": "main", "src": "https://cdn-img.tonarinoyj.jp/public/page/2/1001-a", "width": 800, "height": 1137 },
+        { "type": "main", "src": "https://cdn-img.tonarinoyj.jp/public/page/2/1001-b", "width": 800, "height": 1137 },
+        { "type": "backMatter", "src": "" }
+      ]
+    }
+  }
+}

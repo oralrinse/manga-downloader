@@ -48,8 +48,8 @@ func TestAdapterDomainMatrix(t *testing.T) {
 			owners[d] = a.ID
 		}
 	}
-	if native != 55 {
-		t.Errorf("native adapter count = %d, want 55 (update this test deliberately when adding one)", native)
+	if native != 58 {
+		t.Errorf("native adapter count = %d, want 58 (update this test deliberately when adding one)", native)
 	}
 	// Most native adapters match their host with a regex in Test() instead of
 	// declaring Domains; the declared set is what `sites --json` can advertise,

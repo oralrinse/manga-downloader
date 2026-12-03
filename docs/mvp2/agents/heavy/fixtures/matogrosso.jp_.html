@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>『マトグロッソ』サイト更新停止のご案内｜イースト・プレス</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:        #FAFAF8;
+      --text:      #1A1A1A;
+      --muted:     #6B6560;
+      --divider:   #E8E4DF;
+      --accent:    #3D5A73;
+      --accent-lt: #EDF2F6;
+      --white:     #FFFFFF;
+      --font-en:   'Playfair Display', Georgia, serif;
+      --font-ja:   16px/1.6 'ヒラギノ角ゴ Pro W3', 'Hiragino Kaku Gothic Pro', 'メイリオ', Meiryo, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ja);
+      font-weight: 400;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--divider);
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-mark span {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .logo-text {
+      font-family: var(--font-en);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    /* ─── MAIN ───────────────────────────────────────────── */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 5vw, 2.5rem);
+      background-color: #FFFFFF;
+      padding: 30px;
+    }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+      padding: 2.5rem 0 3.5rem;
+      /*border-bottom: 1px solid var(--divider);*/
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-en);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      color: var(--text);
+      /*max-width: 520px;*/
+      line-height: 1.9;
+    }
+
+    /* ─── FIGURE（メイン画像）──────────────────────────────── */
+    .main-figure {
+      margin: 0 0 3.5rem;
+    }
+
+    .main-figure img {
+      width: 100%;
+      /*aspect-ratio: 16 / 9;*/
+      object-fit: cover;
+      display: block;
+    }
+
+    .main-figure figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      border-left: 2px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+
+    /* ─── SECTION ─────────────────────────────────────────── */
+    .section {
+      /*padding: 3.5rem 0;*/
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .section h2 {
+      font-family: var(--font-en);
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section p {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.95;
+      margin-bottom: 1.25rem;
+    }
+
+    .section p:last-child { margin-bottom: 0; }
+
+ul {
+    margin-left: 30px;
+}
+
+    /* ─── CTA ─────────────────────────────────────────────── */
+    .cta-block {
+      background: var(--accent-lt);
+      padding: 3rem 2.5rem;
+      margin: 3.5rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .cta-block p {
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      font-family: var(--font-ja);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      padding: 0.75rem 2rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #2f4659; }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--text);
+      color: var(--divider);
+      /*margin-top: 4rem;*/
+      padding: 2.5rem clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .footer-logo a {text-decoration: none;color:var(--white);}
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-copy {
+      width: 100%;
+      font-size: 0.68rem;
+      color: var(--white);
+      letter-spacing: 0.05em;
+      padding-top: 1.25rem;
+      border-top: 1px solid #2E2E2C;
+      margin-top: 0.5rem;
+    }
+    .sponly{display: none;}
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 640px) {
+      nav { display: none; }
+
+      .split {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .cta-block { padding: 2rem 1.5rem; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .sponly{display:block;}
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <a href="#" class="logo" aria-label="マトグロッソ">
+      <img src="/wp-content/themes/matogrosso/img/logo.png">
+    </a>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main>
+
+    <!-- ヒーローセクション -->
+    <section class="hero">
+      <p class="hero-lead">
+        長らくのご愛顧をありがとうございました。<br>
+        2026年5月末をもちまして『マトグロッソ』は更新を休止いたしました。
+      </p>
+    </section>
+
+    <!-- メイン画像 -->
+    <figure class="main-figure">
+      <img src="/images/main_image.jpg" alt="マトグロッソイメージ×COMICポルタロゴ">
+    </figure>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <p>
+        2010年5月の誕生以来、<br>
+        『マトグロッソ』という深い森に集まってくださった全て著者の皆様、読者の皆様、関係各位の皆様に、心より感謝申し上げます。<br><br>
+        16年もの間、多種多様な物語がこの場所で芽吹き、皆様に大切に育てていただきました。<br>
+        このたび2026年5月末をもちまして『マトグロッソ』はさらなる進化のため、<br>
+        その役割をいったん『COMICポルタ』へと引き継ぐこととなりました。<br><br>
+        「深い森（マトグロッソ）」で育まれた物語は、これから「新しい扉（ポルタ）」の先で、物語をお届けしてまいります。<br>
+        引き続き、COMICポルタにて作品の枝葉を伸ばし、森が生い茂るのをお楽しみください。
+      </p>
+      <p>
+        <strong>◎COMICポルタへの移籍連載作品</strong>
+        <ul>
+          <li>佐橋くんのあやかし日和<br class="sponly">　<a href="https://comic-porta.com/series/7391/" target="_blank">https://comic-porta.com/series/7391</a></li>
+          <li>カフヱーピウパリア<br class="sponly">　<a href="https://comic-porta.com/series/7225/" target="_blank">https://comic-porta.com/series/7225/</a></li>
+          <li>探鉱ドワーフめしをくう。<br class="sponly">　<a href="https://comic-porta.com/series/7123/" target="_blank">https://comic-porta.com/series/7123/</a></li>
+          <li>メイドスケーター<br class="sponly">　<a href="https://comic-porta.com/series/7240/" target="_blank">https://comic-porta.com/series/7240/</a></li>
+          <li>グリーンフィンガーズの箱庭<br class="sponly">　<a href="https://comic-porta.com/series/122/" target="_blank">https://comic-porta.com/series/122/</a></li>
+        </ul>
+      </p>
+      <p>
+        このほか、上記以外の作品の続編や、歴代の連載作のリバイバル掲載も予定しております。どうぞお楽しみに！
+      </p>
+      <p>
+        <strong>◎これまでの作品について</strong><br>
+        これまでの連載作品も単行本として、いつでも皆様にお届けできるよう弊社公式サイトにて一覧をご用意しています。<br>
+        ぜひ、刊行物一覧からお気に入りの一冊を見つけてみてください。
+        <ul>
+          <li>コミック一覧：<br class="sponly"><a href="https://www.eastpress.co.jp/category/index/1" target="_blank">https://www.eastpress.co.jp/category/index/1</a></li>
+          <li>コミックエッセイ一覧：<br class="sponly"><a href="https://www.eastpress.co.jp/series/index/1" target="_blank">https://www.eastpress.co.jp/series/index/1</a></li>
+          <li>MATOGROSSO一覧：<br class="sponly"><a href="https://www.eastpress.co.jp/series/index/22" target="_blank">https://www.eastpress.co.jp/series/index/22</a></li>
+        </ul>
+      </p>
+      <p>
+        今後とも、どうぞよろしくお願いいたします。
+      </p>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-block" id="contact">
+      <p>
+        2026年6月22日　マトグロッソ編集部<br>
+        お問い合わせの際はイースト・プレスのHPからお願いします。
+      </p>
+      <a href="https://www.eastpress.co.jp/inquiries" target="_blank">お問い合わせ</a>
+    </div>
+
+  </main>
+
+  <!-- フッター -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo"><a href="https://www.eastpress.co.jp/" target="_blank">イースト・プレス</a></div>
+      <ul class="footer-links">
+        <li><a href="https://www.eastpress.co.jp/privacy.html" target="_blank">プライバシーポリシー</a></li>
+      </ul>
+      <p class="footer-copy">
+        Copyright &copy; Eastpress All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

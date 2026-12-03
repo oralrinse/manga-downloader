@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<rss version="2.0" xmlns:giga="https://gigaviewer.com">
+    <channel>
+        <title>となりのヤングジャンプ（テスト連載）</title>
+        <link>https://tonarinoyj.jp/episode/1003</link>
+        <item>
+            <title>第3話 最新</title>
+            <link>https://tonarinoyj.jp/episode/1003</link>
+            <pubDate>Tue, 01 Dec 2026 03:00:00 +0000</pubDate>
+        </item>
+        <item>
+            <title>第2話 つづき</title>
+            <link>https://tonarinoyj.jp/episode/1002</link>
+            <pubDate>Tue, 24 Nov 2026 03:00:00 +0000</pubDate>
+        </item>
+    </channel>
+</rss>

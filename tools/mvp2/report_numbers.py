@@ -46,6 +46,21 @@ def read_jsonl(path):
     return rows
 
 
+def current_round():
+    """Read the round the matrix generator treats as current.
+
+    The reports quote "this round" numbers, so the round must come from the one
+    file that also decides which rows count as current evidence. Reading it here
+    keeps the two in step after a new evidence round is added.
+    """
+    gen = os.path.join(REPO, "tools/site-matrix/gen_matrix.py")
+    with open(gen, encoding="utf-8") as fh:
+        for line in fh:
+            if line.startswith("CURRENT_ROUND = "):
+                return line.split("=", 1)[1].strip().strip('"')
+    raise SystemExit("could not read CURRENT_ROUND from tools/site-matrix/gen_matrix.py; pass --round")
+
+
 def raw_round(prefix, round_name):
     return read_jsonl(os.path.join(RAW, f"{prefix}-{round_name}.jsonl"))
 
@@ -53,8 +68,11 @@ def raw_round(prefix, round_name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true", help="print the raw numbers as JSON")
-    ap.add_argument("--round", default="mvp2-20261203")
+    ap.add_argument("--round", default=None,
+                    help="evidence round; defaults to CURRENT_ROUND in tools/site-matrix/gen_matrix.py")
     args = ap.parse_args()
+    if not args.round:
+        args.round = current_round()
 
     matrix = read_csv(MATRIX)
     ledger = read_csv(LEDGER)

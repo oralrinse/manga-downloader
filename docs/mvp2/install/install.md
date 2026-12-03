@@ -59,7 +59,7 @@ Inspect what the binary can reach before downloading anything:
 ```
 
 `catalog stats` and `sites` describe different things: the catalogue is a
-static index of 3627 known sites, while `sites` lists the 59 adapters this
+static index of 3627 known sites, while `sites` lists the 62 adapters this
 binary can actually drive.
 
 ### Proxy
@@ -175,7 +175,7 @@ profiles, no such file is created; the clean-env run left `$HOME` empty.
 
 | symptom | meaning / fix |
 |---|---|
-| `Site not recognised` and exit 1 | The URL does not match any of the 59 adapters. Check `sites`. |
+| `Site not recognised` and exit 1 | The URL does not match any of the 62 adapters. Check `sites`. |
 | `Errors testing site (a site may be down):` followed by a resolver/`blocked host` message, then `Site not recognised`, exit 1 | The host could not be reached or resolves to a blocked address; the site probe failed before adapter selection. |
 | `Get "…": net/http: TLS handshake timeout` | Network/proxy problem, not an archive problem. Retry, or set `-x`. |
 | `no results (1 providers searched)` and exit 0 | The catalogue has no match for that query on that site; not an error. |
@@ -211,7 +211,7 @@ was re-run the same way; see `install-verification.md` §12):
 | `--help` | 0 | 80-line help |
 | `--version` | 0 | `b6180b0 (v1.9.1-mvp2)` |
 | `catalog stats` | 0 | schema v1, 3627 sites, digest printed |
-| `sites` | 0 | 59 adapters |
+| `sites` | 0 | 62 adapters |
 | `search` | 0 | found `https://manhua.zaimanhua.com/details/81759` |
 | download ch. 1 | 0 | 7577330-byte CBZ, 5 pages |
 | `verify-cbz` | 0 | `OK` |

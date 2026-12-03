@@ -1,0 +1,18 @@
+{
+  "readableProduct": {
+    "id": "1002",
+    "number": 2,
+    "title": "第2話 つづき",
+    "isPublic": true,
+    "hasPurchased": false,
+    "permalink": "https://tonarinoyj.jp/episode/1002",
+    "prevReadableProductUri": "https://tonarinoyj.jp/episode/1001",
+    "nextReadableProductUri": "https://tonarinoyj.jp/episode/1003",
+    "series": { "id": "777", "title": "テスト連載" },
+    "pageStructure": {
+      "pages": [
+        { "type": "main", "src": "https://cdn-img.tonarinoyj.jp/public/page/2/1002-a", "width": 800, "height": 1137 }
+      ]
+    }
+  }
+}

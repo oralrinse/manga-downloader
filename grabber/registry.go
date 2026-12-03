@@ -53,6 +53,21 @@ var adapters = []Adapter{
 	{ID: "manwa", Name: "MANWA", Ecosystem: "native", Mode: "api",
 		Domains: []string{"manwauu.cc", "manwali.cc", "mwuu.cc", "manwari.cc", "manwadz.cc"},
 		New:     func(g *Grabber) Site { return NewManwa(g) }},
+	// webtoonoku.org is a static catalogue: the series page lists every chapter
+	// as a plain anchor, so it needs less than the generic Madara matcher.
+	{ID: "webtoonoku", Name: "OkuToon", Ecosystem: "native", Mode: "http",
+		Domains: []string{"webtoonoku.org"},
+		New:     func(g *Grabber) Site { return NewWebtoonoku(g) }},
+	// tonarinoyj.jp has no series page: the catalogue is a prev-chain over
+	// static episode JSON documents, seeded from an RSS feed.
+	{ID: "tonarinoyj", Name: "Tonarinoyj", Ecosystem: "native", Mode: "http",
+		Domains: []string{"tonarinoyj.jp"},
+		New:     func(g *Grabber) Site { return NewTonarinoyj(g) }},
+	// readfairytail.com and its three sibling hosts serve the same WordPress
+	// network: one series page, server-rendered chapter anchors, Referer-gated CDN.
+	{ID: "readfairy", Name: "Read Fairy Tail network", Ecosystem: "native", Mode: "http",
+		Domains: []string{"readfairytail.com", "read7deadlysins.com", "readjujutsukaisen.com", "readkingdom.com"},
+		New:     func(g *Grabber) Site { return NewReadFairy(g) }},
 	{ID: "weebcentral", Name: "WeebCentral", Ecosystem: "native", Mode: "http",
 		Domains: []string{"weebcentral.com"},
 		New:     func(g *Grabber) Site { return NewWeebCentral(g) }},

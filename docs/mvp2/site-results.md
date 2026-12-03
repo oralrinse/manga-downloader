@@ -14,20 +14,23 @@ evidence ledgers (`docs/site-integration/raw/*.jsonl`). Rerun it to refresh.
 
 | metric | value |
 |---|---:|
-| canonical matrix rows | 270 |
-| LIVE_DOWNLOAD_VERIFIED (all rounds) | 203 |
-| ... GENERAL / ADULT / UNKNOWN | 161 / 38 / 4 |
-| L8 (two independent runs, identical archives) | 196 |
-| distinct CBZ sha256 among LIVE rows | 197 |
+| canonical matrix rows | 277 |
+| LIVE_DOWNLOAD_VERIFIED (all rounds) | 210 |
+| ... GENERAL / ADULT / UNKNOWN | 168 / 38 / 4 |
+| L8 (two independent runs, identical archives) | 203 |
+| distinct CBZ sha256 among LIVE rows | 204 |
 | BLOCKED / HISTORICAL / UNREACHABLE / ALIAS | 24 / 22 / 20 / 1 |
-| **new independent sources this round** | **27** |
+| **new independent sources, `mvp2-20261203`** | **27** |
 | pages / bytes across those sources | 924 / 432,284,813 |
-| archives written this round | 27 |
+| **new independent sources, `mvp2b-20261203`** | **7** |
+| pages / bytes across those 7 | 279 / 54,459,713 |
+| archives written across both rounds | 34 |
 
 The matrix grew from 233 rows / 166 LIVE / 159 L8 (end of the MVP round) to
-270 / 203 / 196. Of the 37 new LIVE rows, 12 are the MVP round finally being
-published in the matrix (it had never been merged) and 27 are this round's own
-downloads.
+277 / 210 / 203. Of the 44 new LIVE rows, 12 are the MVP round finally being
+published in the matrix (it had never been merged), 27 are the `mvp2` round's
+own downloads, and 7 come from the restarted subtasks (`mvp2b`), which closed
+the two "parser gap" clusters the earlier sweep had only described.
 
 ## 2. Every site has a closure state
 
@@ -37,11 +40,11 @@ downloads.
 | CLOSED_NO_SERIES | 1057 | homepage answered, no series link found |
 | CLOSED_BLOCKED | 252 | 401/403/429/451 or Cloudflare/WAF; **not bypassed** |
 | BROKEN | 213 | inventory marks the adapter/rule broken |
-| CLOSED_UNRECOGNISED | 210 | a series URL exists, no adapter identifies it |
+| CLOSED_UNRECOGNISED | 203 | a series URL exists, no adapter identifies it |
 | CLOSED_LIVE | 42 | verified download recorded, L7 not claimed |
 | CLOSED_LIVE_L7 | 119 | one verified download recorded this round |
 | CLOSED_UNREACHABLE | 81 | DNS/TLS/connect failure |
-| CLOSED_LIVE_L8 | 51 | verified twice, byte-identical archives |
+| CLOSED_LIVE_L8 | 58 | verified twice, byte-identical archives |
 | CLOSED_NO_CHAPTERS | 29 | series page parsed, chapter list empty |
 | CLOSED_FAILED | 28 | chapter listed, download failed |
 | HISTORICAL | 22 | was LIVE in 2026-11-29, no current record |
@@ -57,7 +60,7 @@ The distinction that matters: `CLOSED_UNRECOGNISED` (210) is a *parser* gap,
 *content-shape* problem. Mixing them is how a round convinces itself it is done
 when it is not.
 
-## 3. The 27 new independent sources
+## 3. The 27 new independent sources (`mvp2-20261203`)
 
 All at L8: two independent CLI runs, separate output directories, identical
 page names/counts and identical whole-archive sha256, both `verify-cbz` clean.
@@ -113,6 +116,38 @@ individual verdict.
 `mangahub.us` and `speed-manga.com` were only reachable as redirect targets
 (`mangafox.fun`, `speed-manga.net`); both were re-run directly on their own host
 before being counted (`docs/mvp2/agents/lead/canonical.jsonl`).
+
+### 3b. The 7 sources from the restarted subtasks (`mvp2b-20261203`)
+
+The nine agents of this round failed together at 17:32. Three of their tasks
+were restarted afterwards (`plainhtml-clusters`, `readfairy-adapter`,
+`heavy-unrecognised`); these are what they closed. Every row is two independent
+CLI runs into separate directories, identical whole-archive sha256, both
+`verify-cbz` exit 0.
+
+| domain | adapter | pages | bytes | sha256 (12) |
+|---|---|---:|---:|---|
+| webtoonoku.org | `webtoonoku` (new native) | 16 | 4,277,881 | `97c5e5b2c0aa` |
+| tonarinoyj.jp | `tonarinoyj` (new native) | 32 | 6,928,085 | `e5c29cbe155e` |
+| readfairytail.com | `readfairy` (new native) | 47 | 8,769,835 | `a045528de5ec` |
+| readkingdom.com | `readfairy` | 21 | 10,101,262 | `f64a69410c49` |
+| read7deadlysins.com | `readfairy` | 20 | 3,516,952 | `4a6b7d2eb7d0` |
+| w85.thetowerofgod.com | plain-html (new selector entry) | 113 | 8,899,345 | `610ddce0e61f` |
+| w14.maid-sama.com | plain-html (new selector entry) | 30 | 11,966,353 | `9c1eaa5f5177` |
+
+The three native adapters are `grabber/webtoonoku.go` (3,839 chapters on one
+series, static `#chapterList` + two CDNs), `grabber/tonarinoyj.go` (no series
+page exists; the catalogue is a prev-chain over static
+`/episode/{id}.json` documents seeded from `/rss/series/{id}`) and
+`grabber/readfairy.go` (server-rendered series page, 551 anchors on Fairy Tail,
+`<noscript>` duplicates removed, CDN served because the engine already sends a
+`Referer`). The `w-number` pair needed only one appended selector entry plus a
+lazy-placeholder rule so `data-src` wins over `lazy_placeholder.gif`.
+
+Two hosts in the `w-number` network were deliberately **not** claimed:
+`w22.thebeginningaftertheendmanga.com` lists only 102 of 259 chapters (no
+chapter-list pagination exists, so an entry would silently truncate) and
+`w5.theexiledheavyknight.com` uses a different template. Neither was forced.
 
 ## 4. Mirrors folded, not counted
 

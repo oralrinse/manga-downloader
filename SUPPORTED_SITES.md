@@ -23,6 +23,10 @@
 | jjmhw.cc / jjmhw2.top / mxshm.top / mxs12.cc / ikanhm.top | `jjmhw.go` | 久久漫畫，系列 `/book/<id>`、章节 `/chapter/<id>`，图在 `www.jjmhw13.one`；五个域名同一内容源（同一 CBZ sha256，已记为 MIRROR），内联广告条自动剔除 |
 | manwauu.cc / manwadz.cc / manwali.cc / mwuu.cc / manwari.cc | `manwa.go` | 漫蛙 MANWA，公开 JSON API（`page`/`page_size`/`image_source`），响应 AES-256-CBC 解密后为 WebP；章节表带 `isVip`，付费章不做绕过 |
 | manhua.zaimanhua.com / www.zaimanhua.com | `zaimanhua.go` | 再漫画，Nuxt 薄壳走开放 JSON API `v4api.zaimanhua.com`（detail 带回整组章节表、chapter/detail 返回 `page_url`），图在 images.zaimanhua.com |
+| webtoonoku.org | `webtoonoku.go` | OkuToon，静态目录（单系列 3,839 个 `a.chapter-box`），读者页图在两家 CDN（JPEG + WebP），无 referer/cookie 限制 |
+| tonarinoyj.jp | `tonarinoyj.go` | となりのヤングジャンプ，**没有系列 HTML 页**（`/series/{id}` 全 404）：目录靠静态 `/episode/{id}.json` 的 `prevReadableProductUri` 前向链回溯，用 `/rss/series/{id}` 播种；每章一次 JSON，318 话实测 285s，短篇 1–2 次请求 |
+| readfairytail.com / read7deadlysins.com / readjujutsukaisen.com / readkingdom.com | `readfairy.go` | 同一 WordPress 网络，四个域名一套适配器。`Test()` 认**请求域名**（apex 会 301 到 `ww*`），章节表限定 `div.bg-bg-secondary` 行（Kingdom 有 938 条锚点，其中一条是 "History Spoilers" 导航，已排除），标题取 `h1.my-3`（首个 `<h1>` 是横幅），小数话 `chapter-082-5` 解析为 82.5；CDN 需 Referer，引擎本来就发 |
+| w85.thetowerofgod.com / w14.maid-sama.com | `plainhtml.go`（新增选择器项） | 单系列 WordPress 网络：首页即系列页，章节在 `#Chapters_List`，图在 `div.entry-content`。w85 读者页 113 个 `lazy_placeholder.gif` 双份（`data-src` 是真图、`<noscript>` 是副本），w14 用纯 `src`；新增 `isLazyPlaceholderSrc` 让 `data-src` 优先。`w22…`（只列 259 章中的 102 章）与 `w5…`（另一套模板）**未**纳入，避免静默截断目录 |
 | weebcentral.com | `weebcentral.go` | HTMX 站点 |
 | leercapitulo.co | `leercapitulo.go` | 西语聚合站，🔒 需浏览器 + localStorage 开关 |
 | mangak.io | `mangak.go` | mangabuddy 更名，Next.js，解析 `__NEXT_DATA__` |
@@ -117,3 +121,7 @@
 | m.g-mh.org（G社漫畫） | 章节/章节信息为纯 JSON（`v2.apikk.top/api/v2/...`），但每话图片 URL 藏在**客户端混淆解码器**（`/assets/runtime/chapter-decoder.js`，obfuscator.io + `location.hostname` 白名单防离线复用）里，`images` 字符串须在浏览器内 `window.__cimg.r()` 解码后才得到 `{order,url}` 再拼 `6wm.top` 主机——纯 Go 不可复现，逐话浏览器收割过重 |
 | www.vomicmh.com | 系列页 SSR 可列章节，但读者 `/chapter/...` 是登录墙（实测「请先登录」，10KB 空壳、0 SSR 图） |
 | www.copy3000.com | 拷贝漫画克隆引擎；读者数据 `comic_content_pass` = webpack + 客户端 AES 解密；且境内直连 000、仅代理 200——客户端 AES + 代理双墙 |
+| manhuagui.com / dashumanhua.com | 读者页 200 但**零个 `<img>`**（manhuagui 6,675 B），页面只有 `window["\x65\x76\x61\x6c"](…)` 打包加载器与 `icon_loading.gif` 占位——需在浏览器内执行 JS 才能拼出图址，纯 Go 不可复现 |
+| hentaireader.org | `#readerarea` 在 200 响应里是空的，画廊由混淆的 `reader-blob.js` 生成；CSS 背景图路径（`.page_speed_NNN` → `library/<id>/<sha>.webp`）虽然可推导，但现有 `SiteSelector` 没有读 CSS 背景的能力，没有为它加浏览器运行时 |
+| pie.co.jp | WordPress 静态页，但 48 个"章节"全部外链到 `yondemill.jp/contents/…?view=1` 与 Amazon——没有可下载的免费目录 |
+| matogrosso.jp | 站点已停止更新（首页即「サイト更新停止のご案内」），全部链接跳往 comic-porta.com / eastpress.co.jp |

@@ -1548,7 +1548,7 @@ magerin.com,DEAD,,,,,,,,,DEAD,-,GENERAL,,
 magustoon.org,DEAD,,,,,,,,,DEAD,-,GENERAL,,
 mahouirexnohentaikarte.com,CLOSED_BLOCKED,sweep-probe-a,BLOCKED,False,False,0,,mahouirexnohentaikarte.com,"Errors testing site (a site may be down): received 403 response code from https://animanga-planet.com/manga/25535-mahoui-rex-no-hentai-karte (content-type ""text/html; charset=UTF-8"") Site not recognis",QUEUED_ELIGIBLE,C2_RULES,ADULT,,https://mangasco.com/manga/25535-mahoui-rex-no-hentai-karte
 mahoushoujobu.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,mahoushoujobu.com,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
-maid-sama.com,CLOSED_UNRECOGNISED,sweep-probe-a,UNRECOGNISED,False,False,0,,maid-sama.com,Site not recognised,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://w14.maid-sama.com/manga/maid-sama-chapter-oneshot-special-5/
+maid-sama.com,CLOSED_LIVE_L8,canonical,LIVE,True,True,30,9c1eaa5f517774a2e6cf1a579e0f6bd94b7a32fbb876cbc6fe3529936e6ea83b,maid-sama.com,archived round mvp2b-20261203; raw ledger outranks sweep rows,QUEUED_ELIGIBLE,C2_RULES,GENERAL,plain-html,https://w14.maid-sama.com/
 maidsecret.com,CLOSED_NO_SERIES,sweep-family,NO_SERIES_LINK,False,False,0,,maidsecret.com,home 200 (5508 bytes) but no /manga|/series|/comic|/webtoon link,QUEUED_ELIGIBLE,C1_FAMILY_PROFILE,GENERAL,,
 majorscans.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,ww17.majorscans.com,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 makimaaaaa.com,CLOSED_NO_SERIES,sweep-family,NO_SERIES_LINK,False,False,0,,makimaaaaa.com,home 200 (3064 bytes) but no /manga|/series|/comic|/webtoon link,QUEUED_ELIGIBLE,C1_FAMILY_PROFILE,GENERAL,,
@@ -2580,7 +2580,7 @@ razure.org,CLOSED_UNRECOGNISED,sweep-probe-b,UNRECOGNISED,False,False,0,,razure.
 rdscans.com,CLOSED_LIVE_L7,canonical,LIVE,True,False,33,c8cea51646fc6b532d893891db21894a4f2265f9cbd29c98ae6d1f3646d2dadd,rdscans.com,archived round p23-20261203; raw ledger outranks sweep rows,CLOSED_LIVE,-,GENERAL,tcb (madara-shape),https://rdscans.com/manga/isekai-harem-loop/
 read-horimiya.online,CLOSED_UNRECOGNISED,sweep-probe-b,UNRECOGNISED,False,False,0,,read-horimiya.online,Site not recognised,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://read-horimiya.online/comic/horimiya-chapter-1/
 read-nifteam.info,CLOSED_NO_SERIES,sweep-family,NO_SERIES_LINK,False,False,0,,read-nifteam.info,"home 200 but tiny (75 bytes), no series link",QUEUED_ELIGIBLE,C1_FAMILY_PROFILE,GENERAL,,
-read7deadlysins.com,CLOSED_UNRECOGNISED,sweep-probe-a,UNRECOGNISED,False,False,0,,read7deadlysins.com,Site not recognised,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://ww8.read7deadlysins.com/manga/four-horsemen-of-the-apocalypse/
+read7deadlysins.com,CLOSED_LIVE_L8,canonical,LIVE,True,True,20,4a6b7d2eb7d0d16f291dbefe3e5e7c3a54df141a3a35164230d3e83aad871a5d,read7deadlysins.com,archived round mvp2b-20261203; raw ledger outranks sweep rows,QUEUED_ELIGIBLE,C2_RULES,GENERAL,readfairy,https://read7deadlysins.com/manga/nanatsu-no-taizai/
 readallcomics.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,readallcomics.com,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 readbagabondo.com,DEAD,,,,,,,,,DEAD,-,GENERAL,,
 readberserk.com,DEAD,,,,,,,,,DEAD,-,GENERAL,,
@@ -2591,14 +2591,14 @@ readcomiconline.li,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,rea
 readcomicsonline.lol,CLOSED_LIVE_L7,canonical,LIVE,True,False,42,9f483de9d07130c9d4359f3e49e32d9dd1b981b0f2959e7a2ad1c96c48c0bfaa,readcomicsonline.lol,archived round p24-20261203; raw ledger outranks sweep rows,CLOSED_LIVE,-,GENERAL,Readcomics,https://readcomicsonline.lol/comic/Absolute-Superman/
 readcomicsonline.ru,CLOSED_BLOCKED,lead-sweep,BLOCKED,False,False,0,,readcomicsonline.ru,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 readergen.fr,BROKEN,,,,,,,,,BROKEN,-,GENERAL,profile-madara,
-readfairytail.com,CLOSED_UNRECOGNISED,lead-sweep,UNRECOGNISED,False,False,0,,ww9.readfairytail.com,"Error: site not recognised: no adapter matches ""https://ww9.readfairytail.com/manga/fairy-tail/"" Run `manga-downloader sites` to see the recognised domains.",QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://ww9.readfairytail.com/manga/fairy-tail/
+readfairytail.com,CLOSED_LIVE_L8,canonical,LIVE,True,True,47,a045528de5ec0dcdc7e2830fdcb02c635c01902bda2b83f73c6d9f68cfe73413,readfairytail.com,archived round mvp2b-20261203; raw ledger outranks sweep rows,QUEUED_ELIGIBLE,C2_RULES,GENERAL,readfairy,https://ww9.readfairytail.com/manga/fairy-tail/
 readfreecomics.com,BROKEN,,,,,,,,,BROKEN,-,GENERAL,profile-madara,
 readhindimanga.app,CLOSED_UNRECOGNISED,lead-sweep,UNRECOGNISED,False,False,0,,readhindimanga.app,"Error: site not recognised: no adapter matches ""https://readhindimanga.app/manga/20th-century-boys/"" Run `manga-downloader sites` to see the recognised domains.",QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://readhindimanga.app/manga/20th-century-boys/
 readhunters.xyz,DEAD,,,,,,,,,DEAD,-,GENERAL,profile-madara,
 readichithewitch.com,CLOSED_UNRECOGNISED,sweep-probe-b,UNRECOGNISED,False,False,0,,readichithewitch.com,Site not recognised,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://ww2.readichithewitch.com/manga/ichi-the-witch/
 readjujutsukaisen.com,CLOSED_UNRECOGNISED,sweep-probe-a,UNRECOGNISED,False,False,0,,readjujutsukaisen.com,Site not recognised,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://readjujutsukaisen.com/manga/jujutsu-kaisen-second-light-novel
 readkagurabachimanga.com,CLOSED_UNRECOGNISED,sweep-probe-b,UNRECOGNISED,False,False,0,,readkagurabachimanga.com,Site not recognised,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://ww2.readkagurabachimanga.com/manga/kagurabachi/
-readkingdom.com,CLOSED_UNRECOGNISED,sweep-probe-a,UNRECOGNISED,False,False,0,,readkingdom.com,Site not recognised,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://ww5.readkingdom.com/manga/kingdom-official-japanese-version
+readkingdom.com,CLOSED_LIVE_L8,canonical,LIVE,True,True,21,f64a69410c495c3d892ebc3902593fa27217192f76416e68d7dee1dbccdb8371,readkingdom.com,archived round mvp2b-20261203; raw ledger outranks sweep rows,QUEUED_ELIGIBLE,C2_RULES,GENERAL,readfairy,https://readkingdom.com/manga/kingdom/
 readkisho.me,DEAD,,,,,,,,,DEAD,-,GENERAL,,
 readmanga18.com,CLOSED_NO_CHAPTERS,lead-sweep,NO_CHAPTERS,False,False,0,,readmanga18.com,"/1/006-11959.jpg (content-type ""text/html"") - error downloading page 5: cancelled - error downloading chapter Chapter 1: not found (HTTP 404): page 5: received 404 response code from https://img01.rea",QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://readmanga18.com/manga/magical-girl-wife-raw/
 readmanhua.net,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,onw2026.gercekgiris.it.com,,QUEUED_ELIGIBLE,C2_RULES,ADULT,,
@@ -2948,7 +2948,7 @@ theguildscans.com,BROKEN,,,,,,,,,BROKEN,-,GENERAL,profile-madara,
 thehentai.net,DEAD,,,,,,,,,DEAD,-,GENERAL,,
 thelibraryofohara.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,thelibraryofohara.com,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 themanga.site,DEAD,,,,,,,,,DEAD,-,GENERAL,,
-thetowerofgod.com,CLOSED_UNRECOGNISED,sweep-probe-a,UNRECOGNISED,False,False,0,,thetowerofgod.com,Site not recognised,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://w85.thetowerofgod.com/manga/tower-of-god-chapter-653/
+thetowerofgod.com,CLOSED_LIVE_L8,canonical,LIVE,True,True,113,610ddce0e61f22f6069fffa708d0145e60ef8f947a830ead6f630f20ada8ef24,thetowerofgod.com,archived round mvp2b-20261203; raw ledger outranks sweep rows,QUEUED_ELIGIBLE,C2_RULES,GENERAL,plain-html,https://w85.thetowerofgod.com/
 thienhatruyen.com,DEAD,,,,,,,,,DEAD,-,GENERAL,,
 thienthaitruyen14.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,thienthaitruyen17.com,,QUEUED_ELIGIBLE,C2_RULES,ADULT,,
 thienthaitruyen16.com,DEAD,,,,,,,,,DEAD,-,GENERAL,,
@@ -2976,7 +2976,7 @@ tohomh456.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,tohomh45
 tokyoghoulre.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,ww12.tokyoghoulre.com,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 tokyorevengers.fr,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,tokyorevengers.fr,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 tomilo-lib.ru,DEAD,,,,,,,,,DEAD,-,GENERAL,,
-tonarinoyj.jp,CLOSED_UNRECOGNISED,sweep-probe-a,UNRECOGNISED,False,False,0,,tonarinoyj.jp,Site not recognised,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://tonarinoyj.jp/series/oneshot
+tonarinoyj.jp,CLOSED_LIVE_L8,canonical,LIVE,True,True,32,e5c29cbe155e8bd38f3867214f6ee4b3cf0af928711a0ee8298a20218a8a6b24,tonarinoyj.jp,archived round mvp2b-20261203; raw ledger outranks sweep rows,QUEUED_ELIGIBLE,C2_RULES,GENERAL,tonarinoyj,https://tonarinoyj.jp/rss/series/12207421984544055935
 tongli.com.tw,DEAD,,,,,,,,,DEAD,-,GENERAL,,
 tonizu.top,CLOSED_SHORT_CHAPTER,sweep-probe-a,SHORT_CHAPTER,False,False,1,c85d933dc379766e9d7d076c7783078ecdeadd83590f970bbd5f971670f745d3,tonizu.top,"only 1 pages; verify failed: FAIL /tmp/mvp2/sweep-probe-a/tonizu.top/run1/SıcakKış Ormanı 1 - Bölüm 1.cbz: only 1 image entries, expected at least 3
 exit status 1
@@ -3203,7 +3203,7 @@ webtoonhatti.net,DEAD,,,,,,,,,DEAD,-,GENERAL,,
 webtoonhentai.org,CLOSED_FAILED,lead-sweep,CHAPTER_FAIL,False,False,0,,webtoonhentai.org,"Error: site could not be identified: network or access error site server error (HTTP 500): received 500 response code from https://webtoonhentai.org/webtoon/pentest-ssrf-32188 (content-type ""text/html",QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://webtoonhentai.org/webtoon/pentest-ssrf-32188/
 webtoonia.fun,CLOSED_BLOCKED,sweep-family,BLOCKED,False,False,0,,webtoonia.fun,home served a challenge page,QUEUED_ELIGIBLE,C1_FAMILY_PROFILE,GENERAL,,
 webtoonlib.to,CLOSED_UNRECOGNISED,lead-sweep,UNRECOGNISED,False,False,0,,webtoonlib.to,"Error: site not recognised: no adapter matches ""https://webtoonlib.to/series/the-ramparts-of-ice-l7mf0mzk/"" Run `manga-downloader sites` to see the recognised domains.",QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://webtoonlib.to/series/the-ramparts-of-ice-l7mf0mzk/
-webtoonoku.org,CLOSED_UNRECOGNISED,sweep-probe-b,UNRECOGNISED,False,False,0,,webtoonoku.org,Site not recognised,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://webtoonoku.org/manhwa/martial-peak/
+webtoonoku.org,CLOSED_LIVE_L8,canonical,LIVE,True,True,16,97c5e5b2c0aa328977b795fa28272f75b8d51b094cbf1ef6bff8e5730f9a3c26,webtoonoku.org,archived round mvp2b-20261203; raw ledger outranks sweep rows,QUEUED_ELIGIBLE,C2_RULES,GENERAL,webtoonoku,https://webtoonoku.org/manhwa/martial-peak/
 webtoons.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,www.webtoons.com,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 webtoonscan.com,DEAD,,,,,,,,,DEAD,-,ADULT,,
 webtoonscan.org,CLOSED_LIVE_L7,canonical,LIVE,True,False,7,46d3656e701564d252c0acd78c8f26305093c9cb34e8899d9f3f4ad2df9c7583,webtoonscan.org,archived round p20-2026-12-02; raw ledger outranks sweep rows,CLOSED_LIVE,-,GENERAL,plain-html (theme family),https://webtoonscan.org/manhwa/sticky-rangers/

@@ -27,7 +27,7 @@ DOMAIN      ALIASES  ADAPTER  RATING   LANG     SEARCH  DOWNLOAD  STATE       EV
 manwauu.cc  -        MANWA    UNKNOWN  unknown  no      yes       verified    L8 2026-12-03
 ```
 
-- **284 sites** with the repository's evidence file present, **105** in an
+- **292 sites** with the repository's evidence file present, **105** in an
   installation that has only the binary (adapter + embedded catalogue, no
   matrix). A missing evidence file is not an error: the command degrades to
   `identified` instead of pretending those sites were verified.

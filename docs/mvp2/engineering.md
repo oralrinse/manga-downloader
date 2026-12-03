@@ -269,3 +269,43 @@ rows, because three P25 rows record `www.hentai1.io` while the operator types th
 bare domain; without that the tool printed `SKIP (no recorded series_url)` for
 sites that do have archives.
 
+## 9. Restarted subtasks: three adapters and one shared selector
+
+The nine concurrent agents of this round died together at 17:32. Their remaining
+work was re-dispatched with disjoint ownership; the Lead kept
+`grabber/registry.go` and the golden-order tests. Three tasks finished:
+
+- **`webtoonoku`** (`grabber/webtoonoku.go`, +tests, fixtures in
+  `grabber/testdata/webtoonoku/`) — static catalogue: 3,839 `a.chapter-box`
+  anchors on one series page, reader pages on two CDNs (JPEG + WebP), no
+  referer/cookie challenge.
+- **`tonarinoyj`** (`grabber/tonarinoyj.go`, +tests) — there is no series HTML
+  page (every `/series/{id}` 404s), so the catalogue is a prev-chain walk over
+  static `/episode/{id}.json` documents seeded from `/rss/series/{id}`. Cost is
+  one JSON per chapter: a 318-episode series was measured at 285 s, a one-shot
+  at 1–2 requests. Only `type:"main"` entries are pages.
+- **`readfairy`** (`grabber/readfairy.go`, +tests) — one adapter for
+  `readfairytail.com`, `read7deadlysins.com`, `readjujutsukaisen.com`,
+  `readkingdom.com`. `Test()` keys on the **requested** host because the apex
+  301s to a `ww*` host; the chapter list is scoped to `div.bg-bg-secondary` rows
+  (Kingdom has 938 links, one of which is a "History Spoilers" nav item); the
+  title comes from `h1.my-3` because the first `<h1>` is the banner; decimal
+  slugs (`chapter-082-5`) parse as 82.5.
+- **`w-number` selector entry** (`grabber/plainhtml.go`, appended last) plus
+  `isLazyPlaceholderSrc`: w85's reader ships 113 `lazy_placeholder.gif` nodes
+  whose real URL is in `data-src`, while w14 uses plain `src` with zero
+  `data-src`, so the image assignment stays unconditional and only the
+  placeholder *preference* is new. Existing entries were proven field-identical
+  by `tools/mvp/sel_compare.py`.
+
+Registration is deliberately centralised: the three adapters are declared in
+`grabber/registry.go`, mirrored in the `wantAdapterOrder` golden test, and the
+native-count assertion moved 55 to 58. Evidence round `mvp2b-20261203` carries
+the 7 promoted sources (279 pages, 54,459,713 bytes, all L8), each promoted by
+`tools/mvp2/promote_pair.py` after re-hashing both run directories and running
+`verify-cbz` on both.
+
+`tools/mvp2/report_numbers.py` now reads `CURRENT_ROUND` from
+`tools/site-matrix/gen_matrix.py` instead of carrying its own copy, so a new
+evidence round cannot leave the reports quoting the previous round's counts.
+

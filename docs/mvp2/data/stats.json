@@ -20,8 +20,8 @@
           "GENERAL": 2998
         },
         "path": "docs/mvp2/data/catalog-mvp2.json.gz",
-        "sha256_gzip": "d49b73c91eb512a9718118380fb7f1719de9a3057e3a55908f91bf724a478623",
-        "sha256_json": "3022e7c24f39ea7c1396f48738919ddb59a15b58aa54699b8b3a7dd9ad3ae20a",
+        "sha256_gzip": "cf38ff6a3c8597730553742b3a4b1e41efd04b23097e385901fa2ccd5da1c8b3",
+        "sha256_json": "e70c8f11a76588b6049d73feb840b988c6fd409cca26e9d927c9fd8a11cfc98f",
         "sites": 3627,
         "source_sites": 3627
       },
@@ -80,6 +80,10 @@
         [
           "jjmhw",
           "inventory names differ: ['', 'mangaxiaosi']"
+        ],
+        [
+          "readfairy",
+          "inventory names differ: ['readfairytailedenszeromangaonline', 'readjujutsukaisenmangaonline', 'readkingdommangaonline', 'readnanatsunotaizai7deadlysinsmangaonline']"
         ]
       ],
       "split_alias_group_detail": [],
@@ -101,12 +105,12 @@
         "ALIAS": 0,
         "BLOCKED": 20,
         "HISTORICAL": 20,
-        "LIVE": 196,
+        "LIVE": 203,
         "UNREACHABLE": 17
       },
-      "groups": 253,
-      "matrix_mtime_utc": "2026-12-03T10:35:26.237869+00:00",
-      "matrix_sha256": "02710efb742cbab8914873d23f568da9caad824cc18498b76ee73945a12550b1",
+      "groups": 260,
+      "matrix_mtime_utc": "2026-12-03T12:23:06.174852+00:00",
+      "matrix_sha256": "4a80cdf7eb53da898104f92ddf950db53862a828c1c2d64ab7fbe5ee9590351a",
       "multi_row_groups": [
         {
           "domains": [
@@ -235,11 +239,11 @@
       "row_status": {
         "ALIAS": 1,
         "BLOCKED": 24,
-        "LIVE_DOWNLOAD_VERIFIED": 203,
+        "LIVE_DOWNLOAD_VERIFIED": 210,
         "LIVE_HISTORICAL_2026-11-29": 22,
         "UNREACHABLE": 20
       },
-      "rows": 270
+      "rows": 277
     },
     "realign": {
       "artifact": "docs/mvp2/data/realign.csv",
@@ -273,7 +277,7 @@
       }
     }
   },
-  "generated_at": "2026-12-03T10:35:26+00:00",
+  "generated_at": "2026-12-03T12:23:06+00:00",
   "generated_by": "tools/mvp2/data/build_stats.py",
   "headline": {
     "adult_live": {
@@ -297,24 +301,24 @@
       "value": 20
     },
     "distinct_cbz_hashes": {
-      "derivation": "distinct non-empty cbz_sha256 across all 270 matrix rows; a hash on several mirror domains counts once, and a different hash inside one identity group (twmanga vs twbzmg) does not create a new source",
+      "derivation": "distinct non-empty cbz_sha256 across all 277 matrix rows; a hash on several mirror domains counts once, and a different hash inside one identity group (twmanga vs twbzmg) does not create a new source",
       "source": "site-test-matrix.csv",
-      "value": 219
+      "value": 226
     },
     "distinct_l8_cbz_hashes": {
       "derivation": "distinct non-empty cbz_sha256 attached to the l8_sites groups",
       "source": "site-test-matrix.csv + site-identity.csv",
-      "value": 191
+      "value": 198
     },
     "distinct_live_cbz_hashes": {
       "derivation": "distinct non-empty cbz_sha256 attached to identity groups in live_total",
       "source": "site-test-matrix.csv + site-identity.csv",
-      "value": 198
+      "value": 205
     },
     "general_live": {
       "derivation": "live_total groups whose content_rating is GENERAL",
       "source": "docs/mvp2/data/site-identity.csv + site-test-matrix.csv",
-      "value": 152
+      "value": 159
     },
     "general_sites": {
       "derivation": "total_sites groups whose content_rating is GENERAL under the precedence override > upstream ADULT member > ADULT hostname token > upstream nsfw=false > UNKNOWN",
@@ -329,12 +333,12 @@
     "l8_sites": {
       "derivation": "identity groups with at least one matrix row whose l8 column is yes",
       "source": "site-test-matrix.csv + site-identity.csv",
-      "value": 190
+      "value": 197
     },
     "live_total": {
-      "derivation": "identity groups whose aggregated matrix status bucket is LIVE (a LIVE_DOWNLOAD_VERIFIED or LIVE row); 270 matrix rows fold into 253 groups and the group takes the max rank LIVE > HISTORICAL > BLOCKED > UNREACHABLE > ALIAS",
+      "derivation": "identity groups whose aggregated matrix status bucket is LIVE (a LIVE_DOWNLOAD_VERIFIED or LIVE row); 277 matrix rows fold into 260 groups and the group takes the max rank LIVE > HISTORICAL > BLOCKED > UNREACHABLE > ALIAS",
       "source": "docs/site-integration/inventory/site-test-matrix.csv + docs/mvp2/data/site-identity.csv",
-      "value": 196
+      "value": 203
     },
     "total_sites": {
       "derivation": "distinct identity group (site_id M + 8 hex) with is_placeholder != yes: 3428 groups minus 3 bare-public-suffix placeholders; one group is one content source even when it has many domains or different CBZ hashes",
@@ -375,9 +379,9 @@
       "sha256": "1d21b368ddefdc1dc297485ab659d6401a1abd02c5d9be40763df7d395a1b783"
     },
     "matrix": {
-      "mtime": "2026-12-03T10:35:26.237869+00:00",
+      "mtime": "2026-12-03T12:23:06.174852+00:00",
       "path": "docs/site-integration/inventory/site-test-matrix.csv",
-      "sha256": "02710efb742cbab8914873d23f568da9caad824cc18498b76ee73945a12550b1"
+      "sha256": "4a80cdf7eb53da898104f92ddf950db53862a828c1c2d64ab7fbe5ee9590351a"
     },
     "overrides": {
       "path": "docs/site-integration/inventory/content-overrides.csv",
@@ -385,7 +389,7 @@
     },
     "registry": {
       "path": "grabber/registry.go",
-      "sha256": "534ca756067863c519c953a4f0052ac9eaf34d214e0dfa3f839635c7e4e1a6ba"
+      "sha256": "1289cd31693ca607a12be5f1448a657da14aefb9785880ca5c7f5ee63142cd5c"
     }
   },
   "schema_version": 1
