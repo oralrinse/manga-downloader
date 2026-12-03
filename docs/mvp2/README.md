@@ -65,5 +65,8 @@ number cannot survive a rerun.
 - Archives live in `artifacts/manga-downloader-cbz/` outside the repository and
   are **not** published; hashes are recorded in the ledgers and in
   `SHA256SUMS.txt`.
+- `docs/mvp2/agents/unrecognised/triage.{md,csv}` classifies every site without
+  an archived download (1,632 rows) by what the sweep recorded, so the honest
+  backlog is a table rather than a number.
 - `docs/mvp2/identity-manual.csv` records every mirror/alias decision with its
   evidence, and `docs/mvp2/agents/lead/` holds the Lead's own run records.

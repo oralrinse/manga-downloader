@@ -79,11 +79,14 @@ goes anywhere public.
     sha256. The ledger now lets a canonical archived row outrank an agent sweep
     row, and the disagreement is recorded rather than one side being deleted;
     the placeholder rejection itself is worth a second look later.
-14. **`doujinx-h.com` stopped answering mid-round.** Its two runs are archived
-    and L8, but at promotion time the host returned `read: connection reset by
-    peer` through the proxy, so the adapter could not be re-identified and the
-    row records `adapter: unknown` with a note. The evidence is real; the
-    adapter attribution is not yet known.
+14. **`doujinx-h.com` answers browsers but resets the Go client.** Re-checked this
+    round: the homepage returns 200 in 1.3 s through the proxy, while
+    `tools/mvp2/identify` and the downloader get
+    `read: connection reset by peer` on the series URL — the same shape as
+    `starzmanga.net` (curl 200, Go 403). Its two runs are archived and L8, but the
+    adapter attribution stays `unknown` with a note rather than being guessed from
+    a page the shipped client cannot fetch.
+
 16. **The readfairytail network is a client-rendered site, not a missing
     selector.** The sweep agent reported 588 chapter anchors and 159 static
     `cdn.readfairytail.com` images, implying a cheap fix. Checked by hand on
