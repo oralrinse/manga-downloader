@@ -15,3 +15,14 @@ func cleanText(s string) string {
 		return -1
 	}, s)
 }
+
+// shortDigest abbreviates a digest for human output. Slicing directly panicked
+// on a short or empty digest; a bundle with no generated_at/digest is still a
+// valid input, so display must not crash on it.
+func shortDigest(digest string) string {
+	const width = 12
+	if len(digest) <= width {
+		return digest
+	}
+	return digest[:width]
+}

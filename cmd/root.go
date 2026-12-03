@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"net/url"
 	"os"
 	"os/signal"
 	"path/filepath"
@@ -40,6 +41,11 @@ var settings grabber.Settings
 var rootCmd = &cobra.Command{
 	Use:   "manga-downloader [flags] [url] [ranges]",
 	Short: "Helps you download mangas from websites to CBZ files",
+
+	// A config or runtime failure is not a usage mistake: print it once (in
+	// Execute) instead of dumping the whole help text and repeating it.
+	SilenceUsage:  true,
+	SilenceErrors: true,
 
 	Long: `With manga-downloader you can easily convert/download web based mangas to CBZ files.
 
@@ -181,6 +187,12 @@ var allowPartial bool
 // and passes verification, instead of downloading and re-packing every chapter.
 var resumeDownloads bool
 
+// assumeYes skips the "download all chapters?" confirmation. It never defaults
+// to true: a script that pipes "n" must keep getting exit 130 (see the
+// interrupted/cancelled contract), and downloading a whole series must stay an
+// explicit choice.
+var assumeYes bool
+
 // Run is the main function of the root command, the main downloading cmd. It
 // only maps the outcome of runRoot to the process exit code.
 func Run(cmd *cobra.Command, args []string) {
@@ -266,16 +278,36 @@ func runRoot(cmd *cobra.Command, args []string) int {
 		defer cleanupBAC()
 	}
 
-	s, errs := newSite(getUrlArg(args), &settings)
-	if len(errs) > 0 {
-		errorf("Errors testing site (a site may be down):")
-		for _, err := range errs {
-			errorf(err.Error())
-		}
-	}
-	if s == nil {
-		warnf("Site not recognised")
+	runtimeURL := getUrlArg(args)
+	// Distinguish "not a URL" from "unknown site" and "network problem": they
+	// need different fixes, and the old code reported all three as
+	// "Site not recognised" (deliverable 3).
+	if u, urlErr := url.Parse(runtimeURL); urlErr != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+		errorf("Error: invalid URL %q: expected a full http(s) series URL, e.g. https://example.com/manga/series", runtimeURL)
 		return exitFailure
+	}
+
+	s, errs := newSite(runtimeURL, &settings)
+	if s == nil {
+		if len(errs) > 0 {
+			errorf("Error: site could not be identified: network or access error")
+			for _, err := range errs {
+				errorf("  %s", describeFetchError(err))
+			}
+			errorf("Check the URL, your connection and the proxy (--proxy), then retry.")
+		} else {
+			errorf("Error: site not recognised: no adapter matches %q", runtimeURL)
+			errorf("Run `manga-downloader sites` to see the recognised domains.")
+		}
+		return exitFailure
+	}
+	if len(errs) > 0 {
+		// Another adapter matched, so this is context, not a failure: some
+		// candidates could not be tested (usually a site being down).
+		warnf("Some site adapters failed while identifying the URL (they were skipped):")
+		for _, err := range errs {
+			warnf("  %s", describeFetchError(err))
+		}
 	}
 	s.InitFlags(cmd)
 
@@ -287,10 +319,10 @@ func runRoot(cmd *cobra.Command, args []string) int {
 			return exitInterrupt
 		}
 		if ctx.Err() != nil {
-			errorf("Error fetching title: %s (--timeout %s exceeded)", err, overallTimeout)
+			errorf("Error fetching title: %s (--timeout %s exceeded)", describeFetchError(err), overallTimeout)
 			return exitFailure
 		}
-		errorf("Error fetching title: %s", err)
+		errorf("Error fetching title: %s", describeFetchError(err))
 		return exitFailure
 	}
 
@@ -299,7 +331,7 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	if len(errs) > 0 {
 		errorf("Errors fetching chapters:")
 		for _, err := range errs {
-			errorf(err.Error())
+			errorf("%s", describeFetchError(err))
 		}
 		if sigCtx.Err() != nil {
 			warnf("\nInterrupted: nothing was downloaded")
@@ -327,25 +359,29 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	rangeRequested := len(args) > 1
 	// ranges argument is not provided
 	if len(args) == 1 {
-		prompt := promptui.Prompt{
-			Label:     fmt.Sprintf("Do you want to download all %d chapters", len(chapters)),
-			IsConfirm: true,
-		}
+		if !assumeYes {
+			prompt := promptui.Prompt{
+				Label:     fmt.Sprintf("Do you want to download all %d chapters", len(chapters)),
+				IsConfirm: true,
+			}
 
-		_, err := prompt.Run()
-
-		if err != nil {
-			// declining the prompt is a user cancellation, not a success: a
-			// script that pipes "n" must not see exit 0 with no output (P13
-			// site integration, E17).
-			warnf("Canceled by user; nothing was downloaded")
-			return exitInterrupt
+			if _, promptErr := prompt.Run(); promptErr != nil {
+				// declining the prompt is a user cancellation, not a success: a
+				// script that pipes "n" must not see exit 0 with no output (P13
+				// site integration, E17).
+				warnf("Canceled by user; nothing was downloaded")
+				return exitInterrupt
+			}
 		}
 
 		// chapters is SortByNumber()-sorted, so its ends are the true
 		// range: a hardcoded Begin: 1 silently dropped chapter 0 and any
 		// 0.x prologue, and mislabeled series not starting at 1 (#176)
 		rngs = []ranges.Range{allChaptersRange(chapters)}
+		// The bundle packer takes the range from settings for the filename's
+		// chapter number; leaving it empty produced names like
+		// "Series  - bundle.cbz" on the download-all path.
+		settings.Range = rangeString(rngs[0])
 	} else {
 		// ranges parsing
 		settings.Range = getRangesArg(args)
@@ -374,12 +410,25 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	}
 
 	// sort and filter specified ranges
+	listed := len(chapters)
+	firstListed, lastListed := chapters[0].GetNumber(), chapters[len(chapters)-1].GetNumber()
 	chapters = chapters.FilterRanges(rngs)
 
 	if len(chapters) == 0 {
-		warnf("No chapters found for the specified ranges")
+		requestedText := settings.Range
+		if requestedText == "" {
+			requestedText = rangeString(rngs[0])
+		}
+		warnf(
+			"No chapters found for the specified ranges %q: the series lists %d chapter(s), %g..%g",
+			requestedText, listed, firstListed, lastListed,
+		)
 		return exitFailure
 	}
+
+	// Say exactly what was selected before any bytes are downloaded, so a
+	// mistyped range is obvious in the log instead of only in the filenames.
+	fmt.Fprintf(progressOutput, "Selected %d of %d listed chapter(s): %s\n", len(chapters), listed, chapterSelectionString(chapters))
 
 	// download chapters
 	wg := sync.WaitGroup{}
@@ -420,10 +469,16 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	var currentPhase atomic.Value
 	setPhase := func(phase string) { currentPhase.Store(phase) }
 
-	// progress bar
+	// progress bar. When stdout is not a terminal (a pipe, a log file, a CI
+	// run) mpb would repaint every frame on its own line and bury the result;
+	// keep the textual log clean and let the "saved file" lines tell the story.
+	barOutput := progressOutput
+	if !term.IsTerminal(int(os.Stdout.Fd())) {
+		barOutput = io.Discard
+	}
 	p := mpb.New(
 		mpb.WithWidth(40),
-		mpb.WithOutput(progressOutput),
+		mpb.WithOutput(barOutput),
 		mpb.WithAutoRefresh(),
 	)
 
@@ -498,7 +553,7 @@ launch:
 
 			chapter, err := s.FetchChapter(chap)
 			if err != nil {
-				errorf("- error fetching chapter %s: %s", chap.GetTitle(), err.Error())
+				errorf("- error fetching chapter %s: %s", chap.GetTitle(), describeFetchError(err))
 				recordFailure(chap.GetTitle())
 				<-g
 				return
@@ -577,14 +632,14 @@ launch:
 					if !settings.Bundle {
 						bar.SetCurrent(int64(idx))
 					}
-					errorf("- error downloading page %d: %s", idx+1, err.Error())
+					errorf("- error downloading page %d: %s", idx+1, describeFetchError(err))
 				} else {
 					// Increment by 1 since we're processing one page at a time
 					bar.IncrBy(1)
 				}
 			})
 			if err != nil {
-				errorf("- error downloading chapter %s: %s", chapter.GetTitle(), err.Error())
+				errorf("- error downloading chapter %s: %s", chapter.GetTitle(), describeFetchError(err))
 				if !settings.Bundle {
 					bar.Abort(false)
 				}
@@ -623,13 +678,14 @@ launch:
 					bar.IncrBy(1) // Increment archive progress
 				})
 				if err != nil {
-					errorf(err.Error())
+					errorf("- error creating archive for chapter %s: %s", chapter.GetTitle(), err.Error())
 					recordFailure(chapter.GetTitle())
 				} else {
 					mu.Lock()
 					okCount++
 					savedFiles = append(savedFiles, saved)
 					mu.Unlock()
+					fmt.Fprintf(progressOutput, "- %s %s\n", color.GreenString("saved file"), color.HiBlackString(saved))
 				}
 				if !bar.Completed() {
 					// the bar can no longer reach its total (packing failed or
@@ -672,11 +728,13 @@ launch:
 			errorf("No chapter could be downloaded")
 			return exitFailure
 		}
-		// A chapter counted as saved must still be on disk: a packer that
-		// returned a name but published nothing would otherwise pass.
+		// A chapter counted as saved must still be usable on disk: a packer
+		// that returned a name but published nothing (or a truncated zip)
+		// would otherwise pass. Raw format saves a directory, so verifySavedArchive
+		// accepts directories.
 		for _, f := range savedFiles {
-			if _, statErr := os.Stat(filepath.Join(settings.OutputDir, f)); statErr != nil {
-				errorf("- saved file missing: %s: %s", f, statErr)
+			if verifyErr := verifySavedArchive(filepath.Join(settings.OutputDir, f)); verifyErr != nil {
+				errorf("- %s", verifyErr)
 				recordFailure(f)
 			}
 		}
@@ -753,8 +811,8 @@ launch:
 		}
 		return exitFailure
 	}
-	if _, statErr := os.Stat(filepath.Join(settings.OutputDir, filename)); statErr != nil {
-		errorf("Bundle was reported as saved but is missing: %s", statErr)
+	if verifyErr := verifySavedArchive(filepath.Join(settings.OutputDir, filename)); verifyErr != nil {
+		errorf("Bundle was reported as saved but is not usable: %s", verifyErr)
 		return exitFailure
 	}
 
@@ -803,7 +861,10 @@ func Execute() {
 
 	if err := rootCmd.Execute(); err != nil {
 		// Errors belong on stderr: stdout must stay parseable for --json.
-		fmt.Fprintln(os.Stderr, err)
+		// Cobra's SilenceErrors/SilenceUsage are on (see rootCmd), so this is
+		// the single place the message is printed instead of "Error:" + usage +
+		// the error again.
+		fmt.Fprintf(os.Stderr, "Error: %s\n", err)
 		exit(1)
 	}
 }
@@ -842,6 +903,19 @@ func init() {
 	rootCmd.Flags().StringVar(&bacURL, "bac-url", bac.DefaultURL, "BAC daemon base URL")
 	rootCmd.Flags().StringVar(&bacTokenFile, "bac-token-file", "", "BAC daemon.json holding the bearer token (default: $BAC_DAEMON_JSON)")
 	rootCmd.Flags().StringVar(&bacRender, "bac-render", "", `comma-separated URL prefixes to render through BAC, e.g. "https://taiyo.moe/series/,https://www.mangahere.cc/manga/"`)
+	// Config file and environment variables: resolved in PreRunE so the
+	// precedence (CLI > env > file > default) applies to the download command
+	// only; subcommands such as sites/catalog keep their own flags untouched.
+	rootCmd.PersistentFlags().StringVar(&configFileFlag, "config", "", `config file (default: $MANGA_DOWNLOADER_CONFIG or <user-config-dir>/manga-downloader/config.json)`)
+	rootCmd.PreRunE = func(cmd *cobra.Command, args []string) error {
+		if v, _ := cmd.Flags().GetBool("version"); v {
+			return nil
+		}
+		return applyConfig(cmd)
+	}
+	// -y/--yes skips the interactive "download all chapters?" confirmation;
+	// without it the prompt (and exit 130 on decline) is unchanged.
+	rootCmd.Flags().BoolVarP(&assumeYes, "yes", "y", false, "download all chapters without asking for confirmation")
 	// set as persistent, so version command does not complain about the -o flag set via docker
 	rootCmd.PersistentFlags().StringVarP(&settings.OutputDir, "output-dir", "o", "./", "output directory for the downloaded files")
 }
@@ -893,6 +967,48 @@ func colorizeHelp(help string) string {
 	})
 
 	return help
+}
+
+// rangeString renders a range the way the user would type it.
+func rangeString(r ranges.Range) string {
+	if r.Begin == r.End {
+		return fmt.Sprintf("%g", r.Begin)
+	}
+	return fmt.Sprintf("%g-%g", r.Begin, r.End)
+}
+
+// chapterSelectionString compresses the selected chapter numbers for the
+// pre-download line: consecutive integers become "a-b", while decimals and gaps
+// stay explicit ("1-3, 5, 7.5").
+func chapterSelectionString(chapters grabber.Filterables) string {
+	numbers := make([]float64, 0, len(chapters))
+	for _, chapter := range chapters {
+		numbers = append(numbers, chapter.GetNumber())
+	}
+	sort.Float64s(numbers)
+
+	unique := numbers[:0]
+	for _, number := range numbers {
+		if len(unique) == 0 || unique[len(unique)-1] != number {
+			unique = append(unique, number)
+		}
+	}
+
+	parts := make([]string, 0, len(unique))
+	for i := 0; i < len(unique); {
+		j := i
+		for j+1 < len(unique) && unique[j+1] == unique[j]+1 {
+			j++
+		}
+		if j > i {
+			parts = append(parts, fmt.Sprintf("%g-%g", unique[i], unique[j]))
+		} else {
+			parts = append(parts, fmt.Sprintf("%g", unique[i]))
+		}
+		i = j + 1
+	}
+
+	return strings.Join(parts, ", ")
 }
 
 func getRangesArg(args []string) string {

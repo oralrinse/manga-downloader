@@ -77,9 +77,9 @@ var profilesListCmd = &cobra.Command{
 		w.Flush()
 		st := set.Stats()
 		fmt.Printf("\n%d profiles (%d enabled, %d verified) · schema v%d · %s\n",
-			st.Total, st.Enabled, st.Verified, set.SchemaVersion, set.Digest[:12])
+			st.Total, st.Enabled, st.Verified, set.SchemaVersion, shortDigest(set.Digest))
 		if set.OverlayProfiles > 0 {
-			fmt.Printf("local store: %s (%d decisions, digest %s)\n", set.OverlayPath, set.OverlayProfiles, set.OverlayDigest[:12])
+			fmt.Printf("local store: %s (%d decisions, digest %s)\n", set.OverlayPath, set.OverlayProfiles, shortDigest(set.OverlayDigest))
 		}
 		return nil
 	},

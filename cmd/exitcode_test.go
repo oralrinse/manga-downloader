@@ -155,6 +155,13 @@ var testStderr io.Writer
 
 func runM1(t *testing.T, f *fakeSite, outDir string, bundle bool, args ...string) int {
 	t.Helper()
+	return runM1WithCapture(t, f, outDir, bundle, nil, io.Discard, args...)
+}
+
+// runM1WithCapture is runM1 with two extras tests need: additional flag values
+// (e.g. --yes) and a writer that captures the progress/selected-chapter output.
+func runM1WithCapture(t *testing.T, f *fakeSite, outDir string, bundle bool, extra map[string]string, progress io.Writer, args ...string) int {
+	t.Helper()
 
 	prevSite, prevCtx, prevOut, prevErr := newSite, newSignalContext, progressOutput, errorOutput
 	prevSettings, prevAllow, prevResume := settings, allowPartial, resumeDownloads
@@ -163,7 +170,7 @@ func runM1(t *testing.T, f *fakeSite, outDir string, bundle bool, args ...string
 		settings, allowPartial, resumeDownloads = prevSettings, prevAllow, prevResume
 	})
 
-	progressOutput = io.Discard
+	progressOutput = progress
 	if testStderr != nil {
 		errorOutput = testStderr
 	} else {
@@ -196,6 +203,7 @@ func runM1(t *testing.T, f *fakeSite, outDir string, bundle bool, args ...string
 		"allow-partial":     "false",
 		"resume":            strconv.FormatBool(resumeDownloads),
 		"version":           "false",
+		"yes":               "false",
 	}
 	for k, v := range flags {
 		// --output-dir is a persistent flag (shared by subcommands)
@@ -205,6 +213,15 @@ func runM1(t *testing.T, f *fakeSite, outDir string, bundle bool, args ...string
 		}
 		if err := target.Set(k, v); err != nil {
 			t.Fatalf("setting flag %q: %v", k, err)
+		}
+	}
+	for k, v := range extra {
+		target := rootCmd.Flags()
+		if target.Lookup(k) == nil {
+			target = rootCmd.PersistentFlags()
+		}
+		if err := target.Set(k, v); err != nil {
+			t.Fatalf("setting extra flag %q: %v", k, err)
 		}
 	}
 

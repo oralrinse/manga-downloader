@@ -42,7 +42,12 @@ func showVersion() {
 
 	res, err := latest.Check(vcheck, Tag)
 	if err != nil {
-		fmt.Printf("Error checking for updates: %s\n", err)
+		// The update check is best-effort and needs the network: a failure
+		// must not pollute stdout (scripts parse `version`) nor turn a
+		// successful version query into a non-zero exit. Say "unknown" on
+		// stdout and put the detail on stderr as a warning.
+		fmt.Println(color.HiBlackString("unknown (update check failed)"))
+		warnf("could not check for updates: %s", err)
 		return
 	}
 	if res.Outdated {
