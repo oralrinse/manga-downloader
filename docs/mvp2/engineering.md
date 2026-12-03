@@ -232,6 +232,16 @@ on all 17 packages, `python3 -m py_compile` on every tracked tool, `verify-cbz`
 38/38 on the archived round CBZ, six representative sites re-downloaded to the
 recorded sha256, and `make_sums.py --check` clean.
 
+## 7b. Rebuilding the candidate after the audit
+
+The audit fixes change behaviour, so the release candidate was rebuilt at the
+closure commit rather than re-labelled: `2ee697e` differs from the built revision
+only in documentation and the checksum manifest. The five artifacts of that
+build are listed in `install/install-verification.md` §12, verify in place from
+`artifacts/manga-downloader-cbz/mvp2-dist-b3d5541/` (both `sha256sums.txt` and
+`build.log` check 5/5), and the shipped binary reproduced seven archived sources
+byte for byte plus the MANWA archive on Windows natively.
+
 ## 8. Reader guards added after the independent audit
 
 The MVP-2 audit found two ways a truncated chapter could still be archived, both

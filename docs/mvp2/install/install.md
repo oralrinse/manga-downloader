@@ -20,7 +20,9 @@ Build provenance: commit `b3d5541` (`b3d5541a1aa144cc96f428af9c38e685e2f9e133`),
 `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`; all three report
 `vcs.modified=false`. The binaries were built from `b3d5541`, which carries the
 audit follow-up: the only behavioural change since the previous candidate is the
-pair of reader guards described in `engineering.md` §8. Verify an artifact with `sha256sum` (Linux) or
+pair of reader guards described in `engineering.md` §8. The commit carrying these pages
+(`2ee697e`) adds only this documentation and the checksum manifest, so no Go source differs
+between the built revision and the shipped tree. Verify an artifact with `sha256sum` (Linux) or
 `Get-FileHash -Algorithm SHA256` (Windows); full hashes are in
 `sha256sums.txt`, build metadata in `build-info.txt`.
 
