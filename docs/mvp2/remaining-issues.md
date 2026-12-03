@@ -78,6 +78,19 @@ goes anywhere public.
     peer` through the proxy, so the adapter could not be re-identified and the
     row records `adapter: unknown` with a note. The evidence is real; the
     adapter attribution is not yet known.
+16. **The readfairytail network is a client-rendered site, not a missing
+    selector.** The sweep agent reported 588 chapter anchors and 159 static
+    `cdn.readfairytail.com` images, implying a cheap fix. Checked by hand on
+    2026-12-03: the homepage's "chapter anchors" are direct
+    `/chapter/<slug>-chapter-N/` links to *chapters*, not a series listing;
+    the real series page is `https://ww9.readfairytail.com/manga/<slug>/` (200,
+    232 KB) and it contains the title (`h1`) but **no chapter list** — the payload
+    is loaded by a Vite bundle (`/build/assets/site-*.js`), and the two obvious
+    endpoints (`/manga/<slug>/chapters/`, `/api/manga/<slug>/chapters`) both 404.
+    Chapter pages themselves are cheap (`img.js-page` with plain `src`), so this
+    is one JSON endpoint away from being a thin adapter; without it the site needs
+    a JS runtime for the chapter list, which is more than one source is worth
+    today. Recorded so the next round does not re-derive it.
 15. **`lectovela.com` apex is `DEAD`, `leer.lectovela.com` serves content.**
     `leemiau.com` is an entry point to `leer.lectovela.com`; the apex row comes
     from a probe that saw no site. A future pass should probe subdomains before
