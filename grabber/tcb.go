@@ -34,7 +34,12 @@ type TcbChapter struct {
 
 // Test returns true if the URL is a compatible TCBScans URL
 func (t *Tcb) Test() (bool, error) {
-	re := regexp.MustCompile(`manga\/(.*)\/$`)
+	// The series slug is a single path segment; the trailing slash is optional
+	// because some Madara hosts serve /manga/<slug> and 308-redirect to the
+	// slash-less form (zazamanga.com). Adding the optional slash and stopping
+	// the segment at a separator keeps a reader URL like
+	// /manga/<slug>/chapter-1/ from being read as a series called "chapter-1".
+	re := regexp.MustCompile(`manga/([^/?#]+)/?$`)
 	if !re.MatchString(t.URL) {
 		return false, nil
 	}
@@ -66,7 +71,7 @@ func (t *Tcb) Test() (bool, error) {
 			// a bare "li" match would pick up those volume headers (and their
 			// empty list-wrapper <li>) as bogus duplicate chapters alongside
 			// the real ones.
-			t.chaps = body.Find("li.wp-manga-chapter")
+			t.chaps = body.Find("li.wp-manga-chapter, div.wp-manga-chapter")
 			if t.chaps.Length() > 0 {
 				return true, nil
 			}
@@ -90,7 +95,7 @@ func (t *Tcb) Test() (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	t.chaps = body.Find("li.wp-manga-chapter")
+	t.chaps = body.Find("li.wp-manga-chapter, div.wp-manga-chapter")
 	return t.chaps.Length() > 0, nil
 }
 

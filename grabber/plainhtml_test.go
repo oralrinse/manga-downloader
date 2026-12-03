@@ -311,3 +311,47 @@ func TestSanitizeTitle(t *testing.T) {
 		}
 	}
 }
+
+// TestJoinImageURL pins the origin join. BaseUrl() returns "scheme://host" with
+// no trailing slash, so the old plain concatenation turned a reader fragment
+// into "www.oremanga.netwidth" and a slash-less path into "hostmedia/x.webp".
+func TestJoinImageURL(t *testing.T) {
+	cases := []struct{ base, img, want string }{
+		{"https://www.oremanga.net", "/media/a.webp", "https://www.oremanga.net/media/a.webp"},
+		{"https://www.oremanga.net", "media/a.webp", "https://www.oremanga.net/media/a.webp"},
+		{"https://www.oremanga.net/", "/media/a.webp", "https://www.oremanga.net/media/a.webp"},
+		{"https://www.oremanga.net/", "media/a.webp", "https://www.oremanga.net/media/a.webp"},
+	}
+	for _, c := range cases {
+		if got := joinImageURL(c.base, c.img); got != c.want {
+			t.Errorf("joinImageURL(%q, %q) = %q, want %q", c.base, c.img, got, c.want)
+		}
+	}
+}
+
+// TestPlainHTMLDropsFragmentImageCandidates covers the oremanga.net reader: one
+// lazy image yields the bare word "width" instead of a URL. It must be skipped
+// rather than requested as "https://hostwidth".
+func TestPlainHTMLDropsFragmentImageCandidates(t *testing.T) {
+	doc, err := goquery.NewDocumentFromReader(strings.NewReader(
+		`<html><body><div><img class="page" src="width"><img class="page" src="/media/a.webp"></div></body></html>`))
+	if err != nil {
+		t.Fatalf("parse: %v", err)
+	}
+	m := PlainHTML{
+		Grabber: &Grabber{URL: "https://www.oremanga.net/manga/isekai-walking/"},
+		site:    SiteSelector{Image: "img.page"},
+	}
+	chapter := &Chapter{}
+	m.appendPageImages(chapter, doc, "https://www.oremanga.net/manga/isekai-walking/chapter-1")
+
+	if len(chapter.Pages) != 1 {
+		t.Fatalf("expected 1 page after dropping the fragment, got %d (%v)", len(chapter.Pages), chapter.Pages)
+	}
+	if got := chapter.Pages[0].URL; got != "https://www.oremanga.net/media/a.webp" {
+		t.Fatalf("page URL = %q", got)
+	}
+	if chapter.PagesCount != 1 {
+		t.Fatalf("PagesCount = %d, want 1", chapter.PagesCount)
+	}
+}

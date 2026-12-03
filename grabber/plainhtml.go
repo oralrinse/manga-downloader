@@ -521,7 +521,17 @@ func (m PlainHTML) appendPageImages(chapter *Chapter, doc *goquery.Document, pag
 			continue
 		}
 		if !strings.HasPrefix(img, "http") {
-			img = m.BaseUrl() + img
+			// A reader occasionally hands back an attribute fragment instead of
+			// a URL — oremanga.net yields "width" from a lazy image whose real
+			// address goes through a `/_next/image?url=` wrapper. Concatenating
+			// that onto the base produced "www.oremanga.netwidth", so a
+			// candidate with neither a path separator nor an extension is
+			// dropped instead of being requested.
+			if !strings.ContainsAny(img, "/.") {
+				color.Yellow("page %d of %s has a fragment instead of a URL (%q), ignoring it", len(chapter.Pages), chapter.GetTitle(), img)
+				continue
+			}
+			img = joinImageURL(m.BaseUrl(), img)
 		}
 		chapter.Pages = append(chapter.Pages, Page{
 			Number: int64(len(chapter.Pages)),
@@ -553,6 +563,19 @@ func (m PlainHTML) chapterPageURL(f Filterable) string {
 		return c.URL
 	}
 	return m.URL
+}
+
+// joinImageURL attaches a relative page path to the site's origin. BaseUrl is
+// "scheme://host" with no trailing slash, so the separator has to be explicit:
+// plain concatenation produced "www.oremanga.netwidth" for a candidate that was
+// not a path at all, and would produce "hostmedia/x.webp" for a real path that
+// simply lacks a leading slash.
+func joinImageURL(base, img string) string {
+	base = strings.TrimRight(base, "/")
+	if !strings.HasPrefix(img, "/") {
+		img = "/" + img
+	}
+	return base + img
 }
 
 // getPlainHTMLImageURL collects the reader's page images without knowing the
