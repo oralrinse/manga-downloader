@@ -50,6 +50,13 @@ manwauu.cc  -        MANWA    UNKNOWN  unknown  no      yes       verified    L8
 - Evidence levels now show `L8` when the matrix says two independent runs
   matched; before, the same site printed `L7` and understated what was proved.
 
+`catalog stats` is the other view and says so out loud: it prints
+`content src upstream NSFW label unless the snapshot states a rating` and the
+raw `nsfw` count, because its numbers come from the embedded upstream snapshot
+(3,627 sites, GENERAL 3,039 / ADULT 588) rather than from the verification
+matrix that `sites` uses. A reader who runs both commands now sees why the two
+totals differ instead of assuming one of them is broken.
+
 ## 3. Chapter selection is visible and honest
 
 ```console

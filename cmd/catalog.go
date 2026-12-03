@@ -46,6 +46,11 @@ var catalogStatsCmd = &cobra.Command{
 		fmt.Printf("rules       %d\n", st.Rules)
 		fmt.Printf("repos       %d\n", st.Repos)
 		printCounts("content", st.ByContent)
+		// The snapshot is generated upstream and carries the NSFW boolean, not a
+		// verified content rating, so say where these numbers come from. `sites`
+		// is the other view: it reads the verification matrix instead.
+		fmt.Printf("content src upstream NSFW label unless the snapshot states a rating\n")
+		fmt.Printf("nsfw        %d (kept verbatim; `sites` shows the verification-matrix rating)\n", st.NSFW)
 		printCounts("access", st.ByAccess)
 		printCounts("age gate", st.ByAgeGate)
 		printCounts("status", st.ByStatus)
