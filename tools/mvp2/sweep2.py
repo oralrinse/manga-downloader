@@ -94,9 +94,9 @@ def probe(domain, proxy, timeout):
     return row
 
 
-def run_cli(binary, url, out_dir, proxy, log_path, opts):
+def run_cli(binary, url, out_dir, proxy, log_path, opts, chapter="1"):
     os.makedirs(out_dir, exist_ok=True)
-    cmd = [binary, url, "1", "-f", "cbz", "-o", out_dir, "-r", "1", "--timeout", "90s"]
+    cmd = [binary, url, chapter, "-f", "cbz", "-o", out_dir, "-r", "1", "--timeout", "90s"]
     if proxy:
         cmd += ["-x", proxy]
     cmd += opts
@@ -130,6 +130,25 @@ def verify(binary_cbz, cbz):
     cmd = ["go", "run", "./tools/verify-cbz", cbz]
     proc = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True)
     return proc.returncode, (proc.stdout + proc.stderr).strip().splitlines()[-1] if (proc.stdout or proc.stderr) else ""
+
+
+LISTED_RE = re.compile(r"lists (\d+) chapter\(s\), (\d+)\.\.(\d+)")
+
+
+def first_listed_chapter(text):
+    """Return the first chapter the site actually lists.
+
+    A series whose archive starts later than chapter 1 (a licensed run that
+    drops the opening volumes, a migrated site, a long weekly) answers
+    'No chapters found for the specified ranges "1"' while being perfectly
+    downloadable. Probing chapter 1 alone would record it as NO_CHAPTERS and
+    blame the parser for a range mismatch, so the sweep retries at the first
+    chapter the site reports.
+    """
+    match = LISTED_RE.search(text)
+    if not match:
+        return ""
+    return match.group(2)
 
 
 def classify(exit_code, text):
@@ -168,6 +187,16 @@ def sweep_one(domain, args, out_root):
         return row
 
     exit_code, text = run_cli(args.binary, row["series_url"], os.path.join(out_dir, "run1"), args.proxy, log_path, args.opts)
+    retry_chapter = first_listed_chapter(text) if exit_code != 0 else ""
+    if retry_chapter:
+        # Retry at a chapter that exists before calling this a parser failure;
+        # the evidence then describes the chapter actually fetched.
+        exit_code, text = run_cli(
+            args.binary, row["series_url"], os.path.join(out_dir, "run1"),
+            args.proxy, log_path, args.opts, chapter=retry_chapter,
+        )
+        row["chapter_retry"] = "first listed chapter"
+    row["chapter"] = retry_chapter or "1"
     row["exit_code"] = exit_code
     cbz1 = pick_cbz(os.path.join(out_dir, "run1"))
     if exit_code != 0 or not cbz1:

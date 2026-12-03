@@ -167,6 +167,13 @@ func readSiteMatrix(path string) (*siteEvidence, error) {
 			EvidenceDate:  field(rec, "evidence_date"),
 			Notes:         field(rec, "notes"),
 		}
+		// evidence_level records how far the download got (7 = verified chapter),
+		// while l8 records whether two independent runs produced the same archive.
+		// A site that passed both is L8 evidence; showing "L7" for it understates
+		// what was proved and makes the directory disagree with the reports.
+		if csvYes(field(rec, "l8")) && row.EvidenceLevel == "7" {
+			row.EvidenceLevel = "8"
+		}
 		ev.Rows[domain] = row
 		if status == "ALIAS" {
 			if m := aliasOfPattern.FindStringSubmatch(row.Notes); len(m) == 2 {
@@ -209,6 +216,18 @@ func verificationFor(status string) string {
 		return siteStateAlias
 	default:
 		return siteStateIdentified
+	}
+}
+
+// csvYes reports whether a CSV column holds an affirmative value. The matrix
+// writes "yes"/"no" for l7/l8, but older rows and hand-edited files use the
+// usual spellings, so all of them are accepted.
+func csvYes(value string) bool {
+	switch strings.ToLower(strings.TrimSpace(value)) {
+	case "yes", "true", "1", "y":
+		return true
+	default:
+		return false
 	}
 }
 

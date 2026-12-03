@@ -121,7 +121,10 @@ def main() -> int:
     downloads, regressions, archives = [], [], []
     skipped = []
 
-    pairs = list(zip(args.results, args.run_root))
+    # A results file can be fed by several run roots: the first sweep batch ran
+    # into a different directory than the rest. Try every root for every file
+    # rather than pairing positionally, which silently dropped archives.
+    pairs = [(results, root) for results in args.results for root in args.run_root]
     for results_path, root in pairs:
         with open(results_path, encoding="utf-8") as fh:
             for line in fh:
