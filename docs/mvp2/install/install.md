@@ -8,20 +8,19 @@ substitute your own.
 
 | target | artifact | size | sha256 |
 |---|---|---:|---|
-| Windows x86-64 | `manga-downloader-windows-amd64.exe` | 28334592 | `bfb2ec73bd18385e7b5beae53749d2364b96482687d598d5777bc82b01a21b91` |
-| Linux x86-64 | `manga-downloader-linux-amd64` | 27635901 | `e070056e49a7904f21a265ee4e1733a8895f754f96c44fe7729dd782b3067f4a` |
-| Linux arm64 | `manga-downloader-linux-arm64` | 26178423 | `67906673bc8ccba5df7d58dadf50981bc3d76fd4dff6775865cd44e14a557446` |
+| Windows x86-64 | `manga-downloader-windows-amd64.exe` | 28336128 | `5d38a770c2b3d9613a602c3e13ba3d1fc3032c0cc2298f7d36d5232fcfbf5beb` |
+| Linux x86-64 | `manga-downloader-linux-amd64` | 27636069 | `0657174b957cf492ac950d08ff82be25b9fb193a5a8e8ec8d45a2a473109b556` |
+| Linux arm64 | `manga-downloader-linux-arm64` | 26178823 | `6a78a22d9c98acb29722fc655a1da7c8de5b1e70da9ef60e0b6281a1424c6c4c` |
 
 Archive verification tool built from the same commit:
-`verify-cbz-linux-amd64` (`d1483e22c9452e0b0454c13ac68f8833ceb7646de4486d2c631fdcd56923e4ab`)
-and `verify-cbz-windows-amd64.exe` (`151f8af6f19db0a833006f6f1e1fe1b7c74e7f9966c83983892a56701f8c48ab`).
+`verify-cbz-linux-amd64` (`eafc3142f7366838865d99764903e90fb9452eb0d0702cafd7a020ab4e494d3b`)
+and `verify-cbz-windows-amd64.exe` (`051f9d1685e4033e101193fe53ba1cfbb8f8bf6c9ab9b10620a5ed42fc17f516`).
 
-Build provenance: commit `c72e3bb` (`c72e3bb2aaeee7ecae358d0f5040d65b45dc7534`), tag stamp `v1.9.2-mvp2`, Go 1.26.5,
+Build provenance: commit `b3d5541` (`b3d5541a1aa144cc96f428af9c38e685e2f9e133`), tag stamp `v1.9.3-mvp2`, Go 1.26.5,
 `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`; all three report
-`vcs.modified=false`. The binaries were built from `c72e3bb`; the commit that
-ships them (`0c4ae97`) changes only these install pages, the checksum manifest,
-`engineering.md` and the one-off updater script, so no Go source differs between
-the two. Verify an artifact with `sha256sum` (Linux) or
+`vcs.modified=false`. The binaries were built from `b3d5541`, which carries the
+audit follow-up: the only behavioural change since the previous candidate is the
+pair of reader guards described in `engineering.md` §8. Verify an artifact with `sha256sum` (Linux) or
 `Get-FileHash -Algorithm SHA256` (Windows); full hashes are in
 `sha256sums.txt`, build metadata in `build-info.txt`.
 
@@ -41,7 +40,7 @@ $exe = Join-Path $d 'manga-downloader-windows-amd64.exe'
 `--version` prints the injected revision and tag:
 
 ```
-Version: c72e3bb (v1.9.2-mvp2) - App is outdated. Download latest (28.0.0) from:
+Version: b3d5541 (v1.9.3-mvp2) - App is outdated. Download latest (28.0.0) from:
 https://github.com/elboletaire/manga-downloader/releases/tag/v28.0.0
 ```
 
@@ -113,7 +112,7 @@ This exact flow was verified with a scratch install directory:
 
 ```bash
 mkdir -p /tmp/mvp2-path/bin
-cp /tmp/mvp2-dist/linux-amd64/manga-downloader /tmp/mvp2-path/bin/
+cp /tmp/mvp2-dist-b3d5541/linux-amd64/manga-downloader /tmp/mvp2-path/bin/
 chmod +x /tmp/mvp2-path/bin/manga-downloader
 export PATH=/tmp/mvp2-path/bin:$PATH
 manga-downloader --help
@@ -128,15 +127,15 @@ traffic was exercised in the Windows acceptance run. The Linux acceptance run
 went direct:
 
 ```bash
-/tmp/mvp2-dist/linux-amd64/manga-downloader -o /tmp/mvp2-clean/out \
+/tmp/mvp2-dist-b3d5541/linux-amd64/manga-downloader -o /tmp/mvp2-clean/out \
   'https://manhua.zaimanhua.com/details/81759' 1
 ```
 
 Verify the archive, then run the resume pass (the exact acceptance sequence):
 
 ```bash
-/tmp/mvp2-dist/verify-cbz "/tmp/mvp2-clean/out/女友是触手怪 1 - 第01话 女友的身体裂开了.cbz"
-/tmp/mvp2-dist/linux-amd64/manga-downloader -o /tmp/mvp2-clean/out --resume \
+/tmp/mvp2-dist-b3d5541/verify-cbz "/tmp/mvp2-clean/out/女友是触手怪 1 - 第01话 女友的身体裂开了.cbz"
+/tmp/mvp2-dist-b3d5541/linux-amd64/manga-downloader -o /tmp/mvp2-clean/out --resume \
   'https://manhua.zaimanhua.com/details/81759' 1
 ```
 

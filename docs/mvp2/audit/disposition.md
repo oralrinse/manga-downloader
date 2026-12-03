@@ -53,7 +53,7 @@ pages.
 | 16 | `product-results.md` 282 vs 284 | Fixed. |
 | 17 | invented `Error:` prefix | Fixed. |
 | 18 | `cmd/sites.go` 747 vs 745; native fixture 53→55 | Fixed (745). |
-| 19 | `install-verification.md` says §12 verifies `503036b`; `build-info.txt` still b6180b0 | Fixed: §12 names `c72e3bb` (shipped as `0c4ae97`), and `build-info.txt` was regenerated with `go version -m` from the five shipped artifacts — 5/5 `vcs.revision=c72e3bb…`, 5/5 `vcs.modified=false`. |
+| 19 | `install-verification.md` says §12 verifies `503036b`; `build-info.txt` still b6180b0 | Fixed: §12 was rewritten for the final candidate `b3d5541` (the audit-closure commit, rebuilt because it adds the two reader guards), and `build-info.txt` was regenerated with `go version -m` from the five shipped artifacts — 5/5 `vcs.revision=b3d5541…`, 5/5 `vcs.modified=false`. |
 | 20 | `install.md` 57 vs 59 adapters | Fixed at all four occurrences. |
 
 ## S4 — nits (2)

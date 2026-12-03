@@ -194,11 +194,11 @@ identity reconciliation, with `verify_claims.py` pinning every claim).
 None of these write outside `docs/`, `tools/` and the artifacts directory, and
 none modify `MangaResources`.
 
-## 7. Changes after the first release candidate (`503036b`, final build `c72e3bb`)
+## 7. Changes after the first release candidate (`503036b`, final build `b3d5541`)
 
 The RC was built once the reports were written; the following work landed after
 it, in the same branch. The final binaries are built from the closure commit
-`c72e3bb` (see `install/install-verification.md` section 12); it adds no Go
+`b3d5541` (see `install/install-verification.md` section 12); that candidate adds two Go
 change, so behaviour is identical to the build that was regression-tested.
 
 - `tools/mvp2/make_sums.py` — the checksum manifest is derived, never

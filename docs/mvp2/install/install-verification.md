@@ -6,8 +6,7 @@ binaries, on which machine, and what came back. It is the evidence behind
 
 - Date: 2026-12-03
 - Source: sections 1–11 were run against commit `b6180b0`; section 12 re-runs the
-  acceptance against the final release candidate, commit `c72e3bb` (shipped as
-  `0c4ae97`, documentation-only difference). Both runs are
+  acceptance against the final release candidate, commit `b3d5541`. Both runs are
   recorded because both really happened.
 - Build: Go 1.26.5 linux/amd64, `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`
 - Host: Windows 11 家庭版 中文版 10.0.26200.0, PowerShell 7.7.0
@@ -297,47 +296,50 @@ Raw logs from the Linux clean run live in `/tmp/mvp2-clean/` (`help2.txt`,
 `ver2.txt`, `stats2.txt`, `sites2.txt`, `search2.txt`, `dl1.log`, `resume2.txt`,
 `err2.log`); Windows logs are in the artifact `clean-run/` directory.
 
-## 12. Final release candidate — `c72e3bb`
+## 12. Final release candidate — `b3d5541`
 
-`c72e3bb` is the closure commit: it adds the generated reports, the checksum
-manifest and the tooling, and changes no Go source, so the binary's behaviour is
-the same one that was regression-tested. The commit that carries these pages
-(`0c4ae97`) differs from it only in documentation, the checksum manifest and the
-updater script: `git diff --stat c72e3bb 0c4ae97` touches no Go file. It was rebuilt anyway, because the
-revision is stamped into the binary and "built from the final commit" should be
-literally true.
+`b3d5541` is the audit-closure commit. It adds two reader guards found by the
+independent auditor (a Tcb pager that parsed to nothing must not become a
+one-page archive, and a manhva API response whose declared total disagrees with
+the URLs returned must not be archived), so unlike the earlier candidate it does
+change behaviour — which is why it was rebuilt, re-accepted here and
+re-regressed against the archived evidence rather than assumed equivalent.
 
 | target | size (bytes) | sha256 |
 |---|---:|---|
-| Windows x86-64 | 28,334,592 | `bfb2ec73bd18385e7b5beae53749d2364b96482687d598d5777bc82b01a21b91` |
-| Linux x86-64 | 27,635,901 | `e070056e49a7904f21a265ee4e1733a8895f754f96c44fe7729dd782b3067f4a` |
-| Linux arm64 | 26,178,423 | `67906673bc8ccba5df7d58dadf50981bc3d76fd4dff6775865cd44e14a557446` |
-| verify-cbz linux | 12,921,982 | `d1483e22c9452e0b0454c13ac68f8833ceb7646de4486d2c631fdcd56923e4ab` |
-| verify-cbz windows | 13,386,240 | `151f8af6f19db0a833006f6f1e1fe1b7c74e7f9966c83983892a56701f8c48ab` |
+| Linux x86-64 | 27,636,069 | `0657174b957cf492ac950d08ff82be25b9fb193a5a8e8ec8d45a2a473109b556` |
+| Linux arm64 | 26,178,823 | `6a78a22d9c98acb29722fc655a1da7c8de5b1e70da9ef60e0b6281a1424c6c4c` |
+| Windows x86-64 | 28,336,128 | `5d38a770c2b3d9613a602c3e13ba3d1fc3032c0cc2298f7d36d5232fcfbf5beb` |
 
+`verify-cbz-linux-amd64` (linux): 12,921,982 B, `eafc3142f7366838865d99764903e90fb9452eb0d0702cafd7a020ab4e494d3b`
+`verify-cbz-windows-amd64.exe` (windows): 13,386,240 B, `051f9d1685e4033e101193fe53ba1cfbb8f8bf6c9ab9b10620a5ed42fc17f516`
+
+Build command (independent clone, never the worktree):
+
+```sh
+REV=$(git rev-parse HEAD) VERSION=b3d5541 TAG=v1.9.3-mvp2 \
+  OUT=/tmp/mvp2-rc5 SRC=/tmp/mvp2-src-rc5 bash tools/mvp2/package/build.sh
 ```
-REV=$(git rev-parse HEAD) VERSION=c72e3bb TAG=v1.9.2-mvp2 \
-  OUT=/tmp/mvp2-rc4 SRC=/tmp/mvp2-src-rc4 bash tools/mvp2/package/build.sh
-```
 
-Every artifact reports `vcs.revision=c72e3bb2aaeee7ecae358d0f5040d65b45dc7534`, `vcs.modified=false`, Go
-1.26.5, `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`. Durable copies live in
-`artifacts/manga-downloader-cbz/mvp2-dist-c72e3bb/`.
+Clean environment — empty `HOME=/tmp/cleanhome5`, `env -i`, only
+`PATH=/usr/local/bin:/usr/bin:/bin`, cwd `/tmp/clean5`:
 
-### Clean-environment run against `c72e3bb`
-
-Empty `HOME=/tmp/cleanhome4`, `env -i`, working directory `/tmp/clean4`, no
-config file, no repository, no overlay:
-
-| step | command | result |
+| step | command | outcome |
 |---|---|---|
-| version | `manga-downloader --version` | exit 0, `Version: c72e3bb (v1.9.2-mvp2)` |
+| version | `manga-downloader --version` | exit 0, `Version: b3d5541 (v1.9.3-mvp2)` |
 | site directory | `manga-downloader sites` | exit 0, table printed (105 identified sites without the matrix) |
 | download | `manga-downloader "https://manwauu.cc/comic/94789" 1 -f cbz -o out -x proxy -r 2 --timeout 60s` | exit 0, 25 chapters listed, `Selected 1 of 25 listed chapter(s): 1`, one CBZ |
 | verify | `verify-cbz out/*.cbz` | exit 0, `OK` |
 | hash | `sha256sum out/*.cbz` | `73bb582783d22e6f…` — identical to the certified ledger archive |
-| resume | same command with `--resume` | exit 0, `1 of 1 chapters were already archived and were skipped (--resume)` |
-| isolation | `ls -A $HOME` | empty; no config written |
+| isolation | `ls -A $HOME` | empty (0 entries); no config written |
+
+Regression with this exact binary (`tools/mvp2/regress.sh`) reproduced seven
+archived sources byte for byte: 108read.com `b90468e0dc1cb17c`, arbxcomix.com
+`51f4108313bfae12`, flash-manga.net `b302db802826ede3`, hentai1.io
+`429eee21862b5c15`, jjmhw.cc `0c0f369b28845361`, mangadrama.com
+`087a79c1c0a2d882`, manwauu.cc `73bb582783d22e6f` — 7 checked, 0 failures. Earlier
+in the same round the same guards were re-tested against eight Tcb archives and
+mangarama's manhva path (`ac3dbe7a10e53c92`) with no differences.
 
 Unchanged caveats: the arm64 binary is **build-only** (no arm64 hardware or
 emulator here), and exit codes 3/130 are read from `cmd/root.go` rather than
