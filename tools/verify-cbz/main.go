@@ -10,6 +10,15 @@
 //   - each entry's extension matches its actual content;
 //   - the archive holds at least MinPages image entries.
 //
+// A chapter the site genuinely serves short (toonhunter.com chapters are two
+// pages) is not corrupt, so the minimum has an evidence-based exception: when
+// the downloader's packer recorded the reader manifest in the archive comment
+// (mangadl-short:v1 pages=N declared=N, see packer.ShortChapterPrefix) and the
+// archive holds exactly those N images, the archive passes. The evidence is
+// only honoured at the default minimum: raising -min-pages disables it, and a
+// comment that disagrees with the actual entry count is a failure, never a
+// pass. There is no per-site allowlist and the default minimum is unchanged.
+//
 // AVIF entries are a failure by default: the downloader converts AVIF pages
 // to JPEG (--convert-images, on by default) precisely because no dedicated
 // e-reader can render them, so an AVIF entry means that conversion silently
@@ -37,6 +46,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/elboletaire/manga-downloader/packer"
 	"github.com/elboletaire/manga-downloader/packer/imgfmt"
 
 	// Image decoders: image.Decode must recognise every format imgfmt.Sniff
@@ -88,9 +98,14 @@ func main() {
 
 	failed := false
 	for _, path := range flag.Args() {
-		if err := verify(path); err != nil {
+		note, err := verifyDetailed(path)
+		if err != nil {
 			fmt.Fprintf(os.Stderr, "FAIL %s: %v\n", path, err)
 			failed = true
+			continue
+		}
+		if note != "" {
+			fmt.Printf("OK   %s (%s)\n", path, note)
 			continue
 		}
 		fmt.Printf("OK   %s\n", path)
@@ -104,9 +119,17 @@ func main() {
 // verify checks one archive. It is exported to tests through the same package,
 // so the production checks and the tests that prove them can never drift.
 func verify(path string) error {
+	_, err := verifyDetailed(path)
+	return err
+}
+
+// verifyDetailed is verify plus a human-readable note for archives that passed
+// only through the short-chapter evidence (so the OK line shows why a 2-page
+// archive was accepted instead of silently hiding the exception).
+func verifyDetailed(path string) (note string, err error) {
 	r, err := zip.OpenReader(path)
 	if err != nil {
-		return fmt.Errorf("cannot open as zip: %w", err)
+		return "", fmt.Errorf("cannot open as zip: %w", err)
 	}
 	defer r.Close()
 
@@ -116,10 +139,10 @@ func verify(path string) error {
 			continue
 		}
 		if f.UncompressedSize64 == 0 {
-			return fmt.Errorf("entry %q is empty", f.Name)
+			return "", fmt.Errorf("entry %q is empty", f.Name)
 		}
 		if f.UncompressedSize64 > maxEntryBytes {
-			return fmt.Errorf("entry %q is %d bytes, larger than a page should be", f.Name, f.UncompressedSize64)
+			return "", fmt.Errorf("entry %q is %d bytes, larger than a page should be", f.Name, f.UncompressedSize64)
 		}
 
 		// Reading to EOF makes archive/zip verify the entry's CRC: a flipped
@@ -127,38 +150,67 @@ func verify(path string) error {
 		// look like an image header.
 		data, err := readEntry(f)
 		if err != nil {
-			return fmt.Errorf("entry %q: %w", f.Name, err)
+			return "", fmt.Errorf("entry %q: %w", f.Name, err)
 		}
 
 		format, err := imageFormat(data)
 		if err != nil {
-			return fmt.Errorf("entry %q: %w", f.Name, err)
+			return "", fmt.Errorf("entry %q: %w", f.Name, err)
 		}
 		if format == "" {
-			return fmt.Errorf("entry %q is not a recognised image", f.Name)
+			return "", fmt.Errorf("entry %q is not a recognised image", f.Name)
 		}
 		if format == "avif" && !*allowAvif {
-			return fmt.Errorf("entry %q is AVIF; it should have been converted to JPEG (pass -allow-avif if it was downloaded with --convert-images=none)", f.Name)
+			return "", fmt.Errorf("entry %q is AVIF; it should have been converted to JPEG (pass -allow-avif if it was downloaded with --convert-images=none)", f.Name)
 		}
 		// a page whose name disagrees with its bytes breaks reader software in
 		// confusing ways, and is exactly what a half-done conversion produces
 		if ext := strings.ToLower(strings.TrimPrefix(filepath.Ext(f.Name), ".")); ext != format {
-			return fmt.Errorf("entry %q is named %q but its content is %s", f.Name, ext, format)
+			return "", fmt.Errorf("entry %q is named %q but its content is %s", f.Name, ext, format)
 		}
 		// A header alone is not proof: a truncated JPEG keeps its SOI marker
 		// and would pass a magic-byte-only check, so decode the whole page.
 		if err := decodeImage(data); err != nil {
-			return fmt.Errorf("entry %q is not a decodable %s image: %w", f.Name, format, err)
+			return "", fmt.Errorf("entry %q is not a decodable %s image: %w", f.Name, format, err)
 		}
 
 		images++
 	}
 
-	if images < *minPages {
-		return fmt.Errorf("only %d image entries, expected at least %d", images, *minPages)
+	// A short-chapter comment must agree with the archive even when the archive
+	// is long enough: a stale or copied comment is a defect in either case, so
+	// check it before deciding anything from it.
+	shortOK, shortErr := shortChapterVerdict(r.Comment, images)
+	if shortErr != nil {
+		return "", shortErr
 	}
+	if images >= *minPages {
+		return "", nil
+	}
+	if shortOK {
+		if *minPages > MinPages {
+			return "", fmt.Errorf("only %d image entries, expected at least %d (the archive declares a complete short chapter, but -min-pages was raised above the default %d)", images, *minPages, MinPages)
+		}
+		return fmt.Sprintf("short chapter: %d page(s), declared by the site reader", images), nil
+	}
+	return "", fmt.Errorf("only %d image entries, expected at least %d", images, *minPages)
+}
 
-	return nil
+// shortChapterVerdict decides whether an archive comment is the downloader's
+// short-chapter evidence (packer.ShortChapterPrefix) and whether it matches
+// what the archive actually holds.
+func shortChapterVerdict(comment string, images int) (ok bool, err error) {
+	if !strings.HasPrefix(comment, packer.ShortChapterPrefix) {
+		return false, nil
+	}
+	pages, declared, parsed := packer.ParseShortChapterComment(comment)
+	if !parsed {
+		return false, fmt.Errorf("archive carries a malformed short-chapter comment %q", comment)
+	}
+	if pages != int64(images) || declared != int64(images) {
+		return false, fmt.Errorf("archive comment declares %d page(s) (site reader: %d) but the archive holds %d image entries", pages, declared, images)
+	}
+	return true, nil
 }
 
 // readEntry reads one entry to EOF, which is what triggers archive/zip's CRC

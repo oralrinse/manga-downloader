@@ -402,8 +402,20 @@ func uniformImageProblem(img image.Image) string {
 	return ""
 }
 
-// classifyNonImage names what an unrecognised body actually is. It is only
-// reached when the magic-byte sniff found no image format.
+func absInt(v int) int {
+	if v < 0 {
+		return -v
+	}
+	return v
+}
+
+func absFloat(v float64) float64 {
+	if v < 0 {
+		return -v
+	}
+	return v
+}
+
 func classifyNonImage(data []byte) string {
 	trimmed := trimLeadingSpace(data)
 	lower := bytes.ToLower(trimmed)

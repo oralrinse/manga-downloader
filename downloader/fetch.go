@@ -47,6 +47,20 @@ func FetchChapter(site grabber.Site, chapter *grabber.Chapter, onprogress Progre
 // partial result is discarded, so an interrupted download can never reach the
 // packer as if it had succeeded (A27).
 func FetchChapterContext(ctx context.Context, site grabber.Site, chapter *grabber.Chapter, onprogress ProgressCallback) ([]*File, error) {
+	// An adapter that knows the chapter's real length but hands over fewer
+	// page URLs has already lost pages before this function runs (a failed
+	// parse, a dropped entry, an off-by-one). Downloading the remainder and
+	// reporting success would archive a silently short chapter, which is the
+	// failure mode this package exists to prevent, so refuse it outright.
+	// PagesCount == 0 means "length unknown" (older adapters and tests) and is
+	// checked only against what was actually downloaded.
+	if chapter.PagesCount > 0 && int64(len(chapter.Pages)) != chapter.PagesCount {
+		return nil, fmt.Errorf(
+			"chapter %q declares %d pages but listed %d page URLs: pages were lost before download",
+			chapter.GetTitle(), chapter.PagesCount, len(chapter.Pages),
+		)
+	}
+
 	// pageCtx is cancelled as soon as one page fails, so a failing chapter
 	// never leaves page requests running after the caller has moved on: the
 	// chapter concurrency slot is released only once every page goroutine has
@@ -258,9 +272,30 @@ launch:
 func FetchFile(params http.RequestParams, page uint, retries uint8, transform func([]byte) ([]byte, error)) (file *File, err error) {
 	for attempt := uint8(0); ; attempt++ {
 		var data []byte
-		data, err = fetchFileOnce(params)
+		// A page with a Transform is validated after the transform runs, on
+		// the bytes that actually get packed: encrypted/obfuscated readers
+		// (MANWA's AES-256-CBC WebP, plainhtml's encrypted chapters) hand over
+		// bytes that are deliberately not an image until transformed, so
+		// judging the raw body would reject a page that is perfectly valid.
+		data, err = fetchFileOnce(params, transform == nil)
 		if err == nil && transform != nil {
 			data, err = transform(data)
+			if err == nil && len(data) == 0 {
+				// An empty body can never become a page, and re-running the
+				// same deterministic transform will not change that.
+				err = &permanentError{errors.New("page transform produced an empty body")}
+			}
+			if err == nil {
+				// The transform is site code that rewrites the page bytes
+				// (mangadenizi.com's tile descrambler re-encodes to PNG). The
+				// bytes it returns are what gets packed, so they must pass the
+				// same image validation as a raw body: otherwise a broken or
+				// empty transform silently archives an unusable page while
+				// every download is reported as successful.
+				if err = validateImage(data, imageContext{url: params.URL, statusCode: 200}); err != nil {
+					err = fmt.Errorf("page transform produced an unusable image: %w", err)
+				}
+			}
 		}
 		if err == nil {
 			file = &File{
@@ -296,7 +331,11 @@ func FetchFile(params http.RequestParams, page uint, retries uint8, transform fu
 // HTML challenge page into a failed download instead of a 001.jpg full of
 // markup (M1/T1): the error carries URL, status, Content-Type, length and the
 // first bytes so the failure is diagnosable from the log.
-func fetchFileOnce(params http.RequestParams) (data []byte, err error) {
+// fetchFileOnce performs one GET and returns the body. When validate is true the
+// body is checked as an image here; when it is false the caller owns that check
+// because it still has to run a page transform, and validation must judge the
+// bytes that actually get packed rather than the raw response.
+func fetchFileOnce(params http.RequestParams, validate bool) (data []byte, err error) {
 	body, err := http.Get(params)
 	if err != nil {
 		return
@@ -326,8 +365,10 @@ func fetchFileOnce(params http.RequestParams) (data []byte, err error) {
 	if v, ok := body.(interface{ FinalURL() string }); ok && v.FinalURL() != "" {
 		meta.url = v.FinalURL()
 	}
-	if err = validateImage(data, meta); err != nil {
-		return nil, err
+	if validate {
+		if err = validateImage(data, meta); err != nil {
+			return nil, err
+		}
 	}
 	return data, nil
 }

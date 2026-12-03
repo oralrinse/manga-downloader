@@ -14,6 +14,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/elboletaire/manga-downloader/packer"
 	"github.com/gen2brain/avif"
 )
 
@@ -48,6 +49,14 @@ type entry struct {
 
 func writeArchive(t *testing.T, entries []entry) string {
 	t.Helper()
+	return writeArchiveWithComment(t, entries, "")
+}
+
+// writeArchiveWithComment writes a zip with the given entries and archive
+// comment, so tests can build the short-chapter evidence exactly as the packer
+// does (packer.ShortChapterPrefix).
+func writeArchiveWithComment(t *testing.T, entries []entry, comment string) string {
+	t.Helper()
 
 	path := filepath.Join(t.TempDir(), "chapter.cbz")
 	f, err := os.Create(path)
@@ -55,6 +64,11 @@ func writeArchive(t *testing.T, entries []entry) string {
 		t.Fatalf("creating archive: %v", err)
 	}
 	zw := zip.NewWriter(f)
+	if comment != "" {
+		if err := zw.SetComment(comment); err != nil {
+			t.Fatalf("setting archive comment: %v", err)
+		}
+	}
 	for _, e := range entries {
 		w, err := zw.Create(e.name)
 		if err != nil {
@@ -81,6 +95,136 @@ func threePNGs(t *testing.T) []entry {
 		{"001.png", pagePNG(t, 640, 960)},
 		{"002.png", pagePNG(t, 640, 960)},
 		{"003.png", pagePNG(t, 640, 960)},
+	}
+}
+
+// twoPNGs is the shape of a genuinely short chapter (toonhunter.com serves
+// two-page chapters): below the default minimum, but complete for its site.
+func twoPNGs(t *testing.T) []entry {
+	t.Helper()
+
+	return []entry{
+		{"000.png", pagePNG(t, 640, 960)},
+		{"001.png", pagePNG(t, 640, 960)},
+	}
+}
+
+// TestVerifyAcceptsShortChapterWithEvidence is the item-1 acceptance case: a
+// 2-page archive whose comment records the site reader's own count passes only
+// because the evidence agrees with the archive's contents.
+func TestVerifyAcceptsShortChapterWithEvidence(t *testing.T) {
+	t.Parallel()
+
+	comment := packer.ShortChapterPrefix + " pages=2 declared=2"
+	path := writeArchiveWithComment(t, twoPNGs(t), comment)
+
+	note, err := verifyDetailed(path)
+	if err != nil {
+		t.Fatalf("complete 2-page chapter rejected: %v", err)
+	}
+	if !strings.Contains(note, "short chapter") || !strings.Contains(note, "2") {
+		t.Fatalf("note = %q, want it to name the short chapter and its page count", note)
+	}
+	if err := verify(path); err != nil {
+		t.Fatalf("verify rejected the archive its detailed form accepted: %v", err)
+	}
+}
+
+// TestVerifyShortEvidenceMustMatchContents proves the evidence is a claim about
+// this archive, not a free pass: a comment that disagrees with the entry count
+// fails in both directions (too few and too many images).
+func TestVerifyShortEvidenceMustMatchContents(t *testing.T) {
+	t.Parallel()
+
+	t.Run("comment claims more", func(t *testing.T) {
+		t.Parallel()
+		path := writeArchiveWithComment(t, twoPNGs(t), packer.ShortChapterPrefix+" pages=3 declared=3")
+		err := verify(path)
+		if err == nil || !strings.Contains(err.Error(), "declares 3") {
+			t.Fatalf("archive comment larger than its contents was accepted: %v", err)
+		}
+	})
+	t.Run("comment claims fewer", func(t *testing.T) {
+		t.Parallel()
+		path := writeArchiveWithComment(t, threePNGs(t), packer.ShortChapterPrefix+" pages=2 declared=2")
+		err := verify(path)
+		if err == nil || !strings.Contains(err.Error(), "holds 3") {
+			t.Fatalf("archive comment smaller than its contents was accepted: %v", err)
+		}
+	})
+}
+
+// TestVerifyShortEvidenceOffWhenMinPagesRaised pins that raising the bar is
+// never silently undercut by the evidence: -min-pages 4 must refuse a 2-page
+// chapter even when the site declared it complete.
+func TestVerifyShortEvidenceOffWhenMinPagesRaised(t *testing.T) {
+	prev := *minPages
+	t.Cleanup(func() { *minPages = prev })
+	*minPages = 4
+
+	path := writeArchiveWithComment(t, twoPNGs(t), packer.ShortChapterPrefix+" pages=2 declared=2")
+	err := verify(path)
+	if err == nil {
+		t.Fatal("raised -min-pages accepted a 2-page archive through the evidence")
+	}
+	if !strings.Contains(err.Error(), "raised above the default") {
+		t.Fatalf("error = %q, want it to explain that the evidence is disabled", err)
+	}
+}
+
+// TestVerifyShortEvidenceDoesNotExcuseCorruptPage keeps the per-page checks
+// strict: the evidence replaces only the page-count minimum, never the image
+// decoding, extension or CRC checks.
+func TestVerifyShortEvidenceDoesNotExcuseCorruptPage(t *testing.T) {
+	t.Parallel()
+
+	data := pagePNG(t, 640, 960)
+	data = data[:len(data)*3/4]
+	path := writeArchiveWithComment(t, []entry{
+		{"000.png", data},
+		{"001.png", pagePNG(t, 640, 960)},
+	}, packer.ShortChapterPrefix+" pages=2 declared=2")
+
+	if err := verify(path); err == nil {
+		t.Fatal("short-chapter evidence excused a truncated page")
+	}
+}
+
+// TestVerifyRejectsMalformedShortComment keeps the comment parsing strict: a
+// comment with the downloader's prefix that cannot be understood is a defect,
+// not a silent fallback to the default minimum.
+func TestVerifyRejectsMalformedShortComment(t *testing.T) {
+	t.Parallel()
+
+	path := writeArchiveWithComment(t, twoPNGs(t), packer.ShortChapterPrefix+" pages=2")
+	err := verify(path)
+	if err == nil || !strings.Contains(err.Error(), "malformed short-chapter comment") {
+		t.Fatalf("malformed evidence comment not reported: %v", err)
+	}
+}
+
+// TestVerifyIgnoresForeignArchiveComment proves the evidence is namespaced: a
+// comment some other tool wrote must not change the page-count rule.
+func TestVerifyIgnoresForeignArchiveComment(t *testing.T) {
+	t.Parallel()
+
+	path := writeArchiveWithComment(t, twoPNGs(t), "created by some other tool")
+	err := verify(path)
+	if err == nil || !strings.Contains(err.Error(), "only 2 image entries") {
+		t.Fatalf("foreign comment changed the minimum: %v", err)
+	}
+}
+
+// TestVerifyShortChapterWithoutEvidenceStillRejected pins the default: two
+// pages are refused unless the archive itself carries the reader's count. A
+// bare short archive must never be grandfathered in by the new rule.
+func TestVerifyShortChapterWithoutEvidenceStillRejected(t *testing.T) {
+	t.Parallel()
+
+	path := writeArchive(t, twoPNGs(t))
+	err := verify(path)
+	if err == nil || !strings.Contains(err.Error(), "only 2 image entries, expected at least 3") {
+		t.Fatalf("2-page archive without evidence was not rejected: %v", err)
 	}
 }
 

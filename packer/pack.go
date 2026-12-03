@@ -41,7 +41,12 @@ func PackSingle(ctx context.Context, outputdir string, s grabber.Site, chapter *
 		return "", err
 	}
 	title, _ := s.FetchTitle()
-	return pack(ctx, outputdir, s.GetFormat(), s.GetFilenameTemplate(), title, NewChapterFileTemplateParts(title, chapter.Chapter), namePages(chapter.Files, s.GetConvertImages()), progress)
+	// A chapter that the site's reader manifest declared complete while the
+	// downloader holds exactly that many images gets the short-chapter
+	// evidence comment (see ShortChapterPrefix); otherwise "" and the archive
+	// keeps the default minimum.
+	comment := shortChapterComment(chapter)
+	return pack(ctx, outputdir, s.GetFormat(), s.GetFilenameTemplate(), title, NewChapterFileTemplateParts(title, chapter.Chapter), namePages(chapter.Files, s.GetConvertImages()), comment, progress)
 }
 
 // PackBundle packs a bundle of downloaded chapters, grouping each chapter's
@@ -89,11 +94,12 @@ func PackBundle(ctx context.Context, outputdir string, s grabber.Site, chapters 
 	// to the filesystem too, and titles legally contain characters Windows
 	// forbids in names ("My New Girlfriend Is Not Human?" was saved with a
 	// literal '?', which drvfs turns into unaddressable U+F03F on NTFS).
+	// Bundles mix chapters, so they carry no single-chapter evidence.
 	return pack(ctx, outputdir, s.GetFormat(), s.GetFilenameTemplate(), title, FilenameTemplateParts{
 		Series: SanitizeFilename(title),
 		Number: rng,
 		Title:  "bundle",
-	}, files, progress)
+	}, files, "", progress)
 }
 
 // namePages names a chapter's pages sequentially (000.jpg, 001.png, ...),
@@ -130,7 +136,7 @@ func namePages(pages []*downloader.File, formats grabber.ConvertFormats) []File 
 // {{.Version}} part when an earlier version exists. The number of attempts is
 // bounded (maxFilenameVersions) and a template that cannot express a version
 // fails immediately instead of looping forever on the same existing name.
-func pack(ctx context.Context, outputdir, format, template, title string, parts FilenameTemplateParts, files []File, progress func(page, progress int)) (string, error) {
+func pack(ctx context.Context, outputdir, format, template, title string, parts FilenameTemplateParts, files []File, comment string, progress func(page, progress int)) (string, error) {
 	ctx = normalizeContext(ctx)
 	parts.Version = 1
 
@@ -161,7 +167,7 @@ func pack(ctx context.Context, outputdir, format, template, title string, parts 
 			err = SaveRaw(ctx, filepath.Join(outputdir, name), files, progress)
 		} else {
 			name = filename + ".cbz"
-			err = ArchiveCBZ(ctx, filepath.Join(outputdir, name), files, progress)
+			err = archiveCBZ(ctx, filepath.Join(outputdir, name), files, comment, progress)
 		}
 
 		if os.IsExist(err) {

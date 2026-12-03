@@ -37,7 +37,17 @@ type File struct {
 // ctx aborts the write between pages and immediately before publishing; on
 // cancellation the temporary file is removed and ctx.Err() is returned, so a
 // cancelled run can never leave a final artifact behind.
+//
+// The archive carries no comment; archiveCBZ adds one.
 func ArchiveCBZ(ctx context.Context, filename string, files []File, progress func(page, progress int)) error {
+	return archiveCBZ(ctx, filename, files, "", progress)
+}
+
+// archiveCBZ writes a CBZ with an optional ZIP archive comment. The comment is
+// how a complete but short chapter records the site reader's page manifest
+// (see ShortChapterPrefix); it is verified on the temp file before publishing,
+// exactly like the entries themselves.
+func archiveCBZ(ctx context.Context, filename string, files []File, comment string, progress func(page, progress int)) error {
 	ctx = normalizeContext(ctx)
 	if err := ctx.Err(); err != nil {
 		return err
@@ -63,6 +73,11 @@ func ArchiveCBZ(ctx context.Context, filename string, files []File, progress fun
 	}()
 
 	w := zip.NewWriter(tmp)
+	if comment != "" {
+		if err := w.SetComment(comment); err != nil {
+			return fmt.Errorf("setting archive comment: %w", err)
+		}
+	}
 	for _, file := range files {
 		if err := ctx.Err(); err != nil {
 			return err
@@ -70,6 +85,12 @@ func ArchiveCBZ(ctx context.Context, filename string, files []File, progress fun
 		name, err := safeZipEntryName(file.Name)
 		if err != nil {
 			return err
+		}
+		// An empty entry is not a page: it would make the archive count a page
+		// that no reader can display, so refuse it here as the last line of
+		// defence behind downloader's image validation.
+		if len(file.Data) == 0 {
+			return fmt.Errorf("entry %q has no data: refusing to pack an empty page", name)
 		}
 		f, err := w.Create(name)
 		if err != nil {
@@ -98,6 +119,11 @@ func ArchiveCBZ(ctx context.Context, filename string, files []File, progress fun
 	// is therefore unpublishable even though it is still just a temp name.
 	if err = verifyArchive(tmpName, files); err != nil {
 		return fmt.Errorf("refusing to publish unverified archive %s: %w", filepath.Base(filename), err)
+	}
+	if comment != "" {
+		if err = verifyArchiveComment(tmpName, comment); err != nil {
+			return fmt.Errorf("refusing to publish unverified archive %s: %w", filepath.Base(filename), err)
+		}
 	}
 
 	// Last gate: a cancellation that arrived during verification must not be
@@ -182,6 +208,22 @@ func verifyArchive(filename string, files []File) error {
 		if n != int64(len(file.Data)) {
 			return fmt.Errorf("entry %q yielded %d bytes, wrote %d", entry.Name, n, len(file.Data))
 		}
+	}
+	return nil
+}
+
+// verifyArchiveComment proves the archive comment survived the write. The
+// comment is evidence (see ShortChapterPrefix), so a truncated or absent
+// comment must stop the publish instead of silently downgrading a short
+// chapter to "refused".
+func verifyArchiveComment(filename, want string) error {
+	r, err := zip.OpenReader(filename)
+	if err != nil {
+		return fmt.Errorf("reopening written archive: %w", err)
+	}
+	defer r.Close()
+	if r.Comment != want {
+		return fmt.Errorf("archive comment is %q, expected %q", r.Comment, want)
 	}
 	return nil
 }
