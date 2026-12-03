@@ -1,0 +1,6 @@
+{"code":200,"msg":"获取成功","data":{"images":[
+{"url":"https://tu.mhttu.example/en_images/fixture/108/3663/0.jpg","width":800,"height":624,"byteSize":16336},
+{"url":"","width":0,"height":0,"byteSize":0},
+{"url":"https://tu.mhttu.example/en_images/fixture/108/3663/1.jpg","width":800,"height":1200,"byteSize":21000},
+{"url":"https://tu.mhttu.example/en_images/fixture/108/3663/2.jpg","width":800,"height":900,"byteSize":15000}
+],"pagination":{"current_page":1,"page_size":100,"total":4,"total_pages":2}}}

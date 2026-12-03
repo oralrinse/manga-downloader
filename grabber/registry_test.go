@@ -22,6 +22,8 @@ var wantAdapterOrder = []struct {
 	{"renrensm", "*grabber.Renrensm", "http"},
 	{"mycomic", "*grabber.Mycomic", "http"},
 	{"zaimanhua", "*grabber.Zaimanhua", "api"},
+	{"jjmhw", "*grabber.Jjmhw", "http"},
+	{"manwa", "*grabber.Manwa", "api"},
 	{"weebcentral", "*grabber.WeebCentral", "http"},
 	{"leercapitulo", "*grabber.LeerCapitulo", "browser"},
 	{"mangak", "*grabber.Mangak", "http"},

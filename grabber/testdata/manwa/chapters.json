@@ -1,0 +1,6 @@
+{"code":200,"msg":"获取成功","data":{"list":[
+{"id":3663,"title":"第1话 我是狼哦！","comicId":108,"isVip":false,"coin":0,"sortId":1.0,"picCount":4,"editTime":1744308990,"createTime":1744308990,"auditStatus":2},
+{"id":3664,"title":"第2话 被怪同学缠上了","comicId":108,"isVip":false,"coin":0,"sortId":2.0,"picCount":2,"editTime":1744308990,"createTime":1744308990,"auditStatus":2},
+{"id":3665,"title":"番外 小剧场","comicId":108,"isVip":false,"coin":0,"sortId":3.0,"picCount":1,"editTime":1744308990,"createTime":1744308990,"auditStatus":2},
+{"id":3666,"title":"第3话 VIP抢先看","comicId":108,"isVip":true,"coin":30,"sortId":4.0,"picCount":20,"editTime":1744308990,"createTime":1744308990,"auditStatus":2}
+]}}
