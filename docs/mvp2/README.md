@@ -10,7 +10,7 @@ with the document that matches your question:
 | What changed in the code, and how was it tested? | [engineering.md](engineering.md) |
 | How do I install and verify it? | [install/install.md](install/install.md), [install/install-verification.md](install/install-verification.md) |
 | What is still broken, blocked or undecided? | [remaining-issues.md](remaining-issues.md) |
-| Did an independent auditor agree? | [audit/final-audit.md](audit/final-audit.md) |
+| Did an independent auditor agree? | [audit/final-audit.md](audit/final-audit.md), [audit/disposition.md](audit/disposition.md) |
 | Where is the raw evidence? | `docs/site-integration/raw/*-mvp2-20261203.jsonl`, `docs/mvp2/agents/*/results.jsonl` |
 
 ## Headline

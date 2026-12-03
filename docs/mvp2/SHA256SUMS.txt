@@ -1,4 +1,4 @@
-f5b4d084cdecbc30177cde447357e9bc1f6fa58e1ad6202298af1d40ad088626  docs/mvp2/README.md
+17d522e1c6f8acbea0a20e9d0dc0e8005f6f06530b13023e18d990e555f0c1c9  docs/mvp2/README.md
 45060afc4c076bc5a84f9afb6f562feeb5db89c987e3d24799554f1f076a602d  docs/mvp2/agents/hard-sites/_scratch/__pycache__/analyze_mhg.cpython-312.pyc
 6a02e41f9b416b15da4eeebf111125693d1e902a6710829213cb6ece962850c0  docs/mvp2/agents/hard-sites/_scratch/__pycache__/analyze_mhg2.cpython-312.pyc
 9e56e268d66c1885b55ad1c9ba85eab5080940fd4632a01f6471b390225f3c58  docs/mvp2/agents/hard-sites/_scratch/__pycache__/check_mw_api.cpython-312.pyc
