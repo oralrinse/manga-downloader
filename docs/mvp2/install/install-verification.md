@@ -300,7 +300,9 @@ Raw logs from the Linux clean run live in `/tmp/mvp2-clean/` (`help2.txt`,
 
 `c72e3bb` is the closure commit: it adds the generated reports, the checksum
 manifest and the tooling, and changes no Go source, so the binary's behaviour is
-the same one that was regression-tested. It was rebuilt anyway, because the
+the same one that was regression-tested. The commit that carries these pages
+(`0c4ae97`) differs from it only in documentation, the checksum manifest and the
+updater script: `git diff --stat c72e3bb 0c4ae97` touches no Go file. It was rebuilt anyway, because the
 revision is stamped into the binary and "built from the final commit" should be
 literally true.
 

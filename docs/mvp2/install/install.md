@@ -18,7 +18,10 @@ and `verify-cbz-windows-amd64.exe` (`151f8af6f19db0a833006f6f1e1fe1b7c74e7f9966c
 
 Build provenance: commit `c72e3bb` (`c72e3bb2aaeee7ecae358d0f5040d65b45dc7534`), tag stamp `v1.9.2-mvp2`, Go 1.26.5,
 `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`; all three report
-`vcs.modified=false`. Verify an artifact with `sha256sum` (Linux) or
+`vcs.modified=false`. The binaries were built from `c72e3bb`; the commit that
+ships them (`0c4ae97`) changes only these install pages, the checksum manifest,
+`engineering.md` and the one-off updater script, so no Go source differs between
+the two. Verify an artifact with `sha256sum` (Linux) or
 `Get-FileHash -Algorithm SHA256` (Windows); full hashes are in
 `sha256sums.txt`, build metadata in `build-info.txt`.
 
