@@ -18,6 +18,7 @@ Nothing here writes to any of those paths. Outputs go to docs/mvp2/data/.
 from __future__ import annotations
 
 import csv
+import glob
 import gzip
 import hashlib
 import io
@@ -107,6 +108,27 @@ def fail(msg: str, code: int = 2) -> "NoReturn":
 
 def utcnow() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def data_stamp() -> str:
+    """Timestamp of the *newest input*, not of the wall clock.
+
+    The generated documents are checksummed into `docs/mvp2/SHA256SUMS.txt`, so a
+    wall-clock `generated_at` made every rebuild produce a different file and the
+    manifest could never be verified. Stamping the newest input keeps the field
+    meaningful ("the data is as fresh as this") and the output reproducible.
+    """
+    candidates = [os.path.join(ROOT, "docs/site-integration/inventory/site-test-matrix.csv")]
+    candidates += sorted(glob.glob(os.path.join(ROOT, "docs/site-integration/raw", "*.jsonl")))
+    db = os.path.join(
+        "/mnt/h/PersonalComputerSoftware/Code/MangaResources/database/manga.db"
+    )
+    if os.path.exists(db):
+        candidates.append(db)
+    stamps = [os.path.getmtime(p) for p in candidates if os.path.exists(p)]
+    if not stamps:
+        return utcnow()
+    return datetime.fromtimestamp(max(stamps), timezone.utc).replace(microsecond=0).isoformat()
 
 
 def sha256_bytes(b: bytes) -> str:

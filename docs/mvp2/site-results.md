@@ -14,18 +14,18 @@ evidence ledgers (`docs/site-integration/raw/*.jsonl`). Rerun it to refresh.
 
 | metric | value |
 |---|---:|
-| canonical matrix rows | 267 |
-| LIVE_DOWNLOAD_VERIFIED (all rounds) | 200 |
+| canonical matrix rows | 270 |
+| LIVE_DOWNLOAD_VERIFIED (all rounds) | 203 |
 | ... GENERAL / ADULT / UNKNOWN | 158 / 38 / 4 |
-| L8 (two independent runs, identical archives) | 193 |
-| distinct CBZ sha256 among LIVE rows | 194 |
+| L8 (two independent runs, identical archives) | 196 |
+| distinct CBZ sha256 among LIVE rows | 197 |
 | BLOCKED / HISTORICAL / UNREACHABLE / ALIAS | 24 / 22 / 20 / 1 |
 | **new independent sources this round** | **24** |
 | pages / bytes across those sources | 603 / 357,591,577 |
 | archives written this round | 24 |
 
 The matrix grew from 233 rows / 166 LIVE / 159 L8 (end of the MVP round) to
-267 / 200 / 193. Of the 34 new LIVE rows, 12 are the MVP round finally being
+270 / 203 / 196. Of the 37 new LIVE rows, 12 are the MVP round finally being
 published in the matrix (it had never been merged) and 24 are this round's own
 downloads.
 
@@ -56,7 +56,7 @@ The distinction that matters: `CLOSED_UNRECOGNISED` (210) is a *parser* gap,
 *content-shape* problem. Mixing them is how a round convinces itself it is done
 when it is not.
 
-## 3. The 24 new independent sources
+## 3. The 27 new independent sources
 
 All at L8: two independent CLI runs, separate output directories, identical
 page names/counts and identical whole-archive sha256, both `verify-cbz` clean.
@@ -88,6 +88,9 @@ Archives live in `artifacts/manga-downloader-cbz/mvp2-20261203/`.
 | mangadass.com | tcb | 24 | 7,899,108 | `d57842d6e8fe04bf` |
 | kuroimanga.com | tcb | 4 | 28,726,970 | `6e37348e884a83b6` |
 | azorafly.com | tcb | 16 | 37,964,396 | `1b9ac6d47a5f1735` |
+| jjmhw.cc | jjmhw (new native adapter) | 220 | 19,940,100 | `0c0f369b28845361` |
+| leemiau.com | plain-html (entry point to `leer.lectovela.com`) | 41 | 40,852,813 | `54eba63f43cffa8b` |
+| doujinx-h.com | not identified at promotion time | 60 | 13,900,323 | `beb3bd47a1640f79` |
 
 `mangahub.us` and `speed-manga.com` were only reachable as redirect targets
 (`mangafox.fun`, `speed-manga.net`); both were re-run directly on their own host
@@ -153,11 +156,11 @@ rest on *catalogue* evidence, not only on hashes.
 - `tools/mvp2/queue.py` was renamed `build_queue.py`: the old name shadowed the
   Python stdlib `queue` module and broke `ThreadPoolExecutor`.
 - The matrix now carries `content_rating` per row and a per-round split, so this
-  round's 24 downloads are visible as `mvp2-20261203=24` and can never be
+  round's 27 downloads are visible as `mvp2-20261203=27` and can never be
   mistaken for older evidence.
 - Six LIVE pairs in the matrix are still the same content on two domains
   (`drakecomic.net/org`, `genztoons.org/genzupdates.com`, `guya.moe/guya.cubari.moe`,
   `cnbzmg.com/twmanga.com`, `manhuabug.com/manhuathai.com`, `renrensm.com/.org`).
   They are listed rather than deleted: the rows are real evidence, and the
-  de-duplicated count is what the reports quote (200 rows → 194 distinct
-  archives; alias grouping gives 185 grouped sites in `docs/mvp2/data/stats.json`).
+  de-duplicated count is what the reports quote (203 rows → 197 distinct
+  archives; alias grouping gives 196 grouped sites in `docs/mvp2/data/stats.json`).

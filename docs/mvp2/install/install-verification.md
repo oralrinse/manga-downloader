@@ -5,7 +5,9 @@ binaries, on which machine, and what came back. It is the evidence behind
 `install.md`.
 
 - Date: 2026-12-03
-- Source: commit `b6180b076f94032d01f7fbd8e2a1286a15522a93` (HEAD `b6180b0`), clean worktree
+- Source: sections 1–11 were run against commit `b6180b0`; section 12 re-runs the
+  acceptance against the final release candidate, commit `503036b`. Both runs are
+  recorded because both really happened.
 - Build: Go 1.26.5 linux/amd64, `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`
 - Host: Windows 11 家庭版 中文版 10.0.26200.0, PowerShell 7.7.0
 - Linux runtime: WSL2 Ubuntu 24.04.4 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, x86_64
@@ -293,3 +295,47 @@ showing `GOOS=linux GOARCH=arm64`. Do not read this as "arm64 tested".
 Raw logs from the Linux clean run live in `/tmp/mvp2-clean/` (`help2.txt`,
 `ver2.txt`, `stats2.txt`, `sites2.txt`, `search2.txt`, `dl1.log`, `resume2.txt`,
 `err2.log`); Windows logs are in the artifact `clean-run/` directory.
+
+## 12. Final release candidate — `c72e3bb`
+
+`c72e3bb` is the closure commit: it adds the generated reports, the checksum
+manifest and the tooling, and changes no Go source, so the binary's behaviour is
+the same one that was regression-tested. It was rebuilt anyway, because the
+revision is stamped into the binary and "built from the final commit" should be
+literally true.
+
+| target | size (bytes) | sha256 |
+|---|---:|---|
+| Windows x86-64 | 28,334,592 | `bfb2ec73bd18385e7b5beae53749d2364b96482687d598d5777bc82b01a21b91` |
+| Linux x86-64 | 27,635,901 | `e070056e49a7904f21a265ee4e1733a8895f754f96c44fe7729dd782b3067f4a` |
+| Linux arm64 | 26,178,423 | `67906673bc8ccba5df7d58dadf50981bc3d76fd4dff6775865cd44e14a557446` |
+| verify-cbz linux | 12,921,982 | `d1483e22c9452e0b0454c13ac68f8833ceb7646de4486d2c631fdcd56923e4ab` |
+| verify-cbz windows | 13,386,240 | `151f8af6f19db0a833006f6f1e1fe1b7c74e7f9966c83983892a56701f8c48ab` |
+
+```
+REV=$(git rev-parse HEAD) VERSION=c72e3bb TAG=v1.9.2-mvp2 \
+  OUT=/tmp/mvp2-rc4 SRC=/tmp/mvp2-src-rc4 bash tools/mvp2/package/build.sh
+```
+
+Every artifact reports `vcs.revision=c72e3bb2aaeee7ecae358d0f5040d65b45dc7534`, `vcs.modified=false`, Go
+1.26.5, `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`. Durable copies live in
+`artifacts/manga-downloader-cbz/mvp2-dist-c72e3bb/`.
+
+### Clean-environment run against `c72e3bb`
+
+Empty `HOME=/tmp/cleanhome4`, `env -i`, working directory `/tmp/clean4`, no
+config file, no repository, no overlay:
+
+| step | command | result |
+|---|---|---|
+| version | `manga-downloader --version` | exit 0, `Version: c72e3bb (v1.9.2-mvp2)` |
+| site directory | `manga-downloader sites` | exit 0, table printed (105 identified sites without the matrix) |
+| download | `manga-downloader "https://manwauu.cc/comic/94789" 1 -f cbz -o out -x proxy -r 2 --timeout 60s` | exit 0, 25 chapters listed, `Selected 1 of 25 listed chapter(s): 1`, one CBZ |
+| verify | `verify-cbz out/*.cbz` | exit 0, `OK` |
+| hash | `sha256sum out/*.cbz` | `73bb582783d22e6f…` — identical to the certified ledger archive |
+| resume | same command with `--resume` | exit 0, `1 of 1 chapters were already archived and were skipped (--resume)` |
+| isolation | `ls -A $HOME` | empty; no config written |
+
+Unchanged caveats: the arm64 binary is **build-only** (no arm64 hardware or
+emulator here), and exit codes 3/130 are read from `cmd/root.go` rather than
+observed.

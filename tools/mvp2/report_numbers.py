@@ -79,7 +79,19 @@ def main():
 
     manual = {r["domain"]: r for r in read_csv(IDENTITY)}
     relations = collections.Counter((r.get("relation") or "").upper() for r in manual.values())
-    aliased = sorted(d for d, r in manual.items() if (r.get("relation") or "").upper() in ("ALIAS", "MIRROR", "ENTRY_POINT", "DUPLICATE"))
+    # A domain folds into another only when the counterpart also carries an
+    # archived row. `leemiau.com` is an entry point to `leer.lectovela.com`, and
+    # `leer.lectovela.com` has no row of its own, so folding `leemiau.com` would
+    # silently drop a real source from the count. The identity record still
+    # prevents anyone from counting both.
+    row_hosts = set(round_hosts)
+    foldable = ("ALIAS", "MIRROR", "ENTRY_POINT", "DUPLICATE")
+    aliased = sorted(
+        d
+        for d, r in manual.items()
+        if (r.get("relation") or "").upper() in foldable
+        and (r.get("canonical") or "").lower() in row_hosts
+    )
 
     # Independent sources added this round: a promoted host counts once, and a
     # host that identity-manual.csv marks as an alias/mirror/entry point of

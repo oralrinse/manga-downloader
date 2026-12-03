@@ -133,7 +133,7 @@ def build(model=None):
 
     snapshot = {
         "schema_version": catalog["schema_version"],
-        "generated_at": common.utcnow(),
+        "generated_at": common.data_stamp(),
         "generator": "tools/mvp2/data/build_catalog_mvp2.py",
         "source": dict(catalog["source"]),
         "sites": sites_out,

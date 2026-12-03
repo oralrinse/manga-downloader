@@ -193,3 +193,41 @@ identity reconciliation, with `verify_claims.py` pinning every claim).
 
 None of these write outside `docs/`, `tools/` and the artifacts directory, and
 none modify `MangaResources`.
+
+## 7. Changes after the first release candidate (`503036b`, final build `c72e3bb`)
+
+The RC was built once the reports were written; the following work landed after
+it, in the same branch. The final binaries are built from the closure commit
+`c72e3bb` (see `install/install-verification.md` section 12); it adds no Go
+change, so behaviour is identical to the build that was regression-tested.
+
+- `tools/mvp2/make_sums.py` — the checksum manifest is derived, never
+  hand-maintained, and has a `--check` mode that fails on a changed or missing
+  file.
+- `tools/mvp2/promote_pair.py` — one promotion path for a single site (jjmhw,
+  leemiau, doujinx): refuses unless both run directories hold exactly one CBZ,
+  the two hashes match, `verify-cbz` exits 0 on both, and the archive slot is
+  either empty or already identical.
+- `tools/mvp2/regress.sh` — representative regression: it reads each domain's
+  series URL, chapter and recorded sha256 out of the raw ledgers, downloads it
+  again with the given binary and compares the whole archive.
+- `tools/mvp2/data/common.py` — `data_stamp()` replaces `utcnow()` in the
+  generated JSON, so `build_all.py` produces byte-identical output on every run
+  (a wall-clock `generated_at` had made the checksum manifest unverifiable).
+  `build_all.py` now reports `DETERMINISTIC` when run twice.
+- `tools/mvp2/ledger.py` — a canonical row in the raw ledgers outranks an agent
+  sweep row for the same host, because the archived bytes are the stronger
+  claim. `jjmhw.cc` moved from `CLOSED_NO_CHAPTERS` to `CLOSED_LIVE_L8` that way.
+- `tools/mvp2/report_numbers.py` — a domain is folded into another only when the
+  counterpart also has an archived row; otherwise an entry point whose canonical
+  host has no row of its own would silently remove a real source from the count.
+- `tools/mvp2/identify/main.go`, `sweep2.py`, `backfill_ledger.py`,
+  `build_queue.py` round out the sweep path (queue then probe, chapter,
+  independent second run, promotion).
+
+Final gates on the closure commit: `gofmt` clean (except the pre-existing
+`docs/site-integration/squads/.../selcheck.go` artifact), `go vet ./...` clean,
+`go test ./... -count=1` and `CGO_ENABLED=1 go test -race ./... -count=1` green
+on all 17 packages, `python3 -m py_compile` on every tracked tool, `verify-cbz`
+38/38 on the archived round CBZ, six representative sites re-downloaded to the
+recorded sha256, and `make_sums.py --check` clean.

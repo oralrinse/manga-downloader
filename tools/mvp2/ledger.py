@@ -68,6 +68,58 @@ def load_results() -> dict:
     return out
 
 
+def load_canonical() -> dict:
+    """Read the canonical round ledgers: they outrank any agent scratch row.
+
+    ``docs/site-integration/raw/downloads-*.jsonl`` is what the matrix generator
+    reads, so a host recorded there is verified by definition even if a sweep
+    agent had earlier filed it as a failure (the sweep and the adapter path do
+    not always agree, and the archived bytes are the stronger claim).
+    """
+    raw = os.path.join(ROOT, "docs/site-integration/raw")
+    l8_hosts = set()
+    for path in sorted(glob.glob(os.path.join(raw, "regression-*.jsonl"))):
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if rec.get("l8") or rec.get("identical_archive"):
+                    host = registrable(rec.get("host") or rec.get("domain") or "")
+                    if host:
+                        l8_hosts.add(host)
+
+    out = {}
+    for path in sorted(glob.glob(os.path.join(raw, "downloads-*.jsonl"))):
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if rec.get("kind") != "download" or not rec.get("cbz_sha256"):
+                    continue
+                dom = registrable(rec.get("host") or rec.get("domain") or "")
+                if not dom:
+                    continue
+                out[dom] = {
+                    "sha": rec["cbz_sha256"],
+                    "pages": rec.get("pages_downloaded") or "",
+                    "round": rec.get("round", ""),
+                    "adapter": rec.get("adapter", ""),
+                    "series_url": rec.get("series_url", ""),
+                    "l8": dom in l8_hosts,
+                }
+    return out
+
+
 def classify(status: str, l7, l8, pages) -> str:
     status = (status or "").upper()
     if l8:
@@ -96,10 +148,31 @@ def classify(status: str, l7, l8, pages) -> str:
 def main() -> int:
     queue = list(csv.DictReader(open(QUEUE, encoding="utf-8")))
     results = load_results()
+    canonical = load_canonical()
     rows = []
     for q in queue:
         dom = q["domain"]
         rec = results.get(dom, {})
+        canon = canonical.get(dom)
+        if canon:
+            rows.append({
+                "domain": dom,
+                "closure": "CLOSED_LIVE_L8" if canon["l8"] else "CLOSED_LIVE_L7",
+                "agent": "canonical",
+                "status": "LIVE",
+                "l7": True,
+                "l8": bool(canon["l8"]),
+                "pages": canon["pages"],
+                "cbz_sha256": canon["sha"],
+                "final_host": dom,
+                "notes": f"archived round {canon['round']}; raw ledger outranks sweep rows",
+                "queue_state": q["state"],
+                "tier": q["tier"],
+                "content_rating": q["content_rating"],
+                "adapter_observed": canon["adapter"],
+                "series_url": canon["series_url"],
+            })
+            continue
         if not rec:
             closure = "UNPROCESSED" if q["state"] == "QUEUED_ELIGIBLE" else q["state"]
             rows.append({

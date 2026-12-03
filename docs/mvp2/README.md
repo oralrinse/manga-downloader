@@ -15,15 +15,15 @@ with the document that matches your question:
 
 ## Headline
 
-- **267** rows in the canonical matrix, **200 LIVE**, **193 at L8**, **194
+- **270** rows in the canonical matrix, **203 LIVE**, **196 at L8**, **197
   distinct archives** among LIVE rows.
-- **24 new independent sources** this round, all L8: two independent CLI runs,
+- **27 new independent sources** this round, all L8: two independent CLI runs,
   separate output directories, identical page names/counts and identical
   whole-archive sha256, both `verify-cbz` clean.
 - **3,379 sites closed**, **0 unprocessed**: 1,237 dead, 1,057 no series link,
   252 blocked, 210 unrecognised, 164 already LIVE, 81 unreachable, 29 no
   chapters, 28 failed, 22 historical, 11 alias, 5 short chapter, 2 not a site.
-- The 200 LIVE rows are not one round's work: the matrix carries a per-round
+- The 203 LIVE rows are not one round's work: the matrix carries a per-round
   split (`p18 … p25`, `mvp`, `mvp2`) so an older download can never be
   presented as new work. This round contributed 24 of them.
 - Product: site directory, config with one precedence rule, typed exit codes,

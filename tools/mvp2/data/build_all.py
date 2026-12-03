@@ -40,7 +40,7 @@ def _write_realign(summary):
     common.write_csv(path, realign_check_results.COLUMNS, summary["rows"])
     slim = dict(summary)
     slim.pop("rows")
-    slim["generated_at"] = common.utcnow()
+    slim["generated_at"] = common.data_stamp()
     slim["generated_by"] = "tools/mvp2/data/realign_check_results.py"
     common.write_json(os.path.join(common.DATA_DIR, "realign-summary.json"), slim)
     return path, slim
@@ -85,7 +85,7 @@ def main() -> int:
     ]
     manifest = {
         "schema_version": 1,
-        "generated_at": common.utcnow(),
+        "generated_at": common.data_stamp(),
         "generated_by": "tools/mvp2/data/build_all.py",
         "attempts": attempt,
         "inputs": {name: {"sha256": before[name]} for name, _ in INPUTS},

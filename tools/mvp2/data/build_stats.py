@@ -262,7 +262,7 @@ def build(model=None):
 
     result = {
         "schema_version": 1,
-        "generated_at": common.utcnow(),
+        "generated_at": common.data_stamp(),
         "generated_by": "tools/mvp2/data/build_stats.py",
         "inputs": model["inputs"],
         "headline": headline,

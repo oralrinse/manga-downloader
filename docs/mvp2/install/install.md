@@ -8,15 +8,15 @@ substitute your own.
 
 | target | artifact | size | sha256 |
 |---|---|---:|---|
-| Windows x86-64 | `manga-downloader-windows-amd64.exe` | 28162048 | `9411111a8dffab8bcca7ba5666eadd855a8d2833b3617491d57d9de1322b8486` |
-| Linux x86-64 | `manga-downloader-linux-amd64` | 27458175 | `210d50ccaae434a046a58c735b14a13357b84f5dbccf3f3051660faa4a0093a8` |
-| Linux arm64 | `manga-downloader-linux-arm64` | 26001665 | `f79d5b265cfd21291a11a379102e79e96317e8f84006a19a99820ad48ead8add` |
+| Windows x86-64 | `manga-downloader-windows-amd64.exe` | 28334592 | `bfb2ec73bd18385e7b5beae53749d2364b96482687d598d5777bc82b01a21b91` |
+| Linux x86-64 | `manga-downloader-linux-amd64` | 27635901 | `e070056e49a7904f21a265ee4e1733a8895f754f96c44fe7729dd782b3067f4a` |
+| Linux arm64 | `manga-downloader-linux-arm64` | 26178423 | `67906673bc8ccba5df7d58dadf50981bc3d76fd4dff6775865cd44e14a557446` |
 
 Archive verification tool built from the same commit:
-`verify-cbz-linux-amd64` (`c8332c28bdcb94b01a776c122a931791ba0c220630d0a0af37d253b8802dc2e1`)
-and `verify-cbz-windows-amd64.exe` (`5074ff3371a7e98844a799bb114d139252644337c9c8ccb5fd8721b4c2e21add`).
+`verify-cbz-linux-amd64` (`d1483e22c9452e0b0454c13ac68f8833ceb7646de4486d2c631fdcd56923e4ab`)
+and `verify-cbz-windows-amd64.exe` (`151f8af6f19db0a833006f6f1e1fe1b7c74e7f9966c83983892a56701f8c48ab`).
 
-Build provenance: commit `b6180b0`, tag stamp `v1.9.1-mvp2`, Go 1.26.5,
+Build provenance: commit `c72e3bb` (`c72e3bb2aaeee7ecae358d0f5040d65b45dc7534`), tag stamp `v1.9.2-mvp2`, Go 1.26.5,
 `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`; all three report
 `vcs.modified=false`. Verify an artifact with `sha256sum` (Linux) or
 `Get-FileHash -Algorithm SHA256` (Windows); full hashes are in
@@ -38,7 +38,7 @@ $exe = Join-Path $d 'manga-downloader-windows-amd64.exe'
 `--version` prints the injected revision and tag:
 
 ```
-Version: b6180b0 (v1.9.1-mvp2) - App is outdated. Download latest (28.0.0) from:
+Version: c72e3bb (v1.9.2-mvp2) - App is outdated. Download latest (28.0.0) from:
 https://github.com/elboletaire/manga-downloader/releases/tag/v28.0.0
 ```
 
@@ -204,7 +204,7 @@ binary. All steps passed:
 | step | exit | outcome |
 |---|---:|---|
 | `--help` | 0 | 80-line help |
-| `--version` | 0 | `b6180b0 (v1.9.1-mvp2)` |
+| `--version` | 0 | `503036b (v1.9.2-mvp2)` |
 | `catalog stats` | 0 | schema v1, 3627 sites, digest printed |
 | `sites` | 0 | 57 adapters |
 | `search` | 0 | found `https://manhua.zaimanhua.com/details/81759` |

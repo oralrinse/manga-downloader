@@ -41,8 +41,8 @@ goes anywhere public.
    (`drakecomic.net/org`, `genztoons.org/genzupdates.com`,
    `guya.moe/guya.cubari.moe`, `cnbzmg.com/twmanga.com`,
    `manhuabug.com/manhuathai.com`, `renrensm.com/.org`). They are labelled, not
-   deleted: the rows are historical evidence. Alias grouping gives 193 grouped
-   LIVE sites from 200 rows.
+   deleted: the rows are historical evidence. Alias grouping gives 196 grouped
+   LIVE sites from 203 rows.
 7. **The MANWA mirrors carry upstream labels that disagree with each other**
    (`manwari.cc` ADULT, `manwali.cc`/`mwuu.cc`/`manwadz.cc` GENERAL, `manwauu.cc`
    absent). Only `manwauu.cc` was downloaded and verified; the others are marked
@@ -66,6 +66,23 @@ goes anywhere public.
     (the zip comment, mtime normalisation, image re-encode). Evidence always
     records the binary sha256 for that reason; an L8 claim is only valid for the
     pinned binary.
+13. **The sweep and the adapter path disagree on some hosts.** `jjmhw.cc` was
+    recorded `CLOSED_NO_CHAPTERS` by a sweep pass (one book showed a
+    `uniform-colour placeholder image (720x800, ~#ffffff)`) while the adapter
+    itself downloads that host's other books with 220 pages and a stable
+    sha256. The ledger now lets a canonical archived row outrank an agent sweep
+    row, and the disagreement is recorded rather than one side being deleted;
+    the placeholder rejection itself is worth a second look later.
+14. **`doujinx-h.com` stopped answering mid-round.** Its two runs are archived
+    and L8, but at promotion time the host returned `read: connection reset by
+    peer` through the proxy, so the adapter could not be re-identified and the
+    row records `adapter: unknown` with a note. The evidence is real; the
+    adapter attribution is not yet known.
+15. **`lectovela.com` apex is `DEAD`, `leer.lectovela.com` serves content.**
+    `leemiau.com` is an entry point to `leer.lectovela.com`; the apex row comes
+    from a probe that saw no site. A future pass should probe subdomains before
+    marking an apex dead, since that is exactly the shape that hid three adult
+    LIVE sites in P25.1.
 
 ## 2. Unresolvable external blocks (do not re-invest)
 

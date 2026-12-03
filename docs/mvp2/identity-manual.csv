@@ -11,3 +11,8 @@ bzmanga.com,MIRROR,twmanga.com,baozimh cluster; identical 5-page CBZ sha256 acro
 kukuc.co,MIRROR,twmanga.com,baozimh cluster; identical CBZ sha256
 dinnerku.com,MIRROR,twmanga.com,baozimh cluster; identical CBZ sha256
 webmota.com,MIRROR,twmanga.com,baozimh cluster; identical CBZ sha256
+jjmhw2.top,MIRROR,jjmhw.cc,one 久久 template on five hostnames; jjmhw.cc/jjmhw2.top/mxshm.top/mxs12.cc/ikanhm.top all returned the identical archive 0c0f369b28845361
+mxshm.top,MIRROR,jjmhw.cc,same 久久 template and identical archive 0c0f369b28845361; host reachable on its own
+mxs12.cc,MIRROR,jjmhw.cc,same 久久 template and identical archive 0c0f369b28845361; host reachable on its own
+ikanhm.top,MIRROR,jjmhw.cc,same 久久 template and identical archive 0c0f369b28845361; host reachable on its own
+leemiau.com,ENTRY_POINT,leer.lectovela.com,the series page lives on leer.lectovela.com; leemiau.com only redirects there, so the downloaded archive belongs to one source
