@@ -3,6 +3,7 @@
 package grabber
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/url"
 	"regexp"
@@ -184,6 +185,28 @@ func (t Tcb) FetchChapter(f Filterable) (*Chapter, error) {
 		return nil, err
 	}
 
+	// Mangarama (the manhva-r2-reader plugin) deliberately keeps the native
+	// Madara page images out of the DOM: it ships them through a token-gated
+	// REST endpoint declared in window.MANHVA_READER_CONFIG. The only <img>
+	// elements left inside div.reading-content are theme navigation arrows
+	// (cursorLeft.png / cursorRight.png), so the generic Madara selector below
+	// finds zero real pages. When the reader config is present it is
+	// authoritative; fall back to the DOM path if the API call fails.
+	if cfg, ok := manhvaReaderConfigFromDoc(body); ok {
+		apiPages, apiErr := t.manhvaReaderPages(cfg, tchap.URL)
+		if apiErr != nil {
+			color.Yellow("manhva reader: %s", apiErr.Error())
+		} else {
+			return &Chapter{
+				Title:      f.GetTitle(),
+				Number:     f.GetNumber(),
+				PagesCount: int64(len(apiPages)),
+				Language:   "en",
+				Pages:      apiPages,
+			}, nil
+		}
+	}
+
 	// Get all page URLs from the single-pager select
 	pageURLs := []string{}
 	body.Find("#single-pager option").Each(func(i int, s *goquery.Selection) {
@@ -265,4 +288,165 @@ func resolveTcbChapterURL(base, href string) string {
 		return href
 	}
 	return parsedBase.ResolveReference(ref).String()
+}
+
+// manhvaReaderConfigMarker starts the inline reader configuration the
+// manhva-r2-reader WordPress plugin (mangarama.com.ua) prints in every chapter
+// page. The native Madara page image markup is intentionally not exposed to
+// the browser; the real image list is returned by the REST endpoint named in
+// this object.
+const manhvaReaderConfigMarker = "window.MANHVA_READER_CONFIG"
+
+// manhvaReaderConfig is the subset of window.MANHVA_READER_CONFIG this adapter
+// needs. Endpoint, PostID, ChapterSlug and Token are required (a page that
+// carries only some of them is not a reader page and must keep using the
+// Madara DOM path); RestNonce is optional and only sent when present, because
+// some chapters ship without a nonce.
+type manhvaReaderConfig struct {
+	Endpoint    string `json:"endpoint"`
+	PostID      int64  `json:"postId"`
+	ChapterSlug string `json:"chapterSlug"`
+	Token       string `json:"token"`
+	RestNonce   string `json:"restNonce"`
+}
+
+// manhvaReaderConfigFromDoc finds the inline reader config among the page's
+// <script> elements and decodes it. The config contains nested objects (the
+// scanlation team block), so the JSON object is delimited by brace counting
+// rather than by a non-greedy regexp.
+func manhvaReaderConfigFromDoc(doc *goquery.Document) (manhvaReaderConfig, bool) {
+	var cfg manhvaReaderConfig
+	found := false
+	doc.Find("script").EachWithBreak(func(_ int, s *goquery.Selection) bool {
+		js := s.Text()
+		idx := strings.Index(js, manhvaReaderConfigMarker)
+		if idx < 0 {
+			return true
+		}
+		raw, ok := tcbJSONObject(js[idx+len(manhvaReaderConfigMarker):])
+		if !ok {
+			return true
+		}
+		if json.Unmarshal([]byte(raw), &cfg) != nil {
+			return true
+		}
+		found = true
+		return false
+	})
+	if !found || cfg.Endpoint == "" || cfg.PostID == 0 || cfg.ChapterSlug == "" || cfg.Token == "" {
+		return manhvaReaderConfig{}, false
+	}
+	return cfg, true
+}
+
+// tcbJSONObject returns the first {...} object in s, honouring quoted strings
+// and backslash escapes so a nested object or a brace inside a URL does not
+// end the scan early.
+func tcbJSONObject(s string) (string, bool) {
+	start := strings.IndexByte(s, '{')
+	if start < 0 {
+		return "", false
+	}
+	depth := 0
+	inString := false
+	escaped := false
+	for i := start; i < len(s); i++ {
+		c := s[i]
+		if inString {
+			switch {
+			case escaped:
+				escaped = false
+			case c == '\\':
+				escaped = true
+			case c == '"':
+				inString = false
+			}
+			continue
+		}
+		switch c {
+		case '"':
+			inString = true
+		case '{':
+			depth++
+		case '}':
+			depth--
+			if depth == 0 {
+				return s[start : i+1], true
+			}
+		}
+	}
+	return "", false
+}
+
+// scrubSecret removes secret from s, in both its raw and query-escaped form.
+// http.HTTPStatusError prints the whole request URL, so an error wrapped around
+// a token-gated request would otherwise leak that token into the console.
+func scrubSecret(s, secret string) string {
+	if secret == "" {
+		return s
+	}
+	s = strings.ReplaceAll(s, secret, "REDACTED")
+	return strings.ReplaceAll(s, url.QueryEscape(secret), "REDACTED")
+}
+
+// manhvaReaderPages asks the reader endpoint for the chapter's real page
+// list. The token is short-lived and tied to the chapter page, so the page is
+// parsed and this call is made in the same fetch; a stale token simply falls
+// back to the DOM path. The token is never included in error messages.
+func (t Tcb) manhvaReaderPages(cfg manhvaReaderConfig, pageURL string) ([]Page, error) {
+	endpoint := resolveTcbChapterURL(pageURL, cfg.Endpoint)
+	u, err := url.Parse(endpoint)
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+		return nil, fmt.Errorf("manhva reader: invalid endpoint %q", cfg.Endpoint)
+	}
+	q := u.Query()
+	q.Set("post", strconv.FormatInt(cfg.PostID, 10))
+	q.Set("chapter", cfg.ChapterSlug)
+	q.Set("token", cfg.Token)
+	u.RawQuery = q.Encode()
+
+	headers := map[string]string{"Accept": "application/json"}
+	if cfg.RestNonce != "" {
+		headers["X-WP-Nonce"] = cfg.RestNonce
+	}
+	text, err := http.GetText(http.RequestParams{
+		URL:     u.String(),
+		Referer: pageURL,
+		Headers: headers,
+	})
+	if err != nil {
+		// The http status error prints the full request URL, which carries the
+		// chapter token in its query string. Scrub it before the error can
+		// reach a log line: the token is a credential for this one call, not
+		// diagnostic detail.
+		return nil, fmt.Errorf("manhva reader: %s", scrubSecret(err.Error(), cfg.Token))
+	}
+
+	var payload struct {
+		Pages []string `json:"pages"`
+	}
+	if err := json.Unmarshal([]byte(text), &payload); err != nil {
+		return nil, fmt.Errorf("manhva reader: %s returned invalid JSON: %w", u.Host+u.Path, err)
+	}
+
+	pages := make([]Page, 0, len(payload.Pages))
+	for _, raw := range payload.Pages {
+		raw = strings.TrimSpace(raw)
+		if raw == "" {
+			continue
+		}
+		resolved := resolveTcbChapterURL(pageURL, raw)
+		parsed, err := url.Parse(resolved)
+		if err != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") || parsed.Host == "" {
+			continue
+		}
+		pages = append(pages, Page{
+			Number: int64(len(pages) + 1),
+			URL:    resolved,
+		})
+	}
+	if len(pages) == 0 {
+		return nil, fmt.Errorf("manhva reader: no page URLs for chapter %q", cfg.ChapterSlug)
+	}
+	return pages, nil
 }

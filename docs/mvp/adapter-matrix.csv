@@ -1,0 +1,13 @@
+domain,adapter,tier,route,content_rating,pages,l7,l8
+flash-manga.net,tcb,C0,domain-agnostic Madara adapter,GENERAL,26,True,True
+hotcabaretscan.com,tcb,C0,domain-agnostic Madara adapter,GENERAL,21,True,True
+inu-manga.net,tcb,C0,domain-agnostic Madara adapter,GENERAL,40,True,True
+xn--l3c0azab5a2gta.com,tcb,C0,domain-agnostic Madara adapter,GENERAL,53,True,True
+arbxcomix.com,tcb,C0,domain-agnostic Madara adapter,ADULT,46,True,True
+asialotuss.com,tcb,C0,domain-agnostic Madara adapter,ADULT,22,True,True
+kanzenin.info,tcb,C0,domain-agnostic Madara adapter,ADULT,10,True,True
+toomtam-manga.com,tcb,C0,domain-agnostic Madara adapter,ADULT,18,True,True
+zaimanhua.com,zaimanhua,C0,native adapter re-verified,GENERAL,21,True,True
+twbzmg.com,baozimh,C0,native adapter re-verified on a mirror,GENERAL,36,True,True
+mangadrama.com,plain-html,C2,new PlainHTML selector entry + encrypted reader,GENERAL,17,True,True
+mangarama.com.ua,tcb,C2,Madara manhva-reader REST path + browser image headers,GENERAL,87,True,True

@@ -1,0 +1,425 @@
+domain,content_rating,accessibility,series_discovery,chapter_discovery,image_access,adapter_reuse,structure,maintenance,total_score,series_url,sweep_outcome,estimated_effort,alias_of,proposed_adapter,decision,rejection_reason
+flash-manga.net,GENERAL,25,20,20,20,13,10,10,98,https://www.flash-manga.net/manga/genius-archers-streaming/,LIVE,S,,tcb,SELECT,
+hotcabaretscan.com,GENERAL,25,20,20,20,13,6,10,94,https://hotcabaretscan.com/manga/wild-lilies-and-violets/,LIVE,S,,tcb,SELECT,
+inu-manga.com,GENERAL,25,20,20,20,13,5,10,93,https://www.inu-manga.net/manga/i-became-the-madam-of-the-house/,LIVE,S,,profile-mangareader,SELECT,
+toonhunter.com,GENERAL,25,20,20,20,13,5,10,93,https://toonhunter.com/manga/onlyfans-fangko-ok/,LIVE,S,,profile-mangathemesia,SELECT,
+xn--l3c0azab5a2gta.com,GENERAL,25,20,20,20,13,5,10,93,https://www.xn--l3c0azab5a2gta.com/manga/magic-emperor/,LIVE,S,,tcb,SELECT,
+arbxcomix.com,ADULT,25,20,20,20,12,6,8,91,https://arbxcomix.com/manga/%d8%a3%d8%b5%d8%af%d9%82%d8%a7%d8%a1-%d8%b2%d9%88%d8%ac%d8%a9-%d8%a3%d8%a8%d9%8a/,LIVE,S,,tcb,SELECT,
+asialotuss.com,ADULT,25,20,20,20,10,10,6,91,https://asialotuss.com/manga/un-amor-infernal,LIVE,S,,tcb,SELECT,
+natsu.id,GENERAL,25,16,20,20,13,5,10,89,https://natsu.one/manga/solo-leveling/,LIVE,S,,profile-mangareader,SELECT,
+kanzenin.info,ADULT,25,20,20,20,10,5,6,86,https://kanzenin.info/manga/the-hotties-good-at-football/,LIVE,S,,tcb,SELECT,
+toomtam-manga.com,ADULT,25,20,20,20,10,5,6,86,https://toomtam-manga.com/manga/level-up-with-the-gods/,LIVE,S,,tcb,SELECT,
+speed-manga.com,GENERAL,25,20,10,6,13,10,10,84,https://speed-manga.com/manga/nuclear-explosion-swordsmanship-one-slash-one-kill/,CHAPTER_FAIL,S,,profile-mangathemesia,SELECT,
+hentai20.ink,ADULT,25,20,6,6,13,6,10,80,https://www.hentai20.ink/manga/set-it-raw/,NO_CHAPTERS,S,,tcb,SELECT,
+mangarama.com.ua,GENERAL,25,20,10,6,13,6,10,80,https://mangarama.com.ua/manga/tilky-ya-mozhu-voskresaty/,CHAPTER_FAIL,S,,tcb (manhva-reader path),SELECT,
+sleepytranslations.com,GENERAL,25,20,10,6,13,6,10,80,https://sleepytranslations.com/series/after-i-married-the-disabled-war-god-as-my-concubine/,CHAPTER_FAIL,S,,tcb,SELECT,
+tiraninha.world,GENERAL,25,20,6,6,13,6,10,80,https://tiraninha.world/manga/conforme-o-seu-coracao-guiar/,NO_CHAPTERS,S,,tcb,SELECT,
+webtoontr.net,GENERAL,25,20,12,6,13,6,10,80,https://webtoontr.net/webtoon/a-stepmothers-fairy-tale/,CHAPTER_404,S,,tcb,SELECT,
+108read.com,GENERAL,25,20,6,6,13,5,10,79,https://www.108read.com/manga/i-became-the-manager-of-a-sponsored-idol/,NO_CHAPTERS,S,,plain-html,SELECT,
+1668manga.com,GENERAL,25,20,10,6,13,5,10,79,https://1668manga.com/manga/becoming-a-god-starting-as-water-monkey/,CHAPTER_FAIL,S,,profile-mangathemesia,SELECT,
+manga18x.net,ADULT,25,20,10,6,12,6,8,77,https://manga18x.net/manga/whats-wrong-with-this-family/,CHAPTER_FAIL,M,,tcb,SELECT,
+manhwatoon.com,ADULT,25,20,10,6,12,6,8,77,https://www.manhwatoon.com/manhwa/milf-exchange-plan/,CHAPTER_FAIL,M,,tcb,SELECT,
+truyentranhdammyy.site,ADULT,25,20,6,6,12,6,8,77,https://truyentranhdammyy.site/manga/vuong-bat-kien-vuong/,NO_CHAPTERS,M,,tcb,SELECT,
+bzmanga.com,GENERAL,25,20,0,0,15,5,10,75,"https://www.bzmanga.com/href=""/comic/kaijuzidaigoutouwochengliaoyifangyaozun-guaihuamaogongzuoshi""",,S,,baozimh,SELECT,
+czmanga.com,GENERAL,25,20,0,0,15,5,10,75,"https://www.twmanga.com/href=""/comic/silingfashiwojishitianzai-mantudezhuyuanzhuheiniaoshe_rjogsq""",,S,,baozimh,SELECT,
+dinnerku.com,GENERAL,25,20,0,0,15,5,10,75,"https://www.dinnerku.com/href=""/comic/silingfashiwojishitianzai-mantudezhuyuanzhuheiniaoshe_rjogsq""",,S,,baozimh,SELECT,
+kukuc.co,GENERAL,25,20,0,0,15,5,10,75,"https://www.kukuc.co/href=""/comic/silingfashiwojishitianzai-mantudezhuyuanzhuheiniaoshe_rjogsq""",,S,,baozimh,SELECT,
+webmota.com,GENERAL,25,20,0,0,15,5,10,75,"https://www.webmota.com/href=""/comic/silingfashiwojishitianzai-mantudezhuyuanzhuheiniaoshe_rjogsq""",,S,,baozimh,SELECT,
+asurascans.us,GENERAL,25,20,0,0,13,6,10,74,https://mangapark.tv/manhwa/the-cold-commander-cried-when-he-kissed/,,S,,tcb,BACKUP,series: 37 series links; chapters: not swept; images: no real download
+cartoonporn.to,GENERAL,25,20,0,0,13,6,10,74,https://cartoonporn.to/series/pokemon/,UNRECOGNISED,S,,tcb,BACKUP,series: 27 series links; chapters: no adapter identifies the page; images: no images
+lekmanga.net,GENERAL,25,20,0,0,13,6,10,74,https://mangalik.net/manga/three-brothers/,,S,,tcb,BACKUP,series: 30 series links; chapters: not swept; images: no real download
+manhwatoon.me,GENERAL,25,20,0,0,13,6,10,74,https://www.manhwatoon.com/manhwa/milf-exchange-plan/,,S,,tcb,BACKUP,series: 53 series links; chapters: not swept; images: no real download
+starzmanga.net,GENERAL,25,20,0,0,13,6,10,74,https://starzmanga.net/manga/three-brothers/,UNRECOGNISED,S,,tcb,BACKUP,chapters: no adapter identifies the page; images: no images
+lectormangaa.com,GENERAL,25,20,0,0,13,5,10,73,"https://lector-mangas.lat/href=""/comics/jinx""",,S,,profile-madara,BACKUP,series: 40 series links; chapters: not swept; images: no real download
+leemiau.com,GENERAL,25,20,0,0,13,5,10,73,https://leer.lectovela.com/manga/condicion-matrimoni4l/,,S,,profile-mangareader,BACKUP,series: 39 series links; chapters: not swept; images: no real download
+mangamukai.com,GENERAL,25,20,0,0,13,5,10,73,https://mangamukai.com/manga/59155,UNRECOGNISED,S,,profile-mangareader,BACKUP,series: 30 series links; chapters: no adapter identifies the page; images: no images
+tsundoku.com.br,GENERAL,25,20,0,0,13,5,10,73,https://tsundoku.com.br/manga/um-ultimo-hurrah-os-herois-grisalhos-exploram-um-futuro-vivido/,FAILED,S,,profile-mangathemesia,BACKUP,series: 43 series links; chapters: failed; images: no images
+diamondfansub.com,GENERAL,25,16,0,0,13,6,10,70,https://www.zinmanga.art/manga/my-contractually-married-husband-wants-me,UNRECOGNISED,S,,tcb,BACKUP,series: 8 series links; chapters: no adapter identifies the page; images: no images
+onemanga.info,GENERAL,25,20,10,6,4,5,6,66,https://1manga.co/manga/mairimashita-iruma-kun,CHAPTER_FAIL,M,,plain-html,BACKUP,"series: 63 series links; chapters: chapter list parsed, fetch failed; images: chapters parsed, images unproven"
+ranker-manga.com,GENERAL,25,20,0,0,4,10,6,65,https://www.ranker-manga.com/series/touch-your-body/,UNRECOGNISED,L,,plain-html,BACKUP,series: 36 series links; chapters: no adapter identifies the page; images: no images
+copy20.com,GENERAL,25,20,0,0,4,5,6,60,"https://copy20.com/href=""/comic/duiniaibushikou""",,L,,plain-html,BACKUP,series: 94 series links; chapters: not swept; images: no real download
+kingsmanga.net,GENERAL,25,20,0,0,4,5,6,60,https://www.kingsmanga.net/manga/kaibutsu-maid-no-karei-naru-oshigoto/,UNRECOGNISED,L,,plain-html,BACKUP,series: 25 series links; chapters: no adapter identifies the page; images: no images
+lelscanfr.com,GENERAL,25,20,0,0,4,5,6,60,https://www.lelscanfr.com/manga/random,UNRECOGNISED,L,,plain-html,BACKUP,series: 50 series links; chapters: no adapter identifies the page; images: no images
+maid-sama.com,GENERAL,25,20,0,0,4,5,6,60,https://w14.maid-sama.com/manga/maid-sama-chapter-oneshot-special-5/,UNRECOGNISED,L,,plain-html,BACKUP,series: 102 series links; chapters: no adapter identifies the page; images: no images
+mangadrama.com,ADULT,25,20,0,0,4,5,6,60,https://mangadrama.com/manga/shark/,UNRECOGNISED,L,,plain-html,BACKUP,series: 127 series links; chapters: no adapter identifies the page; images: no images
+milftoon.xxx,ADULT,25,20,0,0,4,5,6,60,"https://milftoon.xxx/href=""/comics/rack-overflow""",,L,,plain-html,BACKUP,series: 42 series links; chapters: not swept; images: no real download
+rawmiu.com,GENERAL,25,20,0,0,4,5,6,60,https://rawkis.top/manga/%e3%83%af%e3%83%b3%e3%83%94%e3%83%bc%e3%82%b9-raw-free1198/,,L,,plain-html,BACKUP,series: 40 series links; chapters: not swept; images: no real download
+readkingdom.com,GENERAL,25,20,0,0,4,5,6,60,https://ww5.readkingdom.com/manga/kingdom-official-japanese-version,UNRECOGNISED,L,,plain-html,BACKUP,series: 22 series links; chapters: no adapter identifies the page; images: no images
+susunova.xyz,GENERAL,25,20,0,0,4,5,6,60,https://susunova.xyz/manga/how-to-tame-that-beast-manga-indonesia-olbeq,UNRECOGNISED,L,,plain-html,BACKUP,series: 21 series links; chapters: no adapter identifies the page; images: no images
+webtoonoku.org,GENERAL,25,20,0,0,4,5,6,60,https://webtoonoku.org/manhwa/martial-peak/,UNRECOGNISED,L,,plain-html,BACKUP,series: 35 series links; chapters: no adapter identifies the page; images: no images
+hwago.com,GENERAL,25,20,0,0,4,5,4,58,"https://01.hwago.com/href=""/comic/the-wicked-shaman""",,L,,plain-html,REJECT,series: 55 series links; chapters: not swept; images: no real download
+rockscans.org,GENERAL,25,0,0,0,13,10,10,58,,,S,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+comic-polaris.jp,GENERAL,25,16,0,0,4,5,6,56,"https://kirapo.jp/href=""https:/kirapo.jp/comics/2017032""",,L,,plain-html,REJECT,series: 10 series links; chapters: not swept; images: no real download
+dokidokivisual.com,GENERAL,25,16,0,0,4,5,6,56,"https://www.dokidokivisual.com/href=""https:/www.dokidokivisual.com/comics/13789/""",,L,,plain-html,REJECT,series: 8 series links; chapters: not swept; images: no real download
+ithinkilikeyou.net,GENERAL,25,16,0,0,4,5,6,56,https://ithinkilikeyou.net/series/creo-que-te-quiero,UNRECOGNISED,L,,plain-html,REJECT,series: 12 series links; chapters: no adapter identifies the page; images: no images
+nikkangecchan.jp,GENERAL,25,16,0,0,4,5,6,56,"https://nikkangecchan.jp/href=""/comics/john""",,L,,plain-html,REJECT,series: 17 series links; chapters: not swept; images: no real download
+sunsetscans.com.tr,GENERAL,25,16,0,0,4,5,6,56,https://sunsetscans.com.tr/manga/close-family/,UNRECOGNISED,L,,plain-html,REJECT,series: 15 series links; chapters: no adapter identifies the page; images: no images
+thedrawplay.com,GENERAL,25,16,0,0,4,5,6,56,"https://www.thedrawplay.com/href=""https:/www.thedrawplay.com/comic/footballcops-png-2/""",,L,,plain-html,REJECT,series: 17 series links; chapters: not swept; images: no real download
+webmanga.info,GENERAL,25,16,0,0,4,5,6,56,"https://webmanga.info/href=""https:/webmanga.info/comic/fiveseconds""",,L,,plain-html,REJECT,series: 11 series links; chapters: not swept; images: no real download
+sayhentai.cx,ADULT,25,0,0,0,12,10,8,55,,,M,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+arhentai.net,GENERAL,25,0,0,0,13,6,10,54,,,S,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+doujinx-h.com,GENERAL,25,0,0,0,13,6,10,54,,,S,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+freemangatop.com,GENERAL,25,0,0,0,13,6,10,54,,,S,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+jellycomics.online,GENERAL,25,0,0,0,13,6,10,54,,,S,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+kalango.org,GENERAL,25,0,0,0,13,6,10,54,,,S,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+keikomik.net,GENERAL,25,16,0,0,4,5,4,54,https://verncomics.net/series/eleceed,UNRECOGNISED,L,,plain-html,REJECT,series: 5 series links; chapters: no adapter identifies the page; images: no images
+manga1st.online,GENERAL,25,0,0,0,13,6,10,54,,,S,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+pantheon-scan.com,GENERAL,25,0,0,0,13,6,10,54,,,S,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+ruahapchanhday2.com,GENERAL,25,0,0,0,13,6,10,54,,,S,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+tilkiscans.com,GENERAL,25,0,0,0,13,6,10,54,,,S,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+webtoonia.fun,GENERAL,25,0,0,0,13,6,10,54,,,S,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+zinmanga.net,GENERAL,25,0,0,0,13,6,10,54,,,S,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+bzmgcn.com,GENERAL,25,0,0,0,15,2,10,52,,,S,,baozimh,REJECT,series: no series link; chapters: not swept; images: no real download
+cubari.moe,GENERAL,25,0,0,0,15,2,10,52,,,S,,guya,REJECT,series: no series link; chapters: not swept; images: no real download
+elftoon.com,GENERAL,25,0,0,0,15,2,10,52,,,S,,elftoon,REJECT,series: no series link; chapters: not swept; images: no real download
+existentialcomics.com,GENERAL,25,12,0,0,4,5,6,52,"https://existentialcomics.com/href=""/comic/1""",,L,,plain-html,REJECT,series: 4 series links; chapters: not swept; images: no real download
+mangaball.net,GENERAL,25,0,0,0,15,2,10,52,,,S,,mangaball,REJECT,series: no series link; chapters: not swept; images: no real download
+clanmanhwa.com,GENERAL,25,0,0,0,12,6,8,51,,,M,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+tappytoon.com,GENERAL,25,8,0,0,4,10,4,51,"https://www.tappytoon.com:443/en/comics/href=""https:/www.tappytoon.com/comics/discover""",,L,,plain-html,REJECT,series: 1 series link; chapters: not swept; images: no real download
+topmanhua.fan,GENERAL,25,0,0,0,12,6,8,51,,,M,,tcb,REJECT,series: no series link; chapters: not swept; images: no real download
+1stkissmanhua.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+adonisfansub.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+adumanga.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+astrascans.org,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+atemporal.cloud,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+babelwuxia.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+barmanga.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+brmangas.top,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+comicaso.xyz,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+comicasura.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangathemesia,REJECT,series: no series link; chapters: not swept; images: no real download
+crystalcomics.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+culturedworks.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+cypheroscans.xyz,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+doujin69.com,ADULT,25,0,0,0,13,2,10,50,,,S,,profile-mangathemesia,REJECT,series: no series link; chapters: not swept; images: no real download
+dtupscan.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+factmanga.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+fayscans.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+firescans.xyz,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+fl-ares.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+freemanga.me,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+futari.info,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+garciamanga.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+gmanga.site,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+go-manga.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangathemesia,REJECT,series: no series link; chapters: not swept; images: no real download
+guncelmanga.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+hadess.xyz,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+herenscan.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+kakuseiproject.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+komikcast.li,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+komiksin.id,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+kunmanga.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+lichmangas.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+lumos01.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+mafia-manga.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+maidsecret.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+makimaaaaa.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+manga-sehri.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+mangaflame.org,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+mangakita.id,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+mangakyo.vip,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+mangalivre.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+mangamammy.ru,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+mangaoku.org,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+mangaonline.blog,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+mangarockteam.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+mangarolls.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+mangarose.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+mangatv.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangathemesia,REJECT,series: no series link; chapters: not swept; images: no real download
+mangatyrant.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+mangayaro.id,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+manhuaes.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+manhuaga.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+manhuatop.org,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+manhuazone.org,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+manhwaindo.one,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+manhwasco.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+mundoalterno.org,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+myshojo.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+ngomik.mom,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+nightsup.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+nirvanascan.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+nitroscans.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+novelmic.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+passamaoscan.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+platinumscans.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+promanga.pro,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+rawotaku.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+read-nifteam.info,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-foolslide,REJECT,series: no series link; chapters: not swept; images: no real download
+remangas.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+retsu.org,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+seinagi.org.es,ADULT,25,0,0,0,13,2,10,50,,,S,,profile-foolslide,REJECT,series: no series link; chapters: not swept; images: no real download
+seitacelestial.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+sekaikomik.mom,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+shadowmangas.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+sirenkomik.xyz,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+sitemanga.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+summertoon.co,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+tatakaescan.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+territorioleal.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+topmanhuas.org,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+trisalyanp.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+tumanhwas.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+umimanga.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+utoon.net,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+wicked-witch-scan.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+woopread.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+xcalibrscans.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+yonabar.xyz,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+yumekomik.com,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-mangareader,REJECT,series: no series link; chapters: not swept; images: no real download
+zinchanmanga.mobi,GENERAL,25,0,0,0,13,2,10,50,,,S,,profile-madara,REJECT,series: no series link; chapters: not swept; images: no real download
+92mh.com,GENERAL,25,8,0,0,4,5,6,48,"http://www.92mh.com/href=""/comic/rank/""",,L,,plain-html,REJECT,series: 1 series link; chapters: not swept; images: no real download
+klmanga.show,GENERAL,25,0,0,0,4,10,8,47,,,M,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+siikomik.com,GENERAL,25,0,0,0,4,10,8,47,,,M,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+18comic1.one,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+ahri-gallery.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+anibel.net,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+apple.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+azorafly.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+banglamanga.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+bilibili.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+blitztoons.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+cattoons.org,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+comicess.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+comicsgate.net,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+comix.ws,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+cosplaytele.com,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+damconuong.uno,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+daysneo.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+dgmh123.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+dmm.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+doujin.io,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+ebookrenta.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+elitemanga.org,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+fanqienovel.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+freeadultcomix.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+gekkou.site,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+hangtruyen.app,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+hennoveltranslations.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+hentaibox.top,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+hentaiera.com,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+hentaikisu.com,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+hentaiseason.com,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+hentaiwebtoon.com,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+hetcuutruyen.net,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+hipertoon.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+hongtrateam.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+ikanmh.cc,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+imperiomanhwa.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+inovascanmanga.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+jimanga.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+k-manga.jp,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+komiflo.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+komikmama.online,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+konachan.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+kumanga.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+lanortrad.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+lesporoiniens.org,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+long7.xyz,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+luscious.net,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+manga-bang.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+manga-tr.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+mangacim.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+mangade.io,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+mangahasu.se,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+mangaindo.me,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+mangako.xyz,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+mangapark.io,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+manhuaonline.org,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+manhuayu88.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+manhwaland.asia,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+mantrazscan.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+mechacomi.jp,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+misskon.com,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+mokuro.moe,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+mxqf.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+myportfolio.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+nekopost.co,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+nexcomic.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+nhentai.xxx,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+novelarchive.st,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+noymanga.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+pandatoons.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+pash-up.jp,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+piedpiperfansubyy.me,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+qq.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+readsnk.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+rumanhua.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+sabrina-online.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+scanmanga-vf.me,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+schlockmercenary.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+selfmanga.live,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+shibamanga.com,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+sisimanhua.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+snafu-comics.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+suduguu.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+thienthaitruyen14.com,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+tuho123.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+umh5.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+voblog.xyz,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+westmanga.my,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+wnmanga.shop,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+xarthunter.com,ADULT,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+xkcd.tw,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+yaimer.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+yaoihavenreborn.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+yespornpics.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+yurigarden.moe,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+zazaza.me,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+zettruyen1.com,GENERAL,25,0,0,0,4,2,6,37,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+baetoon.com,GENERAL,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+bully-manga.com,GENERAL,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+coloresito.site,GENERAL,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+duckscans.com,GENERAL,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+gorakuweb.com,GENERAL,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+lectortmo.online,GENERAL,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+lgbtoon.com,GENERAL,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+manga-no.com,GENERAL,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+opencollective.com,GENERAL,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+platinumlilyscan.com,GENERAL,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+pornhwareader.com,GENERAL,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+procomic.pro,GENERAL,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+revivalscans.com,ADULT,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+softkomik.co,GENERAL,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+yomumangas.com,ADULT,25,0,0,0,4,2,4,35,,,L,,plain-html,REJECT,series: no series link; chapters: not swept; images: no real download
+alonescanlator.com.br,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 401; series: no series link; chapters: not swept; images: no real download
+apkomik.cc,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-mangareader,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+aquareader.net,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+bloomscans.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-mangathemesia,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+boratscans.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+brainrotcomics.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+detectiveconanar.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+gafeland.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-mangathemesia,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+inkreads.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+itsyourightmanhua.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+kissmanga.in,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+mabrute.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+manga-leko.org,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+mangacrab.org,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+mangakusu.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-mangathemesia,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+manhuafast.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+manhuafast.net,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+manhwa-latino.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+manhwa18.today,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+manhwaclan.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+minitwoscan.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+patimanga.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-mangathemesia,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+plumacomics.cloud,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-madara,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+ragescans.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-mangathemesia,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+ravenscans.com,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-mangareader,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+ravenscans.org,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-mangathemesia,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+stellarsaber.pro,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-mangareader,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+walpurgiscan.it,GENERAL,6,0,0,0,13,2,10,31,,,S,,profile-mangathemesia,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+anisascans.in,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+bananamanga.net,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+evilflowers.com,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 500; series: no series link; chapters: not swept; images: no real download
+flowermanga.net,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 523; series: no series link; chapters: not swept; images: no real download
+harmony-scan.fr,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+hikariscan.org,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+j5z.xyz,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 500; series: no series link; chapters: not swept; images: no real download
+komikmama.lat,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-mangareader,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+lilyumfansub.com.tr,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+manga-sehri.com,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mangafreak.online,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mangagezginim.com,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mangagojo.com,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-mangareader,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mangahona.pl,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mangajp.top,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-mangareader,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mangakings.com.tr,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-mangareader,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mangaokutr.com,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-mangareader,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mangaonelove.site,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mangatilkisi.net,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mangatx.gg,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mantrazscan.org,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+neroxus.com.br,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+nirvanamanga.com,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-mangathemesia,REJECT,access: server error 521; series: no series link; chapters: not swept; images: no real download
+norterose.com.br,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+olyteconscans.xyz,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-mangareader,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+origami-orpheans.com,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-mangareader,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+piedpiperfansub.me,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+pojokmanga.info,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+raindropteamfan.com,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-mangathemesia,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+ramareader.it,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-foolslide,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+ruahapchanhday.com,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+ruyamanga.net,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+sectscans.com,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+shootingstarscans.com,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 525; series: no series link; chapters: not swept; images: no real download
+ssreading.com.br,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-madara,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+varnascan.xyz,GENERAL,4,0,0,0,13,2,10,29,,,S,,profile-mangareader,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+armoniscans.net,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-madara,REJECT,access: unreachable (TimeoutError: The read operation timed out); series: no series link; chapters: not swept; images: no real download
+coffeemanga.io,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-madara,REJECT,access: unreachable (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>); series: no series link; chapters: not swept; images: no real download
+dianxiatrads.com,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-madara,REJECT,access: unreachable (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>); series: no series link; chapters: not swept; images: no real download
+harimanga.me,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-madara,REJECT,access: unreachable (TimeoutError: The read operation timed out); series: no series link; chapters: not swept; images: no real download
+isekaiscan.top,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-madara,REJECT,access: unreachable (TimeoutError: timed out); series: no series link; chapters: not swept; images: no real download
+manga689.com,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-mangareader,REJECT,access: unreachable (TimeoutError: The read operation timed out); series: no series link; chapters: not swept; images: no real download
+mangacix.com,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-mangareader,REJECT,access: unreachable (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>); series: no series link; chapters: not swept; images: no real download
+mangadeemak.com,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-madara,REJECT,access: unreachable (URLError: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1000)>); series: no series link; chapters: not swept; images: no real download
+mangaonlineteam.com,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-madara,REJECT,access: unreachable (TimeoutError: timed out); series: no series link; chapters: not swept; images: no real download
+manhwaku.id,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-mangareader,REJECT,access: unreachable (TimeoutError: The read operation timed out); series: no series link; chapters: not swept; images: no real download
+merlinscans.com,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-mangareader,REJECT,access: unreachable (TimeoutError: timed out); series: no series link; chapters: not swept; images: no real download
+samuraiscan.com,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-madara,REJECT,access: unreachable (HTTP 400); series: no series link; chapters: not swept; images: no real download
+sushiscan.fr,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-mangareader,REJECT,access: unreachable (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1000)>); series: no series link; chapters: not swept; images: no real download
+tcbscans-manga.com,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-madara,REJECT,access: unreachable (TimeoutError: The read operation timed out); series: no series link; chapters: not swept; images: no real download
+xsscan.xyz,GENERAL,0,0,0,0,13,2,10,25,,,S,,profile-madara,REJECT,access: unreachable (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>); series: no series link; chapters: not swept; images: no real download
+2tencb.pro,ADULT,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+acervohentai.com,ADULT,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+bdido.com,GENERAL,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+drecomi-plus.jp,ADULT,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+erosect.xyz,ADULT,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+haikyuu.fr,GENERAL,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+hattorimanga.net,ADULT,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+hentai.name,ADULT,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+jmapinodeudzn.net,GENERAL,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+kaizenscan.com,ADULT,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+kuromangas.com,GENERAL,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+mangamen.com,GENERAL,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+merlintoon.com,GENERAL,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+mhgui.com,GENERAL,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+mugiwarasoficial.org,GENERAL,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+nettruyen.africa,GENERAL,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+qiman6.com,GENERAL,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+truyenggvn.com,GENERAL,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+vermangasporno.com,ADULT,6,0,0,0,4,2,6,18,,,L,,plain-html,REJECT,access: walled 403; series: no series link; chapters: not swept; images: no real download
+0a1t.com,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+44te.com,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 500; series: no series link; chapters: not swept; images: no real download
+akumanotenshi.com,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+bookplace.jp,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+cmoa.jp,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+comico.co.id,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+cycimg.me,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+doujins.lat,ADULT,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+ganganonline.com,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+goctruyentranh.net,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+guoguomh.com,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+hentaipill.com,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 500; series: no series link; chapters: not swept; images: no real download
+hentaiukr.com,ADULT,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+komiksin.net,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mangananquim.com,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mangastorm.org,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+mangatoki2.com,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+manhua39.com,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+manhwa68.com,ADULT,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+manytoon.club,ADULT,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+nyrascans.com,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+otakusan.me,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+phenix-scans.co,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 523; series: no series link; chapters: not swept; images: no real download
+readcomiconline.li,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+roseveil.org,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+scan-hentai.fr,ADULT,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+soulscans.asia,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+tohomh456.com,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+truyenmmhayr.com,ADULT,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 523; series: no series link; chapters: not swept; images: no real download
+twatt.fr,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+wmh1234.com,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+zuimh.com,GENERAL,4,0,0,0,4,2,6,16,,,L,,plain-html,REJECT,access: server error 503; series: no series link; chapters: not swept; images: no real download
+chainsawman-scan.com,GENERAL,0,0,0,0,4,2,6,12,,,L,,plain-html,REJECT,access: unreachable (TimeoutError: The read operation timed out); series: no series link; chapters: not swept; images: no real download
+comic.cx,ADULT,0,0,0,0,4,2,6,12,,,L,,plain-html,REJECT,access: unreachable (TimeoutError: The read operation timed out); series: no series link; chapters: not swept; images: no real download
+firecross.jp,GENERAL,0,0,0,0,4,2,6,12,,,L,,plain-html,REJECT,access: unreachable (202); series: no series link; chapters: not swept; images: no real download
+funwarijump.jp,GENERAL,0,0,0,0,4,2,6,12,,,L,,plain-html,REJECT,access: unreachable (TimeoutError: timed out); series: no series link; chapters: not swept; images: no real download
+hanmanwo.com,GENERAL,0,0,0,0,4,2,6,12,,,L,,plain-html,REJECT,access: unreachable (HTTP 404); series: no series link; chapters: not swept; images: no real download
+mangareader.in,GENERAL,0,0,0,0,4,2,6,12,,,L,,plain-html,REJECT,access: unreachable (TimeoutError: timed out); series: no series link; chapters: not swept; images: no real download
+mangaz.com,GENERAL,0,0,0,0,4,2,6,12,,,L,,plain-html,REJECT,access: unreachable (TimeoutError: timed out); series: no series link; chapters: not swept; images: no real download
+mehentai.blog,ADULT,0,0,0,0,4,2,6,12,,,L,,plain-html,REJECT,access: unreachable (TimeoutError: The read operation timed out); series: no series link; chapters: not swept; images: no real download
+toonlivre.net,GENERAL,0,0,0,0,4,2,6,12,,,L,,plain-html,REJECT,access: unreachable (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>); series: no series link; chapters: not swept; images: no real download
+tranh18.cc,ADULT,0,0,0,0,4,2,6,12,,,L,,plain-html,REJECT,access: unreachable (TimeoutError: timed out); series: no series link; chapters: not swept; images: no real download
+usagi.one,GENERAL,0,0,0,0,4,2,6,12,,,L,,plain-html,REJECT,access: unreachable (HTTP 404); series: no series link; chapters: not swept; images: no real download
+vipmanga.org,GENERAL,0,0,0,0,4,2,6,12,,,L,,plain-html,REJECT,access: unreachable (TimeoutError: The read operation timed out); series: no series link; chapters: not swept; images: no real download

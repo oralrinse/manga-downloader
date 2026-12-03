@@ -60,6 +60,53 @@ func TestFetchChapterRequestsImageAccept(t *testing.T) {
 	}
 }
 
+// TestFetchChapterSendsFetchMetadataHeaders pins the Sec-Fetch-* trio on a page
+// image request. mangarama.com.ua's media host refuses the request unless all
+// three match what a browser sends for an <img>: with them it answers 200
+// image/webp, without them (or with any subset) it answers 403 "Forbidden".
+// The headers say what the request is, not who is asking, so they belong on
+// every image fetch and must not leak into the HTML/JSON path.
+func TestFetchChapterSendsFetchMetadataHeaders(t *testing.T) {
+	var mu sync.Mutex
+	var dest, mode, siteHdr []string
+
+	pngData := testPNG(t)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		dest = append(dest, r.Header.Get("Sec-Fetch-Dest"))
+		mode = append(mode, r.Header.Get("Sec-Fetch-Mode"))
+		siteHdr = append(siteHdr, r.Header.Get("Sec-Fetch-Site"))
+		mu.Unlock()
+		w.Header().Set("Content-Type", "image/png")
+		_, _ = w.Write(pngData)
+	}))
+	defer server.Close()
+
+	site := newFakeSite(t, server.URL)
+	ch := pageChapter(server.URL+"/a", server.URL+"/b")
+
+	if _, err := FetchChapterContext(context.Background(), site, ch, func(int, int, error) {}); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	mu.Lock()
+	defer mu.Unlock()
+	if len(dest) == 0 {
+		t.Fatal("server received no requests")
+	}
+	for i := range dest {
+		if dest[i] != "image" {
+			t.Errorf("page request %d sent Sec-Fetch-Dest %q, want %q", i, dest[i], "image")
+		}
+		if mode[i] != "no-cors" {
+			t.Errorf("page request %d sent Sec-Fetch-Mode %q, want %q", i, mode[i], "no-cors")
+		}
+		if siteHdr[i] != "same-site" {
+			t.Errorf("page request %d sent Sec-Fetch-Site %q, want %q", i, siteHdr[i], "same-site")
+		}
+	}
+}
+
 // TestPageRequestsKeepHTMLAccept guards the other direction: the HTML/JSON path
 // must keep the browser-like, HTML-first Accept. Only image fetches opt into the
 // image-first header.

@@ -100,7 +100,21 @@ launch:
 				// HTML-first Accept with the attachment page - HTTP 200,
 				// text/html, ~19 KiB - instead of the JPEG, which the image
 				// validator then rejects as "html page instead of image".
-				Headers: map[string]string{"Accept": imageAcceptHeader},
+				// Fetch Metadata headers describe what the request is for, and
+				// a browser attaches all three to every <img> load. Some image
+				// hosts gate on them by design: mangarama.com.ua's media host
+				// answers 403 to a request carrying none of them and 200 to the
+				// identical request carrying all three (verified by bisection;
+				// Referer, User-Agent and Accept make no difference). Sending
+				// the browser's own values is request fidelity for an image
+				// fetch - no cookie, token, JavaScript or challenge is involved
+				// - and it is the only header set a real browser would use here.
+				Headers: map[string]string{
+					"Accept":         imageAcceptHeader,
+					"Sec-Fetch-Dest": "image",
+					"Sec-Fetch-Mode": "no-cors",
+					"Sec-Fetch-Site": "same-site",
+				},
 			}
 			// An explicitly self-hosted profile (or a test fixture) may opt in
 			// to loopback/RFC1918 image hosts. It is opt-in through the Site, so

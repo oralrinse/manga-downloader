@@ -4,6 +4,13 @@ package grabber
 
 import (
 	"bytes"
+	"crypto/aes"
+	"crypto/cipher"
+	"crypto/hmac"
+	"crypto/sha512"
+	"encoding/base64"
+	"encoding/binary"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"net/url"
@@ -67,389 +74,32 @@ func (m *PlainHTML) Test() (bool, error) {
 		return false, err
 	}
 
-	// order is important, since some sites have very similar selectors
-	selectors := []SiteSelector{
-		// tcbonepiecechapters.com (former tcbscans.com)
-		{
-			Title:        "h1",
-			Rows:         "main .mx-auto .grid .col-span-2 a",
-			Chapter:      ".font-bold",
-			ChapterTitle: ".text-gray-500",
-			Image:        "picture img",
-		},
-		// asurascans.com (former asuratoon.com)
-		{
-			Title:        "h1",
-			Rows:         `a[data-astro-prefetch][href*="/chapter/"]`,
-			Chapter:      "span.font-medium",
-			ChapterTitle: "span.font-medium",
-			Image:        "img[data-page-index]",
-		},
-		// sanascans.com: same Astro-based reader template family as
-		// asurascans.com, but chapter URLs use "/chapter-N" (hyphen) instead
-		// of "/chapter/N" (slash), so the two selectors don't collide. The
-		// series page has several decorative <h1> stat labels (Status, Type,
-		// Chapters, Last update) alongside the real title, so a plain "h1"
-		// selector would concatenate all of them - scope it to the one with
-		// itemprop="name". Recent chapters are often coin-locked (paid early
-		// access) and render with zero page images (no error, just an empty
-		// chapter) - pick an older/free chapter when testing.
-		{
-			Title:        `h1[itemprop="name"]`,
-			Rows:         `a[data-astro-prefetch][href*="/chapter-"]`,
-			Chapter:      "span.font-medium",
-			ChapterTitle: "span.font-medium",
-			Image:        "img[data-reader-page-image]",
-		},
-		// zonatmo.org (TuMangaOnline, former zonatmo.com)
-		{
-			Title:        "h1.element-title",
-			Rows:         "li.upload-link",
-			Chapter:      ".chapter-number",
-			ChapterTitle: ".chapter-number",
-			Link:         ".chapter-detail a.btn-primary",
-			Image:        "img.reader-image",
-		},
-		// mangapill.com: each chapter row is a plain <a> with the chapter
-		// number as its own text (no dedicated child selector), hence the
-		// empty Chapter/ChapterTitle (see FetchChapters)
-		{
-			Title: "h1",
-			Rows:  "#chapters [data-filter-list] a",
-			Image: "img.js-page",
-		},
-		// demonicscans.org: reader page embeds the real (non-lazy) image
-		// src directly, no JS variable needed
-		{
-			Title: "h1",
-			Rows:  "#chapters-list li",
-			Link:  "a",
-			Image: "img.imgholder",
-		},
-		// mangakatana.com: reader page images never land in the HTML as real
-		// <img src>/data-src (they stay as data-src="#" placeholders), they
-		// are only assigned client-side from an obfuscated JS array (see
-		// getPlainHTMLImageURL), so this Image selector is mostly unused
-		{
-			Title:        "h1.heading",
-			Rows:         ".chapters tr",
-			Chapter:      ".chapter a",
-			ChapterTitle: ".chapter a",
-			Link:         ".chapter a",
-			Image:        "#imgs img",
-		},
-		// rawkuma.net: raw (Japanese) manga, Kiru WordPress theme. The reader
-		// page looks JS-rendered (images load via a "chapter" JS module) but
-		// the page URLs are already plain <img src='...'> tags (single-quoted
-		// attrs, still fine for goquery) inside a `[data-image-data]` section
-		// in the initial HTML - no browser needed. Plain "h1" is ambiguous: an
-		// info-sidebar "Last Updates" label is also an <h1> earlier in the
-		// DOM, so the title selector must be scoped to the real series title.
-		{
-			Title:        `h1[itemprop="name"]`,
-			Rows:         "#chapter-list [data-chapter-number]",
-			Chapter:      "span",
-			ChapterTitle: "span",
-			Link:         "a",
-			Image:        "[data-image-data] img",
-		},
-		// dynasty-scans.com: chapters are <a class="name"> rows inside a
-		// <dl class="chapter-list">; volume headers are sibling <dt>s so a
-		// plain descendant selector already skips them. The row is the link
-		// itself (empty Chapter/ChapterTitle/Link, like mangapill above).
-		// Reader pages only place the first page's <img> in the DOM; the
-		// rest come from a `var pages = [...]` JSON blob handled in
-		// getPlainHTMLImageURL, so Image here is just a fallback.
-		{
-			Title: ".tag-title b",
-			Rows:  "dl.chapter-list dd a.name",
-			Image: "#reader img",
-		},
-		// mangaread.org & manhuaplus.com: plain-HTTP Madara wordpress themes
-		// (not cloudflare-walled, unlike the toongod/dragontea/manhuaus group
-		// in plainhtmlbrowser.go). The full chapter list ships in the series
-		// page HTML (no ajax pagination) and reader pages are single-page.
-		// manhuaplus prunes old chapters (pruned URLs soft-404 to the series
-		// page with HTTP 200); the list is still complete for what's
-		// downloadable, so nothing to work around here.
-		madaraAjaxSelector,
-		// mangastream/themesia WordPress themes reachable over plain HTTP
-		// (same markup as the cloudflare-gated sushiscan.net in
-		// plainhtmlbrowser.go): silentquill.net, lagoonscans.com,
-		// rokaricomics.com and violetscans.org (witchscans.com moved to
-		// witchtoons.net on a different platform; see the witchtoons
-		// grabber). Reader pages embed all pages in a ts_reader.run(...)
-		// blob, already handled by getPlainHTMLImageURL, so Image is just a
-		// fallback here. Some of these coin-paywall their most recent
-		// chapters (no href / no images in the HTML); test with an older,
-		// unlocked chapter. Rows requires .chapternum so a bare #chapterlist
-		// wrapper on an unrelated site (e.g. mangahere.cc) can't match this
-		// entry, and Title is scoped by itemprop because some of these
-		// (violetscans) also render decorative <h1> stat labels
-		// (Type/Status/Views).
-		{
-			Title:        `h1[itemprop="name"]`,
-			Rows:         "#chapterlist li:has(.chapternum)",
-			Chapter:      ".chapternum",
-			ChapterTitle: ".chapternum",
-			Link:         "a",
-			Image:        "#readerarea img",
-		},
-		// templetoons.com (Temple Scan): Next.js RSC-streamed page, but
-		// server-rendered, so plain HTTP already gets the full chapter list
-		// (unlike mangak.io, no need to reach for the __NEXT_DATA__ blob).
-		// Each row is itself the <a> (Link empty), the chapter number lives
-		// in a nested h1. Reader pages embed the page list as a flat JSON
-		// "pages" array handled by getPlainHTMLImageURL, so Image is unused
-		// but kept as a fallback.
-		{
-			Title:        "h1.text-3xl",
-			Rows:         "div.grid.grid-cols-6 > a",
-			Chapter:      "h1",
-			ChapterTitle: "h1",
-			Image:        "img",
-		},
-		// furyosociety.com: French scanlation site on the FoOlSlide engine.
-		// Each chapter is listed twice (a desktop <div> and a mobile <a>);
-		// only the mobile <a> is itself the reader link, so scoping Rows to
-		// it avoids duplicate chapters. The reader page renders every page
-		// image server-side (no ajax pagination), so a plain selector works.
-		{
-			Title:        "h1.fs-comic-title",
-			Rows:         ".fs-chapter-list a.element.mobile",
-			Chapter:      ".title-grp .title",
-			ChapterTitle: ".name",
-			Image:        ".fs-reader-page-container img",
-		},
-		// reader.deathtollscans.net: FoOlSlide reader. The reader page only
-		// renders the current page's <img class="open">, but embeds every
-		// page's URL in a `var pages = [...]` JSON blob (see
-		// getPlainHTMLImageURL), so the Image selector below is just a
-		// fallback/documentation of what a single rendered page looks like.
-		{
-			Title:        "h1.title",
-			Rows:         ".list .element",
-			Chapter:      ".title a",
-			ChapterTitle: ".title a",
-			Link:         ".title a",
-			Image:        "img.open",
-		},
-		// elftoon.com: mangastream/themesia theme (same family as
-		// sushiscan.net, see plainhtmlbrowser.go), reachable over plain HTTP
-		// with no cloudflare. Some recent chapters are gem/coin-locked behind
-		// a modal (href="#"), so Rows only matches rows whose overlay link is
-		// a real URL; the reader page's images come from the embedded
-		// ts_reader javascript call, already handled generically.
-		{
-			Title:        "h1",
-			Rows:         `#chapterlist li:has(a.chapter-link-overlay[href^="http"])`,
-			Chapter:      ".chapternum",
-			ChapterTitle: ".chapternum",
-			Link:         "a.chapter-link-overlay",
-			Image:        "#readerarea img",
-		},
-		// asmotoon.com (Asmodeus Scans): chapter rows are plain <a> children
-		// of #chapters. The reader lazy-loads pages, so most <img> keep a
-		// shared placeholder src until scrolled into view; the real per-page
-		// id always lives in the img's uid attribute (see
-		// getPlainHTMLImageURL), so src/data-src are only used as a fallback.
-		{
-			Title:        "h1",
-			Rows:         "#chapters > a",
-			Chapter:      ".text-sm.truncate",
-			ChapterTitle: ".text-sm.truncate",
-			Image:        "img.myImage",
-		},
-		// madarascans.com/.org: mangareader/themesia theme; the reader page
-		// already carries all its images in a ts_reader.run(...) blob (see
-		// getPlainHTMLImageURL) so the Image selector is only a fallback.
-		// Recent chapters are paywalled ("locked" class, no ts_reader blob in
-		// the plain HTML) and simply won't parse any pages; only free
-		// chapters are downloadable.
-		{
-			Title:        "h1",
-			Rows:         ".ch-item",
-			Chapter:      ".ch-num",
-			ChapterTitle: ".ch-num",
-			Link:         "a.ch-main-anchor",
-			Image:        "#readerarea img",
-		},
-		// ritharscans.com: chapter pages aren't in <img> tags at all, they're
-		// parsed out of an Alpine.js `immersiveReader(...)` blob (see
-		// getPlainHTMLImageURL), so Image is unused but set for consistency
-		// writerscans.com: each chapter row is a plain <a> inside #chapters;
-		// reader page images are lazy-loaded (a placeholder `src` and a `uid`
-		// attribute), see the getPlainHTMLImageURL template-literal fallback
-		// mistscans.com (former Arven Scans members): each chapter row is the
-		// <a> itself (no dedicated Link), the number lives in a child span
-		// (see FetchChapters/Chapter), and reader images are lazy-loaded
-		// client-side from a `uid` attribute (see getPlainHTMLImageURL)
-		{
-			Title:        "h1",
-			Rows:         "#chapters a",
-			Chapter:      ".text-sm.truncate",
-			ChapterTitle: ".text-sm.truncate",
-			Image:        "img",
-		},
-		// en-thunderscans.com: mangastream/themesia theme (reader page uses
-		// ts_reader.run, already handled generically). Some recent chapters
-		// are coin-locked premium content whose row has no href (just a
-		// data-bs-toggle modal trigger); the `a[href]` filter on Rows keeps
-		// those out of the chapter list entirely instead of yielding bogus
-		// URLs. Title uses a specific class because the page has several
-		// unrelated bare <h1> tags (Type, Status, Released...) whose text
-		// would otherwise get concatenated in.
-		{
-			Title:        "h1.entry-title",
-			Rows:         "#chapterlist li[data-num] a[href]",
-			Chapter:      ".chapternum",
-			ChapterTitle: ".chapternum",
-			Image:        ".readercontent img",
-		},
-		// writerscans.com & mistscans.com (meowing.org platform): each chapter
-		// row is a plain <a> inside #chapters; reader page images are lazy-loaded
-		// (a placeholder `src` and a `uid` attribute), see the
-		// getPlainHTMLImageURL template-literal fallback. Image is a union so it
-		// matches both sites' reader markup.
-		{
-			Title:        "h1",
-			Rows:         "#chapters a",
-			Chapter:      ".text-sm.truncate",
-			ChapterTitle: ".text-sm.truncate",
-			Image:        "img.myImage, #pages img",
-		},
-		// manhwagalaxy.com: chapter rows are <li> wrappers whose anchor carries
-		// the "Chapter N" text, so the row itself is not the link. The reader
-		// page ships every page's real URL twice (src and data-src are the same
-		// file), no JS array involved.
-		{
-			Title:        "h1",
-			Rows:         "ul.row-content-chapter li",
-			Chapter:      "a.chapter-name",
-			ChapterTitle: "a.chapter-name",
-			Link:         "a",
-			Image:        "div.read-content img",
-		},
-		// lector-mangas.lat: rows carry their number in a data-chapter-num
-		// attribute but the visible label says "Capítulo N" (Spanish), so the
-		// Chapter selector must read that text - the URL uses "capitulo-N",
-		// which urlChapterNumberRe does not match.
-		{
-			Title:        "h1.info-title",
-			Rows:         "#chapters-list div[data-chapter-num]",
-			Chapter:      ".d-flex.justify-space-between",
-			ChapterTitle: ".d-flex.justify-space-between",
-			Link:         "a",
-			Image:        "div.reader-page-wrap img",
-		},
-		// nyxscans.com: same Astro reader family as sanascans/asurascans, but the
-		// prefetch attribute is data-start-prefetch (and a bare one also matches
-		// the whole nav, hence the href filter). Chapter 1 is only reachable from
-		// the "Start Reading" call to action, and the newest chapter is
-		// coin-locked: the row keeps its href but the reader has no pages.
-		{
-			Title:        `h1[itemprop="name"]`,
-			Rows:         `a[data-start-prefetch][href*="/chapter-"]`,
-			Chapter:      ".font-medium",
-			ChapterTitle: ".font-medium",
-			Image:        "img[data-reader-page-image]",
-		},
-		// mangafox.fun & mangaonline.fun: plain-HTTP catalogues of the MangaHub
-		// engine (mangahub.us serves the same markup). mangahub.io itself stays
-		// on plain-html-browser because it is behind a managed challenge, but
-		// these hosts answer plain HTTP. Many chapter rows carry a second,
-		// legacy <a> (chapter-<bignum>); Link:"a" takes the first match per row,
-		// which is always the canonical URL, so the list is not doubled.
-		{
-			Title: "h1",
-			Rows:  "#chapters-tab li.list-group-item",
-			Link:  "a",
-			Image: "#mangareader img",
-		},
-		// toongod.cc: custom PHP theme, plain-HTTP catalogue. The reading area
-		// also carries sidebar cover thumbnails inside .reading-content, but
-		// they are remote-host thumbnails and get dropped by the banner filter.
-		{
-			Title:        "h1.main-info-title",
-			Rows:         "ul.chapter-list li",
-			Link:         "a",
-			Chapter:      "span.chapter-name",
-			ChapterTitle: "span.chapter-name",
-			Image:        "div.reading-content img",
-		},
-		// wamanga.ru: SvelteKit reader. Chapter rows are swiper slides, the
-		// number lives in the row, and page <img> tags carry no src — the real
-		// address is in data-source (read by the generic collector).
-		{
-			Title:   "h1.title-info-name",
-			Rows:    "div.title-info-chapters swiper-slide",
-			Link:    `a[href*="glava-"]`,
-			Chapter: "div.chapters-minimal-preview-number",
-			Image:   "img.reader-page",
-		},
-		// karikari.app: Next.js catalogue. The chapter list is rendered
-		// server-side under #sec-capitulos and the reader tags its pages with
-		// alt="Page N".
-		{
-			Title:   "h1",
-			Rows:    `section#sec-capitulos a[href^="/ler/"]`,
-			Link:    `a[href^="/ler/"]`,
-			Chapter: "p.kk-body-strong",
-			Image:   `img[alt^="Page "]`,
-		},
-		// hxy4.com: 布丁漫画 theme. Rows are "第1话" labels, the reader keeps a
-		// 1x1 gif in src and the page address in data-original, and one chapter
-		// spans several reader pages behind `<a id="nextPage">`.
-		{
-			Title: "h1",
-			Rows:  "ul#detail-list-select li",
-			Link:  "a",
-			Image: "img.lazy",
-		},
-		// xcomic.me / xcomic.net / yona.to: one Qwik SSR backend (the latter
-		// two redirect to comik.to). The /title/<id> page only aggregates the
-		// per-source entries and their latest chapters, so the full chapter
-		// list lives on /source/<id>; Rows is scoped to the chapter grid's
-		// columns-1 wrapper so a /title page cannot be mistaken for one (it
-		// would otherwise yield only the five latest chapters). Reader pages
-		// contain no <img> at all: the ordered page URLs sit in a
-		// <script type="qwik/state"> blob as "imageUrls",4,[0,"https://..."].
-		// The bounded script-blob fallback in getPlainHTMLReaderImages reads
-		// them; Image is only a fallback/documentation of the empty DOM.
-		{
-			Title:     `meta[property="og:title"]`,
-			TitleAttr: "content",
-			TitleCut:  " ::",
-			Rows:      `div.columns-1 a[href^="/chapter/"]`,
-			Image:     "img",
-		},
-		// www.fffdm.com (风之动漫, Chinese): SvelteKit. Chapter rows are the
-		// <a> elements themselves inside the chapter grid and link to
-		// "../<series>/<n>/" (the number is parsed from the URL; the visible
-		// label has no "第N话" prefix). The reader page renders only page 1
-		// (<img id="mhpic">); the rest are bare paths in an inline
-		// `cont:[...]` array that must be joined with the site's CDN, hence
-		// the per-entry blob hint: the generic scanner only accepts absolute
-		// URLs, so it cannot see this array.
-		{
-			Title:           "h2.font-semibold",
-			TitleCut:        "漫画",
-			Rows:            `ul.grid a[href^="../"]`,
-			Image:           "#mhpic",
-			ImageBlobArray:  "cont",
-			ImageBlobPrefix: "https://img.fzacg.com/",
-		},
+	if !m.matchSite(siteSelectors) {
+		return false, nil
 	}
 
-	// for the same priority reasons, we need to iterate over the selectors
-	// using a simple `,` joining all selectors would return missmatches
-	//
-	// Matching rows is not enough to accept an entry: several themes share
-	// generic class names (ul.chapter-list, #chapters), and an earlier entry can
-	// match rows whose links the site renders elsewhere. That used to end in
-	// "empty chapter list" for a page a later entry describes correctly, so the
-	// first entry that yields at least one usable chapter wins, and an entry
-	// that merely matched rows is only kept as a fallback.
+	if m.rows.Length() == 0 {
+		// A Madara page whose list is filled in by /ajax/chapters is accepted
+		// with zero rows on purpose: FetchChapters performs that request.
+		return m.site.Rows == madaraChapterRows, nil
+	}
+
+	return true, nil
+}
+
+// matchSite picks the SiteSelector entry describing the already-parsed page,
+// storing the matching rows in m.rows and the entry in m.site.
+//
+// Matching rows is not enough to accept an entry: several themes share generic
+// class names (ul.chapter-list, #chapters), and an earlier entry can match rows
+// whose links the site renders elsewhere. That used to end in "empty chapter
+// list" for a page a later entry describes correctly, so the first entry that
+// yields at least one usable chapter wins, and an entry that merely matched
+// rows is only kept as a fallback.
+//
+// It is split out of Test so tests can run the same selection logic against a
+// saved fixture, with no network involved.
+func (m *PlainHTML) matchSite(selectors []SiteSelector) bool {
 	var (
 		fallback     *SiteSelector
 		fallbackRows *goquery.Selection
@@ -473,21 +123,30 @@ func (m *PlainHTML) Test() (bool, error) {
 		m.site = *fallback
 	}
 
-	if m.rows == nil {
-		// Some Madara themes ship the series page with an empty
-		// #manga-chapters-holder and fetch the list from /ajax/chapters after
-		// load. Accept the page so FetchChapters can ask for the list; a site
-		// that genuinely has no chapters still ends up reporting none.
-		if holder := m.doc.Find("#manga-chapters-holder"); holder.Length() > 0 &&
-			m.doc.Find(madaraAjaxSelector.Title).Length() > 0 {
-			m.site = madaraAjaxSelector
-			m.rows = holder.Find("li.madara-chapters-not-loaded")
-			return true, nil
-		}
-		return false, nil
+	if m.rows != nil {
+		return true
 	}
 
-	return m.rows.Length() > 0, nil
+	// Some Madara themes ship the series page with an empty
+	// #manga-chapters-holder and fetch the list from /ajax/chapters after
+	// load. Accept the page so FetchChapters can ask for the list; a site that
+	// genuinely has no chapters still ends up reporting none.
+	if madaraHolderAwaitingChapters(m.doc) {
+		m.site = madaraAjaxSelector
+		m.rows = m.doc.Find("#manga-chapters-holder").Find("li.madara-chapters-not-loaded")
+		return true
+	}
+	return false
+}
+
+// madaraHolderAwaitingChapters reports whether the document is a Madara series
+// page whose chapter list is filled in later from /ajax/chapters. The holder is
+// often completely empty in the raw HTML (hentai20.ink ships only a spinner
+// <i>), not just filled with the theme's "not loaded" placeholder rows, so its
+// mere presence is the signal.
+func madaraHolderAwaitingChapters(doc *goquery.Document) bool {
+	return doc.Find("#manga-chapters-holder").Length() > 0 &&
+		doc.Find(madaraAjaxSelector.Title).Length() > 0
 }
 
 // Ttitle returns the manga title
@@ -541,11 +200,23 @@ var urlChapterNumberRe = regexp.MustCompile(`(?i)chapter[-_](\d+\.?\d*)`)
 // chapter id (hxy4.com: 第1话 -> /chapter/1653628 -> "chapter 1653628").
 var chineseChapterRe = regexp.MustCompile(`第\s*(\d+(?:\.\d+)?)\s*[话話章集回]`)
 
+// thaiChapterRe matches the Thai numbering used by Thai catalogues such as
+// 108read.com: "ตอนที่ 12" ("chapter 12"). The Latin keywords never appear in
+// those labels, and neither does the number at the end of the reader URL
+// (108read's URLs are "/12-<slug>/"), so without this the rows yield no
+// chapter number at all and the whole series comes back empty.
+var thaiChapterRe = regexp.MustCompile(`ตอนที่\s*(\d+(?:\.\d+)?)`)
+
 // parseChapterNumber extracts the chapter number from a chapter title, falling
 // back to a volume number. Returns false if no number could be found (these
 // are usually site announcements rather than actual chapters).
 func parseChapterNumber(text string) (float64, bool) {
 	if match := chineseChapterRe.FindStringSubmatch(text); len(match) > 1 {
+		if number, err := strconv.ParseFloat(match[1], 64); err == nil {
+			return number, true
+		}
+	}
+	if match := thaiChapterRe.FindStringSubmatch(text); len(match) > 1 {
 		if number, err := strconv.ParseFloat(match[1], 64); err == nil {
 			return number, true
 		}
@@ -1114,6 +785,16 @@ func getPlainHTMLReaderImages(site SiteSelector, doc *goquery.Document, pageURL 
 		return imgs
 	}
 
+	// init-manga WordPress themes (mangadrama.com) never put page <img> tags in
+	// the reader HTML: #chapter-content carries an AES-CBC blob
+	// ("InitMangaEncryptedChapter") that the theme decrypts in the browser with
+	// the base64 decryption key from InitMangaData and injects as HTML. Decrypt
+	// it here so the reader is usable from plain HTTP; without this the page has
+	// no image URLs anywhere (not even in script blobs).
+	if imgs := initMangaChapterImages(html); len(imgs) > 0 {
+		return imgs
+	}
+
 	// images are inside picture objects
 	pimages = doc.Find(selector)
 
@@ -1177,6 +858,168 @@ func getPlainHTMLReaderImages(site SiteSelector, doc *goquery.Document, pageURL 
 	}
 
 	return imgs
+}
+
+// initMangaKeyRe matches the base64 decryption key init-manga themes publish
+// in their InitMangaData config blob.
+var initMangaKeyRe = regexp.MustCompile(`"decryption_key"\s*:\s*"([^"]+)"`)
+
+// initMangaChapterImages decrypts the chapter payload of init-manga based
+// WordPress readers (mangadrama.com). Such a reader page ships no page <img>
+// tags at all: #chapter-content contains only skeleton blocks plus
+//
+//	var InitMangaEncryptedChapter = {"ciphertext": "<base64>", "iv": "<hex>", "salt": "<hex>"};
+//
+// and the theme decrypts it in the browser (PBKDF2-SHA512, 999 iterations,
+// 32-byte key from the base64 InitMangaData.decryption_key, AES-CBC) and
+// replaces the container's html with the resulting <img> tags. The check is
+// deliberately narrow (both the blob and the config key must be present) so
+// no other template can be affected.
+func initMangaChapterImages(html string) []string {
+	if !strings.Contains(html, "InitMangaEncryptedChapter") {
+		return nil
+	}
+	keyMatch := initMangaKeyRe.FindStringSubmatch(html)
+	if len(keyMatch) < 2 {
+		return nil
+	}
+
+	// The blob is JSON with escaped slashes ("...\/juQ\/..."), so it has to be
+	// unmarshalled rather than scraped with a regexp: the raw base64 is not
+	// decodable until the JSON escapes are resolved.
+	var blob struct {
+		Ciphertext string `json:"ciphertext"`
+		IV         string `json:"iv"`
+		Salt       string `json:"salt"`
+	}
+	if err := json.Unmarshal([]byte(jsonObjectAfter(html, "InitMangaEncryptedChapter")), &blob); err != nil {
+		return nil
+	}
+
+	passphrase, err := base64.StdEncoding.DecodeString(keyMatch[1])
+	if err != nil || len(passphrase) == 0 {
+		return nil
+	}
+	ciphertext, err := base64.StdEncoding.DecodeString(blob.Ciphertext)
+	if err != nil || len(ciphertext) == 0 || len(ciphertext)%aes.BlockSize != 0 {
+		return nil
+	}
+	iv, err := hex.DecodeString(blob.IV)
+	if err != nil || len(iv) != aes.BlockSize {
+		return nil
+	}
+	salt, err := hex.DecodeString(blob.Salt)
+	if err != nil || len(salt) == 0 {
+		return nil
+	}
+
+	block, err := aes.NewCipher(pbkdf2SHA512(passphrase, salt, 999, 32))
+	if err != nil {
+		return nil
+	}
+	plain := make([]byte, len(ciphertext))
+	cipher.NewCBCDecrypter(block, iv).CryptBlocks(plain, ciphertext)
+
+	// Strip PKCS#7 padding, refusing a padding value that cannot be a real one.
+	padding := int(plain[len(plain)-1])
+	if padding == 0 || padding > aes.BlockSize || padding > len(plain) {
+		return nil
+	}
+	for _, b := range plain[len(plain)-padding:] {
+		if int(b) != padding {
+			return nil
+		}
+	}
+	plain = plain[:len(plain)-padding]
+
+	doc, err := goquery.NewDocumentFromReader(bytes.NewReader(plain))
+	if err != nil {
+		return nil
+	}
+	imgs := []string{}
+	doc.Find("img").Each(func(_ int, s *goquery.Selection) {
+		src := strings.TrimSpace(s.AttrOr("src", ""))
+		if src == "" || strings.HasPrefix(src, "data:image") {
+			src = strings.TrimSpace(s.AttrOr("data-src", ""))
+		}
+		if src == "" || strings.HasPrefix(src, "data:image") {
+			return
+		}
+		imgs = append(imgs, src)
+	})
+	return imgs
+}
+
+// jsonObjectAfter returns the first complete JSON object that appears after
+// marker in html, or "" when there is none. The scan is string- and
+// escape-aware, so braces or quotes inside string values cannot truncate it.
+func jsonObjectAfter(html, marker string) string {
+	at := strings.Index(html, marker)
+	if at < 0 {
+		return ""
+	}
+	start := strings.Index(html[at:], "{")
+	if start < 0 {
+		return ""
+	}
+	start += at
+	depth := 0
+	inString, escaped := false, false
+	for i := start; i < len(html); i++ {
+		c := html[i]
+		if inString {
+			switch {
+			case escaped:
+				escaped = false
+			case c == '\\':
+				escaped = true
+			case c == '"':
+				inString = false
+			}
+			continue
+		}
+		switch c {
+		case '"':
+			inString = true
+		case '{':
+			depth++
+		case '}':
+			depth--
+			if depth == 0 {
+				return html[start : i+1]
+			}
+		}
+	}
+	return ""
+}
+
+// pbkdf2SHA512 derives a key the way CryptoJS.PBKDF2 does for the init-manga
+// themes (SHA-512 HMAC, single block chain). Only callers inside this file use
+// it, so it stays unexported and dependency-free.
+func pbkdf2SHA512(password, salt []byte, iterations, keyLen int) []byte {
+	const hashLen = 64 // sha512 output size
+	blocks := (keyLen + hashLen - 1) / hashLen
+	out := make([]byte, 0, blocks*hashLen)
+	for block := 1; block <= blocks; block++ {
+		mac := hmac.New(sha512.New, password)
+		mac.Write(salt)
+		var counter [4]byte
+		binary.BigEndian.PutUint32(counter[:], uint32(block))
+		mac.Write(counter[:])
+		u := mac.Sum(nil)
+		t := make([]byte, len(u))
+		copy(t, u)
+		for i := 1; i < iterations; i++ {
+			mac = hmac.New(sha512.New, password)
+			mac.Write(u)
+			u = mac.Sum(nil)
+			for j := range t {
+				t[j] ^= u[j]
+			}
+		}
+		out = append(out, t...)
+	}
+	return out[:keyLen]
 }
 
 // scriptImageURLRe matches absolute image URLs inside inline <script> blobs.
@@ -1270,4 +1113,400 @@ func sanitizeTitle(title string) string {
 	title = strings.TrimSpace(title)
 
 	return title
+}
+
+// siteSelectors is the ordered table of plain-HTML templates. Order is
+// important, since several templates share very similar markup: the first
+// entry that yields a usable chapter wins, so new entries are appended at the
+// end with a row selector specific enough not to steal another template.
+var siteSelectors = []SiteSelector{
+	// tcbonepiecechapters.com (former tcbscans.com)
+	{
+		Title:        "h1",
+		Rows:         "main .mx-auto .grid .col-span-2 a",
+		Chapter:      ".font-bold",
+		ChapterTitle: ".text-gray-500",
+		Image:        "picture img",
+	},
+	// asurascans.com (former asuratoon.com)
+	{
+		Title:        "h1",
+		Rows:         `a[data-astro-prefetch][href*="/chapter/"]`,
+		Chapter:      "span.font-medium",
+		ChapterTitle: "span.font-medium",
+		Image:        "img[data-page-index]",
+	},
+	// sanascans.com: same Astro-based reader template family as
+	// asurascans.com, but chapter URLs use "/chapter-N" (hyphen) instead
+	// of "/chapter/N" (slash), so the two selectors don't collide. The
+	// series page has several decorative <h1> stat labels (Status, Type,
+	// Chapters, Last update) alongside the real title, so a plain "h1"
+	// selector would concatenate all of them - scope it to the one with
+	// itemprop="name". Recent chapters are often coin-locked (paid early
+	// access) and render with zero page images (no error, just an empty
+	// chapter) - pick an older/free chapter when testing.
+	{
+		Title:        `h1[itemprop="name"]`,
+		Rows:         `a[data-astro-prefetch][href*="/chapter-"]`,
+		Chapter:      "span.font-medium",
+		ChapterTitle: "span.font-medium",
+		Image:        "img[data-reader-page-image]",
+	},
+	// zonatmo.org (TuMangaOnline, former zonatmo.com)
+	{
+		Title:        "h1.element-title",
+		Rows:         "li.upload-link",
+		Chapter:      ".chapter-number",
+		ChapterTitle: ".chapter-number",
+		Link:         ".chapter-detail a.btn-primary",
+		Image:        "img.reader-image",
+	},
+	// mangapill.com: each chapter row is a plain <a> with the chapter
+	// number as its own text (no dedicated child selector), hence the
+	// empty Chapter/ChapterTitle (see FetchChapters)
+	{
+		Title: "h1",
+		Rows:  "#chapters [data-filter-list] a",
+		Image: "img.js-page",
+	},
+	// demonicscans.org: reader page embeds the real (non-lazy) image
+	// src directly, no JS variable needed
+	{
+		Title: "h1",
+		Rows:  "#chapters-list li",
+		Link:  "a",
+		Image: "img.imgholder",
+	},
+	// mangakatana.com: reader page images never land in the HTML as real
+	// <img src>/data-src (they stay as data-src="#" placeholders), they
+	// are only assigned client-side from an obfuscated JS array (see
+	// getPlainHTMLImageURL), so this Image selector is mostly unused
+	{
+		Title:        "h1.heading",
+		Rows:         ".chapters tr",
+		Chapter:      ".chapter a",
+		ChapterTitle: ".chapter a",
+		Link:         ".chapter a",
+		Image:        "#imgs img",
+	},
+	// rawkuma.net: raw (Japanese) manga, Kiru WordPress theme. The reader
+	// page looks JS-rendered (images load via a "chapter" JS module) but
+	// the page URLs are already plain <img src='...'> tags (single-quoted
+	// attrs, still fine for goquery) inside a `[data-image-data]` section
+	// in the initial HTML - no browser needed. Plain "h1" is ambiguous: an
+	// info-sidebar "Last Updates" label is also an <h1> earlier in the
+	// DOM, so the title selector must be scoped to the real series title.
+	{
+		Title:        `h1[itemprop="name"]`,
+		Rows:         "#chapter-list [data-chapter-number]",
+		Chapter:      "span",
+		ChapterTitle: "span",
+		Link:         "a",
+		Image:        "[data-image-data] img",
+	},
+	// dynasty-scans.com: chapters are <a class="name"> rows inside a
+	// <dl class="chapter-list">; volume headers are sibling <dt>s so a
+	// plain descendant selector already skips them. The row is the link
+	// itself (empty Chapter/ChapterTitle/Link, like mangapill above).
+	// Reader pages only place the first page's <img> in the DOM; the
+	// rest come from a `var pages = [...]` JSON blob handled in
+	// getPlainHTMLImageURL, so Image here is just a fallback.
+	{
+		Title: ".tag-title b",
+		Rows:  "dl.chapter-list dd a.name",
+		Image: "#reader img",
+	},
+	// mangaread.org & manhuaplus.com: plain-HTTP Madara wordpress themes
+	// (not cloudflare-walled, unlike the toongod/dragontea/manhuaus group
+	// in plainhtmlbrowser.go). The full chapter list ships in the series
+	// page HTML (no ajax pagination) and reader pages are single-page.
+	// manhuaplus prunes old chapters (pruned URLs soft-404 to the series
+	// page with HTTP 200); the list is still complete for what's
+	// downloadable, so nothing to work around here.
+	madaraAjaxSelector,
+	// mangastream/themesia WordPress themes reachable over plain HTTP
+	// (same markup as the cloudflare-gated sushiscan.net in
+	// plainhtmlbrowser.go): silentquill.net, lagoonscans.com,
+	// rokaricomics.com and violetscans.org (witchscans.com moved to
+	// witchtoons.net on a different platform; see the witchtoons
+	// grabber). Reader pages embed all pages in a ts_reader.run(...)
+	// blob, already handled by getPlainHTMLImageURL, so Image is just a
+	// fallback here. Some of these coin-paywall their most recent
+	// chapters (no href / no images in the HTML); test with an older,
+	// unlocked chapter. Rows requires .chapternum so a bare #chapterlist
+	// wrapper on an unrelated site (e.g. mangahere.cc) can't match this
+	// entry, and Title is scoped by itemprop because some of these
+	// (violetscans) also render decorative <h1> stat labels
+	// (Type/Status/Views).
+	{
+		Title:        `h1[itemprop="name"]`,
+		Rows:         "#chapterlist li:has(.chapternum)",
+		Chapter:      ".chapternum",
+		ChapterTitle: ".chapternum",
+		Link:         "a",
+		Image:        "#readerarea img",
+	},
+	// templetoons.com (Temple Scan): Next.js RSC-streamed page, but
+	// server-rendered, so plain HTTP already gets the full chapter list
+	// (unlike mangak.io, no need to reach for the __NEXT_DATA__ blob).
+	// Each row is itself the <a> (Link empty), the chapter number lives
+	// in a nested h1. Reader pages embed the page list as a flat JSON
+	// "pages" array handled by getPlainHTMLImageURL, so Image is unused
+	// but kept as a fallback.
+	{
+		Title:        "h1.text-3xl",
+		Rows:         "div.grid.grid-cols-6 > a",
+		Chapter:      "h1",
+		ChapterTitle: "h1",
+		Image:        "img",
+	},
+	// furyosociety.com: French scanlation site on the FoOlSlide engine.
+	// Each chapter is listed twice (a desktop <div> and a mobile <a>);
+	// only the mobile <a> is itself the reader link, so scoping Rows to
+	// it avoids duplicate chapters. The reader page renders every page
+	// image server-side (no ajax pagination), so a plain selector works.
+	{
+		Title:        "h1.fs-comic-title",
+		Rows:         ".fs-chapter-list a.element.mobile",
+		Chapter:      ".title-grp .title",
+		ChapterTitle: ".name",
+		Image:        ".fs-reader-page-container img",
+	},
+	// reader.deathtollscans.net: FoOlSlide reader. The reader page only
+	// renders the current page's <img class="open">, but embeds every
+	// page's URL in a `var pages = [...]` JSON blob (see
+	// getPlainHTMLImageURL), so the Image selector below is just a
+	// fallback/documentation of what a single rendered page looks like.
+	{
+		Title:        "h1.title",
+		Rows:         ".list .element",
+		Chapter:      ".title a",
+		ChapterTitle: ".title a",
+		Link:         ".title a",
+		Image:        "img.open",
+	},
+	// elftoon.com: mangastream/themesia theme (same family as
+	// sushiscan.net, see plainhtmlbrowser.go), reachable over plain HTTP
+	// with no cloudflare. Some recent chapters are gem/coin-locked behind
+	// a modal (href="#"), so Rows only matches rows whose overlay link is
+	// a real URL; the reader page's images come from the embedded
+	// ts_reader javascript call, already handled generically.
+	{
+		Title:        "h1",
+		Rows:         `#chapterlist li:has(a.chapter-link-overlay[href^="http"])`,
+		Chapter:      ".chapternum",
+		ChapterTitle: ".chapternum",
+		Link:         "a.chapter-link-overlay",
+		Image:        "#readerarea img",
+	},
+	// asmotoon.com (Asmodeus Scans): chapter rows are plain <a> children
+	// of #chapters. The reader lazy-loads pages, so most <img> keep a
+	// shared placeholder src until scrolled into view; the real per-page
+	// id always lives in the img's uid attribute (see
+	// getPlainHTMLImageURL), so src/data-src are only used as a fallback.
+	{
+		Title:        "h1",
+		Rows:         "#chapters > a",
+		Chapter:      ".text-sm.truncate",
+		ChapterTitle: ".text-sm.truncate",
+		Image:        "img.myImage",
+	},
+	// madarascans.com/.org: mangareader/themesia theme; the reader page
+	// already carries all its images in a ts_reader.run(...) blob (see
+	// getPlainHTMLImageURL) so the Image selector is only a fallback.
+	// Recent chapters are paywalled ("locked" class, no ts_reader blob in
+	// the plain HTML) and simply won't parse any pages; only free
+	// chapters are downloadable.
+	{
+		Title:        "h1",
+		Rows:         ".ch-item",
+		Chapter:      ".ch-num",
+		ChapterTitle: ".ch-num",
+		Link:         "a.ch-main-anchor",
+		Image:        "#readerarea img",
+	},
+	// ritharscans.com: chapter pages aren't in <img> tags at all, they're
+	// parsed out of an Alpine.js `immersiveReader(...)` blob (see
+	// getPlainHTMLImageURL), so Image is unused but set for consistency
+	// writerscans.com: each chapter row is a plain <a> inside #chapters;
+	// reader page images are lazy-loaded (a placeholder `src` and a `uid`
+	// attribute), see the getPlainHTMLImageURL template-literal fallback
+	// mistscans.com (former Arven Scans members): each chapter row is the
+	// <a> itself (no dedicated Link), the number lives in a child span
+	// (see FetchChapters/Chapter), and reader images are lazy-loaded
+	// client-side from a `uid` attribute (see getPlainHTMLImageURL)
+	{
+		Title:        "h1",
+		Rows:         "#chapters a",
+		Chapter:      ".text-sm.truncate",
+		ChapterTitle: ".text-sm.truncate",
+		Image:        "img",
+	},
+	// en-thunderscans.com: mangastream/themesia theme (reader page uses
+	// ts_reader.run, already handled generically). Some recent chapters
+	// are coin-locked premium content whose row has no href (just a
+	// data-bs-toggle modal trigger); the `a[href]` filter on Rows keeps
+	// those out of the chapter list entirely instead of yielding bogus
+	// URLs. Title uses a specific class because the page has several
+	// unrelated bare <h1> tags (Type, Status, Released...) whose text
+	// would otherwise get concatenated in.
+	{
+		Title:        "h1.entry-title",
+		Rows:         "#chapterlist li[data-num] a[href]",
+		Chapter:      ".chapternum",
+		ChapterTitle: ".chapternum",
+		Image:        ".readercontent img",
+	},
+	// writerscans.com & mistscans.com (meowing.org platform): each chapter
+	// row is a plain <a> inside #chapters; reader page images are lazy-loaded
+	// (a placeholder `src` and a `uid` attribute), see the
+	// getPlainHTMLImageURL template-literal fallback. Image is a union so it
+	// matches both sites' reader markup.
+	{
+		Title:        "h1",
+		Rows:         "#chapters a",
+		Chapter:      ".text-sm.truncate",
+		ChapterTitle: ".text-sm.truncate",
+		Image:        "img.myImage, #pages img",
+	},
+	// manhwagalaxy.com: chapter rows are <li> wrappers whose anchor carries
+	// the "Chapter N" text, so the row itself is not the link. The reader
+	// page ships every page's real URL twice (src and data-src are the same
+	// file), no JS array involved.
+	{
+		Title:        "h1",
+		Rows:         "ul.row-content-chapter li",
+		Chapter:      "a.chapter-name",
+		ChapterTitle: "a.chapter-name",
+		Link:         "a",
+		Image:        "div.read-content img",
+	},
+	// lector-mangas.lat: rows carry their number in a data-chapter-num
+	// attribute but the visible label says "Capítulo N" (Spanish), so the
+	// Chapter selector must read that text - the URL uses "capitulo-N",
+	// which urlChapterNumberRe does not match.
+	{
+		Title:        "h1.info-title",
+		Rows:         "#chapters-list div[data-chapter-num]",
+		Chapter:      ".d-flex.justify-space-between",
+		ChapterTitle: ".d-flex.justify-space-between",
+		Link:         "a",
+		Image:        "div.reader-page-wrap img",
+	},
+	// nyxscans.com: same Astro reader family as sanascans/asurascans, but the
+	// prefetch attribute is data-start-prefetch (and a bare one also matches
+	// the whole nav, hence the href filter). Chapter 1 is only reachable from
+	// the "Start Reading" call to action, and the newest chapter is
+	// coin-locked: the row keeps its href but the reader has no pages.
+	{
+		Title:        `h1[itemprop="name"]`,
+		Rows:         `a[data-start-prefetch][href*="/chapter-"]`,
+		Chapter:      ".font-medium",
+		ChapterTitle: ".font-medium",
+		Image:        "img[data-reader-page-image]",
+	},
+	// mangafox.fun & mangaonline.fun: plain-HTTP catalogues of the MangaHub
+	// engine (mangahub.us serves the same markup). mangahub.io itself stays
+	// on plain-html-browser because it is behind a managed challenge, but
+	// these hosts answer plain HTTP. Many chapter rows carry a second,
+	// legacy <a> (chapter-<bignum>); Link:"a" takes the first match per row,
+	// which is always the canonical URL, so the list is not doubled.
+	{
+		Title: "h1",
+		Rows:  "#chapters-tab li.list-group-item",
+		Link:  "a",
+		Image: "#mangareader img",
+	},
+	// toongod.cc: custom PHP theme, plain-HTTP catalogue. The reading area
+	// also carries sidebar cover thumbnails inside .reading-content, but
+	// they are remote-host thumbnails and get dropped by the banner filter.
+	{
+		Title:        "h1.main-info-title",
+		Rows:         "ul.chapter-list li",
+		Link:         "a",
+		Chapter:      "span.chapter-name",
+		ChapterTitle: "span.chapter-name",
+		Image:        "div.reading-content img",
+	},
+	// wamanga.ru: SvelteKit reader. Chapter rows are swiper slides, the
+	// number lives in the row, and page <img> tags carry no src — the real
+	// address is in data-source (read by the generic collector).
+	{
+		Title:   "h1.title-info-name",
+		Rows:    "div.title-info-chapters swiper-slide",
+		Link:    `a[href*="glava-"]`,
+		Chapter: "div.chapters-minimal-preview-number",
+		Image:   "img.reader-page",
+	},
+	// karikari.app: Next.js catalogue. The chapter list is rendered
+	// server-side under #sec-capitulos and the reader tags its pages with
+	// alt="Page N".
+	{
+		Title:   "h1",
+		Rows:    `section#sec-capitulos a[href^="/ler/"]`,
+		Link:    `a[href^="/ler/"]`,
+		Chapter: "p.kk-body-strong",
+		Image:   `img[alt^="Page "]`,
+	},
+	// hxy4.com: 布丁漫画 theme. Rows are "第1话" labels, the reader keeps a
+	// 1x1 gif in src and the page address in data-original, and one chapter
+	// spans several reader pages behind `<a id="nextPage">`.
+	{
+		Title: "h1",
+		Rows:  "ul#detail-list-select li",
+		Link:  "a",
+		Image: "img.lazy",
+	},
+	// xcomic.me / xcomic.net / yona.to: one Qwik SSR backend (the latter
+	// two redirect to comik.to). The /title/<id> page only aggregates the
+	// per-source entries and their latest chapters, so the full chapter
+	// list lives on /source/<id>; Rows is scoped to the chapter grid's
+	// columns-1 wrapper so a /title page cannot be mistaken for one (it
+	// would otherwise yield only the five latest chapters). Reader pages
+	// contain no <img> at all: the ordered page URLs sit in a
+	// <script type="qwik/state"> blob as "imageUrls",4,[0,"https://..."].
+	// The bounded script-blob fallback in getPlainHTMLReaderImages reads
+	// them; Image is only a fallback/documentation of the empty DOM.
+	{
+		Title:     `meta[property="og:title"]`,
+		TitleAttr: "content",
+		TitleCut:  " ::",
+		Rows:      `div.columns-1 a[href^="/chapter/"]`,
+		Image:     "img",
+	},
+	// www.fffdm.com (风之动漫, Chinese): SvelteKit. Chapter rows are the
+	// <a> elements themselves inside the chapter grid and link to
+	// "../<series>/<n>/" (the number is parsed from the URL; the visible
+	// label has no "第N话" prefix). The reader page renders only page 1
+	// (<img id="mhpic">); the rest are bare paths in an inline
+	// `cont:[...]` array that must be joined with the site's CDN, hence
+	// the per-entry blob hint: the generic scanner only accepts absolute
+	// URLs, so it cannot see this array.
+	{
+		Title:           "h2.font-semibold",
+		TitleCut:        "漫画",
+		Rows:            `ul.grid a[href^="../"]`,
+		Image:           "#mhpic",
+		ImageBlobArray:  "cont",
+		ImageBlobPrefix: "https://img.fzacg.com/",
+	},
+	// mangadrama.com: WordPress with a UIKit-based "init-manga" theme.
+	// Chapter rows are div.uk-position-relative children of
+	// div.chapter-list, each wrapping <a class="uk-button"
+	// href=".../chapter-N/">; the label is a bare "Chapter N" inside
+	// div.uk-flex-none (lock icons on recent chapters don't remove the
+	// href). Reader pages carry no readable <img> at all: #chapter-content
+	// holds an AES-CBC "InitMangaEncryptedChapter" blob that the theme
+	// decrypts client-side with InitMangaData.decryption_key, so
+	// getPlainHTMLReaderImages decrypts it before looking at the DOM (see
+	// initMangaChapterImages); Image documents what the decrypted HTML
+	// contains.
+	{
+		Title:        "h1#manga-title",
+		Rows:         `div.chapter-list > div.uk-position-relative:has(a[href*="/chapter-"])`,
+		Chapter:      "div.uk-flex-none",
+		ChapterTitle: "div.uk-flex-none",
+		Link:         `a.uk-button[href*="/chapter-"]`,
+		Image:        "#chapter-content img",
+	},
 }
