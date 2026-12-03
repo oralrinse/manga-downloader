@@ -28,8 +28,8 @@ with the document that matches your question:
   28 no chapters, 28 failed, 22 historical, 21 not reachable,
   11 alias, 5 short chapter, 2 not a site.
 - The 212 LIVE rows are not one round's work: the matrix carries a per-round
-  split (`p18 … p25`, `mvp`, `mvp2`, `mvp2b`) so an older download can never be
-  presented as new work. This task contributed 34 of them.
+  split (`p18 … p25`, `mvp`, `mvp2`, `mvp2b`, `mvp2c`) so an older download can never be
+  presented as new work. This task contributed 36 of them.
 - Three more native adapters (`webtoonoku`, `tonarinoyj`, `readfairy`) and one
   shared PlainHTML selector entry (`w-number`) came out of the restarted
   subtasks; the registry now carries **62 adapters**.
