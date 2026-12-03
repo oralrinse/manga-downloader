@@ -1,0 +1,48 @@
+domain,db_website_id,db_nsfw,source,home_status,series_url,outcome,adapter,notes
+eahentai.com,w00724,0,ledger,200|https://eahentai.com/|195280,,NO_SERIES,,no series-shaped link on home
+hentai-img.com,w01008,0,ledger,200|https://hentai-img.com/|15607,,NO_SERIES,,no series-shaped link on home
+hentai18.net,w01019,0,ledger,200|https://hentai18.net/|257500,,NO_SERIES,,no series-shaped link on home
+hentaidatia.com,w01036,0,ledger,200|https://hentaidatia.com/|109902,,NO_SERIES,,no series-shaped link on home
+hentaifc.com,w01042,0,ledger,200|https://hentaifc.com/|53174,,NO_SERIES,,no series-shaped link on home
+hentairun.com,w01067,0,ledger,200|https://hentairun.com/|101287,,NO_SERIES,,no series-shaped link on home
+keroscans.net,w01307,0,ledger,200|https://keroscans.net/|193998,,NO_SERIES,,no series-shaped link on home
+lewdmanhwa.com,w01492,0,ledger,200|https://lewdmanhwa.com/|204442,,NO_SERIES,,no series-shaped link on home
+lhentai.com,w01501,0,ledger,200|https://lhentai.com/|302463,,NO_SERIES,,no series-shaped link on home
+megahentai.biz,w02244,0,ledger,200|https://megahentai.biz/|107882,,NO_SERIES,,no series-shaped link on home
+niceoppai.net,w02451,0,ledger,301|https://niceoppai.net/|162,,REDIRECT,,not followed in probe
+pornhwareader.com,w02649,0,ledger,200|https://pornhwareader.com/|444216,,NO_SERIES,,no series-shaped link on home
+quadrinhosdesexo.com,w02695,0,ledger,301|https://quadrinhosdesexo.com/|162,,REDIRECT,,not followed in probe
+sayhentai.net,w02873,0,ledger,200|https://sayhentai.net/|475,,NO_SERIES,,no series-shaped link on home
+sexkomix2.com,w02929,0,ledger,301|https://sexkomix2.com/|1440,,REDIRECT,,not followed in probe
+superecchi.com,w03045,0,ledger,200|https://superecchi.com/|75856,,NO_SERIES,,no series-shaped link on home
+uncensoredmanga.com,w03270,0,ledger,200|https://uncensoredmanga.com/|112211,,NO_SERIES,,no series-shaped link on home
+webtoonhentai.org,w03414,0,ledger,200|https://webtoonhentai.org/|97778,,NO_SERIES,,no series-shaped link on home
+wporncomics.com,w03461,0,ledger,200|https://wporncomics.com/|65071,,NO_SERIES,,no series-shaped link on home
+yaoifanclub.com,w03527,0,ledger,200|https://yaoifanclub.com/|196476,,NO_SERIES,Tcb,no series-shaped link on home
+yaoihavenreborn.com,w03530,0,ledger,200|https://yaoihavenreborn.com/|28189,,NO_SERIES,,no series-shaped link on home
+yaoiscan.me,w03539,0,ledger,200|https://yaoiscan.me/|98203,,NO_SERIES,,no series-shaped link on home
+yespornpics.com,w03547,0,ledger,200|https://yespornpics.com/|79526,,NO_SERIES,,no series-shaped link on home
+yurigarden.moe,w03582,0,ledger,200|https://yurigarden.moe/|6841,,NO_SERIES,,no series-shaped link on home
+yurinekoz.com,w03587,0,ledger,200|https://yurinekoz.com/|398491,,NO_SERIES,,no series-shaped link on home
+zerobyw33.com,w03601,0,ledger,301|https://zerobyw33.com/|167,,REDIRECT,,not followed in probe
+zerosumonline.com,w03604,0,ledger,200|https://zerosumonline.com/|11527,,NO_SERIES,,no series-shaped link on home
+allporncomic.io,w00131,1,db,200|https://allporncomic.io/|296734,https://allporncomic.io/manga/2021-swimsuit-edition/,LIVE,Tcb,
+apollcomics.es,w00187,1,db,200|https://apollcomics.es/|116906,https://apollcomics.es/manga/amorios-en-clase/,LIVE,Tcb,
+cocomic.co,w00453,1,db,200|https://cocomic.co/|395462,https://cocomic.co/manga/104701-jinx-official/,NO_SERIES,Tcb,chapter page yielded 0 images
+hentai-scantrad.org,w01013,1,db,200|https://hentai-scantrad.org/|265149,https://hentai-scantrad.org/manga/27585/,LIVE,Tcb,
+hentaixcomic.com,w01088,1,db,200|https://hentaixcomic.com/|129933,https://hentaixcomic.com/manga/bonds-of-blood/,NO_SERIES,Tcb,series page has no parseable chapter list
+hentaixdickgirl.com,w01089,1,db,200|https://hentaixdickgirl.com/|115503,https://hentaixdickgirl.com/manga/chikara-aru-succubus-wa-seiyoku-o-mitashitai-dake-8/,NO_SERIES,Tcb,series page has no parseable chapter list
+hentaizone.xyz,w01095,1,db,200|https://hentaizone.xyz/|475151,https://hentaizone.xyz/manga/37326710-carolina-039-s-secret/,BLOCKED(http-403),Tcb,ajax/series 403
+klikmanga.org,w01330,1,db,200|https://klikmanga.org/|284666,https://klikmanga.org/manga/becoming-necromancer-god-through-a-skeleton-clone/,LIVE,Tcb,
+manga18free.com,w01777,1,db,200|https://manga18free.com/|71635,https://manga18free.com/manga/a-lucky-day/,NO_SERIES,Tcb,series page has no parseable chapter list
+manga18x.net,w01780,1,db,200|https://manga18x.net/|123173,https://manga18x.net/manga/a-secret-lesson-with-my-younger-sister/,NO_SERIES,Tcb,chapter page yielded 0 images
+mangacrazy.net,w01819,1,db,200|https://mangacrazy.net/|133930,https://mangacrazy.net/manga/boarding-diary-uncensored-fan-edition/,LIVE,Tcb,
+mangaforfree.net,w01851,1,db,200|https://mangaforfree.net/|125674,https://mangaforfree.net/manga/a-turning-point/,LIVE,Tcb,
+mangamaniacs.org,w01934,1,db,200|https://mangamaniacs.org/|262938,https://mangamaniacs.org/manga/corrosive/,LIVE,Tcb,
+yuri.live,w03580,1,mirror-check,000|https://yuri.live/|0,,UNREACHABLE,,predecessor domain referenced by yurionair.top; TLS error/503
+live.mangabooth.com,,,mirror-check,502|https://live.mangabooth.com/|16,,UNREACHABLE,,"theme demo asset host, 502"
+mangabooth.com,,,mirror-check,200|https://mangabooth.com/|108069,,MIRROR_CHECK,Tcb,"Madara theme vendor, not a content mirror"
+05c.manhwaland.land,,,redirect,000|https://05c.manhwaland.land/|0,,UNREACHABLE,,TLS/connect failure rc=28
+18porncomic.com,w00040,1,redirect,200|https://18porncomic.com/|150451,,NO_SERIES,,no series-shaped link on home
+asiatoon.net,w00240,1,db,301|https://asiatoon.net/|167,,REDIRECT,,not followed in probe
+hentai20.io,w01022,1,db,301|https://hentai20.io/|167,,REDIRECT,,not followed in probe

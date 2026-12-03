@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-03T03:20:23+00:00",
+  "schema_version": 1,
+  "profiles": 938,
+  "by_family": {
+    "mangathemesia": 97,
+    "madara": 623,
+    "mangareader": 205,
+    "foolslide": 13
+  },
+  "stats": {
+    "raw_rule_family_pairs": 1124,
+    "rules_with_family": {
+      "foolslide": 22,
+      "madara": 738,
+      "mangathemesia": 108,
+      "mangareader": 266
+    },
+    "sites_seen": 947,
+    "excluded_nsfw": 0,
+    "excluded_no_domain": 0,
+    "excluded_native": 13,
+    "excluded_duplicate_domain": 0,
+    "decisions_applied": 0,
+    "profiles_enabled": 0
+  },
+  "sha256": "29caa847f3fd1112287c5c0e7da7eafa53745e7d545d05e87c0589f49984a421",
+  "bytes": 567210,
+  "gzip_bytes": 29889
+}

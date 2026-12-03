@@ -27,11 +27,14 @@ rows = {r["base_domain"]: r for r in db.execute(
 
 for fam in ("madara", "mangareader", "mangathemesia"):
     doms = by_family.get(fam, set())
-    ok = [d for d in doms if d in rows and rows[d]["check_status"] == "ok" and not rows[d]["nsfw"]]
+    # P25.1: content classification is not a candidate filter. An adult site with
+    # a working page is as probe-worthy as any other; authorization is decided
+    # when content is actually downloaded, not when a candidate is listed.
+    ok = [d for d in doms if d in rows and rows[d]["check_status"] == "ok"]
     # skip domains we already verified in this session
     verified = {"mangaread.org", "rokaricomics.com"}
     ok = [d for d in ok if d not in verified]
-    print(f"\n{fam}: profile domains={len(doms)} db-ok-nonnsfw={len(ok)}")
+    print(f"\n{fam}: profile domains={len(doms)} db-ok={len(ok)}")
     for d in sorted(ok)[:25]:
         r = rows[d]
         print(f"  {d:32s} lang={r['language']!r:12s} eco={r['primary_ecosystem']!r:10s} name={r['name'][:40]!r}")

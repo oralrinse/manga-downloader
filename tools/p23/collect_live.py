@@ -87,8 +87,11 @@ def main():
         print(f"wrote {args.summary}")
 
     if args.l8_jobs:
+        # P25.1: the L8 backlog is every download that has not been reproduced yet.
+        # The adult flag is still *recorded* on each row but must not shrink the
+        # backlog: adult sites are held to the same L8 bar as everything else.
         jobs = [{"site": r["site"], "series_url": r["series_url"], "chapter": r["chapter"]}
-                for r in rows if not r["l8"] and not r["adult"] and r["series_url"]]
+                for r in rows if not r["l8"] and r["series_url"]]
         with open(args.l8_jobs, "w", encoding="utf-8") as fh:
             json.dump(jobs, fh, ensure_ascii=False, indent=1)
         print(f"wrote {args.l8_jobs} ({len(jobs)} sites)")

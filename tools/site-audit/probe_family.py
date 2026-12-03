@@ -22,8 +22,11 @@ for p in profiles:
 
 want = sys.argv[1]
 skip = {"cosmic-scans.com", "rokaricomics.com"}
+# P25.1: content class must not narrow the candidate pool. The only filter here
+# is technical state (a site that answered its probe) plus the hand-maintained
+# skip list.
 cands = [d for d in groups[want] if d in rows and rows[d]["check_status"] == "ok"
-         and not rows[d]["nsfw"] and d not in skip]
+         and d not in skip]
 cands.sort(key=lambda d: (rows[d]["language"] != "en", d))
 print(f"{want} candidates: {len(cands)}", file=sys.stderr)
 

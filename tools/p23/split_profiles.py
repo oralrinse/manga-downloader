@@ -1,9 +1,12 @@
-"""Split profile-activation jobs into N files, filtering adult-looking candidates."""
+"""Split profile-activation jobs into N files.
+
+P25.1 removed the adult-name filter: profile activation is a technical operation
+and the content class of a site is metadata, not a reason to skip it. Authorisation
+for adult content is expressed at enable time (``--allow-adult``), not here.
+"""
 import json
 import sys
 from pathlib import Path
-
-ADULT = ("porn", "hentai", "sex", "adult", "18+", "xxx", "nsfw", "doujin", "lewd", "smut", "milf")
 
 
 def main():
@@ -12,21 +15,14 @@ def main():
     parts = int(sys.argv[3])
     outdir.mkdir(parents=True, exist_ok=True)
     jobs = json.loads(src.read_text(encoding="utf-8"))
-    keep, dropped = [], []
-    for j in jobs:
-        blob = (j["site"] + " " + j.get("family", "")).lower()
-        if any(a in blob for a in ADULT):
-            dropped.append(j["site"])
-        else:
-            keep.append(j)
     buckets = [[] for _ in range(parts)]
-    for i, j in enumerate(keep):
+    for i, j in enumerate(jobs):
         buckets[i % parts].append(j)
     for i, b in enumerate(buckets):
         p = outdir / f"prof-jobs-{i}.json"
         p.write_text(json.dumps(b, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"{p.name} {len(b)}")
-    print(f"kept={len(keep)} dropped_adult={len(dropped)} {dropped}")
+    print(f"kept={len(jobs)}")
 
 
 if __name__ == "__main__":

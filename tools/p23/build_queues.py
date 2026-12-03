@@ -30,9 +30,7 @@ def main():
 
     for fam, rs in sorted(byfam.items(), key=lambda kv: -len(kv[1])):
         ok = [r for r in rs if r["check_status"] == "ok"]
-        non = [r for r in rs if r["nsfw"] != "yes"]
-        print(f"  {fam:20s} all={len(rs):4d} ok={len(ok):4d} non-nsfw={len(non):4d} "
-              f"ok&non-nsfw={len([r for r in ok if r['nsfw']!='yes']):4d}")
+        print(f"  {fam:20s} all={len(rs):4d} ok={len(ok):4d}")
 
     # build the queue with a coarse priority
     def score(r):
@@ -43,8 +41,9 @@ def main():
             s += 15
         elif r["check_status"] in ("http_404", "parked", "error"):
             s -= 20
-        if r["nsfw"] == "yes":
-            s -= 100
+        # P25.1: no content-class penalty. A site's rating must not lower its
+        # technical priority in the queue; access authorisation is decided at
+        # download time, not here.
         if r["broken"] == "yes":
             s -= 40
         fam = r["family_hint"]

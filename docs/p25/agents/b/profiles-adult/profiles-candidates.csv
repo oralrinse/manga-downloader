@@ -1,0 +1,939 @@
+profile_id,family,domain,name,language,nsfw,license,authorization,verification,enabled,repo,file
+auto-mangathemesia-108read.com,mangathemesia,108read.com,108Read,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/one08read/build.gradle.kts
+auto-mangathemesia-1668manga.com,mangathemesia,1668manga.com,1668Manga,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/one668manga/build.gradle.kts
+auto-madara-1manhwa.com,madara,1manhwa.com,NvManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/NvManga.kt
+auto-madara-1stkissmanga.mom,madara,1stkissmanga.mom,1stKissManga.com,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/StkissMangaCom.kt
+auto-madara-1stkissmanga.org,madara,1stkissmanga.org,1StKissManga.net,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/StkissMangaBlog.kt
+auto-madara-1stkissmanhua.net,madara,1stkissmanhua.net,FirstKissManhua,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/FirstKissManhua.kt
+auto-madara-3asq.org,madara,3asq.org,3Asq,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/Asq.kt
+auto-madara-3xyaoi.com,madara,3xyaoi.com,XXX Yaoi,pt-br,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/YaoiX3.kt
+auto-madara-acervohentai.com,madara,acervohentai.com,Acervo Hentai,pt-br,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/acervohentai/build.gradle.kts
+auto-mangareader-adonisfansub.com,mangareader,adonisfansub.com,AdonisFansub,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/AdonisFansub.kt
+auto-foolslide-adulto.seinagi.org.es,foolslide,adulto.seinagi.org.es,Seinagi Adulto,es,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/all/seinagi/build.gradle.kts
+auto-madara-adultwebtoon.com,madara,adultwebtoon.com,AdultWebtoon,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/AdultWebtoon.kt
+auto-mangareader-adumanga.com,mangareader,adumanga.com,AduManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/AduManga.kt
+auto-mangareader-afroditscans.com,mangareader,afroditscans.com,Afrodit Scans,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/AfroditScans.kt
+auto-mangareader-ainzscans.net,mangareader,ainzscans.net,AinzScans,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/AinzScans.kt
+auto-madara-aishiteru.org,madara,aishiteru.org,Rose Squad Scans,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/rosesquadscans/build.gradle.kts
+auto-mangathemesia-akazascans.org,mangathemesia,akazascans.org,Akaza Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/akazascans/build.gradle.kts
+auto-madara-alliedfansub.net,madara,alliedfansub.net,AlliedFansub,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/AlliedFansub.kt
+auto-madara-allporncomic.com,madara,allporncomic.com,AllPornComic,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/AllPornComic.kt
+auto-madara-allporncomic.io,madara,allporncomic.io,AllPornComic.io,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/allporncomicio/build.gradle.kts
+auto-madara-alonescanlator.com.br,madara,alonescanlator.com.br,AloneScanlator,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/AloneScanlator.kt
+auto-mangareader-altayscans.com,mangareader,altayscans.com,AltayScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/AltayScans.kt
+auto-mangareader-alucardscans.com,mangareader,alucardscans.com,Alucard Scans,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/AlucardScans.kt
+auto-mangathemesia-amangaplanet.com.tr,mangathemesia,amangaplanet.com.tr,Amanga Planet,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/amangaplanet/build.gradle.kts
+auto-madara-ancientcomics.com.br,madara,ancientcomics.com.br,AncientComics,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/AncientComics.kt
+auto-mangareader-anigliscans.xyz,mangareader,anigliscans.xyz,AnigliScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/AnigliScans.kt
+auto-madara-anikiga.com,madara,anikiga.com,Anikiga,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/anikiga/build.gradle.kts
+auto-madara-animeshinigami.com,madara,animeshinigami.com,AnimeShinigami,it,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/it/animeshinigami/build.gradle.kts
+auto-madara-anisamanga.com,madara,anisamanga.com,AnisaManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/AnisaManga.kt
+auto-madara-anisascans.in,madara,anisascans.in,Anisa Scans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/AnisaScans.kt
+auto-madara-anshscans.org,madara,anshscans.org,AnshScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/AnshScans.kt
+auto-madara-apcomics.org,madara,apcomics.org,AP Comics,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/apcomics/build.gradle.kts
+auto-madara-apenasmaisumyaoi.com,madara,apenasmaisumyaoi.com,Amuy,pt-br,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/ApenasmaisumYaoi.kt
+auto-mangareader-apkomik.cc,mangareader,apkomik.cc,Apkomik,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Apkomik.kt
+auto-madara-apollcomics.es,madara,apollcomics.es,ApollComics,es,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/apollcomics/build.gradle.kts
+auto-madara-aquareader.net,madara,aquareader.net,AquaManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/AquaManga.kt
+auto-madara-aquascans.com,madara,aquascans.com,AquaScans.com,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Scansraw.kt
+auto-madara-arabshentai.com,madara,arabshentai.com,هنتاي العرب,ar,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/ArabsHentai.kt
+auto-mangathemesia-arabtaku.com,mangathemesia,arabtaku.com,Arabtaku,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/arabtaku/build.gradle.kts
+auto-madara-arabtoons.net,madara,arabtoons.net,عرب تونز,ar,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/ArabToons.kt
+auto-madara-araznovel.com,madara,araznovel.com,ArazNovel,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/ArazNovel.kt
+auto-madara-arbxcomix.com,madara,arbxcomix.com,ArbxComix,ar,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/arbxcomix/build.gradle.kts
+auto-madara-arcanescans.com,madara,arcanescans.com,ArcaneScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ArcaneScans.kt
+auto-madara-archiviumbar.com,madara,archiviumbar.com,BarManga,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/barmanga/build.gradle.kts
+auto-madara-arcticscan.top,madara,arcticscan.top,ArcticScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/ArcticScan.kt
+auto-mangathemesia-arcurafansub.com,mangathemesia,arcurafansub.com,Arcura Fansub,tr,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/arcurafansub/build.gradle.kts
+auto-mangathemesia-arenascan.com,mangathemesia,arenascan.com,Arena Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/arenascans/build.gradle.kts
+auto-madara-argoscomic.com,madara,argoscomic.com,ArgosComics,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/ArgosComics.kt
+auto-madara-arhentai.net,madara,arhentai.net,آر هنتاي,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/arhentai/build.gradle.kts
+auto-madara-armoniscans.net,madara,armoniscans.net,ArmoniScans,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/ArmoniScans.kt
+auto-madara-artessupremas.com,madara,artessupremas.com,ArtesSupremas,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/ArtesSupremas.kt
+auto-madara-arthurscan.xyz,madara,arthurscan.xyz,Arthur Scan,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/arthurscan/build.gradle.kts
+auto-madara-aryascans.com,madara,aryascans.com,AryaScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/AryaScans.kt
+auto-mangareader-ascalonscans.com,mangareader,ascalonscans.com,AscalonScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/AscalonScans.kt
+auto-mangareader-asemifansub.com,mangareader,asemifansub.com,AsemiFansub,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/AsemiFansub.kt
+auto-mangathemesia-asialotuss.com,mangathemesia,asialotuss.com,Asia Lotus,es,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/asialotus/build.gradle.kts
+auto-mangathemesia-asterscans.com,mangathemesia,asterscans.com,Aster Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/asterscans/build.gradle.kts
+auto-madara-astral-manga.fr,madara,astral-manga.fr,AstralManga,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/AstralManga.kt
+auto-mangathemesia-astralscans.site,mangathemesia,astralscans.site,Astral Scans,id,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/astralscans/build.gradle.kts
+auto-mangareader-astrascans.org,mangareader,astrascans.org,AstraScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/AstraScans.kt
+auto-madara-asurascans.com.tr,madara,asurascans.com.tr,Asura Scans TR,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/AsuraScansTR.kt
+auto-madara-asurascans.us,madara,asurascans.us,AsuraScansGg,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/AsuraScansGg.kt
+auto-madara-atemporal.cloud,madara,atemporal.cloud,Atemporal,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Atemporal.kt
+auto-mangareader-athenamanga.com,mangareader,athenamanga.com,AthenaManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/AthenaManga.kt
+auto-mangathemesia-athreascans.com,mangathemesia,athreascans.com,Athrea Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/athreascans/build.gradle.kts
+auto-madara-averisfansub.site,madara,averisfansub.site,Averis Fansub,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/averisfansub/build.gradle.kts
+auto-mangareader-ayatoon.com,mangareader,ayatoon.com,AyaToon,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/Ayatoon.kt
+auto-madara-azoramoon.com,madara,azoramoon.com,AzoraMoon,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/AzoraMoon.kt
+auto-madara-babelwuxia.com,madara,babelwuxia.com,Babelwuxia,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Babelwuxia.kt
+auto-madara-bakaman.net,madara,bakaman.net,BakaMan,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/th/BakaMan.kt
+auto-madara-bakamh.com,madara,bakamh.com,zh.bakamh,zh-Hans,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/zh/Bakamh.kt
+auto-mangareader-banana-scan.com,mangareader,banana-scan.com,BananaScan,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/fr/BananaScan.kt
+auto-madara-bananamanga.net,madara,bananamanga.net,BananaManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/BananaManga.kt
+auto-madara-barmanga.com,madara,barmanga.com,BarManga,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/BarManga.kt
+auto-madara-begatranslation.com,madara,begatranslation.com,Bega Translation,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/begatranslation/build.gradle.kts
+auto-madara-beinmanga.com,madara,beinmanga.com,EliteManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/EliteManga.kt
+auto-madara-bestmanga.club,madara,bestmanga.club,BestManga,ru,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ru/BestManga.kt
+auto-madara-bestmanhua.com,madara,bestmanhua.com,BestManhua.com,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/BestManhuaCom.kt
+auto-madara-beyondtheataraxia.com,madara,beyondtheataraxia.com,Beyond The Ataraxia,it,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/it/Beyondtheataraxia.kt
+auto-madara-bibimanga.com,madara,bibimanga.com,BibiManga,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/BibiManga.kt
+auto-mangareader-birdmanga.com,mangareader,birdmanga.com,BirdManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/BirdManga.kt
+auto-madara-birdtoon.shop,madara,birdtoon.shop,BirdToon,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/id/BirdToon.kt
+auto-madara-blackparadiseyaoi.com,madara,blackparadiseyaoi.com,Black Paradise,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/blackparadise/build.gradle.kts
+auto-mangathemesia-bloomscans.com,mangathemesia,bloomscans.com,Bloom Scans,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/bloomscans/build.gradle.kts
+auto-madara-bokugents.com,madara,bokugents.com,BokugenTranslation,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Bokugents.kt
+auto-madara-bookmanga.com,madara,bookmanga.com,BookManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/BookManga.kt
+auto-madara-boratscans.com,madara,boratscans.com,Borat Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/boratscans/build.gradle.kts
+auto-madara-borutoexplorer.com.br,madara,borutoexplorer.com.br,Boruto Explorer,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/borutoexplorer/build.gradle.kts
+auto-madara-boyslove.me,madara,boyslove.me,BoysLove,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/BoysLove.kt
+auto-madara-brainrotcomics.com,madara,brainrotcomics.com,BrainRotComics,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/brainrotcomics/build.gradle.kts
+auto-madara-brmangas.top,madara,brmangas.top,BrMangasTop,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/BrMangasTop.kt
+auto-madara-bunmanga.com,madara,bunmanga.com,Bun Manga,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/bunmanga/build.gradle.kts
+auto-madara-burningscans.com,madara,burningscans.com,BurningScans,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/BurningScans.kt
+auto-mangathemesia-bymichiby.com,mangathemesia,bymichiby.com,Bymichi Scan,es,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/bymichiscan/build.gradle.kts
+auto-madara-cabaredowatame.site,madara,cabaredowatame.site,DessertScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Cabaredowatame.kt
+auto-madara-cafecomyaoi.com.br,madara,cafecomyaoi.com.br,Café com Yaoi,pt-br,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/cafecomyaoi/build.gradle.kts
+auto-mangareader-cartelmanhwas.net,mangareader,cartelmanhwas.net,Cartel De Manhwas,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/CartelDeManhwas.kt
+auto-madara-cartoonporn.to,madara,cartoonporn.to,CartoonPorn,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/cartoonporn/build.gradle.kts
+auto-madara-cat-300.com,madara,cat-300.com,Cat300,th,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/cat300/build.gradle.kts
+auto-mangareader-catharsisfantasy.com,mangareader,catharsisfantasy.com,CatharsisFantasy,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/CatharsisFantasy.kt
+auto-mangareader-clubinari.org,mangareader,clubinari.org,InariManga,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/InariManga.kt
+auto-madara-cocomic.co,madara,cocomic.co,Cocomic,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/cocomic/build.gradle.kts
+auto-madara-cocorip.net,madara,cocorip.net,Cocorip,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Cocorip.kt
+auto-madara-coffeemanga.io,madara,coffeemanga.io,CoffeeManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/CoffeeManga.kt
+auto-madara-coloredmanga.net,madara,coloredmanga.net,ColoredManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ColoredManga.kt
+auto-mangareader-comic21.me,mangareader,comic21.me,Comic21,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Comic21.kt
+auto-madara-comicarab.com,madara,comicarab.com,ComicArab,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/ComicArab.kt
+auto-mangareader-comicaso.xyz,mangareader,comicaso.xyz,Comicaso,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Comicaso.kt
+auto-mangathemesia-comicasura.net,mangathemesia,comicasura.net,Comic Asura,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/comicasura/build.gradle.kts
+auto-madara-comicsvalley.com,madara,comicsvalley.com,Comics Valley,multi,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ComicsValley.kt
+auto-madara-comiz.net,madara,comiz.net,Comiz,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Comiz.kt
+auto-mangareader-constellarcomic.com,mangareader,constellarcomic.com,ConstellarComic,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/Constellarcomic.kt
+auto-madara-copypastescan.xyz,madara,copypastescan.xyz,CopyPasteScan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Copypastescan.kt
+auto-mangareader-cosmic-scans.com,mangareader,cosmic-scans.com,CosmicScans.com,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/CosmicScansParser.kt
+auto-mangareader-cosmic345.co,mangareader,cosmic345.co,CosmicScans.id,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/CosmicScans.kt
+auto-madara-covendasbruxonas.com,madara,covendasbruxonas.com,Coven Scan,pt-br,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/CvnScan.kt
+auto-madara-creepyscans.com,madara,creepyscans.com,CreepyScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/CreepyScans.kt
+auto-madara-crunchyscan.fr,madara,crunchyscan.fr,CrunchyScan,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/MangasOriginesUnofficial.kt
+auto-madara-crystalcomics.com,madara,crystalcomics.com,CrystalComics,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/CrystalScan.kt
+auto-madara-cucumbermanga.com,madara,cucumbermanga.com,Cucumber Manga,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/cucumbermanga/build.gradle.kts
+auto-mangareader-culturedworks.com,mangareader,culturedworks.com,CulturedWorks,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/CulturedWorks.kt
+auto-mangareader-culturesubs.com,mangareader,culturesubs.com,CultureSubs,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/CultureSubs.kt
+auto-mangareader-cypheroscans.xyz,mangareader,cypheroscans.xyz,CypherScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/CypherScans.kt
+auto-madara-daprob.com,madara,daprob.com,Daprob,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Daprob.kt
+auto-madara-dark-scan.com,madara,dark-scan.com,Dark-Scan,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/DarkScan.kt
+auto-madara-darknebulus.com,madara,darknebulus.com,Darknebulus,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Darknebulus.kt
+auto-madara-darkscans.net,madara,darkscans.net,DarkScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/DarkScans.kt
+auto-foolslide-deathtollscans.net,foolslide,deathtollscans.net,Death Toll Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/deathtollscans/build.gradle.kts
+auto-madara-deatte5.com,madara,deatte5.com,Battle In 5 Seconds After Meeting,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/battleinfivesecondsaftermeeting/build.gradle.kts
+auto-madara-decadencescans.com,madara,decadencescans.com,Decadence Scans,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/decadencescans/build.gradle.kts
+auto-madara-detectiveconanar.com,madara,detectiveconanar.com,شبكة كونان العربية,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/detectiveconanar/build.gradle.kts
+auto-mangareader-dexhentai.com,mangareader,dexhentai.com,DexHentai,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/DexHentai.kt
+auto-madara-diamondfansub.com,madara,diamondfansub.com,DiamondFansub,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/diamondfansub/build.gradle.kts
+auto-madara-dianxiatrads.com,madara,dianxiatrads.com,DianxiaTrads,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/DianxiaTrads.kt
+auto-mangareader-dig-it.info,mangareader,dig-it.info,Catharsis World,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/CatharsisWorld.kt
+auto-mangareader-diskusscan.online,mangareader,diskusscan.online,DiskusScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/pt/DiskusScan.kt
+auto-mangathemesia-dojing.net,mangathemesia,dojing.net,Dojing.net,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/dojingnet/build.gradle.kts
+auto-madara-domalfansb.com.tr,madara,domalfansb.com.tr,DomalFansub,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/DomalFansb.kt
+auto-madara-doujin-lc.net,madara,doujin-lc.net,Doujin-Lc,th,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/doujinlc/build.gradle.kts
+auto-mangathemesia-doujin69.com,mangathemesia,doujin69.com,Doujin69,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/doujin69/build.gradle.kts
+auto-mangareader-doujindesu.asia,mangareader,doujindesu.asia,DoujinDesu.click,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/DoujinDesuRip.kt
+auto-madara-doujindistrict.com,madara,doujindistrict.com,HM2D,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/hm2d/build.gradle.kts
+auto-madara-doujinhentai.net,madara,doujinhentai.net,DoujinHentai,es,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/DoujinHentaiNet.kt
+auto-mangareader-doujinku.org,mangareader,doujinku.org,Doujinku,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/DoujinKu.kt
+auto-mangathemesia-doujinmoon.com,mangathemesia,doujinmoon.com,Doujin Moon,th,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/doujinmoon/build.gradle.kts
+auto-mangareader-doujins.lat,mangareader,doujins.lat,Doujins.lat,es,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/Doujins.kt
+auto-madara-doujinshell.com,madara,doujinshell.com,DoujinShell,es,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/DoujinShell.kt
+auto-madara-doujinshell.net,madara,doujinshell.net,DoujinsHell,es,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/doujinshell/build.gradle.kts
+auto-madara-doujinx-h.com,madara,doujinx-h.com,Doujinx-H,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/doujinxh/build.gradle.kts
+auto-madara-doujinza.com,madara,doujinza.com,DoujinZa,th,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/doujinza/build.gradle.kts
+auto-mangareader-dragon-manga.com,mangareader,dragon-manga.com,DragonManga,th,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/th/DragonManga.kt
+auto-madara-dragontranslation.org,madara,dragontranslation.org,DragonTranslation.org,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/dragontranslationorg/build.gradle.kts
+auto-mangareader-drakecomic.org,mangareader,drakecomic.org,DrakeComic,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/DrakeScans.kt
+auto-mangareader-dtupscan.com,mangareader,dtupscan.com,DtupScan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/DtupScan.kt
+auto-madara-duckmanga.com,madara,duckmanga.com,DuckManga,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/DuckManga.kt
+auto-mangareader-duniakomik.org,mangareader,duniakomik.org,DuniaKomik,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Duniakomik.kt
+auto-mangathemesia-ecchi-doujin.com,mangathemesia,ecchi-doujin.com,Ecchi-Doujin,th,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/ecchidoujin/build.gradle.kts
+auto-mangareader-ehentaimanga.com,mangareader,ehentaimanga.com,EHentaiManga,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/EDoujin.kt
+auto-mangareader-elarctoon.com,mangareader,elarctoon.com,ElarcPage,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/Elarcpage.kt
+auto-madara-empreguetes.site,madara,empreguetes.site,MaidScan,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/MaidScan.kt
+auto-mangareader-en-thunderscans.com,mangareader,en-thunderscans.com,Thunder Scans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/EnThunderScans.kt
+auto-mangareader-enryumanga.net,mangareader,enryumanga.net,EnryuManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/EnryuManga.kt
+auto-madara-epsilonscan.to,madara,epsilonscan.to,Epsilon Scan,fr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/EpsilonscanParser.kt
+auto-madara-epsilonsoft.to,madara,epsilonsoft.to,Soft Epsilon Scan,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/EpsilonSoft.kt
+auto-madara-ero18x.com,madara,ero18x.com,Ero18x,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/all/Ero18x.kt
+auto-madara-eromanhwa.org,madara,eromanhwa.org,EroManhwa,unknown,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/all/EroManhwa.kt
+auto-mangareader-erosxscans.xyz,mangareader,erosxscans.xyz,ErosScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/ErosScans.kt
+auto-madara-escaneodeleyendas.com,madara,escaneodeleyendas.com,LegendScanlations,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/LegendScanlations.kt
+auto-madara-esomanga.com,madara,esomanga.com,EsoManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/EsoManga.kt
+auto-mangareader-etheralradiance.eu,mangareader,etheralradiance.eu,EtheralRadiance,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/fr/EtheralRadiance.kt
+auto-madara-euphoriascan.com,madara,euphoriascan.com,Euphoria Scan,pt-br,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/euphoriascan/build.gradle.kts
+auto-mangathemesia-evascans.net,mangathemesia,evascans.net,Eva Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/evascans/build.gradle.kts
+auto-mangathemesia-evil-manga.eu,mangathemesia,evil-manga.eu,Evil production,cs,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/cs/evilproduction/build.gradle.kts
+auto-madara-evilflowers.com,madara,evilflowers.com,EvilFlowers,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ReaderEvilflowers.kt
+auto-madara-factmanga.com,madara,factmanga.com,FactManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/FactManga.kt
+auto-madara-fairydream.com.br,madara,fairydream.com.br,DreamScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/DreamScan.kt
+auto-mangareader-falcoscan.net,mangareader,falcoscan.net,Falco Scan,es,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/TenkaiScan.kt
+auto-madara-fayscans.net,madara,fayscans.net,FayScans,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/FayScans.kt
+auto-madara-fbsquadx.com,madara,fbsquadx.com,Fleur Blanche,pt-br,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Fbsquads.kt
+auto-madara-fenixproject.site,madara,fenixproject.site,Fenix Project,pt-br,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/FenixProject.kt
+auto-mangathemesia-fin-manga.com,mangathemesia,fin-manga.com,Fin Manga,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/finmanga/build.gradle.kts
+auto-madara-firescans.xyz,madara,firescans.xyz,Firescans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/FireScans.kt
+auto-mangareader-fl-ares.com,mangareader,fl-ares.com,Fl-Ares,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ar/FlAres.kt
+auto-mangathemesia-flash-manga.net,mangathemesia,flash-manga.net,Flash-Manga,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/flashmanga/build.gradle.kts
+auto-mangareader-flixscans.net,mangareader,flixscans.net,FlixScans.net,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/SnowScans.kt
+auto-madara-flowermanga.net,madara,flowermanga.net,pt.flowermanga,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/FlowerManga.kt
+auto-madara-flowermangas.net,madara,flowermangas.net,FlowerManga.net,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/flowermanga/build.gradle.kts
+auto-madara-foxwhite.com.br,madara,foxwhite.com.br,FoxWhite,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/FoxWhite.kt
+auto-madara-fr-scan.com,madara,fr-scan.com,Fr-Scan,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/FrScan.kt
+auto-mangareader-franxxmangas.net,mangareader,franxxmangas.net,FranxxMangas,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/pt/FranxxMangas.kt
+auto-mangareader-freakcomic.com,mangareader,freakcomic.com,FreakComic,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/FreakComic.kt
+auto-mangareader-freakscans.com,mangareader,freakscans.com,FreakScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/FreakScans.kt
+auto-madara-freecomiconline.me,madara,freecomiconline.me,FreeComicOnline,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/FreeComicOnline.kt
+auto-madara-freemanga.me,madara,freemanga.me,FreeManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/FreeManga.kt
+auto-madara-freemangatop.com,madara,freemangatop.com,FreeMangaTop,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/FreeMangaTop.kt
+auto-madara-freewebtooncoins.com,madara,freewebtooncoins.com,FreeWebtoonCoins,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/FreeWebtoonCoins.kt
+auto-madara-frieren.online,madara,frieren.online,Frieren Online,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/frierenonline/build.gradle.kts
+auto-madara-fuchscans.com,madara,fuchscans.com,DeccalScans,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/DeccalScans.kt
+auto-mangareader-futari.info,mangareader,futari.info,Futari,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Futari.kt
+auto-mangathemesia-gafeland.com,mangathemesia,gafeland.com,gafeland,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/gafeland/build.gradle.kts
+auto-mangathemesia-gaiatoon.com,mangathemesia,gaiatoon.com,Gaiatoon,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/gaiatoon/build.gradle.kts
+auto-madara-gakamangas.com,madara,gakamangas.com,GakaMangas,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/gakamangas/build.gradle.kts
+auto-madara-galinhasamurai.com,madara,galinhasamurai.com,GalinhaSamurai,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/GalinhaSamurai.kt
+auto-madara-garciamanga.com,madara,garciamanga.com,Garcia Manga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/GarciaManga.kt
+auto-madara-gatemanga.com,madara,gatemanga.com,GateManga,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/GateManga.kt
+auto-madara-gdscans.com,madara,gdscans.com,GalaxyDegenScans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/galaxydegenscans/build.gradle.kts
+auto-madara-gedecomix.com,madara,gedecomix.com,GEDE Comix,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/gedecomix/build.gradle.kts
+auto-madara-gekkou.site,madara,gekkou.site,GekkouScans,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/GekkouScans.kt
+auto-madara-ghostfansub.co,madara,ghostfansub.co,GhostFansub,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/GhostFansub.kt
+auto-madara-ghostscan.xyz,madara,ghostscan.xyz,Ghost Scan,pt-br,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/GhostScan.kt
+auto-mangareader-gloryscans.fr,mangareader,gloryscans.fr,GloryScans,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/fr/LunarHentai.kt
+auto-madara-gmanga.site,madara,gmanga.site,Gmanga,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/Gmanga.kt
+auto-mangathemesia-go-manga.com,mangathemesia,go-manga.com,Go Manga,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/gomanga/build.gradle.kts
+auto-mangathemesia-god-doujin.com,mangathemesia,god-doujin.com,God-Doujin,th,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/goddoujin/build.gradle.kts
+auto-mangathemesia-godhman.net,mangathemesia,godhman.net,GodhMan,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/godhman/build.gradle.kts
+auto-mangareader-golgebahcesi.com,mangareader,golgebahcesi.com,Gölge Bahçesi,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/Golgebahcesi.kt
+auto-madara-goodgirls.moe,madara,goodgirls.moe,GoodGirls,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/GoodGirls.kt
+auto-madara-gooffansub.com,madara,gooffansub.com,GoofFansub,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/GoofFansub.kt
+auto-mangathemesia-goonscans.org,mangathemesia,goonscans.org,Goon Scans,ar,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/goonscans/build.gradle.kts
+auto-madara-gourmetsupremacy.com,madara,gourmetsupremacy.com,Gourmet Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/gourmetscans/build.gradle.kts
+auto-madara-grabber.zone,madara,grabber.zone,Grabber Zone,multi,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/all/grabberzone/build.gradle.kts
+auto-mangareader-gremorymangas.com,mangareader,gremorymangas.com,GremoryMangas,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/GremoryMangas.kt
+auto-mangareader-guildknives.com,mangareader,guildknives.com,RobinManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/RobinManga.kt
+auto-madara-guncelmanga.net,madara,guncelmanga.net,GuncelManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/GuncelManga.kt
+auto-madara-hadesnofansub.com,madara,hadesnofansub.com,HadesNoFansub,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/HadesNoFansub.kt
+auto-madara-hadess.xyz,madara,hadess.xyz,Hadess,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/CrowScans.kt
+auto-madara-haremscann.es,madara,haremscann.es,HaremScann,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/HaremScann.kt
+auto-madara-harimanga.me,madara,harimanga.me,HariManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/HariManga.kt
+auto-madara-harmony-scan.fr,madara,harmony-scan.fr,Harmony-Scan,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/HarmonyScan.kt
+auto-madara-hayalistic.com.tr,madara,hayalistic.com.tr,Hayalistic,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/Hayalistic.kt
+auto-madara-hentai-origines.fr,madara,hentai-origines.fr,HentaiOrigines,fr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/HentaiOrigines.kt
+auto-madara-hentai-scantrad.org,madara,hentai-scantrad.org,Hentai-Scantrad,fr,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/fr/hentaiscantrad/build.gradle.kts
+auto-madara-hentai20.ink,madara,hentai20.ink,Hentai20.ink (unoriginal),multi,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/all/hentai20ink/build.gradle.kts
+auto-mangareader-hentai20.io,mangareader,hentai20.io,Hentai20,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/Hentai20.kt
+auto-madara-hentai4free.net,madara,hentai4free.net,Hentai4Free,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/hentai4free/build.gradle.kts
+auto-madara-hentaicube.xyz,madara,hentaicube.xyz,CBHentai,vi,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/vi/HentaiCube.kt
+auto-mangathemesia-hentaideck.com,mangathemesia,hentaideck.com,HentaiDeck,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/hentaideck/build.gradle.kts
+auto-mangathemesia-hentaidesi.com,mangathemesia,hentaidesi.com,Hentai Desi,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/hentaidesi/build.gradle.kts
+auto-madara-hentaimanga.me,madara,hentaimanga.me,HentaiManga,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/HentaiManga.kt
+auto-mangareader-hentaireader.org,mangareader,hentaireader.org,HentaiReader,es,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/HentaiReader.kt
+auto-madara-hentaiteca.net,madara,hentaiteca.net,Hentai Teca.net,pt-br,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Hentaiteca.kt
+auto-madara-hentaiteca.online,madara,hentaiteca.online,Hentai Teca,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/hentaiteca/build.gradle.kts
+auto-madara-hentaivn.party,madara,hentaivn.party,HentaiVN.plus,vi,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/vi/HentaiVnPlus.kt
+auto-madara-hentaiwebtoon.com,madara,hentaiwebtoon.com,HentaiWebtoon,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/HentaiWebtoon.kt
+auto-madara-hentaixcomic.com,madara,hentaixcomic.com,HentaiXComic,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/hentaixcomic/build.gradle.kts
+auto-madara-hentaixdickgirl.com,madara,hentaixdickgirl.com,HentaiXDickgirl,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/hentaixdickgirl/build.gradle.kts
+auto-madara-hentaixyuri.com,madara,hentaixyuri.com,HentaiXYuri,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/hentaixyuri/build.gradle.kts
+auto-madara-hentaiz.news,madara,hentaiz.news,HentaiZ,vi,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/vi/HentaiZ.kt
+auto-madara-hentaizone.xyz,madara,hentaizone.xyz,HentaiZone,fr,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/fr/hentaizone/build.gradle.kts
+auto-madara-herenscan.com,madara,herenscan.com,HerenScan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/HerenScan.kt
+auto-madara-hhentai.fr,madara,hhentai.fr,HistoireDHentai,fr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/HhentaiFr.kt
+auto-mangathemesia-hijala.com,mangathemesia,hijala.com,Hijala,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/hijala/build.gradle.kts
+auto-madara-hikariscan.org,madara,hikariscan.org,HikariScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/HikariScan.kt
+auto-madara-hiper.cool,madara,hiper.cool,Hipercool,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Hipercool.kt
+auto-madara-hiperdex.com,madara,hiperdex.com,HiperToon,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/HiperDex.kt
+auto-mangareader-hivetoon.com,mangareader,hivetoon.com,HiveToon,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/VoidScans.kt
+auto-madara-hizomanga.net,madara,hizomanga.net,Hizo Manga,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/hizomanga/build.gradle.kts
+auto-madara-hoifansub.com,madara,hoifansub.com,HoiFansub,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/HoiFansub.kt
+auto-madara-hotcabaretscan.com,madara,hotcabaretscan.com,Hot Cabaret Scan,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/hotcabaretscan/build.gradle.kts
+auto-madara-houseofotakus.xyz,madara,houseofotakus.xyz,HouseOfOtakus,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/HouseOfOtakus.kt
+auto-madara-houseofotakusv2.xyz,madara,houseofotakusv2.xyz,House Of Otakus,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/houseofotakus/build.gradle.kts
+auto-madara-hunlight.com,madara,hunlight.com,HunLight,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/HunLight.kt
+auto-madara-hunlightcomics.com,madara,hunlightcomics.com,Hunlight Comics,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/hunlightcomics/build.gradle.kts
+auto-madara-huntersscan.xyz,madara,huntersscan.xyz,EnHuntersScan,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/HuntersScanEn.kt
+auto-madara-hwago01.xyz,madara,hwago01.xyz,Hwago,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/id/Hwago.kt
+auto-mangareader-ikiru.one,mangareader,ikiru.one,MangaTale,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/MangaTaleParser.kt
+auto-madara-illusionscan.com,madara,illusionscan.com,IllusionScan,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/IllusionScan.kt
+auto-madara-immortalupdates.com,madara,immortalupdates.com,ImmortalUpdates,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ImmortalUpdates.kt
+auto-madara-imparatormanga.com,madara,imparatormanga.com,ImparatorManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/ImparatorManga.kt
+auto-madara-imperiodabritannia.com,madara,imperiodabritannia.com,ImperioDaBritannia,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/ImperiodaBritannia.kt
+auto-madara-imperioscans.com.br,madara,imperioscans.com.br,ImperioScans,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/ImperioScans.kt
+auto-madara-indo18h.com,madara,indo18h.com,Indo18h,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/id/Indo18h.kt
+auto-madara-infamous-scans.com,madara,infamous-scans.com,InfamousScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/InfamousScans.kt
+auto-madara-infrafandub.com,madara,infrafandub.com,InfraFandub,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/infrafandub/build.gradle.kts
+auto-madara-inkapk.net,madara,inkapk.net,Inkapk,pt-br,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/inkapk/build.gradle.kts
+auto-madara-inkreads.com,madara,inkreads.com,InkReads,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MurimScan.kt
+auto-madara-inmoralnofansub.xyz,madara,inmoralnofansub.xyz,InmoralNoFansub,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/InmoralNoFansub.kt
+auto-mangareader-inu-manga.com,mangareader,inu-manga.com,InuManga,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/th/InuManga.kt
+auto-mangathemesia-inu-manga.net,mangathemesia,inu-manga.net,Inu Manga,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/inumanga/build.gradle.kts
+auto-madara-inventariooculto.com,madara,inventariooculto.com,Inventario Oculto,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/inventariooculto/build.gradle.kts
+auto-mangareader-irisscanlator.com.br,mangareader,irisscanlator.com.br,IrisScanlator,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/pt/IrisScanlator.kt
+auto-mangareader-isekaikomik.com,mangareader,isekaikomik.com,KofiScans,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KofiScans.kt
+auto-madara-isekaiscan.top,madara,isekaiscan.top,IsekaiScan.top (unoriginal),en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/IsekaiScan.kt
+auto-madara-itsyourightmanhua.com,madara,itsyourightmanhua.com,ItsYouRightManhua,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Itsyourightmanhua.kt
+auto-madara-j5z.xyz,madara,j5z.xyz,Jeaz Scans,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/JeazTwoBlueScans.kt
+auto-mangareader-japscans.fr,mangareader,japscans.fr,JapScans.fr,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/fr/JapScansFR.kt
+auto-madara-jellycomics.online,madara,jellycomics.online,Jelly Comics,vi,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/vi/jellycomics/build.gradle.kts
+auto-madara-jellyring.co,madara,jellyring.co,Jellyring,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/Jellyring.kt
+auto-madara-jiangzaitoon.top,madara,jiangzaitoon.top,JiangzaiToon,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/Jiangzaitoon.kt
+auto-foolslide-juinjutsureader.ovh,foolslide,juinjutsureader.ovh,Juin Jutsu Team Reader,it,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/it/juinjutsuteamreader/build.gradle.kts
+auto-madara-kabusmanga.com,madara,kabusmanga.com,Kabus Manga,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/KabusManga.kt
+auto-madara-kakuseiproject.com,madara,kakuseiproject.com,KakuseiProject,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/KakuseiProject.kt
+auto-madara-kalango.org,madara,kalango.org,Kalango,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Kalango.kt
+auto-madara-kaliscan.org,madara,kaliscan.org,KaliScan.org (unoriginal),en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/kaliscanorg/build.gradle.kts
+auto-madara-kamisama.com.br,madara,kamisama.com.br,Kami Sama Explorer,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/kamisamaexplorer/build.gradle.kts
+auto-mangathemesia-kanzenin.info,mangathemesia,kanzenin.info,Kanzenin,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/kanzenin/build.gradle.kts
+auto-madara-kedi.to,madara,kedi.to,Kedi,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/Kedi.kt
+auto-madara-kenhuav2scan.com,madara,kenhuav2scan.com,Kenhuav2Scan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Kenhuav2Scan.kt
+auto-mangathemesia-kenmanga.com,mangathemesia,kenmanga.com,أريا مانجا,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/areamanga/build.gradle.kts
+auto-madara-kiara.cool,madara,kiara.cool,Kiara18,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Kiara18.kt
+auto-mangathemesia-kingofshojo.com,mangathemesia,kingofshojo.com,King of Shojo,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/kingofshojo/build.gradle.kts
+auto-mangareader-kiryuu02.com,mangareader,kiryuu02.com,Kiryuu,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KiryuuParser.kt
+auto-madara-kissmanga.in,madara,kissmanga.in,Kissmanga.in,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/kissmangain/build.gradle.kts
+auto-madara-klikmanga.com,madara,klikmanga.com,KlikManga,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/id/KlikManga.kt
+auto-madara-klikmanga.org,madara,klikmanga.org,KlikManga,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/klikmanga/build.gradle.kts
+auto-madara-kokomangas.com,madara,kokomangas.com,KokoMangas,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/wearehunger/build.gradle.kts
+auto-mangathemesia-kombatch.cc,mangathemesia,kombatch.cc,Kombatch,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/kombatch/build.gradle.kts
+auto-mangareader-komikav.net,mangareader,komikav.net,Komik AV,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KomikAvParser.kt
+auto-mangareader-komikcast.li,mangareader,komikcast.li,KomikCast,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Komikcast.kt
+auto-mangathemesia-komikdewasa.art,mangathemesia,komikdewasa.art,Komik Dewasa Art,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/komikdewasaart/build.gradle.kts
+auto-mangathemesia-komikdewasa.mom,mangathemesia,komikdewasa.mom,Komik Dewasak,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/komikdewasa/build.gradle.kts
+auto-mangareader-komikgo.xyz,mangareader,komikgo.xyz,KomikGo,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KomikGo.kt
+auto-mangareader-komikindo.ch,mangareader,komikindo.ch,KomikIndoID,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KomikIndo.kt
+auto-mangathemesia-komikindo.click,mangathemesia,komikindo.click,Komikindo,id,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/komikindo/build.gradle.kts
+auto-mangareader-komiklab.com,mangareader,komiklab.com,KomikLab,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/KomikLabParser.kt
+auto-mangareader-komiklovers.com,mangareader,komiklovers.com,KomikLovers,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KomikLovers.kt
+auto-mangareader-komikmama.lat,mangareader,komikmama.lat,KomikMama,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KomikMama.kt
+auto-mangareader-komikmu.icu,mangareader,komikmu.icu,KomikLokal.mom,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KomiklokalCfd.kt
+auto-mangathemesia-komikmu.top,mangathemesia,komikmu.top,Komikmu,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/komikmu/build.gradle.kts
+auto-mangareader-komikpix.com,mangareader,komikpix.com,KomikPix,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KomikPix.kt
+auto-mangareader-komikpoi.com,mangareader,komikpoi.com,KomikPoi,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KomikPoi.kt
+auto-mangareader-komikremaja.icu,mangareader,komikremaja.icu,komikRemaja.icu,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KomikDewasaParser.kt
+auto-mangareader-komiksan.link,mangareader,komiksan.link,KomikSan,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KomikSan.kt
+auto-mangareader-komiksay.info,mangareader,komiksay.info,KomikSay,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KomikSay.kt
+auto-mangareader-komiksin.id,mangareader,komiksin.id,KomikIndo,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/KomikIndoParser.kt
+auto-mangathemesia-komikstation.org,mangathemesia,komikstation.org,Komik Station,id,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/komikstation/build.gradle.kts
+auto-mangathemesia-komiktap.info,mangathemesia,komiktap.info,Komiktap,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/komiktap/build.gradle.kts
+auto-mangareader-komiku.org,mangareader,komiku.org,Komiku,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Komiku.kt
+auto-madara-koreliscans.com,madara,koreliscans.com,KoreliScans,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/KoreliScans.kt
+auto-madara-ksgroupscans.com,madara,ksgroupscans.com,KSGroupScans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/ksgroupscans/build.gradle.kts
+auto-mangathemesia-kumapoi.info,mangathemesia,kumapoi.info,KumaPoi,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/kumapoi/build.gradle.kts
+auto-madara-kunmanga.com,madara,kunmanga.com,KunManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/KunManga.kt
+auto-madara-kuroimanga.com,madara,kuroimanga.com,KuroiManga,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/KuroiManga.kt
+auto-madara-kuroimanga.site,madara,kuroimanga.site,Kuroi Manga,tr,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/kuroimanga/build.gradle.kts
+auto-mangathemesia-kuromanga.id,mangathemesia,kuromanga.id,Kuro Manga,id,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/kuromanga/build.gradle.kts
+auto-mangareader-kyumik.com,mangareader,kyumik.com,Kyumik,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Kyumik.kt
+auto-madara-ladyestelarscan.com.br,madara,ladyestelarscan.com.br,LadyEstelarScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/LadyestelarScan.kt
+auto-mangathemesia-lagoonscans.com,mangathemesia,lagoonscans.com,Lagoon Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/lagoonscans/build.gradle.kts
+auto-madara-latamtoon.com,madara,latamtoon.com,Hades no Fansub,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/hadesnofansub/build.gradle.kts
+auto-mangareader-lavascans.com,mangareader,lavascans.com,Lava Scans,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ar/ThunderScans.kt
+auto-madara-laviniafansub.site,madara,laviniafansub.site,LaviniaFansub,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/LaviniaFansub.kt
+auto-mangathemesia-lectorhentai.com,mangathemesia,lectorhentai.com,Lector Hentai,es,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/all/lectorhentai/build.gradle.kts
+auto-madara-lectorknight.com,madara,lectorknight.com,Lector KNS,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/KnightnoScanlation.kt
+auto-madara-lectormangaa.com,madara,lectormangaa.com,LectorManga,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/LectorManga.kt
+auto-madara-lectortaurus.com,madara,lectortaurus.com,Taurus Fansub,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/taurusfansub/build.gradle.kts
+auto-madara-lectorunitoon.com,madara,lectorunitoon.com,LectoruniToon,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Lectorunitoon.kt
+auto-madara-lectorunm.life,madara,lectorunm.life,Lectorunm.life,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Lectorunm.kt
+auto-mangathemesia-lectovela.com,mangathemesia,lectovela.com,Miau Scan,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/all/miauscan/build.gradle.kts
+auto-mangareader-leemiau.com,mangareader,leemiau.com,Miau Scan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/MiauScan.kt
+auto-mangathemesia-legionscans.com,mangathemesia,legionscans.com,Cerberus Series,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/cerberusseries/build.gradle.kts
+auto-madara-leitordemanga.com,madara,leitordemanga.com,LeitorDeManga,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/LeitorDeManga.kt
+auto-madara-leitorweb.com,madara,leitorweb.com,CeriseScans,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/CeriseScans.kt
+auto-madara-lekmanga.com,madara,lekmanga.com,LekMangaCom,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/LekMangaCom.kt
+auto-madara-lekmanga.net,madara,lekmanga.net,LekManga,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/LekManga.kt
+auto-madara-lekmanga.online,madara,lekmanga.online,Mangalek,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/mangalek/build.gradle.kts
+auto-madara-lekmanga.org,madara,lekmanga.org,LekManga.org,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/LekMangaOrg.kt
+auto-madara-lekmanga.site,madara,lekmanga.site,Mangalek,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/mangalek/build.gradle.kts
+auto-mangathemesia-lelmanga.com,mangathemesia,lelmanga.com,Lelmanga,fr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/fr/lelmanga/build.gradle.kts
+auto-madara-lerhentai.com,madara,lerhentai.com,LerHentai,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/LerHentai.kt
+auto-madara-lermangas.me,madara,lermangas.me,Ler Mangas,pt-br,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Lermangas.kt
+auto-madara-leryaoi.com,madara,leryaoi.com,LerYaoi,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/LerYaoi.kt
+auto-madara-lhtranslation.net,madara,lhtranslation.net,LHTranslation,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/lhtranslation/build.gradle.kts
+auto-mangareader-lianscans.com,mangareader,lianscans.com,LianScans,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Lianscans.kt
+auto-madara-lichmangas.com,madara,lichmangas.com,LichMangas,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/LichMangas.kt
+auto-madara-like-manga.net,madara,like-manga.net,Mangalek,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/mangalek/build.gradle.kts
+auto-madara-likemanga.in,madara,likemanga.in,LikeManga.in,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/LikeMangaIn.kt
+auto-madara-lilymanga.net,madara,lilymanga.net,Lily Manga,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/LilyManga.kt
+auto-madara-lilyumfansub.com.tr,madara,lilyumfansub.com.tr,LilyumFansub,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/LilyumFansub.kt
+auto-madara-limboscan.com.br,madara,limboscan.com.br,LimboScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/LimboScan.kt
+auto-madara-limitedtimeproject.com,madara,limitedtimeproject.com,LimitedTimePoject,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/LimitedTimePoject.kt
+auto-madara-link-manga.com,madara,link-manga.com,Link-Manga.com,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/MangaLinkNet.kt
+auto-madara-linkmanga.com,madara,linkmanga.com,LinkManga,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/linkmanga/build.gradle.kts
+auto-madara-linkstartscan.xyz,madara,linkstartscan.xyz,LinkStartScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/LinkStartScan.kt
+auto-madara-lkscanlation.com,madara,lkscanlation.com,LkScanlation,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/LkScanlation.kt
+auto-madara-lmtos.com,madara,lmtos.com,Lmtos,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Lmtos.kt
+auto-madara-lolicon.mobi,madara,lolicon.mobi,LoliconMobi,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/LoliconMobi.kt
+auto-foolslide-lolivault.net,foolslide,lolivault.net,Lolivault,es,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/lolivault/build.gradle.kts
+auto-madara-lovesjane.site,madara,lovesjane.site,Lovesjane Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/lovesjanescans/build.gradle.kts
+auto-madara-lscomic.com,madara,lscomic.com,LsComic,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/LeviatanScans.kt
+auto-mangareader-luascans.com,mangareader,luascans.com,KaiScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/KaiScans.kt
+auto-madara-luffymanga.com,madara,luffymanga.com,LuffyManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/LuffyManga.kt
+auto-madara-lumos01.com,madara,lumos01.com,LumosKomik,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/id/LumosKomik.kt
+auto-madara-lunarrscan.com,madara,lunarrscan.com,LunarrScan.com,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/LunarScan.kt
+auto-mangareader-lunarscan.org,mangareader,lunarscan.org,LunarScan.org,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/LunarScan.kt
+auto-mangareader-lunarscans.fr,mangareader,lunarscans.fr,LunarScans,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/fr/LunarScans.kt
+auto-madara-luxmanga.net,madara,luxmanga.net,LuxManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/LuxManga.kt
+auto-madara-mabrute.com,madara,mabrute.com,Ma Brute,fr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/fr/mabrute/build.gradle.kts
+auto-madara-madaradex.org,madara,madaradex.org,MadaraDex,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MadaraDex.kt
+auto-mangathemesia-madarascans.net,mangathemesia,madarascans.net,Madara Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/madarascans/build.gradle.kts
+auto-mangareader-mafia-manga.com,mangareader,mafia-manga.com,MafiaManga,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/th/MafiaManga.kt
+auto-madara-maidsecret.com,madara,maidsecret.com,MaidSecret,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/MaidSecret.kt
+auto-mangareader-makimaaaaa.com,mangareader,makimaaaaa.com,Makimaaaaa,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/th/Makimaaaaa.kt
+auto-madara-manga-1001.com,madara,manga-1001.com,Manga1001,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manga1001.kt
+auto-madara-manga-lc.net,madara,manga-lc.net,Manga-Lc,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/mangalc/build.gradle.kts
+auto-madara-manga-leko.org,madara,manga-leko.org,Manga-Leko.org,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/MangaLeko.kt
+auto-madara-manga-leko.site,madara,manga-leko.site,Mangalek,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/mangalek/build.gradle.kts
+auto-madara-manga-lionz.com,madara,manga-lionz.com,Manga-Lionz,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/MangaLionz.kt
+auto-madara-manga-lionz.org,madara,manga-lionz.org,MangaLionz,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/mangalionz/build.gradle.kts
+auto-mangareader-manga-mate.org,mangareader,manga-mate.org,MangaMate,ja,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ja/MangaMate.kt
+auto-mangareader-manga-moons.net,mangareader,manga-moons.net,MangaMoons,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/th/MangaMoons.kt
+auto-mangathemesia-manga-neko.com,mangathemesia,manga-neko.com,Manga-Neko,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/manganeko/build.gradle.kts
+auto-madara-manga-scantrad.io,madara,manga-scantrad.io,Manga-Scantrad,fr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/fr/mangascantrad/build.gradle.kts
+auto-madara-manga-sehri.com,madara,manga-sehri.com,MangaSehri.com,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/Mangasehri.kt
+auto-madara-manga-sehri.net,madara,manga-sehri.net,Manga Şehri.net,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/MangaSehriNet.kt
+auto-madara-manga-spark.com,madara,manga-spark.com,Manga-Spark,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/Mangaspark.kt
+auto-madara-manga-starz.com,madara,manga-starz.com,Manga-Starz,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/MangaStarz.kt
+auto-mangareader-manga168.net,mangareader,manga168.net,Manga168,th,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/th/Manga168.kt
+auto-madara-manga18.xyz,madara,manga18.xyz,Manga18.xyz,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manga18Xyz.kt
+auto-madara-manga18free.com,madara,manga18free.com,Manga18Free,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/manga18free/build.gradle.kts
+auto-madara-manga18fx.com,madara,manga18fx.com,Manga18fx,multi,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/all/Manga18Fx.kt
+auto-madara-manga18h.xyz,madara,manga18h.xyz,Hentai3z,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Hentai3z.kt
+auto-madara-manga18x.net,madara,manga18x.net,Manga 18x,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/manga18x/build.gradle.kts
+auto-madara-manga1k.com,madara,manga1k.com,Manga1k,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manga1k.kt
+auto-madara-manga1st.online,madara,manga1st.online,Manga1st,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manga1st.kt
+auto-madara-manga24.net,madara,manga24.net,망가24,ko,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ko/manga24/build.gradle.kts
+auto-madara-manga68.com,madara,manga68.com,Manga68,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manga68.kt
+auto-mangareader-manga689.com,mangareader,manga689.com,Manga689,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/th/Manga689.kt
+auto-madara-mangaaction.com,madara,mangaaction.com,MangaAction,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaAction.kt
+auto-mangareader-mangaatrend.net,mangareader,mangaatrend.net,MangaAtrend,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ar/MangaAtrend.kt
+auto-madara-mangabob.com,madara,mangabob.com,MangaBob,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaBob.kt
+auto-mangathemesia-mangacanblog.com,mangathemesia,mangacanblog.com,Manga Can,id,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/mangacan/build.gradle.kts
+auto-mangareader-mangacim.com.tr,mangareader,mangacim.com.tr,Mangacim,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/Mangacim.kt
+auto-mangareader-mangacix.com,mangareader,mangacix.com,Mangacix,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/Mangacix.kt
+auto-madara-mangacrab.org,madara,mangacrab.org,Manga Crab,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/MangaCrab.kt
+auto-madara-mangacrazy.net,madara,mangacrazy.net,MangaCrazy,multi,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/all/mangacrazy/build.gradle.kts
+auto-madara-mangacultivator.com,madara,mangacultivator.com,MangaCultivator,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaCultivator.kt
+auto-madara-mangadass.com,madara,mangadass.com,Manga Dass,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaDass.kt
+auto-madara-mangadeemak.com,madara,mangadeemak.com,MangaDeemak,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/th/Mangadeemak.kt
+auto-madara-mangadistrict.com,madara,mangadistrict.com,Manga District,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaDistrict.kt
+auto-madara-mangadna.com,madara,mangadna.com,MangaDNA,multi,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaDna.kt
+auto-mangareader-mangadop.net,mangareader,mangadop.net,MangaDop,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Mangadop.kt
+auto-madara-mangaeclipse.com,madara,mangaeclipse.com,Manga Eclipse,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/mangaeclipse/build.gradle.kts
+auto-mangareader-mangaefendisi.net,mangareader,mangaefendisi.net,MangaEfendisi,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/Mangaefendisi.kt
+auto-madara-mangaempress.com,madara,mangaempress.com,MangaEmpress,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaTxUnofficial.kt
+auto-madara-mangafenxi.net,madara,mangafenxi.net,MangaFenxi,ja,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ja/MangaFenxi.kt
+auto-mangareader-mangaflame.org,mangareader,mangaflame.org,MangaFlame,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ar/MangaFlame.kt
+auto-madara-mangaforfree.com,madara,mangaforfree.com,Mangaforfree.com,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/mangaforfreecom/build.gradle.kts
+auto-madara-mangaforfree.net,madara,mangaforfree.net,MangaForFree.net,multi,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/all/mangaforfree/build.gradle.kts
+auto-madara-mangafoxfull.com,madara,mangafoxfull.com,MangaFoxFull,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaFoxFull.kt
+auto-madara-mangafreak.online,madara,mangafreak.online,MangaFreak,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaFreak.kt
+auto-madara-mangafree.info,madara,mangafree.info,Mangafree,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/jinmangas/build.gradle.kts
+auto-madara-mangagezgini.site,madara,mangagezgini.site,GloryManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/GloryManga.kt
+auto-madara-mangagezginim.com,madara,mangagezginim.com,MangaGezgini,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/MangaGezgini.kt
+auto-madara-mangagg.com,madara,mangagg.com,MangaGG,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/mangagg/build.gradle.kts
+auto-mangareader-mangagojo.com,mangareader,mangagojo.com,MangaGojo,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/MangaGojo.kt
+auto-madara-mangagojo18.com,madara,mangagojo18.com,MangaXico,es,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Mangaxico.kt
+auto-madara-mangahentai.me,madara,mangahentai.me,MangaHentai,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaHentai.kt
+auto-madara-mangaholic.org,madara,mangaholic.org,MangaHolic,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaHall.kt
+auto-madara-mangahona.pl,madara,mangahona.pl,MangaHoNa,pl,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pl/MangaHona.kt
+auto-madara-mangahot.org,madara,mangahot.org,MangaHot,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/mangahot/build.gradle.kts
+auto-madara-mangahub.fr,madara,mangahub.fr,MangaHub.fr,fr,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/fr/mangahubfr/build.gradle.kts
+auto-mangareader-mangajp.top,mangareader,mangajp.top,MangaJp,ja,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ja/MangaJp.kt
+auto-mangareader-mangakazani.com,mangareader,mangakazani.com,MangaKazani,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/MangaKazani.kt
+auto-mangathemesia-mangakimi.com,mangathemesia,mangakimi.com,MangaKimi,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/mangakimi/build.gradle.kts
+auto-mangareader-mangakings.com.tr,mangareader,mangakings.com.tr,MangaKings,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/MangaKings.kt
+auto-madara-mangakiss.org,madara,mangakiss.org,Manga Kiss,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaKiss.kt
+auto-mangareader-mangakita.id,mangareader,mangakita.id,MangaKita,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/MangakKita.kt
+auto-mangareader-mangakoleji.com,mangareader,mangakoleji.com,MangaKoleji,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/MangaKoleji.kt
+auto-madara-mangakomi.io,madara,mangakomi.io,MangaKomi,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaKomi.kt
+auto-mangathemesia-mangakusu.com,mangathemesia,mangakusu.com,Manga Kusu,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/mangakusu/build.gradle.kts
+auto-mangareader-mangakyo.vip,mangareader,mangakyo.vip,MangaKyo,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Mangakyo.kt
+auto-mangareader-mangalami.com,mangareader,mangalami.com,LamiManga,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/th/LamiManga.kt
+auto-madara-mangaland.net,madara,mangaland.net,MangaLand,es,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/MangaLand.kt
+auto-madara-mangalesen.net,madara,mangalesen.net,MangaLesen,de,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/de/MangaLesen.kt
+auto-madara-mangaleveling.com,madara,mangaleveling.com,MangaLeveling,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaLeveling.kt
+auto-madara-mangalik.net,madara,mangalik.net,مانجا ليك,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/mangalek/build.gradle.kts
+auto-madara-mangalivre.net,madara,mangalivre.net,NeoxScans,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Neoxscans.kt
+auto-madara-mangalivre.to,madara,mangalivre.to,Manga Livre.to,pt,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/mangalivreto/build.gradle.kts
+auto-madara-mangamammy.ru,madara,mangamammy.ru,MangaMammy,ru,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ru/MangaMammy.kt
+auto-madara-mangamaniacs.org,madara,mangamaniacs.org,MangaManiacs,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/mangamaniacs/build.gradle.kts
+auto-mangareader-mangamukai.com,mangareader,mangamukai.com,Manga Mukai,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/MangaShiina.kt
+auto-madara-mangananquim.site,madara,mangananquim.site,MangaNanquim,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/MangaNanquim.kt
+auto-madara-manganinja.com,madara,manganinja.com,MangaNinja,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/MangaNinja.kt
+auto-mangareader-manganow.to,mangareader,manganow.to,MangaNow,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/manganow/build.gradle.kts
+auto-madara-mangaoku.info,madara,mangaoku.info,Mangaoku,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/Mangaoku.kt
+auto-madara-mangaoku.org,madara,mangaoku.org,Atikrost,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/Atikrost.kt
+auto-madara-mangaokusana.com,madara,mangaokusana.com,MangaOkusana,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/MangaOkusana.kt
+auto-mangareader-mangaokutr.com,mangareader,mangaokutr.com,MangaOkuTr,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/Mangaokutr.kt
+auto-madara-mangaonelove.site,madara,mangaonelove.site,MangaOneLove,ru,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ru/MangaoneLove.kt
+auto-madara-mangaonline.blog,madara,mangaonline.blog,MangaOnline,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/MangaOnline.kt
+auto-madara-mangaonlineteam.com,madara,mangaonlineteam.com,MangaManhua,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaManhua.kt
+auto-madara-mangaowl.io,madara,mangaowl.io,MangaOwl.io (unoriginal),en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/mangaowlio/build.gradle.kts
+auto-madara-mangaowl.one,madara,mangaowl.one,MangaOwl.one,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaowlOne.kt
+auto-madara-mangaowlnet.com,madara,mangaowlnet.com,MangaOwlnet.com,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaOwlBlog.kt
+auto-madara-mangaowlyaoi.com,madara,mangaowlyaoi.com,MangaOwlYaoi,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaOwlUs.kt
+auto-madara-mangapark.tv,madara,mangapark.tv,MangaPark.tv (unoriginal),en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/mangaparktv/build.gradle.kts
+auto-madara-mangapeak.org,madara,mangapeak.org,MangaPeak,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/MangaPeak.kt
+auto-madara-mangapure.net,madara,mangapure.net,MangaPure,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaPure.kt
+auto-madara-mangaqueen.com,madara,mangaqueen.com,MangaQueen,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaQueen.kt
+auto-madara-mangarama.com.ua,madara,mangarama.com.ua,Mangarama,uk,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/uk/mangarama/build.gradle.kts
+auto-madara-mangaread.co,madara,mangaread.co,MangaRead.co,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaReadCo.kt
+auto-madara-mangaread.org,madara,mangaread.org,MangaRead.org,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/mangareadorg/build.gradle.kts
+auto-madara-mangarockteam.com,madara,mangarockteam.com,MangaRock,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaRock.kt
+auto-madara-mangarolls.net,madara,mangarolls.net,MangaRolls,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaRolls.kt
+auto-madara-mangarose.net,madara,mangarose.net,MangaRose,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/MangaRose.kt
+auto-madara-mangaruby.com,madara,mangaruby.com,MangaRuby,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaRuby.kt
+auto-madara-mangaruhu.com,madara,mangaruhu.com,MangaRuhu,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/MangaRuhu.kt
+auto-madara-mangaryu.com,madara,mangaryu.com,MangaRyu,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaRyu.kt
+auto-madara-mangas-origines.fr,madara,mangas-origines.fr,Mangas-Origines.fr,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/MangasOrigines.kt
+auto-mangareader-mangas-scans.com,mangareader,mangas-scans.com,MangasScans,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/fr/MangasScans.kt
+auto-mangareader-mangaschan.net,mangareader,mangaschan.net,MangasChan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/pt/MangasChan.kt
+auto-mangareader-mangashiro.me,mangareader,mangashiro.me,MangaShiro,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/MangaShiro.kt
+auto-mangareader-mangasiginagi.com,mangareader,mangasiginagi.com,MangaSiginagi,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/MangaSiginagi.kt
+auto-madara-mangasnosekai.com,madara,mangasnosekai.com,Mangas No Sekai,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/MangasNoSekai.kt
+auto-mangareader-mangasonline.cc,mangareader,mangasonline.cc,MangasOnline,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/pt/MangasOnline.kt
+auto-mangathemesia-mangastep.com,mangathemesia,mangastep.com,Mangastep,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/mangastep/build.gradle.kts
+auto-madara-mangasup.net,madara,mangasup.net,Fecomic,vi,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/vi/Fecomicc.kt
+auto-madara-mangasushi.org,madara,mangasushi.org,Mangasushi,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/mangasushi/build.gradle.kts
+auto-mangathemesia-mangasusuku.com,mangathemesia,mangasusuku.com,Mangasusu,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/mangasusu/build.gradle.kts
+auto-madara-mangasy.com,madara,mangasy.com,Mangasy,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Mangasy.kt
+auto-foolslide-mangatellers.gr,foolslide,mangatellers.gr,Mangatellers,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/mangatellers/build.gradle.kts
+auto-madara-mangatilkisi.net,madara,mangatilkisi.net,MangaTilkisi,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/MangaTilkisi.kt
+auto-madara-mangatime.org,madara,mangatime.org,MangaTime,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/MangaTime.kt
+auto-madara-mangatop.org,madara,mangatop.org,Top Manhua,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/topmanhua/build.gradle.kts
+auto-madara-mangatop.site,madara,mangatop.site,MangaTop,unknown,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/all/MangaTop.kt
+auto-madara-mangatr.app,madara,mangatr.app,MangaTr,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/MangaTr.kt
+auto-mangathemesia-mangatrend.org,mangathemesia,mangatrend.org,Manga Trend,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/mangatrend/build.gradle.kts
+auto-mangathemesia-mangatv.net,mangathemesia,mangatv.net,Manga  TV,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/mangatv/build.gradle.kts
+auto-mangareader-mangatx.cc,mangareader,mangatx.cc,MangaTX,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/MangaTxCc.kt
+auto-madara-mangatx.gg,madara,mangatx.gg,MangaTx.gg,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaTxGg.kt
+auto-madara-mangatyrant.com,madara,mangatyrant.com,MangaTyrant,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaTyrant.kt
+auto-madara-mangaus.xyz,madara,mangaus.xyz,Mangaus,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Mangaus.kt
+auto-madara-mangaweebs.in,madara,mangaweebs.in,MangaWeebs,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaWeebs.kt
+auto-madara-mangawow.org,madara,mangawow.org,MangaWOW,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/mangawow/build.gradle.kts
+auto-madara-mangawt.com,madara,mangawt.com,MangaWT,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/MangaWtNet.kt
+auto-mangareader-mangayaro.id,mangareader,mangayaro.id,MangaYaro,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Mangayaro.kt
+auto-madara-mangazavr.ru,madara,mangazavr.ru,Mangazavr,ru,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ru/Mangazavr.kt
+auto-madara-mangazin.org,madara,mangazin.org,Zinmanga,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/zinmanga/build.gradle.kts
+auto-madara-mangazodiac.com,madara,mangazodiac.com,MangaZodiac,vi,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/vi/MangaZodiac.kt
+auto-madara-manhastro.net,madara,manhastro.net,Manhastro,pt-br,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Manhastro.kt
+auto-madara-manhatic.com,madara,manhatic.com,Manhatic,ar,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/Manhatic.kt
+auto-madara-manhuabug.com,madara,manhuabug.com,ManhuaBug,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/th/Manhuabug.kt
+auto-madara-manhuaes.com,madara,manhuaes.com,ManhuaEs,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manhuaes.kt
+auto-madara-manhuafast.com,madara,manhuafast.com,ManhuaFast,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manhuafast.kt
+auto-madara-manhuafast.net,madara,manhuafast.net,ManhuaFast.net (unoriginal),en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaFastNet.kt
+auto-madara-manhuaga.com,madara,manhuaga.com,ManhuaGa,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manhuaga.kt
+auto-madara-manhuahot.com,madara,manhuahot.com,ManhuaHot,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/manhuahot/build.gradle.kts
+auto-madara-manhuakey.com,madara,manhuakey.com,ManhuaKey,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/th/Manhuakey.kt
+auto-madara-manhuamanhwa.com,madara,manhuamanhwa.com,ManhuaManhwa,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManhuaManhwa.kt
+auto-madara-manhuanext.com,madara,manhuanext.com,Manhuanext,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/manhuanext/build.gradle.kts
+auto-madara-manhuaplus.com,madara,manhuaplus.com,Manhua Plus,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/manhuaplus/build.gradle.kts
+auto-mangareader-manhuascan.us,mangareader,manhuascan.us,ManhuaScan.Us,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/ManhuaScanUs.kt
+auto-madara-manhuasy.com,madara,manhuasy.com,ManhuaSy,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manhuasy.kt
+auto-madara-manhuatop.org,madara,manhuatop.org,ManhuaTop,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/TopManhua.kt
+auto-madara-manhuauss.com,madara,manhuauss.com,Manhuauss,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manhuauss.kt
+auto-madara-manhuazone.org,madara,manhuazone.org,ManhuaZone,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManhuaZone.kt
+auto-madara-manhuazonghe.com,madara,manhuazonghe.com,Manhua Zonghe,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManhuaZonghe.kt
+auto-madara-manhwa-es.com,madara,manhwa-es.com,Manhwa-Latino,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/ManhwaEs.kt
+auto-madara-manhwa-latino.com,madara,manhwa-latino.com,Manhwa-Latino,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/ManhwaLatino.kt
+auto-madara-manhwa-raw.com,madara,manhwa-raw.com,Manhwa-raw,multi,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/all/ManhwaRaw.kt
+auto-madara-manhwa18.app,madara,manhwa18.app,Manhwa18.app,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manhwa18App.kt
+auto-madara-manhwa18.cc,madara,manhwa18.cc,Manhwa18.cc,multi,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/all/Manhwa18Cc.kt
+auto-madara-manhwa18.org,madara,manhwa18.org,Manhwa18.org,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manhwa18Org.kt
+auto-madara-manhwa18.today,madara,manhwa18.today,Manhwa18.today,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/manhwa18today/build.gradle.kts
+auto-madara-manhwa68.com,madara,manhwa68.com,Manhwa68,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/manhwa68/build.gradle.kts
+auto-mangareader-manhwablue.com,mangareader,manhwablue.com,ManhwaPlus,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/ManhwaPlus.kt
+auto-madara-manhwabreakup.com,madara,manhwabreakup.com,ManhwaBreakup,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/th/ManhwaBreakup.kt
+auto-madara-manhwaclan.com,madara,manhwaclan.com,ManhwaClan,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManhwaClan.kt
+auto-madara-manhwaclub.net,madara,manhwaclub.net,ManhwaClub.net,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/all/manhwaclubnet/build.gradle.kts
+auto-madara-manhwacomics.com,madara,manhwacomics.com,Manhwa Comics,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/manhwacomics/build.gradle.kts
+auto-madara-manhwaden.com,madara,manhwaden.com,ManhwaDen,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/InstaManhwa.kt
+auto-mangareader-manhwadesu.asia,mangareader,manhwadesu.asia,ManhwaDesu,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/ManhwadesuParser.kt
+auto-mangareader-manhwafreak.xyz,mangareader,manhwafreak.xyz,ManhwaFreak,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/ManhwaFreak.kt
+auto-mangareader-manhwafreake.com,mangareader,manhwafreake.com,ManhwaFreake,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/ManhwaFreake.kt
+auto-madara-manhwafull.com,madara,manhwafull.com,ManhwaFull,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManhwaFull.kt
+auto-madara-manhwahentai.me,madara,manhwahentai.me,ManhwaHentai,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManhwaHentai.kt
+auto-madara-manhwahentai.to,madara,manhwahentai.to,ManhwaHentai.to,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManhwaHentaiTo.kt
+auto-madara-manhwahub.net,madara,manhwahub.net,ManhwaHub,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/id/ManhwaHub.kt
+auto-madara-manhwahub.to,madara,manhwahub.to,ManhwaHub.to,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/manhwahubto/build.gradle.kts
+auto-mangareader-manhwaindo.one,mangareader,manhwaindo.one,ManhwaIndo,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/ManhwaIndoParser.kt
+auto-mangareader-manhwaku.id,mangareader,manhwaku.id,Manhwaku,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Manhwaku.kt
+auto-mangareader-manhwaland.asia,mangareader,manhwaland.asia,ManhwaLand.ink,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/ManhwaLandInk.kt
+auto-mangathemesia-manhwaland.baby,mangathemesia,manhwaland.baby,ManhwaLand.baby (unoriginal),id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/manhwalandbaby/build.gradle.kts
+auto-mangareader-manhwalist.xyz,mangareader,manhwalist.xyz,ManhwaList,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/ManhwalistParser.kt
+auto-mangareader-manhwalover.com,mangareader,manhwalover.com,ManhwaLover,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/ManhwaLover.kt
+auto-madara-manhwamanhua.com,madara,manhwamanhua.com,ManhwaManhua,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManhwaManhua.kt
+auto-madara-manhwanew.com,madara,manhwanew.com,ManhwaNew,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManhwaNew.kt
+auto-madara-manhwaraw.com,madara,manhwaraw.com,ManhwaRaw.com,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManhwaRawCom.kt
+auto-madara-manhwareads.com,madara,manhwareads.com,Manhwa Reads,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/manhwareads/build.gradle.kts
+auto-madara-manhwas.es,madara,manhwas.es,Manhwas.es,es,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Manhwas.kt
+auto-madara-manhwasco.net,madara,manhwasco.net,ManhwaSco,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manhwasco.kt
+auto-madara-manhwatoon.com,madara,manhwatoon.com,ManhwaToon,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManhwaToon.kt
+auto-madara-manhwatoon.me,madara,manhwatoon.me,Manhwa Toon,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/manhwatoon/build.gradle.kts
+auto-madara-manhwatop.com,madara,manhwatop.com,Manhwatop,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/manhwatop/build.gradle.kts
+auto-mangareader-manhwax.org,mangareader,manhwax.org,ManhwaX,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/Manhwax.kt
+auto-madara-manhwaz.com,madara,manhwaz.com,ManhwaZ,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Manhwaz.kt
+auto-madara-mantrazscan.org,madara,mantrazscan.org,MantrazScan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/MantrazScan.kt
+auto-madara-manwe.pro,madara,manwe.pro,Manwe,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/Manwe.kt
+auto-madara-manycomic.com,madara,manycomic.com,ManyComic,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManyComic.kt
+auto-madara-manytoon.club,madara,manytoon.club,ManyToon.club,unknown,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/all/ManyToonClub.kt
+auto-madara-manytoon.me,madara,manytoon.me,ManyToon.me,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManyToonMe.kt
+auto-madara-manytoon.org,madara,manytoon.org,ManyToon,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ManyToon.kt
+auto-madara-marmota.me,madara,marmota.me,Marmota,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/marmota/build.gradle.kts
+auto-foolslide-menudo-fansub.com,foolslide,menudo-fansub.com,Menudo-Fansub,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/menudofansub/build.gradle.kts
+auto-madara-merlinmanga.com,madara,merlinmanga.com,Merlin Manga,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/merlinmanga/build.gradle.kts
+auto-mangareader-merlinscans.com,mangareader,merlinscans.com,MerlinScans,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/MerlinScans.kt
+auto-madara-mgkomik.cc,madara,mgkomik.cc,MG Komik,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/id/Mgkomik.kt
+auto-madara-mi2manga.lat,madara,mi2manga.lat,Mi2MangaEs,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Mi2MangaEs.kt
+auto-mangareader-mihentai.com,mangareader,mihentai.com,MiHentai,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/MiHentai.kt
+auto-mangathemesia-mihentai.net,mangathemesia,mihentai.net,Mihentai,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/mihentai/build.gradle.kts
+auto-madara-milascans.tr,madara,milascans.tr,MilaSub,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/MilaSub.kt
+auto-madara-milftoon.xxx,madara,milftoon.xxx,Milftoon,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MilfToon.kt
+auto-madara-millascan.com,madara,millascan.com,MilaSub,tr,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/milasub/build.gradle.kts
+auto-madara-mindafansub.online,madara,mindafansub.online,MindaFansub,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/MindaFansub.kt
+auto-madara-minitwoscan.com,madara,minitwoscan.com,MiniTwo Scan,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/minitwoscan/build.gradle.kts
+auto-madara-mm-scans.org,madara,mm-scans.org,MmScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MmScans.kt
+auto-madara-mmdaos.com,madara,mmdaos.com,Mmdaos,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Mmdaos.kt
+auto-madara-momonohanascan.com,madara,momonohanascan.com,MomonohanaScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/MomonohanaScan.kt
+auto-madara-monopolymanhua.com,madara,monopolymanhua.com,Monopoly Scan,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/monopolyscan/build.gradle.kts
+auto-madara-montetaiscanlator.xyz,madara,montetaiscanlator.xyz,Monte Tai,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/montetai/build.gradle.kts
+auto-mangareader-moondaisyscans.biz,mangareader,moondaisyscans.biz,MoonDaisyScans,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/MoonDaisyScans.kt
+auto-mangathemesia-moondaisyscans.pro,mangathemesia,moondaisyscans.pro,Moon Daisy Scans,tr,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/moondaisyscans/build.gradle.kts
+auto-madara-moonloversscan.com.br,madara,moonloversscan.com.br,MoonLoversScan,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/MoonLoversScan.kt
+auto-madara-moonwitchscan.com.br,madara,moonwitchscan.com.br,MoonWitchinScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Moonwitchinlovescan.kt
+auto-madara-mortalsgroove.com,madara,mortalsgroove.com,MortalsGroove,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MortalsGroove.kt
+auto-madara-mrbenne.com,madara,mrbenne.com,MrBenne,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/MrBenne.kt
+auto-madara-mrtenzus.com,madara,mrtenzus.com,MR Tenzus,pt-br,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/mrtenzus/build.gradle.kts
+auto-madara-msypublisher.com,madara,msypublisher.com,MsyPublisher,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MsyPublisher.kt
+auto-madara-mugimanga.com,madara,mugimanga.com,MugiManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/MugiManga.kt
+auto-madara-mugiwarasoficial.com,madara,mugiwarasoficial.com,MugiwarasOficial,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/MugiwarasOficial.kt
+auto-madara-mundoalterno.org,madara,mundoalterno.org,EmperorScan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/EmperorScan.kt
+auto-madara-mundomanhwa.com,madara,mundomanhwa.com,Mundo Manhwa,es,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/mundomanhwa/build.gradle.kts
+auto-madara-my.id,madara,my.id,Yubikiri,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/id/Yubikiri.kt
+auto-mangareader-myshojo.com,mangareader,myshojo.com,KingOfScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/FuryManga.kt
+auto-mangathemesia-nabicix.com,mangathemesia,nabicix.com,Koreli Scans,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/koreliscans/build.gradle.kts
+auto-madara-nabiscans.com,madara,nabiscans.com,NabiScans,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/NabiScans.kt
+auto-mangareader-nakamatoon.com,mangareader,nakamatoon.com,UkiyoToon,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/UkiyoToon.kt
+auto-mangareader-natsu.id,mangareader,natsu.id,Natsu,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Natsu.kt
+auto-madara-neatmangas.com,madara,neatmangas.com,NeatManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/NeatManga.kt
+auto-madara-nebulosascan.com,madara,nebulosascan.com,Nebulosa Scan,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/nebulosascan/build.gradle.kts
+auto-mangathemesia-nekoproject.org,mangathemesia,nekoproject.org,NekoScans,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/nekoscans/build.gradle.kts
+auto-madara-neroxus.com.br,madara,neroxus.com.br,Neroxus,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Neroxus.kt
+auto-madara-newmanhua.com,madara,newmanhua.com,NewManhua,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/NewManhua.kt
+auto-mangathemesia-ngomik.cc,mangathemesia,ngomik.cc,Ngomik (unoriginal),id,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/ngomik/build.gradle.kts
+auto-mangareader-ngomik.mom,mangareader,ngomik.mom,Ngomik,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Ngomik.kt
+auto-madara-nightcomic.com,madara,nightcomic.com,Night Comic,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/NightComic.kt
+auto-mangareader-nightsup.net,mangareader,nightsup.net,NightScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/Nightscans.kt
+auto-madara-niji-translations.com,madara,niji-translations.com,Niji Translations,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/nijitranslations/build.gradle.kts
+auto-madara-ninjacomics.xyz,madara,ninjacomics.xyz,Ninja Scan,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/ninjascan/build.gradle.kts
+auto-mangathemesia-nirvanamanga.com,mangathemesia,nirvanamanga.com,Nirvana Manga,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/nirvanamanga/build.gradle.kts
+auto-madara-nirvanascan.com,madara,nirvanascan.com,NirvanaScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/NirvanaScan.kt
+auto-madara-nitroscans.net,madara,nitroscans.net,NitroManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/NitroManga.kt
+auto-madara-niverafansub.dev,madara,niverafansub.dev,Nivera Fansub,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/niverafansub/build.gradle.kts
+auto-madara-niverafansub.org,madara,niverafansub.org,NiveraFansub,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/NiveraFansub.kt
+auto-madara-nocfsb.com,madara,nocfsb.com,Nocturne Summer,pt-br,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/nocturnesummer/build.gradle.kts
+auto-madara-noindexscan.com,madara,noindexscan.com,NoindexScan,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/NoindexScan.kt
+auto-mangareader-noonscan.com,mangareader,noonscan.com,NoonScan.com,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ar/NoonScan.kt
+auto-mangareader-noonscan.net,mangareader,noonscan.net,NoonScan.net,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/Manjanoon.kt
+auto-foolslide-noranofansub.com,foolslide,noranofansub.com,Nora no Fansub,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/noranofansub/build.gradle.kts
+auto-madara-norterose.com.br,madara,norterose.com.br,Norterose,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Norterose.kt
+auto-madara-novelcrow.com,madara,novelcrow.com,NovelCrow,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Novelcrow.kt
+auto-madara-novelmic.com,madara,novelmic.com,NovelMic,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Novelmic.kt
+auto-madara-novelstown.com,madara,novelstown.com,NovelsTown,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/Novelstown.kt
+auto-mangareader-novelstreams.com,mangareader,novelstreams.com,ReadKomik,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/Readkomik.kt
+auto-mangareader-noxscans.com,mangareader,noxscans.com,NoxScans,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/NoxScans.kt
+auto-mangareader-ntr-manga.com,mangareader,ntr-manga.com,NtrManga,th,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/th/NtrManga.kt
+auto-mangathemesia-ntr-manga.net,mangathemesia,ntr-manga.net,NTR-Manga,th,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/ntrmanga/build.gradle.kts
+auto-mangareader-nyxmanga.com,mangareader,nyxmanga.com,NyxManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/NyxManga.kt
+auto-madara-octopusmanga.com,madara,octopusmanga.com,OctopusManga,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/octopusmanga/build.gradle.kts
+auto-madara-olaoe.cyou,madara,olaoe.cyou,Olaoe,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/Olaoe.kt
+auto-mangareader-olyteconscans.xyz,mangareader,olyteconscans.xyz,TecnoScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/TecnoScans.kt
+auto-foolslide-online.seinagi.org.es,foolslide,online.seinagi.org.es,Seinagi,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/all/seinagi/build.gradle.kts
+auto-madara-onlymanhwa.org,madara,onlymanhwa.org,OnlyManhwa,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/OnlyManhwa.kt
+auto-madara-opiatoon.art,madara,opiatoon.art,OpiaToon,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/OpiaToon.kt
+auto-madara-opiatoon.shop,madara,opiatoon.shop,Opiatoon,tr,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/opiatoon/build.gradle.kts
+auto-madara-orchisasia.org,madara,orchisasia.org,Orchisasia,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/orchisasia/build.gradle.kts
+auto-mangareader-origami-orpheans.com,mangareader,origami-orpheans.com,Origami Orpheans,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/pt/Origamiorpheans.kt
+auto-mangareader-otsugami.id,mangareader,otsugami.id,Otsugami,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Otsugami.kt
+auto-madara-pantheon-scan.com,madara,pantheon-scan.com,Pantheon Scan,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/PantheonScan.kt
+auto-mangareader-pantheon-scan.fr,mangareader,pantheon-scan.fr,PantheonScan.fr,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/fr/PantheonScanFr.kt
+auto-madara-paragonscans.com,madara,paragonscans.com,ParagonScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/IsekaiScanEuParser.kt
+auto-madara-paritehaber.com,madara,paritehaber.com,Paritehaber,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/paritehaber/build.gradle.kts
+auto-madara-passamaoscan.com,madara,passamaoscan.com,PassamaoScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/PassamaoScan.kt
+auto-mangathemesia-patimanga.com,mangathemesia,patimanga.com,Pati Manga,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/patimanga/build.gradle.kts
+auto-madara-pawmanga.com,madara,pawmanga.com,Paw Manga,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/PawManga.kt
+auto-mangareader-peach-bl.com,mangareader,peach-bl.com,Peach BL,ar,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ar/PeachBl.kt
+auto-madara-petrotechsociety.org,madara,petrotechsociety.org,Petrotechsociety,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/petrotechsociety/build.gradle.kts
+auto-madara-phetruyen.vip,madara,phetruyen.vip,PheTruyen,vi,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/vi/Saytruyenhay.kt
+auto-madara-pianmanga.me,madara,pianmanga.me,PianManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/PianManga.kt
+auto-madara-piedpiperfansub.me,madara,piedpiperfansub.me,PiedpiperFansub,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/PiedpiperFansub.kt
+auto-madara-piedpiperfansubyy.me,madara,piedpiperfansubyy.me,PiedPiperFansubyy,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/PiedPiperFansubyy.kt
+auto-madara-pinkteacomics.com,madara,pinkteacomics.com,PinkTeaComic,vi,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/vi/PinkTeaComic.kt
+auto-madara-pirulitorosa.site,madara,pirulitorosa.site,PirulitoRosa,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Pirulitorosa.kt
+auto-madara-platinumscans.com,madara,platinumscans.com,PlatinumScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/PlatinumScans.kt
+auto-madara-plumacomics.cloud,madara,plumacomics.cloud,Pluma Comics,pt-br,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/PlumaComics.kt
+auto-mangareader-pointzerotoons.com,mangareader,pointzerotoons.com,PointZero Toons,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/pt/PointZeroToons.kt
+auto-madara-pojokmanga.info,madara,pojokmanga.info,PojokManga,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/id/PojokManga.kt
+auto-madara-ponymanga.com,madara,ponymanga.com,PonyManga,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/PonyManga.kt
+auto-mangareader-popsmanga.com,mangareader,popsmanga.com,PopsManga,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/th/PopsManga.kt
+auto-madara-porncomix.online,madara,porncomix.online,PornComix.online,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/PornComixOnline.kt
+auto-mangareader-pornhwascans.fr,mangareader,pornhwascans.fr,PornhwaScans,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/fr/PornhwaScans.kt
+auto-madara-pornhwaz.com,madara,pornhwaz.com,Pornhwaz,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/pornhwaz/build.gradle.kts
+auto-madara-portalyaoi.com,madara,portalyaoi.com,Portal Yaoi,pt-br,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/PortalYaoi.kt
+auto-mangareader-potatomanga.xyz,mangareader,potatomanga.xyz,PotatoManga,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ar/PotatoManga.kt
+auto-foolslide-powermanga.org,foolslide,powermanga.org,PowerManga,it,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/foolslide/it/PowerManga.kt
+auto-madara-prismahentai.com,madara,prismahentai.com,PrismaHentai,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Prismahentai.kt
+auto-madara-projetoscanlator.com,madara,projetoscanlator.com,ProjetoScanlator,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/ProjetoScanlator.kt
+auto-mangareader-promanga.pro,mangareader,promanga.pro,MangaPro,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ar/MangaPro.kt
+auto-mangareader-prunusscans.com,mangareader,prunusscans.com,PrunusScans,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/PrunusScans.kt
+auto-madara-psunicorn.com,madara,psunicorn.com,Pink Sea Unicorn,pt-br,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/pinkseaunicorn/build.gradle.kts
+auto-foolslide-pzykosis666hfansub.com,foolslide,pzykosis666hfansub.com,Pzykosis666HFansub,es,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/pzykosis666hfansub/build.gradle.kts
+auto-madara-qadcuteo.cc,madara,qadcuteo.cc,QuaDaoCute,vi,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/vi/Quaanhdaocuteo.kt
+auto-mangareader-qscomics.org,mangareader,qscomics.org,ReadersPoint,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/ReadersPoint.kt
+auto-mangathemesia-rackusreads.com,mangathemesia,rackusreads.com,Rackus,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/rackus/build.gradle.kts
+auto-mangareader-radiantscans.com,mangareader,radiantscans.com,RadiantScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/LuminousScans.kt
+auto-mangathemesia-ragescans.com,mangathemesia,ragescans.com,Rage Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/ragescans/build.gradle.kts
+auto-madara-ragnarokscan.com,madara,ragnarokscan.com,RagnarokScan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/RagnarokScan.kt
+auto-madara-ragnarokscanlation.org,madara,ragnarokscanlation.org,Ragnarok Scanlation,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/ragnarokscanlation/build.gradle.kts
+auto-madara-ragnarscans.com,madara,ragnarscans.com,Ragnarscans,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/Ragnarscans.kt
+auto-mangareader-ragnascan.com,mangareader,ragnascan.com,RagnaScan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/RagnaScan.kt
+auto-madara-raijin-scans.fr,madara,raijin-scans.fr,Raijin Scans,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/RaijinScans.kt
+auto-mangareader-raikiscan.com,mangareader,raikiscan.com,RaikiScan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/Raikiscan.kt
+auto-madara-rainbowfairyscan.com,madara,rainbowfairyscan.com,RainbowFairyScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/RainbowFairyScan.kt
+auto-mangathemesia-raindropteamfan.com,mangathemesia,raindropteamfan.com,Raindrop Fansub,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/raindropfansub/build.gradle.kts
+auto-mangathemesia-rakuentranslations.com,mangathemesia,rakuentranslations.com,Rakuen Translations,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/rakuentranslations/build.gradle.kts
+auto-foolslide-ramareader.it,foolslide,ramareader.it,RamaReader,it,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/foolslide/it/Ramareader.kt
+auto-mangareader-ravenscans.com,mangareader,ravenscans.com,RavenScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/RavenScans.kt
+auto-mangathemesia-ravenscans.org,mangathemesia,ravenscans.org,Raven Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/ravenscans/build.gradle.kts
+auto-madara-rawdex.net,madara,rawdex.net,RawDEX,ko,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ko/RawDex.kt
+auto-mangareader-rawkuma.net,mangareader,rawkuma.net,Rawkuma,ja,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ja/Rawkuma.kt
+auto-madara-rawmanga.su,madara,rawmanga.su,RawManga,ja,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ja/RawManga.kt
+auto-mangareader-rawotaku.com,mangareader,rawotaku.com,Raw Otaku,ja,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ja/rawotaku/build.gradle.kts
+auto-madara-rawxz.ac,madara,rawxz.ac,RawXz,ja,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ja/RawXz.kt
+auto-foolslide-read-nifteam.info,foolslide,read-nifteam.info,NIFTeam,it,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/it/nifteam/build.gradle.kts
+auto-foolslide-reader.seinagi.org.es,foolslide,reader.seinagi.org.es,Seinagi,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/all/seinagi/build.gradle.kts
+auto-madara-readergen.fr,madara,readergen.fr,ReaderGen,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/Readergen.kt
+auto-madara-readfreecomics.com,madara,readfreecomics.com,ReadFreeComics,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ReadFreeComics.kt
+auto-madara-readhunters.xyz,madara,readhunters.xyz,Hunters Scan,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/huntersscans/build.gradle.kts
+auto-madara-readmanhua.net,madara,readmanhua.net,ReadManhua (Broken),en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ReadManhua.kt
+auto-mangareader-reaper-scans.com,mangareader,reaper-scans.com,ReaperScansUnoriginal,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/ReaperScansUnoriginal.kt
+auto-mangathemesia-reapertrans.com,mangathemesia,reapertrans.com,ReaperTrans,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/reapertrans/build.gradle.kts
+auto-madara-remangas.net,madara,remangas.net,ReMangas,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/ReMangas.kt
+auto-madara-reset-scans.org,madara,reset-scans.org,Resetscans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ResetScans.kt
+auto-madara-retsu.org,madara,retsu.org,Retsu,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/KumaScans.kt
+auto-mangareader-revolutionscantrad.com,mangareader,revolutionscantrad.com,RevolutionScantrad,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/fr/RevolutionScantrad.kt
+auto-madara-rh2plusmanga.com,madara,rh2plusmanga.com,Rh2PlusManga,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/th/RhPlusManga.kt
+auto-madara-richtoon.top,madara,richtoon.top,RichtoScan,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/richtoscan/build.gradle.kts
+auto-mangareader-rimuscans.com,mangareader,rimuscans.com,RimuScans,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/fr/RimuScans.kt
+auto-mangareader-rizzfables.com,mangareader,rizzfables.com,Rizz Comic,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/RizzComic.kt
+auto-madara-rockscans.org,madara,rockscans.org,RocksManga,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/RocksManga.kt
+auto-madara-rogmangas.com,madara,rogmangas.com,RogMangas,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/RogMangas.kt
+auto-mangareader-rokaricomics.com,mangareader,rokaricomics.com,RokariComics,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/Rokari.kt
+auto-mangathemesia-rosyscans.com,mangathemesia,rosyscans.com,Rosyscans,id,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/rosyscans/build.gradle.kts
+auto-madara-rsdleft.com,madara,rsdleft.com,RightDarkScan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/RightdarkScan.kt
+auto-madara-ruahapchanhday.com,madara,ruahapchanhday.com,Rùa Hấp Chanh Dây,vi,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/vi/RuaHapChanhDay.kt
+auto-madara-ruahapchanhday2.com,madara,ruahapchanhday2.com,Rùa Hấp Chanh Dây,vi,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/vi/ruahapchanhday/build.gradle.kts
+auto-madara-rubycomics.net,madara,rubycomics.net,Ruby Comics,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/rubycomics/build.gradle.kts
+auto-madara-ruyamanga.net,madara,ruyamanga.net,Rüya Manga.net,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/RuyaManga.kt
+auto-madara-ruyamanga2.com,madara,ruyamanga2.com,Rüya Manga,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/ruyamanga/build.gradle.kts
+auto-madara-s2manga.com,madara,s2manga.com,S2Manga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/S2Manga.kt
+auto-madara-s2manga.io,madara,s2manga.io,S2Manga.io,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/JiManga.kt
+auto-madara-s2read.com,madara,s2read.com,S2Manga,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/s2manga/build.gradle.kts
+auto-madara-sacguzellik.com,madara,sacguzellik.com,Saç Güzellik,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/sacguzellik/build.gradle.kts
+auto-madara-samuraiscan.com,madara,samuraiscan.com,SamuraiScan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/SamuraiScan.kt
+auto-madara-sapphirescan.com,madara,sapphirescan.com,SapphireScan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/SapphireScan.kt
+auto-madara-sarcasmscans.com,madara,sarcasmscans.com,SarcasmScans,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/SarcasmScans.kt
+auto-mangathemesia-sasangeyou.net,mangathemesia,sasangeyou.net,Sasangeyou,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/sasangeyou/build.gradle.kts
+auto-madara-scambertraslator.com,madara,scambertraslator.com,ScamberTraslator,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Scambertraslator.kt
+auto-madara-scan-hentai.fr,madara,scan-hentai.fr,ScanHentai,fr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/ScanHentai.kt
+auto-madara-scan-inmortal.com,madara,scan-inmortal.com,Inmortal Scan,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/inmortalscan/build.gradle.kts
+auto-madara-scaninmortal.com,madara,scaninmortal.com,InmortalScan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/MangaMundoDrama.kt
+auto-madara-scansatlanticos.com,madara,scansatlanticos.com,AtlantisScan,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/AtlantisScan.kt
+auto-madara-scantrad-vf.cc,madara,scantrad-vf.cc,Hentai-Scantrad,fr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/HentaiScantradVf.kt
+auto-madara-scantrad-vf.me,madara,scantrad-vf.me,Scantrad-Vf,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/ScantradVf.kt
+auto-mangareader-scarmanga.com,mangareader,scarmanga.com,ScarManga,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ar/ScarManga.kt
+auto-mangathemesia-scythescans.com,mangathemesia,scythescans.com,Scythe Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/erosscans/build.gradle.kts
+auto-madara-sectscans.com,madara,sectscans.com,SectScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/SectScans.kt
+auto-mangareader-seitacelestial.com,mangareader,seitacelestial.com,DemonSect,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/pt/DemonSect.kt
+auto-mangareader-sekaikomik.mom,mangareader,sekaikomik.mom,SekaiKomik,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/SekaikomikParser.kt
+auto-mangathemesia-sektedoujin.cc,mangathemesia,sektedoujin.cc,Sekte Doujin,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/sektedoujin/build.gradle.kts
+auto-mangareader-senpaiediciones.com,mangareader,senpaiediciones.com,SenpaiEdiciones,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/Senpaiediciones.kt
+auto-madara-seraphic-deviltry.com,madara,seraphic-deviltry.com,SeraphicDeviltry,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/all/seraphicdeviltry/build.gradle.kts
+auto-mangareader-seraphmanga.com,mangareader,seraphmanga.com,SeraphManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/HyperionScans.kt
+auto-mangathemesia-sereinscan.com,mangathemesia,sereinscan.com,Serein Scan,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/sereinscan/build.gradle.kts
+auto-mangareader-shadowmangas.com,mangareader,shadowmangas.com,ShadowMangas,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/Shadowmangas.kt
+auto-madara-shadowxmanga.com,madara,shadowxmanga.com,ShadowXManga,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/ShadowxManga.kt
+auto-mangareader-sheakomik.com,mangareader,sheakomik.com,SheaKomik,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Sheakomik.kt
+auto-madara-shibamanga.com,madara,shibamanga.com,Shiba Manga,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ShibaManga.kt
+auto-mangathemesia-shijiescans.com,mangathemesia,shijiescans.com,Shijie Scans,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/shijiescans/build.gradle.kts
+auto-madara-shinobiscans.com,madara,shinobiscans.com,Shinobi Scans,it,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/it/shinobiscans/build.gradle.kts
+auto-mangareader-shirakami.xyz,mangareader,shirakami.xyz,Shirakami,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Shirakami.kt
+auto-madara-shootingstarscans.com,madara,shootingstarscans.com,Shooting Star Scans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ShootingStarScans.kt
+auto-mangareader-siikomik.fun,mangareader,siikomik.fun,SiiKomik,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/SiiKomik.kt
+auto-mangareader-silencescan.com.br,mangareader,silencescan.com.br,SilenceScan,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/pt/Silencescan.kt
+auto-mangathemesia-sing-manga.com,mangathemesia,sing-manga.com,SingManga,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/singmanga/build.gradle.kts
+auto-mangareader-sirenkomik.xyz,mangareader,sirenkomik.xyz,SirenKomik,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/SirenKomik.kt
+auto-madara-sitemanga.com,madara,sitemanga.com,SiteManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/SiteManga.kt
+auto-madara-siyahmelek.org,madara,siyahmelek.org,Grimelek,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/Grimelek.kt
+auto-mangareader-skanlacje-feniksy.pl,mangareader,skanlacje-feniksy.pl,SkanlacjeFeniksy,pl,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/pl/SkanlacjeFeniksy.kt
+auto-mangareader-skymanga.work,mangareader,skymanga.work,SkyManga,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/SkyManga.kt
+auto-mangareader-skymangas.com,mangareader,skymangas.com,SkyMangas,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/SkyMangas.kt
+auto-madara-sleepytranslations.com,madara,sleepytranslations.com,Sleepy Translations,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/sleepytranslations/build.gradle.kts
+auto-mangathemesia-slow-manga.net,mangathemesia,slow-manga.net,Slow Manga,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/slowmanga/build.gradle.kts
+auto-mangareader-so-manga.com,mangareader,so-manga.com,SoManga,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/th/SoManga.kt
+auto-madara-sparkmanga.net,madara,sparkmanga.net,MangaSpark,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/mangaspark/build.gradle.kts
+auto-mangathemesia-speed-manga.com,mangathemesia,speed-manga.com,Speed Manga,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/speedmanga/build.gradle.kts
+auto-mangareader-spiderscans.xyz,mangareader,spiderscans.xyz,SpiderScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/SpiderScans.kt
+auto-madara-squadxfbs.com,madara,squadxfbs.com,Fleur Blanche,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/fleurblanche/build.gradle.kts
+auto-madara-ssreading.com.br,madara,ssreading.com.br,SsReading,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/SsReading.kt
+auto-mangathemesia-starligthscan.com,mangathemesia,starligthscan.com,Starlight Scan,pt-br,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/starlightscan/build.gradle.kts
+auto-madara-starzmanga.net,madara,starzmanga.net,Manga Starz,ar,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/mangastarz/build.gradle.kts
+auto-mangareader-stellarsaber.pro,mangareader,stellarsaber.pro,StellarSaber,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ar/StellarSaber.kt
+auto-madara-stickhorse.cl,madara,stickhorse.cl,StickHorse,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Stickhorse.kt
+auto-mangathemesia-strayfansub.buzz,mangathemesia,strayfansub.buzz,Stray Fansub,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/strayfansub/build.gradle.kts
+auto-madara-strayfansub.com,madara,strayfansub.com,StrayFansub,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/StrayFansub.kt
+auto-madara-summanga.com,madara,summanga.com,SumManga,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/SumManga.kt
+auto-mangareader-summertoon.co,mangareader,summertoon.co,SummerToon,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/SummerToon.kt
+auto-mangathemesia-summertoons.org,mangathemesia,summertoons.org,SummerToon,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/summertoon/build.gradle.kts
+auto-madara-superdoujin.org,madara,superdoujin.org,SuperDoujin,th,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/th/KingsManga.kt
+auto-mangareader-sushiscan.fr,mangareader,sushiscan.fr,Sushiscan.fr,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/fr/SushiScanFR.kt
+auto-madara-sussytoons.com,madara,sussytoons.com,PussySussyToons,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/PussySussyToons.kt
+auto-mangareader-swatscans.com,mangareader,swatscans.com,MangaSwat,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ar/Normoyun.kt
+auto-madara-sweetscan.net,madara,sweetscan.net,SweetScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/SweetScan.kt
+auto-madara-tankouhentai.com,madara,tankouhentai.com,Tankou Hentai,pt-br,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/tankouhentai/build.gradle.kts
+auto-mangareader-tanuki-manga.com,mangareader,tanuki-manga.com,TanukiManga,th,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/th/TanukiManga.kt
+auto-mangathemesia-tanuki-manga.net,mangathemesia,tanuki-manga.net,Tanuki-Manga,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/tanukimanga/build.gradle.kts
+auto-madara-tarotscans.com,madara,tarotscans.com,Tarot Scans,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/tarotscans/build.gradle.kts
+auto-madara-tatakaescan.com,madara,tatakaescan.com,TatakaeScans,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/TatakaeScansParser.kt
+auto-madara-tcbscans-manga.com,madara,tcbscans-manga.com,TcbScansManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/TcbScansManga.kt
+auto-madara-tecnoprojects.xyz,madara,tecnoprojects.xyz,TecnoProjects,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/TecnoProjects.kt
+auto-mangareader-tecnoscann.com,mangareader,tecnoscann.com,TecnoScann,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/TecnoScann.kt
+auto-madara-teenmanhua.com,madara,teenmanhua.com,TeenManhua,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/TeenManhua.kt
+auto-mangareader-tempestfansub.net,mangareader,tempestfansub.net,tempestmangas.com,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/TempestFansubNet.kt
+auto-mangareader-tempestscans.net,mangareader,tempestscans.net,TempestFansub.Com,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/tr/TempestfansubParser.kt
+auto-mangareader-tenshi01.id,mangareader,tenshi01.id,Tenshi,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/MasterKomik.kt
+auto-madara-territorioleal.com,madara,territorioleal.com,TerritorioLeal,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/TerritorioLeal.kt
+auto-mangathemesia-thaimanga.net,mangathemesia,thaimanga.net,ThaiManga,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/thaimanga/build.gradle.kts
+auto-madara-theblank.net,madara,theblank.net,The Blank,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/TheBlank.kt
+auto-madara-theguildscans.com,madara,theguildscans.com,TheGuildScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Theguildscans.kt
+auto-madara-tilkiscans.com,madara,tilkiscans.com,MangaTilkisi,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/mangatilkisi/build.gradle.kts
+auto-madara-timenaight.org,madara,timenaight.org,TimeNaight,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/Timenaight.kt
+auto-madara-tiraninha.world,madara,tiraninha.world,Little Tyrant,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/littletyrant/build.gradle.kts
+auto-madara-titanmanga.com,madara,titanmanga.com,TitanManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/TitanManga.kt
+auto-madara-tmomanga.com,madara,tmomanga.com,TmoManga,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/TmoManga.kt
+auto-madara-tonizu.top,madara,tonizu.top,TonizuToon,tr,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/tonizutoon/build.gradle.kts
+auto-mangathemesia-toomtam-manga.com,mangathemesia,toomtam-manga.com,ToomTam-Manga,th,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/toomtammanga/build.gradle.kts
+auto-madara-toon-es.com,madara,toon-es.com,Toon-es,es,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/toones/build.gradle.kts
+auto-madara-toon69.com,madara,toon69.com,Toon69,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/MangaRosie.kt
+auto-madara-toonchill.com,madara,toonchill.com,ToonChill,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ToonChill.kt
+auto-madara-toonclash.com,madara,toonclash.com,ToonClash,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Mangaclash.kt
+auto-madara-toonfr.com,madara,toonfr.com,Toon FR,fr,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/fr/toonfr/build.gradle.kts
+auto-mangathemesia-toonhunter.com,mangathemesia,toonhunter.com,ToonHunter,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/toonhunter/build.gradle.kts
+auto-madara-toonizy.com,madara,toonizy.com,Toonizy,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/toonizy/build.gradle.kts
+auto-madara-topcomicporno.com,madara,topcomicporno.com,TopComicPorno,es,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/topcomicporno/build.gradle.kts
+auto-madara-topcomicporno.net,madara,topcomicporno.net,TopComicPorno.net,es,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/topcomicpornonet/build.gradle.kts
+auto-madara-topmanhuas.org,madara,topmanhuas.org,TaurusManga,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/TaurusManga.kt
+auto-madara-topreadmanhwa.com,madara,topreadmanhwa.com,TopReadManhwa,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/TopReadManhwa.kt
+auto-madara-tortugaceviri.com,madara,tortugaceviri.com,Tortuga Ceviri,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/tortugaceviri/build.gradle.kts
+auto-mangareader-traduccionesmoonlight.com,mangareader,traduccionesmoonlight.com,Traducciones Moonlight,es,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/TraduccionesMoonlight.kt
+auto-madara-treemanga.com,madara,treemanga.com,TreeManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/TreeManga.kt
+auto-madara-trisalyanp.com,madara,trisalyanp.com,YanpFansub,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/YanpFansub.kt
+auto-madara-tritinia.org,madara,tritinia.org,TritiniaScans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/tritiniascans/build.gradle.kts
+auto-madara-trmangaoku.com,madara,trmangaoku.com,Türkçe Manga Oku,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/turkcemangaoku/build.gradle.kts
+auto-madara-truyentranhdammyy.site,madara,truyentranhdammyy.site,Truyện tranh đam mỹ,vi,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/vi/truyentranhdammy/build.gradle.kts
+auto-madara-truyentranhfull.net,madara,truyentranhfull.net,Truyện Tranh Full,vi,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/vi/TruyenTranhFull.kt
+auto-madara-truyentuoitho.com,madara,truyentuoitho.com,TruyenTuoiTho,vi,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/vi/truyentuoitho/build.gradle.kts
+auto-madara-truyenvn.shop,madara,truyenvn.shop,TruyenVn,vi,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/vi/TruyenVn.kt
+auto-mangathemesia-tsundoku.com.br,mangathemesia,tsundoku.com.br,Tsundoku Traduções,pt-br,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/pt/tsundokutraducoes/build.gradle.kts
+auto-madara-tuhafscans.com,madara,tuhafscans.com,Luna Scans,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/LunaScans.kt
+auto-mangareader-tukangkomik.co,mangareader,tukangkomik.co,Tukang Komik,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/Tukangkomik.kt
+auto-mangareader-tumanhwas.com,mangareader,tumanhwas.com,TuManhwas.com,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/TuManhwas.kt
+auto-mangathemesia-uchuujinmangas.com,mangathemesia,uchuujinmangas.com,Uchuujin Projects,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/uchuujinprojects/build.gradle.kts
+auto-mangareader-umimanga.com,mangareader,umimanga.com,UmiManga,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ar/UmiManga.kt
+auto-mangathemesia-undertranslations.com,mangathemesia,undertranslations.com,UnderTranslations,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/undertranslations/build.gradle.kts
+auto-madara-utoon.net,madara,utoon.net,UToon,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/UToon.kt
+auto-madara-valkyriescan.com,madara,valkyriescan.com,ValkyrieScan,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/ValkyrieScan.kt
+auto-mangareader-varnascan.xyz,mangareader,varnascan.xyz,VarnaScan,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/VarnaScan.kt
+auto-madara-vermanhwa.com,madara,vermanhwa.com,Ver Manhwas,es,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/vermanhwas/build.gradle.kts
+auto-mangareader-vfscan.net,mangareader,vfscan.net,VfScan,fr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/fr/VfScan.kt
+auto-madara-villainessscan.xyz,madara,villainessscan.xyz,VillainessScan,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/VillainessScan.kt
+auto-mangathemesia-violetmanga.com,mangathemesia,violetmanga.com,Violet Scans,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/violetscans/build.gradle.kts
+auto-mangareader-violetscans.com,mangareader,violetscans.com,VioletScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/ShojoScans.kt
+auto-madara-visorkoi.com,madara,visorkoi.com,Koinobori Scan,es,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/KoinoboriScan.kt
+auto-madara-visormanga.com,madara,visormanga.com,VisorManga (unoriginal),es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/HouseMangas.kt
+auto-madara-visormonarca.com,madara,visormonarca.com,MonarcaManga,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/MonarcaManga.kt
+auto-madara-viyafansub.com,madara,viyafansub.com,ViyaFansub,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/ViyaFansub.kt
+auto-mangareader-voidscans.co,mangareader,voidscans.co,VoidScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/VoidScansCo.kt
+auto-mangareader-vrnoin.site,mangareader,vrnoin.site,MangaNoon,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/ar/MangaNoon.kt
+auto-madara-vyvymanga.org,madara,vyvymanga.org,VyvyManga,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/VyvyManga.kt
+auto-mangathemesia-walpurgiscan.it,mangathemesia,walpurgiscan.it,Walpurgi Scan,it,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/it/walpurgisscan/build.gradle.kts
+auto-mangareader-warungkomik.com,mangareader,warungkomik.com,WarungKomik,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/WarungKomik.kt
+auto-madara-webdexscans.com,madara,webdexscans.com,Webdex Scans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/WebDexScans.kt
+auto-madara-webtoon.uk,madara,webtoon.uk,Webtoon.uk,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Webtoon.kt
+auto-madara-webtoon.xyz,madara,webtoon.xyz,WebtoonXYZ,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/webtoonxyz/build.gradle.kts
+auto-madara-webtoonempire-bl.com,madara,webtoonempire-bl.com,Empire Webtoon,ar,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/WebtoonEmpire.kt
+auto-madara-webtoonhatti.club,madara,webtoonhatti.club,Webtoon Hatti,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/RomantikManga.kt
+auto-madara-webtoonhatti.me,madara,webtoonhatti.me,CloverManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/CloverManga.kt
+auto-madara-webtoonia.fun,madara,webtoonia.fun,Webtoonia,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/webtoonia/build.gradle.kts
+auto-madara-webtoonscan.com,madara,webtoonscan.com,WebtoonScan,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/WebtoonScan.kt
+auto-madara-webtoonscan.org,madara,webtoonscan.org,WebtoonScan,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/webtoonscan/build.gradle.kts
+auto-madara-webtoontr.net,madara,webtoontr.net,WebtoonTr,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/Webtoontr.kt
+auto-mangareader-westmanga.me,mangareader,westmanga.me,WestManga,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/WestmangaParser.kt
+auto-madara-whalemanga.com,madara,whalemanga.com,WhaleManga,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/WhaleManga.kt
+auto-madara-wicked-witch-scan.com,madara,wicked-witch-scan.com,WickedWitchScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/WickedWitchScan.kt
+auto-mangathemesia-wildtoon.com,mangathemesia,wildtoon.com,Wildtoon,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/wildtoon/build.gradle.kts
+auto-madara-winterscan.com,madara,winterscan.com,WinterScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/WinterScan.kt
+auto-mangareader-witcomics.net,mangareader,witcomics.net,WitComics,it,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/it/WitComics.kt
+auto-madara-wonderlandscan.com,madara,wonderlandscan.com,WonderlandScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/WonderlandScan.kt
+auto-madara-woopread.com,madara,woopread.com,WoopRead,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Woopread.kt
+auto-madara-worldmanhwas.zone,madara,worldmanhwas.zone,WorldManhwas,id,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/id/WorldManhwas.kt
+auto-madara-wuxiaworld.site,madara,wuxiaworld.site,WuxiaWorld,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/wuxiaworld/build.gradle.kts
+auto-madara-x-manga.org,madara,x-manga.org,X-Manga,fr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/fr/ScanHentaiMenu.kt
+auto-mangareader-xcalibrscans.com,mangareader,xcalibrscans.com,XCalibrScans,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/XCalibrScans.kt
+auto-mangathemesia-xn--l3c0azab5a2gta.com,mangathemesia,xn--l3c0azab5a2gta.com,สดใสเมะ,th,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/th/sodsaime/build.gradle.kts
+auto-madara-xsscan.xyz,madara,xsscan.xyz,XsScan,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/XsScan.kt
+auto-madara-yakshacomics.com,madara,yakshacomics.com,YakshaComics,en,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/yakshacomics/build.gradle.kts
+auto-madara-yaoi.mobi,madara,yaoi.mobi,Yaoi.Mobi,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/YaoiMobi.kt
+auto-madara-yaoibar.gay,madara,yaoibar.gay,YaoiBar,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/YaoiBar.kt
+auto-madara-yaoiflix.fit,madara,yaoiflix.fit,Yaoi Flix,tr,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/yaoiflix/build.gradle.kts
+auto-madara-yaoiflix.me,madara,yaoiflix.me,YaoiFlix,tr,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/YaoiFlix.kt
+auto-madara-yaoihub.com,madara,yaoihub.com,YaoiHub,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/YaoiHub.kt
+auto-madara-yaoihub.org,madara,yaoihub.org,Yaoihub,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/yaoihub/build.gradle.kts
+auto-madara-yaoimanga.es,madara,yaoimanga.es,YaoiManga,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/YaoiManga.kt
+auto-madara-yaoimangaoku.net,madara,yaoimangaoku.net,Yaoi Manga Oku,tr,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/yaoimangaoku/build.gradle.kts
+auto-madara-yaoiscan.com,madara,yaoiscan.com,YaoiScan,en,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/en/yaoiscan/build.gradle.kts
+auto-madara-yaoitr.fun,madara,yaoitr.fun,YaoiTr,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/YaoiTr.kt
+auto-madara-ycscan.com,madara,ycscan.com,YcScan,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/Ycscan.kt
+auto-mangareader-yd-comics.com,mangareader,yd-comics.com,YdComics,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/YdComics.kt
+auto-madara-yetiskinruyamanga.com,madara,yetiskinruyamanga.com,Yetişkin Rüya Manga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/YetiskinRuyaManga.kt
+auto-mangareader-yomucomics.com,mangareader,yomucomics.com,YomuComics,pt,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/pt/SssScanlator.kt
+auto-madara-yonabar.xyz,madara,yonabar.xyz,YonaBar,ar,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/ar/YonaBar.kt
+auto-madara-yonaber.com,madara,yonaber.com,Yona Bar,ar,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/ar/yonabar/build.gradle.kts
+auto-madara-yoveo.xyz,madara,yoveo.xyz,Noblesse Translations,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/NoblesseTranslations.kt
+auto-mangareader-yumekomik.com,mangareader,yumekomik.com,YumeKomik,id,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/id/YumeKomik.kt
+auto-madara-yuri-online.com,madara,yuri-online.com,Yuri-Online,es,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/es/yurionline/build.gradle.kts
+auto-madara-yuri.live,madara,yuri.live,YuriLive,pt,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/pt/YuriLive.kt
+auto-madara-yurilab.top,madara,yurilab.top,Ota Scans,id,True,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/id/otascans/build.gradle.kts
+auto-mangareader-zahard.xyz,mangareader,zahard.xyz,Zahard,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/en/Zahard.kt
+auto-madara-zamanmanga.com,madara,zamanmanga.com,ZamanManga,tr,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/tr/ZamanManga.kt
+auto-mangareader-zdrz.xyz,mangareader,zdrz.xyz,Tresdaos,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/mangareader/es/Tresdaos.kt
+auto-mangathemesia-zenithscans.com,mangathemesia,zenithscans.com,Zenith Scans,tr,False,Apache-2.0,unknown,unverified,False,keiyoushi/extensions-source,src/tr/zenithscans/build.gradle.kts
+auto-madara-zevep.com,madara,zevep.com,Zevep,es,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/es/Zevep.kt
+auto-madara-zin-manga.com,madara,zin-manga.com,Zin-Manga.com,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ZinMangaCom.kt
+auto-madara-zinchangmanga.net,madara,zinchangmanga.net,ZinChanManga.Com,en,True,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ZinChanManga.kt
+auto-madara-zinchanmanga.mobi,madara,zinchanmanga.mobi,ZinchanManga.mobi,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Rio2MangaNet.kt
+auto-madara-zinmanga.cc,madara,zinmanga.cc,ZinManga.cc,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ZinMangaCc.kt
+auto-madara-zinmanga.ms,madara,zinmanga.ms,ZinManga.ms,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/ZinMangaMS.kt
+auto-madara-zinmanga.net,madara,zinmanga.net,Zinmanga.net,en,False,GPL-3.0,unknown,unverified,False,KotatsuApp/kotatsu-parsers,src/main/kotlin/org/koitharu/kotatsu/parsers/site/madara/en/Zinmanga.kt

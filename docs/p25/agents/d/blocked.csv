@@ -1,0 +1,14 @@
+domain,mechanism,evidence,refused_action
+18comic.vip,Cloudflare interstitial,403 on direct and proxy; 5668 B body containing 'Just a moment...' and cf script,"plain GET only - no challenge solving, no browser escalation, no cookie harvesting"
+bakamh.com,Cloudflare interstitial,403 both routes; 5650 B 'Just a moment...' page,same as 18comic.vip
+18mh.org,Cloudflare interstitial,403 both routes; 5516 B 'Just a moment...' page; DB record still says check_status=ok,same as 18comic.vip
+kalamhw.com,JS click challenge,403; 1799 B page 「安全验证 请点击下方按钮验证」,did not click or solve the challenge
+yaoi.me,CAPTCHA (DB-recorded),"homepage returned 200/495 KB today, but DB check_status=captcha, http_status=403; RSC payload only",stopped after the DB + one GET; no CAPTCHA solving
+rouman5.com,18+ age gate,15468 B page whose only content is the age gate (「BEFORE YOU ENTER 18+」); series links appear after acceptance,did not accept the gate
+manhuabika.com,JS-only shell,3776 B 「此应用需要 JavaScript」; no SSR markup at all,did not run a browser
+manwa.me,dead / domain repurposed,served a Google search-results page instead of the site,stopped - not a live source
+xgmn8.vip,dead / no vhost,1326 B nginx default page 「没有找到站点」,stopped
+yemancomic.com,dead / expired redirect,725 KB response is a Baidu search redirect page,stopped
+manhua.dmzj.com,connection failure,TLS/timeout on direct and proxy,stopped
+copymanga.com,connection failure,connection reset on direct and proxy,stopped
+18comic1.one,connection failure,no route to host on direct and proxy,stopped

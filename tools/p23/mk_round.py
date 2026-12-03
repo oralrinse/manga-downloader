@@ -2,7 +2,8 @@
 """Assemble the p23 round: archive every LIVE CBZ, verify it, and emit the raw ledgers.
 
 Reads the ad-hoc p23 sweep ledgers under /tmp/p23, keeps one best LIVE record per
-site (adult sites are dropped), copies each CBZ into the evidence archive
+site (every content class is kept: P25.1 removed the adult-name filter that used
+to drop sites here), copies each CBZ into the evidence archive
 (``<archive-root>/<round>/<domain-dashes>-<sha12>.cbz``), verifies every archived
 copy again with tools/verify-cbz, and writes:
 
@@ -30,8 +31,6 @@ import sys
 from datetime import datetime, timezone, timedelta
 
 TZ = timezone(timedelta(hours=8))
-ADULT_WORDS = ("porn", "hentai", "sex", "adult", "18+", "xxx", "nsfw", "doujin",
-               "lewd", "smut", "milf", "hentaideck", "cabaret")
 
 # Directories the sweeps wrote their CBZ output into. A record only carries the
 # archive *name*, so the file is looked up under <root>/<site>/<name>.
@@ -67,11 +66,6 @@ def sha256_file(path: str) -> str:
 def excluded_by_flag(site: str, extra: set[str]) -> bool:
     s = site.lower()
     return any(s == e or s.endswith("." + e) for e in extra)
-
-
-def is_adult(site: str) -> bool:
-    s = (site or "").lower()
-    return any(w in s for w in ADULT_WORDS)
 
 
 def archive_name(site: str, sha: str) -> str:
@@ -122,7 +116,7 @@ def load_live(ledger_dir: str) -> dict[str, dict]:
             if rec.get("status") != "LIVE" or rec.get("verify_exit") != 0:
                 continue
             site = rec.get("site") or ""
-            if not site or is_adult(site):
+            if not site:
                 continue
             rec["_ledger"] = base
             prev = best.get(site)
@@ -152,7 +146,8 @@ def main() -> int:
     ap.add_argument("--git-head", default="7149d71a14ffab5f76a7f0ed49eafe1faae98e71")
     ap.add_argument("--exclude", default="",
                     help="comma-separated domains to leave out of the round even if a "
-                         "ledger recorded a verified download (adult content, aliases)")
+                         "ledger recorded a verified download (explicit operator choice; "
+                         "content class is never an automatic reason to drop a site)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -167,7 +162,7 @@ def main() -> int:
             del live[s]
         if dropped:
             print("excluded by flag: " + ", ".join(dropped))
-    print(f"live (non-adult) sites: {len(live)}")
+    print(f"live sites (all content classes): {len(live)}")
 
     downloads: list[dict] = []
     archive_rows: list[dict] = []

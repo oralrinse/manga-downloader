@@ -41,13 +41,17 @@ INV = os.path.join(SITE, "inventory")
 ERR = os.path.join(SITE, "errors")
 
 BASELINE = os.path.join(INV, "site-baseline-2026-11-29.csv")
+# P25.1: the matrix carries a content-rating column so adult rows are labelled
+# in the published table instead of being invisible. The classification is
+# rendered by tools/site-audit/build_inventory.py; run that first.
+CLASSIFICATION = os.path.join(INV, "site-inventory.csv")
 MATRIX = os.path.join(INV, "site-test-matrix.csv")
 INVENTORY = os.path.join(INV, "site-coverage.csv")
 ERRORS = os.path.join(ERR, "site-errors.csv")
 SUMMARY = os.path.join(INV, "matrix-summary.txt")
 ARCHIVE_GLOB = "cbz-archive-*.csv"
 
-CURRENT_ROUND = "p24-20261203"
+CURRENT_ROUND = "p25-20261203"
 # Every round that produced real CLI evidence. Rows are LIVE when one of
 # these rounds has a record, but the summary reports the per-round split so
 # that earlier rounds are never counted as this round's work.
@@ -62,6 +66,7 @@ VERIFIED_ROUNDS = {
     "p22-2026-12-02",
     "p23-20261203",
     "p24-20261203",
+    "p25-20261203",
 }
 CURRENT_ROUND_DATE = "2026-12-03"
 
@@ -74,11 +79,63 @@ ADAPTER_NAMES = {
 }
 
 MATRIX_FIELDS = [
-    "domain", "adapter", "family", "baseline_status", "status", "l7", "l8",
+    "domain", "content_rating", "adapter", "family", "baseline_status", "status", "l7", "l8",
     "evidence_level", "evidence_date", "round", "latest_result", "runs", "last_run",
     "pages_downloaded", "cbz_bytes", "cbz_sha256", "cbz_on_disk",
     "verify_exit", "network", "overlay_required", "source", "notes",
 ]
+
+
+def build_rating_lookup():
+    """Map a matrix host to its content rating, alias- and base-domain-aware.
+
+    The matrix is keyed by host (``www.pornhwaz.com``) while the inventory is
+    keyed by registrable domain, so a direct hit is tried first, then the row's
+    aliases, then the base domain. Anything unknown stays UNKNOWN rather than
+    being guessed.
+    """
+    exact, base = {}, {}
+
+    def base_of(host: str) -> str:
+        host = host.lower().strip().strip(".")
+        parts = host.split(".")
+        if len(parts) <= 2:
+            return host
+        # Good enough for the suffixes this dataset actually contains; the
+        # inventory already resolved the hard cases for us.
+        two = ".".join(parts[-2:])
+        if two in {"co.uk", "org.uk", "com.tr", "com.br", "com.au", "com.cn",
+                   "com.tw", "co.jp", "co.kr", "co.id", "my.id", "org.es",
+                   "com.es", "com.mx", "com.ar", "web.id", "or.id", "ac.id"}:
+            return ".".join(parts[-3:])
+        return two
+
+    if not os.path.exists(CLASSIFICATION):
+        return lambda host: "UNKNOWN"
+    with open(CLASSIFICATION, encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            dom = (row.get("primary_domain") or "").lower()
+            if not dom:
+                continue
+            rating = row.get("content_rating") or "UNKNOWN"
+            exact[dom] = rating
+            for alt in (row.get("alt_domains") or "").split(";"):
+                alt = alt.strip().lower()
+                if alt:
+                    exact.setdefault(alt, rating)
+            bd = base_of(dom)
+            if base.get(bd) != "ADULT":
+                base[bd] = rating
+
+    def rating_of(host: str) -> str:
+        host = (host or "").lower().strip()
+        if host.startswith("www."):
+            host = host[4:]
+        if host in exact:
+            return exact[host]
+        return base.get(base_of(host), "UNKNOWN")
+
+    return rating_of
 
 
 def load_jsonl(pattern: str) -> list[dict]:
@@ -243,6 +300,7 @@ def latest_marks(recs: list[dict]) -> dict[str, dict]:
 
 def main() -> int:
     archive = load_archive()
+    rating_of = build_rating_lookup()
     recs = load_jsonl("downloads-*.jsonl")
     by_domain = best_records(recs)
     latest = latest_marks(recs)
@@ -290,6 +348,7 @@ def main() -> int:
             latest_result += " (verified earlier; last attempt did not download)"
         rows.append({
             "domain": base["domain"],
+            "content_rating": rating_of(base["domain"]),
             "adapter": adapter_name(rec) if current else base.get("adapter", ""),
             "family": base.get("category", ""),
             "baseline_status": base.get("status", ""),
@@ -327,7 +386,8 @@ def main() -> int:
         if mark and mark["outcome"] != "downloaded" and status == "LIVE_DOWNLOAD_VERIFIED":
             latest_result += " (verified earlier; last attempt did not download)"
         rows.append({
-            "domain": dom, "adapter": adapter_name(rec), "family": "",
+            "domain": dom, "content_rating": rating_of(dom),
+            "adapter": adapter_name(rec), "family": "",
             "baseline_status": "NOT_IN_BASELINE", "status": status,
             "l7": "yes" if status == "LIVE_DOWNLOAD_VERIFIED" else "no",
             "l8": "yes" if dom in stable and status == "LIVE_DOWNLOAD_VERIFIED" else "no",
@@ -358,10 +418,16 @@ def main() -> int:
     l7 = sum(1 for r in rows if r["l7"] == "yes")
     l8 = sum(1 for r in rows if r["l8"] == "yes")
     fresh_hashes = {r["cbz_sha256"] for r in rows if r["l7"] == "yes" and r["cbz_sha256"]}
+    live_by_rating: dict[str, int] = {}
+    for r in rows:
+        if r["l7"] == "yes":
+            live_by_rating[r["content_rating"]] = live_by_rating.get(r["content_rating"], 0) + 1
     summary = [
         "Generated by tools/site-matrix/gen_matrix.py from docs/site-integration/raw/*.jsonl.",
         f"rows: {len(rows)}",
         f"LIVE_DOWNLOAD_VERIFIED (any recorded round): {l7}",
+        "  by content rating: " + ", ".join(
+            f"{k}={v}" for k, v in sorted(live_by_rating.items())),
         "  by round: " + ", ".join(
             f"{r}={n}" for r, n in sorted(
                 (round_name, sum(1 for row in rows

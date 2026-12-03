@@ -1,4 +1,8 @@
-"""P23 frontier extraction: alive, non-adult sites with no known adapter family.
+"""P23 frontier extraction: alive sites with no known adapter family.
+
+P25.1 removed the content-class condition (``nsfw == "no"``): a site's rating is
+metadata, not a reason to keep it out of the frontier.  Anything the caller wants
+to scope by content can filter the resulting CSV itself.
 
 These are the rows the P22 profile bundle never touched: no family was derived
 from any upstream rule, so nothing here can be tested through a declarative
@@ -24,7 +28,6 @@ def main() -> int:
         r for r in rows
         if not r["family"]
         and r["check_status"] == "ok"
-        and r["nsfw"] == "no"
         and r["excluded_reason"] in ("no-adapter-no-profile", "", "broken")
         and not r["current_adapter"]
     ]

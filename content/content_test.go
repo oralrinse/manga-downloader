@@ -13,7 +13,7 @@ func TestRating(t *testing.T) {
 		{"adult", false, Adult},
 		{" general ", true, General},
 		{"TEEN", true, Teen},
-		{"bogus", true, Adult},  // unrecognised explicit value is ignored
+		{"bogus", true, Adult},    // unrecognised explicit value is ignored
 		{"bogus", false, General}, // ... so the upstream label still decides
 	}
 	for _, c := range cases {

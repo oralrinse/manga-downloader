@@ -18,7 +18,7 @@ SKIP_REASONS = (
     "received 401", "received 403 response code from https",  # hard block
     "no such host", "tls",
 )
-ADULT = ("porn", "hentai", "sex", "adult", "18+", "xxx", "nsfw", "doujin", "lewd", "smut", "milf")
+
 
 
 def main():
@@ -51,8 +51,6 @@ def main():
             if any(frag in reason for frag in SKIP_REASONS):
                 continue
             if not any(frag in reason for frag in only):
-                continue
-            if any(w in site.lower() for w in ADULT):
                 continue
             seen.add(site)
             jobs.append({

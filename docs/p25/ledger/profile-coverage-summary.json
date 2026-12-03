@@ -1,0 +1,30 @@
+{
+ "profiles": 682,
+ "rows": 1364,
+ "distinct_domains": 705,
+ "domains_from_domains_field": 681,
+ "domains_in_db": 704,
+ "domains_not_in_db": [
+  "seinagi.org.es"
+ ],
+ "domains_nsfw1": 1,
+ "nsfw1_domains_with_profile": [
+  "aishiteru.org"
+ ],
+ "profiles_enabled": 0,
+ "verification_status": {
+  "unverified": 682
+ },
+ "metadata_nsfw_true": 0,
+ "families": {
+  "madara": 431,
+  "mangareader": 170,
+  "mangathemesia": 71,
+  "foolslide": 10
+ },
+ "multi_profile_domains": 657,
+ "in_matrix": {
+  "no": 618,
+  "yes": 87
+ }
+}

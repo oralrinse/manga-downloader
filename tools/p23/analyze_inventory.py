@@ -98,18 +98,18 @@ def main():
     print("  in registry:", len(inv_doms & reg))
     print("  in none:", len(inv_doms - mat_dom - bdom - reg))
 
-    # candidate set: family known OR adapter family-ish, not in registry/bundle, not nsfw
+    # candidate set: family known OR adapter family-ish, not in registry/bundle
+    # (P25.1: no content-class condition -- an adult site is a candidate too)
     cand = [r for r in inv
             if (r["family"] or "").lower() in {"madara", "mangareader", "mangathemesia", "foolslide",
                                                "keyoapp", "kencomics", "genkan", "zeistmanga",
                                                "mangacatalog", "wpcomics", "pizzareader", "mangahub",
                                                "gigaviewer", "comiciviewer", "iken", "yiimanga",
                                                "mangastream", "mangabox", "scanagroup", "themesia"}
-            and r["nsfw"].lower() != "true"
             and dom(r) not in mat_dom
             and dom(r) not in reg
             and dom(r) not in bdom]
-    print("\ncandidate rows (family known, not covered, non-nsfw):", len(cand),
+    print("\ncandidate rows (family known, not covered):", len(cand),
           "distinct domains:", len({dom(r) for r in cand}))
     print("  by family:", Counter(r["family"] for r in cand).most_common())
     print("  by check_status:", Counter(r["check_status"] for r in cand).most_common())

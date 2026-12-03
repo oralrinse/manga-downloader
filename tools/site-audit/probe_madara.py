@@ -20,8 +20,10 @@ for p in profiles:
         madara.add(d.lower().removeprefix("www."))
 
 skip = {"mangaread.org", "asurascans.us"}
+# P25.1: content class must not narrow the candidate pool. Only technical state
+# (probe answered) and the hand-maintained skip list filter this list.
 cands = [d for d in madara if d in rows and rows[d]["check_status"] == "ok"
-         and not rows[d]["nsfw"] and d not in skip]
+         and d not in skip]
 cands.sort(key=lambda d: (rows[d]["language"] != "en", d))
 print("candidates:", len(cands), file=sys.stderr)
 

@@ -1,0 +1,3966 @@
+
+<!DOCTYPE html>
+<html class=" h-100" lang="en" class="bg-dark h-100">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<link defer rel="stylesheet" href="/static/css/bootstrap.min.css">
+	<link rel="stylesheet" href="/static/css/index.css?v=1f7058a
+">
+	<link defer rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<script src="/static/js/jquery.min.js"></script>
+	<script src="/static/js/alg_lib.js?v=1f7058a
+"></script>
+	<script defer src="/static/js/bootstrap.min.js"></script>
+	<link rel="canonical" href="https://mahoushoujobu.com/read/manga/Magical-Trans/" />
+	<link rel="manifest" href="/static/manifest.json?v=1f7058a
+">
+	<link rel="shortcut icon" sizes="128x128" type="image/png" href="/static/logo-mt-squared-small.png?v=1f7058a
+" defer />
+	<link rel="icon" sizes="128x128" type="image/png" href="/static/logo-mt-squared-small.png?v=1f7058a
+" />
+	<link rel="icon" sizes="512x512" type="image/png" href="/static/logo-mt-squared-large.png?v=1f7058a
+" />
+	<link rel="apple-touch-icon" sizes="128x128" href="/static/safari-touch-128x128.png?v=1f7058a
+" />
+	<link rel="apple-touch-icon" sizes="256x256" href="/static/safari-touch-256x256.png?v=1f7058a
+" />
+	<link rel="apple-touch-icon" sizes="512x512" href="/static/safari-touch-512x512.png?v=1f7058a
+" />
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	<meta name="theme-color" content="#2b2f33" />
+	<meta name="format-detection" content="telephone=no">
+  
+<title>Read Magical Trans! | mahoushoujo.bu</title>
+<meta name="twitter:description" content="Read Magical Trans! manga series by Kashii Yutaka" />
+<meta property="og:description" content="Read Magical Trans! manga series by Kashii Yutaka" />
+<meta name="description" content="Read Magical Trans! manga series by Kashii Yutaka. Alternative titles: まじとら！." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Read Magical Trans! | mahoushoujo.bu" />
+<meta name="twitter:image" content="https://mahoushoujobu.com/static/img/logo-mt-squared-large.png" />
+<meta property="og:image" content="https://mahoushoujobu.com/static/img/logo-mt-squared-large.png" />
+<meta name="author" content="Kashii Yutaka" />
+
+	
+<script defer>
+var reading_button = null;
+
+	function zpad(n) {
+		if (n < 10) return '0' + n;
+		return n;
+	}
+
+	function listMode(mode) {
+		let availableFeatures = ['detailed', 'compact', 'volumeCovers', 'rss', 'download'];
+		let availableModes = ["detailed", "compact", "volumeCovers"].filter(e => availableFeatures.includes(e));
+		if (availableModes.length <= 1) {
+			// Hide the buttons if there's only one view
+			availableModes.forEach(m => {
+				document.getElementById(`${m}Mode`).classList.add("d-none");
+				document.getElementById(`${m}View`).classList.remove("d-none");
+			});
+		} else {
+			availableModes.forEach(m => {
+				if (m == mode) {
+					document.getElementById(`${m}Mode`).classList.add("s");
+					document.getElementById(`${m}View`).classList.remove("d-none");
+				} else {
+					document.getElementById(`${m}Mode`).classList.remove("s");
+					document.getElementById(`${m}View`).classList.add("d-none");
+				}
+			});
+		}
+		if (mode == "volumeCovers") {
+			let formData = new FormData();
+			let volumeCovers = document.getElementById("volumeCoversView");
+			if (volumeCovers.childNodes.length === 0) {
+				fetch("/api/get_volume_covers/Magical-Trans/", {
+					method: "POST",
+					body: formData
+				}).then(data => data.json()).then(data => data["covers"].forEach((cover) => {
+					volumeCovers.insertAdjacentHTML("beforeend", `<a data-toggle="modal" img-source="${cover[1]}" onclick="setImage(this)" data-target="#imagemodal"><img class="mb-1" src="${cover[2]}" onerror='if (this.src != &quot;${cover[1]}&quot;) this.src=&quot;${cover[1]}&quot;'></a>`);
+				}));
+			}
+		}
+	}
+
+	function setImage(element) {
+		document.getElementById("imagepreview").removeAttribute("src");
+		document.getElementById("imagepreview").src = element.getAttribute("img-source");
+		document.getElementById("openOriginal").onclick = () => window.open(`${element.getAttribute("img-source")}`, '_blank');
+
+		let prevButton = document.getElementById("volumePrev");
+		let nextButton = document.getElementById("volumeNext");
+		if (element.previousSibling) {
+			prevButton.removeAttribute("disabled");
+			prevButton.onclick = () => setImage(element.previousSibling);
+		} else {
+			prevButton.setAttribute("disabled", true);
+		}
+		if (element.nextSibling) {
+			nextButton.removeAttribute("disabled");
+			nextButton.onclick = () => setImage(element.nextSibling);
+		} else {
+			nextButton.setAttribute("disabled", true);
+		}
+	}
+
+	async function markAll(e) {
+		let chapters = document.querySelectorAll("tr[data-chapter]").map(e => e.getAttribute("data-chapter"));
+		let slug = "Magical-Trans";
+		let source = "read/manga".split("/")[1];
+		if (e.classList.contains("all-read")) {
+			await globalHistoryHandler.removeAllChapters(slug, source);
+			e.classList.remove("all-read");
+		} else {
+			await globalHistoryHandler.addChapters(slug, source, chapters);
+			e.classList.add("all-read");
+		}
+		updateAllRead();
+	}
+
+	// This function assumes we've applied read already, so we skip a remote trip
+	async function updateRead(chapter, standalone = true, markRead) {
+		let slug = "Magical-Trans";
+		let source = "read/manga".split("/")[1];
+		if (standalone) {
+			let read = document.querySelectorAll("tr.is-read[data-chapter]").map(e => e.getAttribute("data-chapter"));
+			if (read.includes(chapter)) {
+				document.querySelector(`[data-chapter="${chapter}"]`).classList.remove("is-read");
+				await globalHistoryHandler.removeChapter(slug, source, chapter);
+			} else {
+				document.querySelector(`[data-chapter="${chapter}"]`).classList.add("is-read");
+				await globalHistoryHandler.addChapter(slug, source, chapter);
+			}
+			updateAllRead();
+		} else {
+			if (markRead) {
+				return globalHistoryHandler.addChapter(slug, source, chapter);
+			} else {
+				return globalHistoryHandler.removeChapter(slug, source, chapter);
+			}
+		}
+	}
+
+	async function updateAllRead() {
+		let slug = "Magical-Trans";
+		let source = "read/manga".split("/")[1];
+		let read = await globalHistoryHandler.getReadChapters(slug, source);
+
+		if (document.querySelectorAll("tr[data-chapter]").length === read.length) {
+			document.querySelector('th.read-icon').classList.add("all-read");
+		} else {
+			document.querySelector('th.read-icon').classList.remove("all-read");
+		}
+
+		document.querySelectorAll("[data-chapter]").forEach(item => {
+			let chapter = item.getAttribute("data-chapter");
+			if (read.includes(chapter)) {
+				item.classList.add("is-read");
+			} else {
+				item.classList.remove("is-read");
+			}
+		});
+		if(reading_button) return reading_button._struct.draw();
+		reading_button = document.querySelector('.series-content article').appendChild(new readingButton());
+	}
+
+	
+
+	function readingButton() {
+		this.html = `<a class="manga-link chapter">
+			<span class="manga-link-chap"></span><span class="manga-link-text"></span>
+		</a>`;
+
+		this.draw = () => {
+			let slug = "Magical-Trans";
+			let source = "read/manga".split("/")[1];
+			this.chL = chapterList.map(ch => ch[1]).sort((a,b) => b - a);
+			globalHistoryHandler.getReadChapters(slug, source)
+				.then(this.handleReads)
+				.catch(err => {
+					throw err;
+				});
+		}
+
+		this.handleReads = (read) => {
+			if(!read || read.length < 1) {
+				return this.setButton('start', this.chL[this.chL.length - 1]);
+			}
+			read = read.sort((a,b) => b - a);
+			if(read[0] == this.chL[0] || (this.chL[1] && read[0] == this.chL[1])) {
+				return this.setButton('last', this.chL[0]);
+			}
+			try{
+				if(+read[0] > +this.chL[0]) {
+				let slug = "Magical-Trans";
+				let source = "read/manga".split("/")[1];
+					globalHistoryHandler.removeChapter(slug, source, read[0]);
+					return this.setButton('last', this.chL[0]);
+				}
+			}catch(e) {}
+		var streak = 0;
+		var index = 0;
+			for(var i=0; i < read.length; i++) {
+			var oldIndex = index;
+				index = this.chL.indexOf(read[i]);
+				if(Math.abs(oldIndex - index) > 1 || index < 0) {
+					streak = 0;
+				}else{
+					streak++;
+					if(streak >= 3) {
+						return this.setButton('continue', this.chL[index-streak-1]);
+					}
+				}
+			}
+			if(read[0] == this.chL[0] || (this.chL[1] && read[0] == this.chL[1])) {
+				return this.setButton('last', this.chL[0]);
+			}
+			return this.setButton('continue', this.chL[Math.max(0,this.chL.indexOf(read[0]) - 1)]);
+		}
+
+		this.setButton = (mode, chapter) => {
+			if(chapter === undefined) {
+				chapter = chapterList.map(ch => ch[0]).sort((a,b) => b - a)[0];
+				mode = 'last';
+			}
+			switch(mode) {
+				case 'start':
+					this.$.classList.add('no-chapter');
+					this.$.querySelector('.manga-link-text').innerHTML = 'Start reading ›';
+					break;
+				case 'continue':
+					this.$.classList.remove('no-chapter');
+					this.$.querySelector('.manga-link-chap').innerHTML = chapter;
+					this.$.querySelector('.manga-link-text').innerHTML = 'Continue reading ›';
+					break;
+				case 'last':
+					this.$.classList.add('no-chapter');
+					this.$.querySelector('.manga-link-text').innerHTML = 'Read the latest chapter ›';
+					break;
+			}
+			this.$.href = `./${chapter.replace('.','-')}/1/`
+		}
+
+		this.$ = document.createElement('div');
+		this.$.innerHTML = this.html;
+		this.$ = this.$.children[0];
+		this.$._struct = this;
+		this.draw();
+		return this.$;
+	}
+
+	function prettifyLastUpdatedTable() {
+		chapterList = [['65', '65', 'MSB', '65', 'Magical Translators', [2025, 0, 29, 20, 10, 2], 6], ['64', '64', "Karin's Courage", '64', 'Magical Translators', [2025, 0, 29, 18, 12, 50], 6], ['63', '63', 'Climactic Showdown ~Finale~', '63', 'Magical Translators', [2024, 3, 21, 21, 0, 26], 6], ['62', '62', 'Climactic Showdown ~The Beginning~', '62', 'Magical Translators', [2024, 1, 3, 15, 25, 4], 6], ['61', '61', 'Pair-up Photo', '61', 'Magical Translators', [2023, 7, 29, 22, 57, 35], 6], ['60', '60', 'Childhood Friends', '60', 'Magical Translators', [2023, 5, 3, 18, 15, 20], 6], ['59', '59', 'Pretty Girl Bath', '59', 'Magical Translators', [2023, 3, 12, 21, 13, 51], 6], ['58', '58', 'Shiny Coco', '58', 'Magical Translators', [2023, 0, 21, 11, 9, 37], 6], ['57', '57', 'Magical Girl Enjoyer Club', '57', 'Magical Translators', [2022, 11, 17, 18, 58, 53], 6], ['56', '56', 'True Form', '56', 'Magical Translators', [2022, 9, 30, 14, 47, 26], 6], ['55', '55', 'Birthday', '55', 'Magical Translators', [2022, 8, 12, 18, 53, 32], 6], ['54', '54', 'Make-Believe', '54', 'Magical Translators', [2022, 7, 14, 2, 37, 56], 5], ['53', '53', 'The Search for Something Lost, Part 2', '53', 'Magical Translators', [2022, 6, 2, 7, 18, 26], 5], ['52', '52', 'The Search for Something Lost, Part 1', '52', 'Magical Translators', [2022, 4, 29, 9, 46, 36], 5], ['51', '51', 'Fake', '51', 'Magical Translators', [2022, 4, 16, 18, 33, 36], 5], ['50', '50', 'Carnival', '50', 'Magical Translators', [2022, 1, 20, 15, 50, 50], 5], ['49', '49', 'Child Fantasy, Part 3', '49', 'Magical Translators', [2021, 11, 13, 8, 6, 43], 5], ['48', '48', 'Child Fantasy, Part 2', '48', 'Magical Translators', [2021, 9, 27, 20, 53, 55], 5], ['47', '47', 'Child Fantasy, Part 1', '47', 'Magical Translators', [2021, 9, 16, 10, 22, 10], 5], ['46', '46', 'Make-up', '46', 'Magical Translators', [2021, 7, 28, 8, 17, 31], 5], ['45', '45', 'Limit Break', '45', 'Magical Translators', [2021, 6, 5, 18, 52, 42], 5], ['44', '44', 'My first...', '44', 'Magical Translators', [2021, 2, 29, 18, 24, 12], 4], ['43', '43', 'Newly Discovered Sisters', '43', 'Magical Translators', [2021, 2, 29, 21, 58, 43], 4], ['42', '42', 'A Chewt', '42', 'Magical Translators', [2021, 2, 29, 21, 59, 54], 4], ['41', '41', "Karin's Being Targeted?!", '41', 'Magical Translators', [2021, 2, 29, 22, 1, 23], 4], ['40.5', '40.5', 'Intermission', '40-5', 'Magical Translators', [2021, 2, 29, 22, 2, 32], 4], ['40', '40', 'A Rough Situation', '40', 'Magical Translators', [2021, 2, 29, 22, 6, 10], 4], ['39', '39', 'Bonds', '39', 'Magical Translators', [2021, 2, 29, 22, 7, 8], 4], ['38', '38', 'A New Member', '38', 'Magical Translators', [2021, 2, 29, 22, 8, 37], 4], ['37', '37', 'Opoponpon', '37', 'Magical Translators', [2021, 2, 29, 22, 9, 42], 4], ['36', '36', 'In Pursuit of Strength', '36', 'Magical Translators', [2021, 2, 29, 22, 10, 23], 4], ['35.5', '35.5', 'Intermission', '35-5', 'Magical Translators', [2021, 2, 29, 22, 15, 58], 4], ['35', '35', 'Someone Precious', '35', 'Magical Translators', [2021, 2, 29, 22, 11, 58], 4], ['34', '34', 'Anxiety', '34', 'Magical Translators', [2021, 2, 29, 22, 13, 17], 4], ['33.5', '33.5', 'Intermission', '33-5', 'Magical Translators', [2021, 2, 29, 22, 13, 57], 3], ['33', '33', 'Summer Vacation', '33', 'Magical Translators', [2021, 2, 29, 22, 17, 8], 3], ['32', '32', 'Sprout', '32', 'Magical Translators', [2021, 2, 29, 22, 18, 2], 3], ['31', '31', 'Summer! Sea! Youth! Part 3', '31', 'Magical Translators', [2021, 2, 29, 22, 19, 51], 3], ['30', '30', 'Summer! Sea! Youth! Part 2', '30', 'Magical Translators', [2021, 2, 29, 22, 22, 14], 3], ['29', '29', 'Summer! Sea! Youth! Part 1', '29', 'Magical Translators', [2021, 2, 29, 22, 25, 15], 3], ['28', '28', 'No Time Like the Present', '28', 'Magical Translators', [2021, 2, 29, 22, 26, 19], 3], ['27', '27', 'Research', '27', 'Magical Translators', [2021, 2, 29, 22, 28, 7], 3], ['26', '26', 'A Pure Request', '26', 'Magical Translators', [2021, 2, 29, 22, 28, 31], 3], ['25', '25', 'Love, Courage and Hope', '25', 'Magical Translators', [2021, 2, 29, 22, 29, 11], 3], ['24', '24', 'A Shocking Transformation', '24', 'Magical Translators', [2021, 2, 29, 22, 31, 24], 3], ['23', '23', 'A Heart-pounding Night', '23', 'Magical Translators', [2021, 2, 29, 22, 35, 18], 3], ['22', '22', 'My Usual Self', '22', 'Magical Translators', [2021, 2, 29, 22, 41, 4], 3], ['21', '21', 'Anxiety and Impatience', '21', 'Magical Translators', [2021, 2, 31, 17, 58, 24], 2], ['20', '20', 'Just an Ordinary Girl', '20', 'Magical Translators', [2021, 2, 31, 18, 4, 1], 2], ['19', '19', 'Girl Talk', '19', 'Magical Translators', [2021, 2, 31, 18, 8, 17], 2], ['18', '18', 'Maniacal Girl', '18', 'Magical Translators', [2021, 2, 31, 18, 7, 33], 2], ['17', '17', 'Evil Spirit', '17', 'Magical Translators', [2021, 2, 31, 19, 32, 3], 2], ['16', '16', 'Maid in Heaven', '16', 'Magical Translators', [2021, 2, 31, 19, 39, 12], 2], ['15', '15', 'Lack of Experience', '15', 'Magical Translators', [2021, 2, 31, 19, 40, 20], 2], ['14', '14', 'It Pays to be Prepared.', '14', 'Magical Translators', [2021, 2, 31, 19, 41, 46], 2], ['13', '13', 'Feast of Darkness', '13', 'Magical Translators', [2021, 2, 31, 19, 52, 38], 2], ['12', '12', "A Student's Struggle", '12', 'Magical Translators', [2021, 2, 31, 19, 54, 7], 2], ['11', '11', "Let's Sing!", '11', 'Magical Translators', [2021, 2, 31, 19, 55, 46], 2], ['10', '10', "A Girl's Best Asset", '10', 'Magical Translators', [2021, 2, 31, 19, 57, 11], 1], ['9.5', '9.5', "A Day at Minami's", '9-5', 'Magical Translators', [2021, 2, 31, 19, 58, 21], 1], ['9', '9', 'High School Debut', '9', 'Magical Translators', [2021, 2, 31, 19, 59, 55], 1], ['8', '8', "Things That Don't Change", '8', 'Magical Translators', [2021, 2, 31, 20, 2, 52], 1], ['7', '7', 'Bath Romance', '7', 'Magical Translators', [2021, 2, 31, 20, 8, 10], 1], ['6', '6', "Gazing Into a Girl's Eyes", '6', 'Magical Translators', [2021, 2, 31, 21, 3, 54], 1], ['5', '5', 'My First Bra!', '5', 'Magical Translators', [2021, 2, 31, 20, 10, 6], 1], ['4', '4', 'The Path We Should Aim For', '4', 'Magical Translators', [2025, 1, 9, 1, 58, 47], 1], ['3', '3', 'Magic Spell', '3', 'Magical Translators', [2021, 2, 31, 20, 18, 29], 1], ['2.1', '2.1', 'Extra', '2-1', 'Schwerer Pz', [2021, 3, 4, 18, 11, 2], 1], ['2', '2', "Let's Enjoy Transforming!", '2', 'Seizon Scans', [2021, 3, 4, 18, 10, 38], 1], ['1.1', '1.1', 'Extra', '1-1', 'Schwerer Pz', [2021, 3, 4, 18, 10, 4], 1], ['1', '1', 'Welcome To The Magical Girl Club!', '1', 'Seizon Scans', [2021, 3, 4, 18, 9, 26], 1], ['0.6', '0.6', 'skeb.jp commission', '0-6', 'Magical Translators', [2025, 2, 15, 20, 46, 11], 6], ['0.5', '0.5', 'Twitter bonus', '0-5', 'Magical Translators', [2025, 2, 15, 20, 42, 27], 6], ['0.4', '0.4', 'Bunny Day Commission', '0-4', 'Magical Translators', [2024, 7, 22, 18, 38, 17], 6], ['0.3', '0.3', 'Twitter Valentine Special 2', '0-3', 'Magical Translators', [2021, 3, 4, 18, 21, 48], 'null'], ['0.2', '0.2', 'Twitter Valentine Special 1', '0-2', 'Magical Translators', [2021, 3, 4, 18, 21, 28], 'null'], ['0.1', '0.1', 'Twitter Special - "Your Name"', '0-1', 'Magical Translators', [2021, 3, 4, 18, 21, 7], 'null']];
+		let now = new Date();
+		let updaters = [
+			document.querySelectorAll(".detailed-chapter-upload-date"),
+			
+			document.querySelectorAll(".compact-chapter-upload-date")
+			
+		];
+		chapterList.forEach((chapter, idx) => {
+			if (!Array.isArray(chapter[5])) {
+				return;
+			}
+			let chapterDate = new Date(Date.UTC(chapter[5][0], chapter[5][1], chapter[5][2], chapter[5][3], chapter[5][4], chapter[5][5], 0));
+			if (isNaN(chapterDate.getUTCSeconds())) {
+				return;
+			}
+			let delta = Math.abs(now - chapterDate) / 1000;
+			let days = Math.floor(delta / 86400);
+			delta -= days * 86400;
+
+			let hours = Math.floor(delta / 3600) % 24;
+			delta -= hours * 3600;
+
+			let minutes = Math.floor(delta / 60) % 60;
+			delta -= minutes * 60;
+			let seconds = parseInt(delta % 60);
+
+			if (days >= 7) {
+				updaters.forEach(e => {
+					e[idx].textContent = `${chapterDate.getFullYear()}-${zpad(chapterDate.getMonth() + 1)}-${zpad(chapterDate.getDate())}`;
+					e[idx].classList.add('text-muted');
+				});
+			}
+			else if (days < 7 && days > 0) {
+				updaters.forEach(e => {
+					e[idx].textContent = `${days} day${days === 1 ? "" : "s"} ago`;
+					e[idx].classList.add('text-muted');
+				});
+			}
+			else if (hours > 0) {
+				updaters.forEach(e => {
+					e[idx].textContent = `${hours} hour${hours === 1 ? "" : "s"} ago`;
+					e[idx].style.color = "green";
+				});
+			}
+			else if (minutes > 0) {
+				updaters.forEach(e => {
+					e[idx].textContent = `${minutes} min${minutes === 1 ? "" : "s"} ago`;
+					e[idx].style.color = "green";
+				});
+			}
+			else if (seconds > 0) {
+				updaters.forEach(e => {
+					e[idx].textContent = `${seconds} second${seconds === 1 ? "" : "s"} ago`;
+					e[idx].style.color = "green";
+				});
+			}
+		});
+	}
+
+	function initSearchHandler() {
+		let chapterTable = document.getElementById("chapterTable");
+		document.getElementById("chapterTitleSearch").addEventListener("keyup", (e) => {
+			let val = e.target.value.toLowerCase();
+			chapterTable.childNodes.forEach(e => {
+				e.style = (val && !e.textContent.toLowerCase().includes(val)) ? "display:none" : undefined;
+			});
+		});
+	}
+
+	let semaphore = ((callback) => {
+		let historyReady = false;
+		let windowLoaded = false;
+
+		let execute = () => {
+			if (historyReady && windowLoaded) {
+				callback();
+			}
+		};
+
+		let history = () => {
+			historyReady = true;
+			execute();
+		};
+
+		let loaded = () => {
+			windowLoaded = true;
+			execute();
+		}
+
+		return {
+			history,
+			loaded
+		}
+	})(updateAllRead);
+
+	window.addEventListener("DOMContentLoaded", () => {
+		listMode("detailed");
+		prettifyLastUpdatedTable();
+		initSearchHandler();
+		semaphore.loaded();
+	});
+
+	window.addEventListener("history-ready", () => {
+		semaphore.history();
+	});
+
+</script>
+
+	
+<meta name="referrer" content="same-origin" />
+<script src="/static/js/remotestorage.min.js"></script>
+<script src="/static/js/widget.min.js"></script>
+<script>
+  // remoteStorage backend that'll be our plugged in module
+  // This should be abstracted from what actually handles updates,
+  // since this'll give us the ability to pull this out in the future
+  const remoteStorage = (() => {
+    const RS_PATH = "guya";
+    // Define the schema for our history
+    const Guya = {name: RS_PATH, builder: (private) => {
+      const SERIES_META = "series";
+      const REPLACEMENT_STR = "{SOURCE_SLUG_REPLACEMENT}";
+      const SERIES_META_PATH_BASE = "series/";
+      const SERIES_META_PATH = `${SERIES_META_PATH_BASE}${REPLACEMENT_STR}`;
+  
+      private.declareType(SERIES_META, {
+        type: "object",
+        properties: {
+          slug: {
+            type: "string"
+          },
+          coverUrl: {
+            type: "string"
+          },
+          source: {
+            type: "string"
+          },
+          url: {
+            type: "string"
+          },
+          title: {
+            type: "string"
+          },
+          timestamp: {
+            type: "number"
+          },
+          chapters: {
+            type: "array",
+            default: [] // Note that these aren't validated by our schema handler
+          },
+          pinned: {
+            type: "boolean",
+            default: false // Thus it's documenting only; handle it
+          }
+        },
+        required: ["slug", "source", "url", "title", "timestamp", "chapters", "pinned"]
+      });
+  
+      let firstPartyValidator = (source) => {
+        return (source === "manga" || source === "series" || source === "default");
+      };
+  
+      let pathBuilder = (path, slug, source) => {
+        if (!source) source = "default";
+        if (firstPartyValidator(source)) source = "default";
+        source = source.replace(" ", "_");
+        return path.replace(REPLACEMENT_STR, `${source}-${slug}`);
+      };
+  
+      let seriesBuilder = (slug, coverUrl, source, url, title, pinned, chapters) => {
+        source = source.replace(" ", "_");
+        if (firstPartyValidator(source)) {
+          source = "default";
+          pinned = true; // First party chapters always pinned
+        }
+        return {
+          slug: slug,
+          coverUrl: coverUrl || "",
+          source: source,
+          url: url,
+          title: title,
+          timestamp: Date.now(),
+          chapters: chapters || [],
+          pinned: (pinned === undefined) ? false : pinned
+        };
+      };
+  
+      return {
+        exports: {
+          firstPartyHandler: (source) => {
+            return firstPartyValidator(source) ? "default" : source;
+          },
+          slugBuilder: (slug, source) => {
+            return `${source}-${slug}`;
+          },
+          addSeries: (slug, coverUrl, source, url, title, pinned, chapters) => {
+            let toStore = seriesBuilder(slug, coverUrl, source, url, title, pinned, chapters);
+            return private.storeObject(
+              SERIES_META,
+              pathBuilder(SERIES_META_PATH, slug, source),
+              toStore);
+          },
+          editSeries: async (slug, coverUrl, source, url, title, pinned, chapters) => {
+            let obj = await private.getObject(pathBuilder(SERIES_META_PATH, slug, source));
+            if (obj) {
+              let toStore = seriesBuilder(
+                slug || obj.slug,
+                coverUrl || obj.coverUrl,
+                source || obj.source,
+                url || obj.url,
+                title || obj.title,
+                (pinned !== undefined) ? pinned : obj.pinned,
+                chapters || obj.chapters // Empty array is truthy
+              );
+              return private.storeObject(
+                SERIES_META,
+                pathBuilder(SERIES_META_PATH, slug, source),
+                toStore
+              )
+            } else {
+              // Fail-fast instead of adding the series
+              throw new Error("Cannot edit a non-existent series.");
+            }
+          },
+          getSeries: (slug, source) => {
+            return private.getObject(pathBuilder(SERIES_META_PATH, slug, source));
+          },
+          removeSeries: (slug, source) => {
+            return private.remove(pathBuilder(SERIES_META_PATH, slug, source));
+          },
+          getAllSeries: () => {
+            // Note for the future: getAll gives you the objects within, while 
+            // getListing gives you just a list of files; thus, this gives you the 
+            // metadata within
+            return private.getAll(SERIES_META_PATH_BASE);
+          }
+        }
+      }
+    }};
+
+    let remoteStorage = new RemoteStorage({modules: [Guya]});
+
+    remoteStorage.access.claim(RS_PATH, "rw");
+    remoteStorage.caching.enable(`/${RS_PATH}/`);
+
+    return remoteStorage;
+  })();
+
+  // This will be the main handler that deals with both
+  // chapter and series history. All logic should be here
+  // and abstracted from the rest of the code
+  const globalHistoryHandler = (() => {
+    const STORAGE_KEY = "proxyHistory";
+    const MAX_VALUES = 20;
+
+    // Helper to return an array of objects from a nested object, sorted by key
+    let sortObjectByKey = (obj, key) => {
+      let sortable = [];
+      for (let k in obj) {
+        sortable.push(obj[k]);
+      }
+      sortable.sort((f, s) => s[key] - f[key]);
+      return sortable;
+    };
+
+    const enabled = () => {
+      return localStorage.getItem(STORAGE_KEY) ? true : false;
+    };
+
+    const enable = () => {
+      let settings = localStorage.getItem("settings");
+      localStorage.clear();
+      if (settings) {
+        localStorage.setItem("settings", settings);
+      }
+      localStorage.setItem(STORAGE_KEY, true);
+    };
+    
+    const disable = () => {
+      let settings = localStorage.getItem("settings");
+      localStorage.clear();
+      if (settings) {
+        localStorage.setItem("settings", settings);
+      }
+    };
+
+    const pushSeries = async (slug, coverUrl, source, url, title) => {
+      source = remoteStorage.guya.firstPartyHandler(source);
+      let allCurrentSeries = sortObjectByKey(await remoteStorage.guya.getAllSeries() || {}, "timestamp");
+      let existingSeries = allCurrentSeries.find((e) => e.slug === slug && e.source === source.replace(" ", "_"));
+
+      if (existingSeries) {
+        // Effectively this updates the timestamp of the series, pushing it to the top
+        return remoteStorage.guya.editSeries(slug, coverUrl, source, url, title, existingSeries.pinned, existingSeries.chapters);
+      } else {
+        allCurrentSeries = allCurrentSeries.filter(e => !e.pinned);
+        if (allCurrentSeries.length + 1 > MAX_VALUES) {
+          let last = allCurrentSeries.pop();
+          await remoteStorage.guya.removeSeries(last.slug, last.source);
+        }
+        return remoteStorage.guya.addSeries(slug, coverUrl, source, url, title, undefined, undefined);
+      }
+    };
+
+    const removeSeries = async (slug, source) => {
+      return remoteStorage.guya.removeSeries(slug, source);
+    };
+
+    const addChapters = async (slug, source, chapters) => {
+      let existingSeries = await remoteStorage.guya.getSeries(slug, source);
+
+      if (existingSeries) {
+        chapters = [...new Set([...chapters, ...existingSeries.chapters])];
+        return remoteStorage.guya.editSeries(slug, undefined, source, undefined, undefined, undefined, chapters);
+      } else {
+        console.error("[Global History] addChapters - Series didn't exist.");
+      }
+    };
+
+    const addChapter = async (slug, source, chapter) => {
+      return addChapters(slug, source, [chapter]);
+    };
+
+    const removeChapter = async (slug, source, chapter) => {
+      let existingSeries = await remoteStorage.guya.getSeries(slug, source);
+
+      if (existingSeries) {
+        chapters = existingSeries.chapters.filter(e => e !== chapter);
+        return remoteStorage.guya.editSeries(slug, undefined, source, undefined, undefined, undefined, chapters);
+      } else {
+        console.error("[Global History] removeChapter - Series didn't exist.");
+      }
+    };
+
+    const removeAllChapters = async (slug, source) => {
+      let existingSeries = await remoteStorage.guya.getSeries(slug, source);
+
+      if (existingSeries) {
+        return remoteStorage.guya.editSeries(slug, undefined, source, undefined, undefined, undefined, []);
+      } else {
+        console.error("[Global History] removeAllChapters - series didn't exist.");
+      }
+    };
+
+    const getReadChapters = async (slug, source) => {
+      let existingSeries = await remoteStorage.guya.getSeries(slug, source);
+
+      if (existingSeries) {
+        return existingSeries.chapters;
+      } else {
+        console.error("[Global History] getReadChapters - series didn't exist.");
+      }
+    };
+
+    const pinSeries = async (slug, source) => {
+      let existingSeries = await remoteStorage.guya.getSeries(slug, source);
+
+      if (existingSeries) {
+        return remoteStorage.guya.editSeries(slug, undefined, source, undefined, undefined, true, undefined);
+      } else {
+        console.error("[Global History] pinSeries - series didn't exist.");
+      }
+    };
+
+    const unpinSeries = async (slug, source) => {
+      let existingSeries = await remoteStorage.guya.getSeries(slug, source);
+
+      if (existingSeries) {
+        return remoteStorage.guya.editSeries(slug, undefined, source, undefined, undefined, false, undefined);
+      } else {
+        console.error("[Global History] unpinSeries - series didn't exist.");
+      }
+    };
+
+    const getAllPinnedSeries = async () => {
+      return sortObjectByKey(await remoteStorage.guya.getAllSeries() || {}, "timestamp").filter(e => e.pinned);
+    };
+
+    const getAllUnpinnedSeries = async () => {
+      return sortObjectByKey(await remoteStorage.guya.getAllSeries() || {}, "timestamp").filter(e => !e.pinned);
+    };
+
+    return {
+      max: MAX_VALUES,
+      enabled,
+      pushSeries,
+      removeSeries,
+      addChapters,
+      addChapter,
+      removeChapter,
+      removeAllChapters,
+      getReadChapters,
+      pinSeries,
+      unpinSeries,
+      getAllPinnedSeries,
+      getAllUnpinnedSeries,
+      toggle: {
+        enable,
+        disable
+      }
+    };
+  })();
+
+  const tag = () => {
+    try {
+      
+      let coverUrl = "/media/manga/Magical-Trans/volume_covers/6/6.png";
+      
+
+      
+      let source = "read/manga".split("/")[1];
+      
+
+      
+      let slug = "Magical-Trans";
+      
+
+      
+      let url = "/read/manga/Magical-Trans/".split(slug)[0] + slug;
+      
+
+      
+      let title = "Magical Trans!";
+      
+
+      if (source && slug && url && title) {
+        remoteStorage.on("ready", async () => {
+          await globalHistoryHandler.pushSeries(slug, coverUrl, source, url, title);
+          window.dispatchEvent(new CustomEvent("history-ready"));
+        });
+      }
+    } catch (e) {
+      // Do nothing, silently fail.
+    }
+  };
+
+  // Widget management should be on the templates but eh it's easier to put it in one place
+  window.addEventListener("load", () => {
+    if (globalHistoryHandler.enabled()) {
+      if (document.getElementById("rs-widget")) {
+        let widget = new Widget(remoteStorage, {autoCloseAfter: 10});
+        widget.attach("rs-widget");
+      }
+    }
+  });
+</script>
+
+</head>
+
+<body class="d-flex flex-column h-100">
+	
+	 
+	<header>
+		<nav class="navbar navbar-expand-lg">
+			<div class="container-fluid">
+				<a class="navbar-brand-logo col-lg-2" href="/" rel="home">
+					<img src="/static/img/logo-mt.png" alt="mahoushoujobu.com">
+				</a>
+				<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse col-lg-8" id="navbarSupportedContent">
+					<ul class="navbar-nav">
+						<li class="nav-item dropdown">
+							<a class="nav-link dropdown-toggle" href="#" id="readManga" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+							Series
+						</a>
+							<div class="dropdown-menu" aria-labelledby="readManga">
+								<a class="dropdown-item" href="/read/manga/Magical-Trans/">Magical Trans!</a>
+								<a class="dropdown-item" href="/read/manga/Bro-Girl/">Bro Girl</a>
+								<a class="dropdown-item" href="/read/manga/Akumademo/">Simply One Hell of a Fiancée</a>
+								<a class="dropdown-item" href="/read/manga/Mahou-Shoujo-Bu-e-Youkoso/">Mahou Shoujo Bu e Youkoso!</a>
+								<a class="dropdown-item" href="/read/manga/GB-Lover/">A Boy Who Loves Genderswap...</a>
+								<a class="dropdown-item" href="/read/manga/Tiresias-Cage/">Tiresias Cage</a>
+                                                                <a class="dropdown-item" href="/read/manga/Ore-wa-Koisuru-Onnanoko/">Ore wa Koisuru Onnanoko</a>
+                                                                <a class="dropdown-item" href="/read/manga/Crossdressing-Relationship/">How to Start a Relationship With Crossdressing</a
+>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="/read/manga/Shinji-Ikari-Secret/">Shinji Ikari's Secret</a>
+								<a class="dropdown-item" href="/read/manga/After-School-Mate/">After School Mate</a>
+								<a class="dropdown-item" href="/read/manga/Otoko-wo-Yametemita/">I Quit Being a Man</a>
+								<a class="dropdown-item" href="/read/manga/Girls-Heart/">Girl's Heart @ High School Boy</a>
+								<a class="dropdown-item" href="/read/manga/Cute-Childhood-Friend/">I Am Worried That My Childhood Friend Is Too Cute!</a>
+                                                                <a class="dropdown-item" href="/read/manga/Boys-WUGOM/">High School Boys WUGOM</a>
+								<a class="dropdown-item" href="/read/manga/Nicoichi/">Nicoichi</a>
+								<a class="dropdown-item" href="/read/manga/Hikaru-to-Hikaru/">Hikaru to Hikaru</a>
+
+							</div>
+						</li>
+                                                <li class="nav-item dropdown">
+                                                        <a class="nav-link dropdown-toggle" href="#" id="readOneshots" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                        Oneshots
+                                                </a>
+                                                        <div class="dropdown-menu" aria-labelledby="readOneshots">
+                                                                <a class="dropdown-item" href="/read/manga/Oneshots/">Oneshots</a>
+                                                                <a class="dropdown-item" href="/read/manga/Natanakane/">Nakane Nata's GB comics</a>
+                                                                <a class="dropdown-item" href="/read/manga/Papa-ga-Mama/">Papa ga Mama ni Naru Hanashi</a>
+                                                                <a class="dropdown-item" href="/read/manga/Classmate-GB/">Classmate GB</a>
+                                                                <a class="dropdown-item" href="/read/manga/GhoStop/">GhoStop!</a>
+                                                        </div>
+                                                </li>
+
+                                                <li class="nav-item dropdown">
+                                                        <a class="nav-link dropdown-toggle" href="#" id="nonEnglish" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                        Non-English
+                                                </a>
+                                                        <div class="dropdown-menu" aria-labelledby="nonEnglish">
+                                                                <a class="dropdown-item" href="/read/manga/Magical-Trans-PL/">Magical Trans! (PL)</a>
+                                                                <a class="dropdown-item" href="/read/manga/Magical-Trans-ES/">Magical Trans! (ES)</a>
+                                                                <a class="dropdown-item" href="/read/manga/Bro-Girl-ES/">Bro Girl (ES)</a>
+                                                                <a class="dropdown-item" href="/read/manga/Future-Girl-PL/">Future Girl (PL)</a>
+                                                        </div>
+                                                </li>
+
+
+						<li class="nav-item dropdown">
+                                                        <a class="nav-link dropdown-toggle" href="#" id="letsPlay" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                        Let's Play
+                                                </a>
+                                                        <div class="dropdown-menu" aria-labelledby="letsPlay">
+                                                                <a class="dropdown-item" href="/letsplay/torawase/">Torawase (+18)</a>
+
+                                                        </div>
+                                                </li>
+
+						<div class="pusher"></div>
+						<li class="nav-item">
+							<a class="nav-link" href="/about/">About</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="/read/other/rss/all" target="_blank"><i class="fa fa-rss"></i></a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="/discord/"><img alt="Discord" src="/static/img/discord.svg"></img>
+							</a>
+						</li>
+						<li class="nav-item">
+							<div id="rs-widget"></div>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+	<script>
+		var links = document.querySelectorAll('header .nav-link');
+		[].forEach.call(links, link => {
+			if (link.classList.contains('dropdown-toggle')) {
+				var items;
+				if (link.nextElementSibling)
+					items = link.nextElementSibling.children;
+				else
+					return;
+				for (var i = 0; i < items.length; i++) {
+					if (document.location.href.indexOf(items[i].href) > -1) {
+						link.classList.add('s')
+					}
+				}
+			} else {
+				if (document.location.href.indexOf(link.href) > -1)
+					link.classList.add('s')
+			}
+		});
+
+		function autosize() {
+			var el = this;
+			setTimeout(function() {
+				el.style.height = "";
+				el.style.height = Math.min(el.scrollHeight, 500) + "px";
+				el.nextElementSibling.style.top = Math.min(el.scrollHeight, 500) + "px";
+			}, 0);
+		}
+
+	</script>
+	 
+<style>
+	.active {
+		background-color: red;
+		color: white;
+	}
+
+	h1 {
+		font-size: 1.4em;
+	}
+
+	p {
+		color: #dedede;
+	}
+
+	html,
+	html.h-100 {
+		background-attachment: fixed;
+		background-position: 50% 10%;
+		background-size: 1500px;
+		background-image: url("/static/img/bg_box.png");
+		background-color: black !important;
+	}
+
+	body {
+		background: none !important;
+		background-color: none !important;
+	}
+</style>
+<div class="modal fade" id="imagemodal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<img src="" id="imagepreview" style="width: 100%; height: 100%;" />
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" id="volumePrev">
+					Prev
+				</button>
+				<button type="button" class="btn btn-default" id="volumeNext">
+					Next
+				</button>
+				<button type="button" class="btn btn-default" id="openOriginal">
+					Open original
+				</button>
+				<button type="button" class="btn btn-default" data-dismiss="modal">
+					Close
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="container-fluid page-series">
+	<div class="bs-docs-section clearfix mt-1">
+		<div class="row justify-content-center">
+			<div class="col-lg-2 col-md-3 col-sm-11 col-xs-12 mb-4 side-cover">
+				<div class="list-item">
+					<div class="list-content">
+						<div class="list-body d-flex justify-content-center">
+							<span class="text-white text-white font-weight-bold"> </span>
+						</div>
+					</div>
+					<div class="media media-3x4 justify-content-center">
+						<picture>
+							
+							<source type="image/webp" srcset="/media/manga/Magical-Trans/volume_covers/6/6.webp" class="img-fluid"
+								alt="Magical Trans! manga" />
+							
+							<img src="/media/manga/Magical-Trans/volume_covers/6/6.png" class="img-fluid" alt="Magical Trans! manga" />
+						</picture>
+					</div>
+				</div>
+				<div class="card sidecard">
+					<div class="card-body">
+						<table class="table table-borderless table-sm small">
+							<tbody>
+								
+								<tr>
+									<th>Author</th>
+									<td class="text-sm">Kashii Yutaka</td>
+
+								</tr>
+								
+								<tr>
+									<th>Artist</th>
+									<td class="text-sm">Kashii Yutaka</td>
+
+								</tr>
+								
+								<tr>
+									<th>Views</th>
+									<td class="text-sm">317292</td>
+
+								</tr>
+								
+								<tr>
+									<th>Last Updated</th>
+									<td class="text-sm">Ch. 0.6 - 2025-03-15</td>
+
+								</tr>
+								
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-8 col-md-7 col-sm-11 col-xs-12 series-content">
+				<article>
+					<picture>
+						<source type="image/webp" srcset="/media/manga/Magical-Trans/volume_covers/6/6.webp" class="img-fluid"
+							alt="Magical Trans! manga" />
+						<img src="/media/manga/Magical-Trans/volume_covers/6/6.png" class="img-fluid" alt="Magical Trans! manga" />
+					</picture>
+					<table class="table table-borderless table-sm small" style="display: none;">
+						<tbody>
+							
+							<tr>
+								<th>Author</th>
+								<td class="text-sm">Kashii Yutaka</td>
+
+							</tr>
+							
+							<tr>
+								<th>Artist</th>
+								<td class="text-sm">Kashii Yutaka</td>
+
+							</tr>
+							
+							<tr>
+								<th>Views</th>
+								<td class="text-sm">317292</td>
+
+							</tr>
+							
+							<tr>
+								<th>Last Updated</th>
+								<td class="text-sm">Ch. 0.6 - 2025-03-15</td>
+
+							</tr>
+							
+						</tbody>
+					</table>
+					<h1>Magical Trans!</h1>
+					
+					
+					<h2>
+						まじとら！
+					</h2>
+					
+					
+					
+					<p>Maki Minami, a freshman in high school, decides to join a Magical Girl Club in hope of watching cute girls cosplaying. However, the reality of what Magical Girl Club does exceeded his expectations. The members of the Magical Girl Club can transform into magical girls. Including himself. How will Minami use his newly acquired powers?</p>
+				</article>
+				<div class="btn-group" role="group">
+					
+					<button type="button" id="detailedMode" class="tag-display-mode-toggle btn"
+						onclick="listMode('detailed');">
+						Detailed
+					</button>
+					
+					
+					<button type="button" id="compactMode" class="tag-display-mode-toggle btn"
+						onclick="listMode('compact');">
+						Compact
+					</button>
+					
+					
+					<button type="button" id="volumeCoversMode" class="tag-display-mode-toggle btn"
+						onclick="listMode('volumeCovers')">
+						Volume Covers
+					</button>
+					
+					
+					<a href="http://mahoushoujobu.com/read/other/rss/Magical-Trans" target="_blank"><i
+							class="fa fa-rss"></i></a>
+					
+					
+				</div>
+				
+				<div id="compactView" class="d-none" style="font-size: 0.75rem;">
+					
+					<div class="card col-12 mb-3" style="border-radius: 0px;">
+						<h6 class="card-title mt-2 mb-0">Volume 6</h6>
+						<div class="row mb-0 pt-0">
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="65">
+								<a href="/read/manga/Magical-Trans/65/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										65
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="64">
+								<a href="/read/manga/Magical-Trans/64/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										64
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="63">
+								<a href="/read/manga/Magical-Trans/63/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										63
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="62">
+								<a href="/read/manga/Magical-Trans/62/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										62
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="61">
+								<a href="/read/manga/Magical-Trans/61/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										61
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="60">
+								<a href="/read/manga/Magical-Trans/60/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										60
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="59">
+								<a href="/read/manga/Magical-Trans/59/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										59
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="58">
+								<a href="/read/manga/Magical-Trans/58/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										58
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="57">
+								<a href="/read/manga/Magical-Trans/57/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										57
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="56">
+								<a href="/read/manga/Magical-Trans/56/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										56
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="55">
+								<a href="/read/manga/Magical-Trans/55/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										55
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="0.6">
+								<a href="/read/manga/Magical-Trans/0-6/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										0.6
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="0.5">
+								<a href="/read/manga/Magical-Trans/0-5/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										0.5
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="0.4">
+								<a href="/read/manga/Magical-Trans/0-4/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										0.4
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+						</div>
+					</div>
+					
+					<div class="card col-12 mb-3" style="border-radius: 0px;">
+						<h6 class="card-title mt-2 mb-0">Volume 5</h6>
+						<div class="row mb-0 pt-0">
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="54">
+								<a href="/read/manga/Magical-Trans/54/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										54
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="53">
+								<a href="/read/manga/Magical-Trans/53/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										53
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="52">
+								<a href="/read/manga/Magical-Trans/52/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										52
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="51">
+								<a href="/read/manga/Magical-Trans/51/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										51
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="50">
+								<a href="/read/manga/Magical-Trans/50/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										50
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="49">
+								<a href="/read/manga/Magical-Trans/49/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										49
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="48">
+								<a href="/read/manga/Magical-Trans/48/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										48
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="47">
+								<a href="/read/manga/Magical-Trans/47/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										47
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="46">
+								<a href="/read/manga/Magical-Trans/46/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										46
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="45">
+								<a href="/read/manga/Magical-Trans/45/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										45
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+						</div>
+					</div>
+					
+					<div class="card col-12 mb-3" style="border-radius: 0px;">
+						<h6 class="card-title mt-2 mb-0">Volume 4</h6>
+						<div class="row mb-0 pt-0">
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="44">
+								<a href="/read/manga/Magical-Trans/44/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										44
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="43">
+								<a href="/read/manga/Magical-Trans/43/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										43
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="42">
+								<a href="/read/manga/Magical-Trans/42/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										42
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="41">
+								<a href="/read/manga/Magical-Trans/41/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										41
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="40.5">
+								<a href="/read/manga/Magical-Trans/40-5/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										40.5
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="40">
+								<a href="/read/manga/Magical-Trans/40/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										40
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="39">
+								<a href="/read/manga/Magical-Trans/39/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										39
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="38">
+								<a href="/read/manga/Magical-Trans/38/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										38
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="37">
+								<a href="/read/manga/Magical-Trans/37/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										37
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="36">
+								<a href="/read/manga/Magical-Trans/36/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										36
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="35.5">
+								<a href="/read/manga/Magical-Trans/35-5/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										35.5
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="35">
+								<a href="/read/manga/Magical-Trans/35/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										35
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="34">
+								<a href="/read/manga/Magical-Trans/34/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										34
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+						</div>
+					</div>
+					
+					<div class="card col-12 mb-3" style="border-radius: 0px;">
+						<h6 class="card-title mt-2 mb-0">Volume 3</h6>
+						<div class="row mb-0 pt-0">
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="33.5">
+								<a href="/read/manga/Magical-Trans/33-5/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										33.5
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="33">
+								<a href="/read/manga/Magical-Trans/33/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										33
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="32">
+								<a href="/read/manga/Magical-Trans/32/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										32
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="31">
+								<a href="/read/manga/Magical-Trans/31/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										31
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="30">
+								<a href="/read/manga/Magical-Trans/30/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										30
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="29">
+								<a href="/read/manga/Magical-Trans/29/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										29
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="28">
+								<a href="/read/manga/Magical-Trans/28/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										28
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="27">
+								<a href="/read/manga/Magical-Trans/27/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										27
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="26">
+								<a href="/read/manga/Magical-Trans/26/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										26
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="25">
+								<a href="/read/manga/Magical-Trans/25/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										25
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="24">
+								<a href="/read/manga/Magical-Trans/24/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										24
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="23">
+								<a href="/read/manga/Magical-Trans/23/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										23
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="22">
+								<a href="/read/manga/Magical-Trans/22/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										22
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+						</div>
+					</div>
+					
+					<div class="card col-12 mb-3" style="border-radius: 0px;">
+						<h6 class="card-title mt-2 mb-0">Volume 2</h6>
+						<div class="row mb-0 pt-0">
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="21">
+								<a href="/read/manga/Magical-Trans/21/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										21
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="20">
+								<a href="/read/manga/Magical-Trans/20/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										20
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="19">
+								<a href="/read/manga/Magical-Trans/19/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										19
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="18">
+								<a href="/read/manga/Magical-Trans/18/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										18
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="17">
+								<a href="/read/manga/Magical-Trans/17/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										17
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="16">
+								<a href="/read/manga/Magical-Trans/16/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										16
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="15">
+								<a href="/read/manga/Magical-Trans/15/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										15
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="14">
+								<a href="/read/manga/Magical-Trans/14/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										14
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="13">
+								<a href="/read/manga/Magical-Trans/13/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										13
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="12">
+								<a href="/read/manga/Magical-Trans/12/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										12
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="11">
+								<a href="/read/manga/Magical-Trans/11/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										11
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+						</div>
+					</div>
+					
+					<div class="card col-12 mb-3" style="border-radius: 0px;">
+						<h6 class="card-title mt-2 mb-0">Volume 1</h6>
+						<div class="row mb-0 pt-0">
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="10">
+								<a href="/read/manga/Magical-Trans/10/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										10
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="9.5">
+								<a href="/read/manga/Magical-Trans/9-5/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										9.5
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="9">
+								<a href="/read/manga/Magical-Trans/9/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										9
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="8">
+								<a href="/read/manga/Magical-Trans/8/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										8
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="7">
+								<a href="/read/manga/Magical-Trans/7/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										7
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="6">
+								<a href="/read/manga/Magical-Trans/6/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										6
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="5">
+								<a href="/read/manga/Magical-Trans/5/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										5
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="4">
+								<a href="/read/manga/Magical-Trans/4/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										4
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="3">
+								<a href="/read/manga/Magical-Trans/3/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										3
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="2.1">
+								<a href="/read/manga/Magical-Trans/2-1/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										2.1
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Schwerer Pz
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="2">
+								<a href="/read/manga/Magical-Trans/2/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										2
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Seizon Scans
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="1.1">
+								<a href="/read/manga/Magical-Trans/1-1/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										1.1
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Schwerer Pz
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="1">
+								<a href="/read/manga/Magical-Trans/1/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										1
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Seizon Scans
+									</p>
+								</a>
+							</div>
+							
+						</div>
+					</div>
+					
+					<div class="card col-12 mb-3" style="border-radius: 0px;">
+						<h6 class="card-title mt-2 mb-0">Volume 0</h6>
+						<div class="row mb-0 pt-0">
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="0.3">
+								<a href="/read/manga/Magical-Trans/0-3/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										0.3
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="0.2">
+								<a href="/read/manga/Magical-Trans/0-2/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										0.2
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+							<div class="col-lg-2 col-md-2 col-sm-2 col-xs-2 col-3" data-chapter="0.1">
+								<a href="/read/manga/Magical-Trans/0-1/1/" class="chapter-box">
+									<p class="text-center mb-1 chapter-number">
+										0.1
+									</p>
+									<p class="text-center small mb-1 compact-chapter-upload-date"></p>
+									<p class="text-center text-muted small mb-1 chapter-group">
+										Magical Translators
+									</p>
+								</a>
+							</div>
+							
+						</div>
+					</div>
+					
+				</div>
+				
+				
+				<div id="detailedView" class="d-none table-responsive">
+					<table id="chapters" class="table table-hover">
+						<thead>
+							<tr>
+								<th scope="col" class="read-icon" onclick="markAll(this)"></th>
+								<th scope="col">
+									Title&nbsp;&nbsp;&nbsp;&nbsp;<input class="form-control-sm" id="chapterTitleSearch"
+										type="text" placeholder="⌕ Search" />
+								</th>
+								<th scope="col">Group</th>
+								<th scope="col">Last Updated</th>
+								
+								<th scope="col" style="padding-left: 12px;">
+									<i class="fa fa-download"></i>
+								</th>
+								
+							</tr>
+						</thead>
+						<tbody id="chapterTable">
+							
+							<tr class="table-default" data-chapter="65">
+								<td scope="row" class="read-icon" onclick="updateRead('65')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/65/1/">
+										
+										65
+										
+										
+										 -
+										
+										MSB
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2025, 0, 29, 20, 10, 2]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/65/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="64">
+								<td scope="row" class="read-icon" onclick="updateRead('64')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/64/1/">
+										
+										64
+										
+										
+										 -
+										
+										Karin&#x27;s Courage
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2025, 0, 29, 18, 12, 50]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/64/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="63">
+								<td scope="row" class="read-icon" onclick="updateRead('63')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/63/1/">
+										
+										63
+										
+										
+										 -
+										
+										Climactic Showdown ~Finale~
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2024, 3, 21, 21, 0, 26]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/63/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="62">
+								<td scope="row" class="read-icon" onclick="updateRead('62')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/62/1/">
+										
+										62
+										
+										
+										 -
+										
+										Climactic Showdown ~The Beginning~
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2024, 1, 3, 15, 25, 4]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/62/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="61">
+								<td scope="row" class="read-icon" onclick="updateRead('61')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/61/1/">
+										
+										61
+										
+										
+										 -
+										
+										Pair-up Photo
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2023, 7, 29, 22, 57, 35]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/61/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="60">
+								<td scope="row" class="read-icon" onclick="updateRead('60')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/60/1/">
+										
+										60
+										
+										
+										 -
+										
+										Childhood Friends
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2023, 5, 3, 18, 15, 20]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/60/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="59">
+								<td scope="row" class="read-icon" onclick="updateRead('59')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/59/1/">
+										
+										59
+										
+										
+										 -
+										
+										Pretty Girl Bath
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2023, 3, 12, 21, 13, 51]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/59/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="58">
+								<td scope="row" class="read-icon" onclick="updateRead('58')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/58/1/">
+										
+										58
+										
+										
+										 -
+										
+										Shiny Coco
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2023, 0, 21, 11, 9, 37]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/58/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="57">
+								<td scope="row" class="read-icon" onclick="updateRead('57')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/57/1/">
+										
+										57
+										
+										
+										 -
+										
+										Magical Girl Enjoyer Club
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2022, 11, 17, 18, 58, 53]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/57/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="56">
+								<td scope="row" class="read-icon" onclick="updateRead('56')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/56/1/">
+										
+										56
+										
+										
+										 -
+										
+										True Form
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2022, 9, 30, 14, 47, 26]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/56/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="55">
+								<td scope="row" class="read-icon" onclick="updateRead('55')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/55/1/">
+										
+										55
+										
+										
+										 -
+										
+										Birthday
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2022, 8, 12, 18, 53, 32]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/55/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="54">
+								<td scope="row" class="read-icon" onclick="updateRead('54')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/54/1/">
+										
+										54
+										
+										
+										 -
+										
+										Make-Believe
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2022, 7, 14, 2, 37, 56]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/54/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="53">
+								<td scope="row" class="read-icon" onclick="updateRead('53')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/53/1/">
+										
+										53
+										
+										
+										 -
+										
+										The Search for Something Lost, Part 2
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2022, 6, 2, 7, 18, 26]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/53/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="52">
+								<td scope="row" class="read-icon" onclick="updateRead('52')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/52/1/">
+										
+										52
+										
+										
+										 -
+										
+										The Search for Something Lost, Part 1
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2022, 4, 29, 9, 46, 36]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/52/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="51">
+								<td scope="row" class="read-icon" onclick="updateRead('51')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/51/1/">
+										
+										51
+										
+										
+										 -
+										
+										Fake
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2022, 4, 16, 18, 33, 36]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/51/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="50">
+								<td scope="row" class="read-icon" onclick="updateRead('50')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/50/1/">
+										
+										50
+										
+										
+										 -
+										
+										Carnival
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2022, 1, 20, 15, 50, 50]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/50/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="49">
+								<td scope="row" class="read-icon" onclick="updateRead('49')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/49/1/">
+										
+										49
+										
+										
+										 -
+										
+										Child Fantasy, Part 3
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 11, 13, 8, 6, 43]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/49/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="48">
+								<td scope="row" class="read-icon" onclick="updateRead('48')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/48/1/">
+										
+										48
+										
+										
+										 -
+										
+										Child Fantasy, Part 2
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 9, 27, 20, 53, 55]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/48/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="47">
+								<td scope="row" class="read-icon" onclick="updateRead('47')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/47/1/">
+										
+										47
+										
+										
+										 -
+										
+										Child Fantasy, Part 1
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 9, 16, 10, 22, 10]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/47/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="46">
+								<td scope="row" class="read-icon" onclick="updateRead('46')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/46/1/">
+										
+										46
+										
+										
+										 -
+										
+										Make-up
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 7, 28, 8, 17, 31]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/46/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="45">
+								<td scope="row" class="read-icon" onclick="updateRead('45')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/45/1/">
+										
+										45
+										
+										
+										 -
+										
+										Limit Break
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 6, 5, 18, 52, 42]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/45/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="44">
+								<td scope="row" class="read-icon" onclick="updateRead('44')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/44/1/">
+										
+										44
+										
+										
+										 -
+										
+										My first...
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 18, 24, 12]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/44/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="43">
+								<td scope="row" class="read-icon" onclick="updateRead('43')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/43/1/">
+										
+										43
+										
+										
+										 -
+										
+										Newly Discovered Sisters
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 21, 58, 43]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/43/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="42">
+								<td scope="row" class="read-icon" onclick="updateRead('42')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/42/1/">
+										
+										42
+										
+										
+										 -
+										
+										A Chewt
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 21, 59, 54]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/42/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="41">
+								<td scope="row" class="read-icon" onclick="updateRead('41')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/41/1/">
+										
+										41
+										
+										
+										 -
+										
+										Karin&#x27;s Being Targeted?!
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 1, 23]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/41/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="40.5">
+								<td scope="row" class="read-icon" onclick="updateRead('40.5')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/40-5/1/">
+										
+										40.5
+										
+										
+										 -
+										
+										Intermission
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 2, 32]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/40-5/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="40">
+								<td scope="row" class="read-icon" onclick="updateRead('40')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/40/1/">
+										
+										40
+										
+										
+										 -
+										
+										A Rough Situation
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 6, 10]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/40/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="39">
+								<td scope="row" class="read-icon" onclick="updateRead('39')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/39/1/">
+										
+										39
+										
+										
+										 -
+										
+										Bonds
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 7, 8]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/39/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="38">
+								<td scope="row" class="read-icon" onclick="updateRead('38')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/38/1/">
+										
+										38
+										
+										
+										 -
+										
+										A New Member
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 8, 37]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/38/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="37">
+								<td scope="row" class="read-icon" onclick="updateRead('37')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/37/1/">
+										
+										37
+										
+										
+										 -
+										
+										Opoponpon
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 9, 42]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/37/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="36">
+								<td scope="row" class="read-icon" onclick="updateRead('36')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/36/1/">
+										
+										36
+										
+										
+										 -
+										
+										In Pursuit of Strength
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 10, 23]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/36/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="35.5">
+								<td scope="row" class="read-icon" onclick="updateRead('35.5')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/35-5/1/">
+										
+										35.5
+										
+										
+										 -
+										
+										Intermission
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 15, 58]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/35-5/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="35">
+								<td scope="row" class="read-icon" onclick="updateRead('35')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/35/1/">
+										
+										35
+										
+										
+										 -
+										
+										Someone Precious
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 11, 58]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/35/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="34">
+								<td scope="row" class="read-icon" onclick="updateRead('34')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/34/1/">
+										
+										34
+										
+										
+										 -
+										
+										Anxiety
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 13, 17]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/34/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="33.5">
+								<td scope="row" class="read-icon" onclick="updateRead('33.5')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/33-5/1/">
+										
+										33.5
+										
+										
+										 -
+										
+										Intermission
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 13, 57]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/33-5/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="33">
+								<td scope="row" class="read-icon" onclick="updateRead('33')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/33/1/">
+										
+										33
+										
+										
+										 -
+										
+										Summer Vacation
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 17, 8]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/33/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="32">
+								<td scope="row" class="read-icon" onclick="updateRead('32')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/32/1/">
+										
+										32
+										
+										
+										 -
+										
+										Sprout
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 18, 2]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/32/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="31">
+								<td scope="row" class="read-icon" onclick="updateRead('31')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/31/1/">
+										
+										31
+										
+										
+										 -
+										
+										Summer! Sea! Youth! Part 3
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 19, 51]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/31/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="30">
+								<td scope="row" class="read-icon" onclick="updateRead('30')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/30/1/">
+										
+										30
+										
+										
+										 -
+										
+										Summer! Sea! Youth! Part 2
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 22, 14]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/30/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="29">
+								<td scope="row" class="read-icon" onclick="updateRead('29')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/29/1/">
+										
+										29
+										
+										
+										 -
+										
+										Summer! Sea! Youth! Part 1
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 25, 15]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/29/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="28">
+								<td scope="row" class="read-icon" onclick="updateRead('28')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/28/1/">
+										
+										28
+										
+										
+										 -
+										
+										No Time Like the Present
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 26, 19]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/28/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="27">
+								<td scope="row" class="read-icon" onclick="updateRead('27')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/27/1/">
+										
+										27
+										
+										
+										 -
+										
+										Research
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 28, 7]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/27/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="26">
+								<td scope="row" class="read-icon" onclick="updateRead('26')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/26/1/">
+										
+										26
+										
+										
+										 -
+										
+										A Pure Request
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 28, 31]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/26/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="25">
+								<td scope="row" class="read-icon" onclick="updateRead('25')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/25/1/">
+										
+										25
+										
+										
+										 -
+										
+										Love, Courage and Hope
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 29, 11]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/25/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="24">
+								<td scope="row" class="read-icon" onclick="updateRead('24')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/24/1/">
+										
+										24
+										
+										
+										 -
+										
+										A Shocking Transformation
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 31, 24]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/24/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="23">
+								<td scope="row" class="read-icon" onclick="updateRead('23')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/23/1/">
+										
+										23
+										
+										
+										 -
+										
+										A Heart-pounding Night
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 35, 18]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/23/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="22">
+								<td scope="row" class="read-icon" onclick="updateRead('22')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/22/1/">
+										
+										22
+										
+										
+										 -
+										
+										My Usual Self
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 29, 22, 41, 4]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/22/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="21">
+								<td scope="row" class="read-icon" onclick="updateRead('21')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/21/1/">
+										
+										21
+										
+										
+										 -
+										
+										Anxiety and Impatience
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 17, 58, 24]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/21/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="20">
+								<td scope="row" class="read-icon" onclick="updateRead('20')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/20/1/">
+										
+										20
+										
+										
+										 -
+										
+										Just an Ordinary Girl
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 18, 4, 1]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/20/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="19">
+								<td scope="row" class="read-icon" onclick="updateRead('19')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/19/1/">
+										
+										19
+										
+										
+										 -
+										
+										Girl Talk
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 18, 8, 17]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/19/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="18">
+								<td scope="row" class="read-icon" onclick="updateRead('18')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/18/1/">
+										
+										18
+										
+										
+										 -
+										
+										Maniacal Girl
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 18, 7, 33]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/18/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="17">
+								<td scope="row" class="read-icon" onclick="updateRead('17')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/17/1/">
+										
+										17
+										
+										
+										 -
+										
+										Evil Spirit
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 19, 32, 3]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/17/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="16">
+								<td scope="row" class="read-icon" onclick="updateRead('16')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/16/1/">
+										
+										16
+										
+										
+										 -
+										
+										Maid in Heaven
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 19, 39, 12]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/16/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="15">
+								<td scope="row" class="read-icon" onclick="updateRead('15')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/15/1/">
+										
+										15
+										
+										
+										 -
+										
+										Lack of Experience
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 19, 40, 20]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/15/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="14">
+								<td scope="row" class="read-icon" onclick="updateRead('14')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/14/1/">
+										
+										14
+										
+										
+										 -
+										
+										It Pays to be Prepared.
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 19, 41, 46]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/14/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="13">
+								<td scope="row" class="read-icon" onclick="updateRead('13')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/13/1/">
+										
+										13
+										
+										
+										 -
+										
+										Feast of Darkness
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 19, 52, 38]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/13/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="12">
+								<td scope="row" class="read-icon" onclick="updateRead('12')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/12/1/">
+										
+										12
+										
+										
+										 -
+										
+										A Student&#x27;s Struggle
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 19, 54, 7]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/12/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="11">
+								<td scope="row" class="read-icon" onclick="updateRead('11')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/11/1/">
+										
+										11
+										
+										
+										 -
+										
+										Let&#x27;s Sing!
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 19, 55, 46]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/11/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="10">
+								<td scope="row" class="read-icon" onclick="updateRead('10')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/10/1/">
+										
+										10
+										
+										
+										 -
+										
+										A Girl&#x27;s Best Asset
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 19, 57, 11]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/10/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="9.5">
+								<td scope="row" class="read-icon" onclick="updateRead('9.5')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/9-5/1/">
+										
+										9.5
+										
+										
+										 -
+										
+										A Day at Minami&#x27;s
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 19, 58, 21]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/9-5/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="9">
+								<td scope="row" class="read-icon" onclick="updateRead('9')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/9/1/">
+										
+										9
+										
+										
+										 -
+										
+										High School Debut
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 19, 59, 55]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/9/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="8">
+								<td scope="row" class="read-icon" onclick="updateRead('8')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/8/1/">
+										
+										8
+										
+										
+										 -
+										
+										Things That Don&#x27;t Change
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 20, 2, 52]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/8/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="7">
+								<td scope="row" class="read-icon" onclick="updateRead('7')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/7/1/">
+										
+										7
+										
+										
+										 -
+										
+										Bath Romance
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 20, 8, 10]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/7/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="6">
+								<td scope="row" class="read-icon" onclick="updateRead('6')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/6/1/">
+										
+										6
+										
+										
+										 -
+										
+										Gazing Into a Girl&#x27;s Eyes
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 21, 3, 54]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/6/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="5">
+								<td scope="row" class="read-icon" onclick="updateRead('5')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/5/1/">
+										
+										5
+										
+										
+										 -
+										
+										My First Bra!
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 20, 10, 6]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/5/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="4">
+								<td scope="row" class="read-icon" onclick="updateRead('4')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/4/1/">
+										
+										4
+										
+										
+										 -
+										
+										The Path We Should Aim For
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2025, 1, 9, 1, 58, 47]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/4/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="3">
+								<td scope="row" class="read-icon" onclick="updateRead('3')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/3/1/">
+										
+										3
+										
+										
+										 -
+										
+										Magic Spell
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 2, 31, 20, 18, 29]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/3/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="2.1">
+								<td scope="row" class="read-icon" onclick="updateRead('2.1')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/2-1/1/">
+										
+										2.1
+										
+										
+										 -
+										
+										Extra
+									</a>
+								</td>
+								<td scope="row">Schwerer Pz</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 3, 4, 18, 11, 2]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/2-1/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="2">
+								<td scope="row" class="read-icon" onclick="updateRead('2')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/2/1/">
+										
+										2
+										
+										
+										 -
+										
+										Let&#x27;s Enjoy Transforming!
+									</a>
+								</td>
+								<td scope="row">Seizon Scans</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 3, 4, 18, 10, 38]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/2/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="1.1">
+								<td scope="row" class="read-icon" onclick="updateRead('1.1')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/1-1/1/">
+										
+										1.1
+										
+										
+										 -
+										
+										Extra
+									</a>
+								</td>
+								<td scope="row">Schwerer Pz</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 3, 4, 18, 10, 4]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/1-1/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="1">
+								<td scope="row" class="read-icon" onclick="updateRead('1')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/1/1/">
+										
+										1
+										
+										
+										 -
+										
+										Welcome To The Magical Girl Club!
+									</a>
+								</td>
+								<td scope="row">Seizon Scans</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 3, 4, 18, 9, 26]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/1/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="0.6">
+								<td scope="row" class="read-icon" onclick="updateRead('0.6')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/0-6/1/">
+										
+										0.6
+										
+										
+										 -
+										
+										skeb.jp commission
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2025, 2, 15, 20, 46, 11]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/0-6/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="0.5">
+								<td scope="row" class="read-icon" onclick="updateRead('0.5')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/0-5/1/">
+										
+										0.5
+										
+										
+										 -
+										
+										Twitter bonus
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2025, 2, 15, 20, 42, 27]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/0-5/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="0.4">
+								<td scope="row" class="read-icon" onclick="updateRead('0.4')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/0-4/1/">
+										
+										0.4
+										
+										
+										 -
+										
+										Bunny Day Commission
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2024, 7, 22, 18, 38, 17]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/0-4/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="0.3">
+								<td scope="row" class="read-icon" onclick="updateRead('0.3')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/0-3/1/">
+										
+										0.3
+										
+										
+										 -
+										
+										Twitter Valentine Special 2
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 3, 4, 18, 21, 48]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/0-3/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="0.2">
+								<td scope="row" class="read-icon" onclick="updateRead('0.2')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/0-2/1/">
+										
+										0.2
+										
+										
+										 -
+										
+										Twitter Valentine Special 1
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 3, 4, 18, 21, 28]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/0-2/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+							<tr class="table-default" data-chapter="0.1">
+								<td scope="row" class="read-icon" onclick="updateRead('0.1')"></td>
+								<td scope="row" class="chapter-title">
+									<a href="/read/manga/Magical-Trans/0-1/1/">
+										
+										0.1
+										
+										
+										 -
+										
+										Twitter Special - &quot;Your Name&quot;
+									</a>
+								</td>
+								<td scope="row">Magical Translators</td>
+								<td scope="row" class="detailed-chapter-upload-date">[2021, 3, 4, 18, 21, 7]</td>
+								
+								<td scope="row" class="detailed-chapter-download-chapter">
+									<a class="text-muted" data-toggle="tooltip" data-placement="top"
+										title="Download this chapter"
+										href="/api/download_chapter/Magical-Trans/0-1/"><i class="fa fa-download"></i>
+									</a>
+								</td>
+								
+							</tr>
+							
+						</tbody>
+					</table>
+				</div>
+				
+				
+				<div id="volumeCoversView" class="d-none"></div>
+				
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+	// History tagging
+	tag();
+</script>
+
+	<script>
+		isiOSAux = (window.navigator.standalone == true);
+		if(isiOSAux) {
+			var aList = document.getElementsByTagName("a");
+			for(var i=0; i<aList.length; i++) {
+				if(!aList[i].onclick
+				&& aList[i].href.length > 0
+				&& aList[i].href.indexOf(document.location.origin) > -1) {
+					aList[i].onclick = function() {
+						window.location = this.getAttribute("href");
+						return false;
+					}
+				}
+			}
+		}
+	</script>
+</body>
+</html>

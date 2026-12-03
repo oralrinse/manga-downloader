@@ -1,0 +1,27 @@
+domain,name,rule_family,profile_exists,home_status,series_url,series_status,verified_family,decisive_marker,chapter_links,reader_marker,verdict
+arhentai.net,آر هنتاي,madara,yes,200,,,,,,,no-series-link-on-homepage
+cartoonporn.to,CartoonPorn,madara,yes,200,https://cartoonporn.to/series/pokemon/,200,foolslide,div.list div.group x89,div.list div.groupx89,,family-mismatch(rule=madara)
+doujinx-h.com,Doujinx-H,madara,yes,200,https://doujinx-h.com/doujin/swimmer-admiration-after-story/,200,madara,div.reading-content x4,div.reading-contentx4,div.reading-content,family-confirmed
+hentai20.ink,Hentai20.ink (unoriginal),madara,yes,200,https://www.hentai20.ink/manga/set-it-raw/,200,madara,div.reading-content x4,div.reading-contentx4,div.reading-content,family-confirmed
+hentaiteca.online,Hentai Teca,madara,yes,200,https://hentaiteca.online/manga/diario-de-troca-os-diarios-da-vadia-da-escola/,200,madara,div.reading-content x4,div.reading-contentx4,div.reading-content,family-confirmed
+pornhwaz.com,Pornhwaz,madara,yes,200,https://www.pornhwaz.com/webtoon/moby-dick/,200,madara,li.wp-manga-chapter x118,"li.wp-manga-chapterx118,div.reading-contentx6",div.reading-content,family-confirmed
+webtoontr.net,WebtoonTr,madara,yes,200,https://webtoontr.net/webtoon/a-stepmothers-fairy-tale/,200,madara,li.wp-manga-chapter x31,"li.wp-manga-chapterx31,div.reading-contentx4",div.reading-content,family-confirmed
+doujin69.com,Doujin69,mangathemesia,yes,200,https://doujin69.com/doujin/sstudy/,200,mangathemesia,#chapterlist + .bsx listing x5,"#chapterlist + .bsx listingx5,#chapterlistx1,#chapterlist > ul > lix1",,family-confirmed
+hentaideck.com,HentaiDeck,mangathemesia,yes,200,https://hentaideck.com/manga/stop-smoking/,200,mangathemesia,#chapterlist + .bsx listing x7,"#chapterlist + .bsx listingx7,#chapterlistx1,#chapterlist > ul > lix1",,family-confirmed
+hentaidesi.com,Hentai Desi,mangathemesia,yes,200,https://hentaidesi.com/manga/small-beast/,200,mangathemesia,#chapterlist + .bsx listing x7,"#chapterlist + .bsx listingx7,#chapterlistx1,#chapterlist > ul > lix1",,family-confirmed
+rakuentranslations.com,Rakuen Translations,mangathemesia,yes,200,https://rakuentranslations.com/manga/nukitashi-r/,200,mangathemesia,#chapterlist + .bsx listing x3,"#chapterlist + .bsx listingx3,#chapterlistx1,#chapterlist > ul > lix1",,family-confirmed
+revolutionscantrad.com,Xxx.RevolutionScantrad,mangareader,yes,200,,,,,,,no-series-link-on-homepage
+yuri-online.com,Yuri-Online,,yes,403,,,,,,,http-403
+apollcomics.es,ApollComics,madara,no,200,https://apollcomics.es/manga/las-manos-sanadoras-del-doctor/,200,madara,li.wp-manga-chapter x48,li.wp-manga-chapterx48,,family-confirmed
+cafecomyaoi.com.br,Café com Yaoi,madara,no,200,https://cafecomyaoi.com.br/manga/customer-masquerade/,200,,,,,no-chapter-markup
+cocomic.co,Cocomic,madara,no,200,https://cocomic.co/manga/how-to-protect-the-young-master-of-the-monster-mansion-astralis/,200,foolslide,div.list div.group x6,div.list div.groupx6,,family-mismatch(rule=madara)
+comicsvalley.com,Comics Valley,madara,no,200,,,,,,,no-series-link-on-homepage
+comiz.net,Comiz,madara,no,200,https://comiz.net/manga/gabo-artworks/,200,,,,,no-chapter-markup
+covendasbruxonas.com,Coven Scan,madara,no,200,https://covendasbruxonas.com/bruxonas/feed/,200,,,,,no-chapter-markup
+doujinhentai.net,DoujinHentai,madara,no,200,,,,,,,no-series-link-on-homepage
+gedecomix.com,GEDE Comix,madara,no,200,,,,,,,no-series-link-on-homepage
+hentai4free.net,Hentai4Free,madara,no,200,,,,,,,no-series-link-on-homepage
+hentaixcomic.com,HentaiXComic,madara,no,200,https://hentaixcomic.com/manga/elvira-and-morticia/,200,madara,div.reading-content x4,div.reading-contentx4,div.reading-content,family-confirmed
+hentaixdickgirl.com,HentaiXDickgirl,madara,no,200,https://hentaixdickgirl.com/manga/utsurogari-akuochi-kaizou-keikaku-2-akuochi-no-rensa/,200,madara,li.wp-manga-chapter x1,"li.wp-manga-chapterx1,div.reading-contentx4,div.list div.elementx1",div.reading-content,family-confirmed
+hentaizone.xyz,HentaiZone,madara,no,200,https://hentaizone.xyz/manga/young-housemaid/,403,,,,,series-http-403
+kuroimanga.com,KuroiManga,madara,no,200,https://www.kuroimanga.com/manga/sevgili-ben/,200,madara,li.wp-manga-chapter x4,"li.wp-manga-chapterx4,div.reading-contentx4",div.reading-content,family-confirmed

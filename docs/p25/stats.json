@@ -1,0 +1,104 @@
+{
+  "generated_by": "tools/p25/final_stats.py",
+  "source_files": [
+    "docs/site-integration/inventory/site-inventory.csv",
+    "docs/site-integration/inventory/site-test-matrix.csv"
+  ],
+  "database": {
+    "websites": 3627,
+    "source_rules": 4802,
+    "website_sources": 29985,
+    "repositories": 65,
+    "domains": 3365,
+    "check_results": 3627,
+    "nsfw_0": 3039,
+    "nsfw_1": 588
+  },
+  "pool": {
+    "inventory_rows": 3379,
+    "by_content_rating": {
+      "GENERAL": 2785,
+      "TEEN": 0,
+      "ADULT": 594,
+      "UNKNOWN": 0
+    },
+    "by_rating_source": {
+      "upstream-nsfw": 3360,
+      "hostname": 14,
+      "override": 5
+    },
+    "excluded_reason": {
+      "no-adapter-no-profile": 1535,
+      "(eligible)": 332,
+      "dead": 1296,
+      "broken": 216
+    }
+  },
+  "matrix": {
+    "rows": 233,
+    "status": {
+      "LIVE_DOWNLOAD_VERIFIED": 166,
+      "UNREACHABLE": 20,
+      "BLOCKED": 24,
+      "LIVE_HISTORICAL_2026-11-29": 22,
+      "ALIAS": 1
+    },
+    "live_total": 166,
+    "live_by_rating": {
+      "GENERAL": 149,
+      "ADULT": 15,
+      "UNKNOWN": 2
+    },
+    "live_historical_by_rating": {
+      "GENERAL": 22
+    },
+    "l8_rows": 159,
+    "distinct_cbz_sha256": 182,
+    "distinct_cbz_sha256_live": 160
+  },
+  "headline": {
+    "total_sites_db": 3627,
+    "general_sites": 2785,
+    "adult_sites": 594,
+    "unknown_sites": 0,
+    "live_total": 166,
+    "general_live": 149,
+    "adult_live": 15,
+    "unknown_live": 2,
+    "adult_live_domains": [
+      "allporncomic.io",
+      "apollcomics.es",
+      "hentai-scantrad.org",
+      "hentai1.io",
+      "hentaideck.com",
+      "klikmanga.org",
+      "mangacrazy.net",
+      "mangaforfree.net",
+      "mangamaniacs.org",
+      "nhentaiyaoi.com",
+      "omegascans.org",
+      "online.seinagi.org.es",
+      "pornhwaz.com",
+      "yuri-online.com",
+      "yurionair.top"
+    ],
+    "general_live_sample": [
+      "3asq.online",
+      "akazascans.org",
+      "amangaplanet.com.tr",
+      "anikiga.com",
+      "animeshinigami.com"
+    ],
+    "unknown_live_domains": [
+      "cnbzmg.com",
+      "inkwelt.xyz"
+    ],
+    "alias": 1,
+    "blocked": 24,
+    "unreachable": 20,
+    "historical_live": 22,
+    "l8": 159,
+    "distinct_cbz_sha256": 182,
+    "distinct_cbz_sha256_live": 160
+  }
+}

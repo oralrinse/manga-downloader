@@ -1,0 +1,1872 @@
+{
+ "generated_from": {
+  "db": "file:H:/PersonalComputerSoftware/Code/MangaResources/database/manga.db?mode=ro",
+  "inventory": "docs/site-integration/inventory/site-inventory.csv",
+  "matrix": "docs/site-integration/inventory/site-test-matrix.csv",
+  "downloads": "docs/site-integration/raw/downloads-*.jsonl",
+  "profiles": "profile/data/profiles-v1.json.gz"
+ },
+ "total_websites": {
+  "value": 3627,
+  "source": "manga.db: SELECT COUNT(*) FROM websites"
+ },
+ "distinct_canonical_domains": {
+  "value": 3365,
+  "source": "manga.db: COUNT(DISTINCT base_domain) reparsed with 2-level suffix guard (1 row repaired: adulto.seinagi.org.es base_domain=org.es -> seinagi.org.es)"
+ },
+ "nsfw_counts": {
+  "0": 3039,
+  "1": 588,
+  "null": 0,
+  "source": "manga.db: SELECT nsfw,COUNT(*) FROM websites GROUP BY nsfw"
+ },
+ "language_top20": [
+  {
+   "language": "en",
+   "count": 873
+  },
+  {
+   "language": "unknown",
+   "count": 391
+  },
+  {
+   "language": "zh-Hans",
+   "count": 307
+  },
+  {
+   "language": "id",
+   "count": 262
+  },
+  {
+   "language": "es",
+   "count": 260
+  },
+  {
+   "language": "tr",
+   "count": 221
+  },
+  {
+   "language": "ja",
+   "count": 185
+  },
+  {
+   "language": "vi",
+   "count": 184
+  },
+  {
+   "language": "fr",
+   "count": 166
+  },
+  {
+   "language": "pt-br",
+   "count": 162
+  },
+  {
+   "language": "ar",
+   "count": 151
+  },
+  {
+   "language": "multi",
+   "count": 117
+  },
+  {
+   "language": "pt",
+   "count": 108
+  },
+  {
+   "language": "th",
+   "count": 79
+  },
+  {
+   "language": "ru",
+   "count": 54
+  },
+  {
+   "language": "it",
+   "count": 33
+  },
+  {
+   "language": "ko",
+   "count": 27
+  },
+  {
+   "language": "de",
+   "count": 18
+  },
+  {
+   "language": "uk",
+   "count": 8
+  },
+  {
+   "language": "zh-Hant",
+   "count": 6
+  }
+ ],
+ "category_distribution": [
+  {
+   "category": "unknown",
+   "count": 3605
+  },
+  {
+   "category": "official",
+   "count": 22
+  }
+ ],
+ "source_rules_total": {
+  "value": 4802,
+  "source": "manga.db: SELECT COUNT(*) FROM source_rules"
+ },
+ "source_rules_per_ecosystem": [
+  {
+   "ecosystem": "Mihon",
+   "count": 1998
+  },
+  {
+   "ecosystem": "Kotatsu",
+   "count": 1267
+  },
+  {
+   "ecosystem": "Aidoku",
+   "count": 598
+  },
+  {
+   "ecosystem": "Paperback",
+   "count": 394
+  },
+  {
+   "ecosystem": "Venera",
+   "count": 275
+  },
+  {
+   "ecosystem": "Legado",
+   "count": 161
+  },
+  {
+   "ecosystem": "Others",
+   "count": 56
+  },
+  {
+   "ecosystem": "Cimoc",
+   "count": 53
+  }
+ ],
+ "website_sources_total": {
+  "value": 29985,
+  "source": "manga.db: SELECT COUNT(*) FROM website_sources"
+ },
+ "repositories_total": {
+  "value": 65,
+  "source": "manga.db: SELECT COUNT(*) FROM repositories"
+ },
+ "check_results": {
+  "total": 3627,
+  "http_status_buckets": [
+   {
+    "http_status": 200,
+    "count": 2128
+   },
+   {
+    "http_status": null,
+    "count": 945
+   },
+   {
+    "http_status": 403,
+    "count": 423
+   },
+   {
+    "http_status": 404,
+    "count": 38
+   },
+   {
+    "http_status": 401,
+    "count": 12
+   },
+   {
+    "http_status": 500,
+    "count": 10
+   },
+   {
+    "http_status": 525,
+    "count": 9
+   },
+   {
+    "http_status": 523,
+    "count": 9
+   },
+   {
+    "http_status": 429,
+    "count": 9
+   },
+   {
+    "http_status": 521,
+    "count": 8
+   },
+   {
+    "http_status": 503,
+    "count": 8
+   },
+   {
+    "http_status": 526,
+    "count": 6
+   },
+   {
+    "http_status": 400,
+    "count": 5
+   },
+   {
+    "http_status": 202,
+    "count": 4
+   },
+   {
+    "http_status": 502,
+    "count": 3
+   },
+   {
+    "http_status": 520,
+    "count": 2
+   },
+   {
+    "http_status": 410,
+    "count": 2
+   },
+   {
+    "http_status": 530,
+    "count": 1
+   },
+   {
+    "http_status": 522,
+    "count": 1
+   },
+   {
+    "http_status": 456,
+    "count": 1
+   },
+   {
+    "http_status": 412,
+    "count": 1
+   },
+   {
+    "http_status": 402,
+    "count": 1
+   },
+   {
+    "http_status": 204,
+    "count": 1
+   }
+  ],
+  "parked": 18,
+  "login_required": 18,
+  "captcha": 327,
+  "error_nonempty": 945,
+  "dns_ok": 3248,
+  "https_ok": 2682,
+  "source": "manga.db: check_results"
+ },
+ "sites_with_1plus_rule_file": {
+  "value": 3627,
+  "source": "manga.db: SELECT COUNT(DISTINCT website_id) FROM website_sources (all 3627)"
+ },
+ "sites_with_known_adapter": {
+  "value": 80,
+  "source": "site-inventory.csv: non-empty current_adapter, joined on domain"
+ },
+ "inventory_excluded_reason": [
+  {
+   "reason": "no-adapter-no-profile",
+   "count": 1207
+  },
+  {
+   "reason": "dead",
+   "count": 1062
+  },
+  {
+   "reason": "nsfw",
+   "count": 575
+  },
+  {
+   "reason": "(blank)",
+   "count": 320
+  },
+  {
+   "reason": "broken",
+   "count": 214
+  }
+ ],
+ "matrix_status": [
+  {
+   "status": "LIVE_DOWNLOAD_VERIFIED",
+   "count": 154
+  },
+  {
+   "status": "BLOCKED",
+   "count": 24
+  },
+  {
+   "status": "LIVE_HISTORICAL_2026-11-29",
+   "count": 22
+  },
+  {
+   "status": "UNREACHABLE",
+   "count": 20
+  },
+  {
+   "status": "ALIAS",
+   "count": 1
+  }
+ ],
+ "inventory_rows": {
+  "value": 3378,
+  "source": "git show HEAD:docs/site-integration/inventory/site-inventory.csv (pinned copy in docs/p25/ledger/inputs/)",
+  "note": "3627 DB rows collapse to 3378 inventory rows; the rest are alias/subdomain rows folded into alt_domains"
+ },
+ "input_drift": {
+  "what": "the P25.1 fix landed in the working tree while this audit ran (mtimes 11:18-11:20), so the repo HEAD and the working tree no longer agree about the nsfw exclusion. This audit reads the pinned HEAD copy so every number is reproducible from `git show HEAD:...`.",
+  "head_excluded_reason": [
+   {
+    "reason": "no-adapter-no-profile",
+    "count": 1207
+   },
+   {
+    "reason": "dead",
+    "count": 1062
+   },
+   {
+    "reason": "nsfw",
+    "count": 575
+   },
+   {
+    "reason": "(blank)",
+    "count": 320
+   },
+   {
+    "reason": "broken",
+    "count": 214
+   }
+  ],
+  "worktree_excluded_reason": [
+   {
+    "reason": "no-adapter-no-profile",
+    "count": 1535
+   },
+   {
+    "reason": "dead",
+    "count": 1296
+   },
+   {
+    "reason": "(blank)",
+    "count": 332
+   },
+   {
+    "reason": "broken",
+    "count": 216
+   }
+  ],
+  "head_nsfw_excluded": 575,
+  "worktree_nsfw_excluded": 0,
+  "worktree_new_columns": [
+   "content_rating",
+   "rating_source",
+   "age_gate",
+   "access_status"
+  ],
+  "worktree_rating_source": {
+   "upstream-nsfw": 3362,
+   "hostname": 14,
+   "override": 3
+  },
+  "consequence": "at HEAD the nsfw filter is a hard exclusion (575 rows); in the working tree it is gone and those rows are excluded only for dead/broken/no-adapter reasons, with content_rating carrying the label instead"
+ },
+ "profile_bundle": {
+  "profiles": 682,
+  "distinct_domains": 705,
+  "profiles_with_metadata_nsfw_true": 0,
+  "domains_nsfw1_in_db": 1
+ },
+ "final_counts": {
+  "total_sites": {
+   "value": 3627,
+   "source": "manga.db: SELECT COUNT(*) FROM websites"
+  },
+  "GENERAL_sites": {
+   "value": 3039,
+   "source": "manga.db: WHERE nsfw=0"
+  },
+  "ADULT_sites": {
+   "value": 588,
+   "source": "manga.db: WHERE nsfw=1"
+  },
+  "UNKNOWN_sites": {
+   "value": 0,
+   "source": "manga.db: WHERE nsfw IS NULL (0 rows)"
+  },
+  "LIVE_total": {
+   "value": 154,
+   "source": "site-test-matrix.csv: status=LIVE_DOWNLOAD_VERIFIED"
+  },
+  "GENERAL_LIVE": {
+   "value": 153,
+   "source": "matrix status=LIVE_DOWNLOAD_VERIFIED joined to manga.db nsfw"
+  },
+  "ADULT_LIVE": {
+   "value": 1,
+   "source": "matrix status=LIVE_DOWNLOAD_VERIFIED & manga.db nsfw=1",
+   "rows": [
+    "omegascans.org"
+   ]
+  },
+  "ALIAS": {
+   "value": 1,
+   "source": "matrix status=ALIAS"
+  },
+  "BLOCKED": {
+   "value": 24,
+   "source": "matrix status=BLOCKED"
+  },
+  "UNREACHABLE": {
+   "value": 20,
+   "source": "matrix status=UNREACHABLE"
+  },
+  "historical_LIVE": {
+   "value": 22,
+   "source": "matrix status=LIVE_HISTORICAL_2026-11-29"
+  },
+  "distinct_cbz_sha256": {
+   "value": 170,
+   "source": "matrix: COUNT(DISTINCT lower(cbz_sha256)) where non-empty"
+  },
+  "distinct_cbz_sha256_L7_rows": {
+   "value": 148,
+   "source": "matrix: DISTINCT cbz_sha256 where l7=yes"
+  },
+  "L8": {
+   "value": 147,
+   "source": "matrix: COUNT(*) where l8=yes"
+  },
+  "ADULT_LIVE_evidence_based": {
+   "value": 4,
+   "source": "matrix ADULT_LIVE + docs/site-integration/inventory/content-overrides.csv (3 rows reclassified ADULT with CBZ sha256 evidence)",
+   "note": "the report should publish 4 adult sites with download evidence: omegascans.org (matrix LIVE_DOWNLOAD_VERIFIED, nsfw=1) plus hentai1.io / nhentaiyaoi.com / yurionair.top (nsfw=0 upstream, ADULT by override, CBZ sha256 recorded, none present in site-test-matrix.csv)",
+   "rows": [
+    "hentai1.io",
+    "nhentaiyaoi.com",
+    "omegascans.org",
+    "yurionair.top"
+   ]
+  }
+ },
+ "access_status": [
+  {
+   "status": "PUBLIC",
+   "count": 2105
+  },
+  {
+   "status": "UNREACHABLE",
+   "count": 945
+  },
+  {
+   "status": "CAPTCHA",
+   "count": 327
+  },
+  {
+   "status": "UNKNOWN",
+   "count": 205
+  },
+  {
+   "status": "LOGIN_REQUIRED",
+   "count": 18
+  },
+  {
+   "status": "DEAD",
+   "count": 18
+  },
+  {
+   "status": "WAF_BLOCKED",
+   "count": 9
+  }
+ ],
+ "content_rating": [
+  {
+   "rating": "GENERAL",
+   "count": 3039
+  },
+  {
+   "rating": "ADULT",
+   "count": 588
+  }
+ ],
+ "probe_integrity": {
+  "check_results_with_final_url": 2682,
+  "final_url_host_differs_from_own_domain": 2682,
+  "final_url_host_equals_another_db_row": 0,
+  "verdict": "check_results appears mis-joined: 2526/2682 non-null final_url hosts are not the row's own domain, and 2136 point at a DIFFERENT row's domain. websites.final_url/title equal check_results exactly (0 mismatches), so both carry the same defect. access_status is therefore a row-level lower bound, not proof.",
+  "source": "tools/p25/ledger/finalurl_audit.py"
+ },
+ "access_status_variants": {
+  "ledger_this_file": {
+   "PUBLIC": 2105,
+   "UNREACHABLE": 945,
+   "CAPTCHA": 327,
+   "UNKNOWN": 205,
+   "LOGIN_REQUIRED": 18,
+   "DEAD": 18,
+   "WAF_BLOCKED": 9
+  },
+  "content_AccessFromCheck_HEAD": {
+   "PUBLIC": 2110,
+   "UNKNOWN": 1008,
+   "CAPTCHA": 336,
+   "WAF_BLOCKED": 96,
+   "DEAD": 58,
+   "LOGIN_REQUIRED": 18,
+   "PAYWALL": 1
+  },
+  "site_inventory_shipped": {
+   "(no row)": 3627
+  },
+  "why_they_differ": "three derivation rules are in play. This ledger follows the P25.1 brief: 403/503 count as WAF only with a challenge title in `title`, and error/DNS failure is UNREACHABLE. content.AccessFromCheck (content/content.go:101) turns every 401/403/451 into WAF_BLOCKED with no title test and maps check_status=error to UNKNOWN, which would report 423 WAF rows. site-inventory.csv ships a third, simplest rule (ok->PUBLIC, parked->DEAD, login->LOGIN_REQUIRED, captcha->CAPTCHA, everything else UNKNOWN) and never emits WAF_BLOCKED.",
+  "trust_note": "none is proof: check_results.final_url is mis-joined (stats.probe_integrity), so a 200/403 code may belong to a different site. The title-gated variant is the only one that even tries to validate the block, and it finds just 9."
+ },
+ "age_gate": {
+  "SELF_ATTEST": 0,
+  "UNKNOWN": 3627,
+  "evidence": "no age-attestation signal exists in any layer: websites has no age gate column, profile metadata in profiles-v1.json.gz carries only {name,language,region,nsfw} (0/682 declare a gate), and site-inventory.csv has an age_gate column that is UNKNOWN for all 3379 rows. docs/site-integration/inventory/inventory-notes.md:165 states the rule: \"age_gate is UNKNOWN unless a profile declares it\".",
+  "source": "docs/site-integration/inventory/inventory-notes.md:165; site-inventory.csv column age_gate; profile/data/profiles-v1.json.gz"
+ },
+ "dedup": {
+  "distinct_canonical_domains": 3365,
+  "alias_groups": 3438,
+  "alias_groups_multi_domain": 486,
+  "alias_evidence_mix": {
+   "base_domain+subdomain_of_base": 408,
+   "aliases_field": 67,
+   "aliases_field+base_domain+subdomain_of_base": 11
+  },
+  "rows_folded_into_a_group": 189,
+  "shared_host_bases_not_collapsed": {
+   "blogspot.com": 47,
+   "my.id": 26,
+   "wixsite.com": 1
+  },
+  "shared_host_note": "free-hosting bases (blogspot.com, *.my.id, ...) are deliberately NOT collapsed: each subdomain is a separate publisher, so the 48 blogspot blogs and 27 my.id comics stay separate resources. This is the one place where alias-groups.csv departs from 'same registrable domain = one resource'; collapsing them would silently lose 75 sites.",
+  "punycode_note": "canon() decodes xn-- hosts to Unicode; 0 collisions were produced, so the DB carries no punycode/Unicode duplicate pairs."
+ },
+ "adult_label_leaks": {
+  "count": 104,
+  "definition": "domains whose name contains an adult token but whose upstream nsfw label is 0. They are labelled GENERAL, so the frontier generator (tools/p23/frontier.py requires nsfw==\"no\") and build_inventory.py both wave them through.",
+  "with_hard_evidence": 18,
+  "named": [
+   {
+    "website_id": "w01018",
+    "domain": "hentai1.io",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "ADULT: p24 + p25 verified download (Tcb adapter): CBZ sha256 429eee21862b5c15ac419937f03c7f516568046038121abceee6c057d8b9693f, 18 pages",
+    "inventory_rating_source": "override",
+    "evidence_class": "content-overrides.csv"
+   },
+   {
+    "website_id": "w02449",
+    "domain": "nhentaiyaoi.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "ADULT: p24 + p25 verified download (Tcb adapter): CBZ sha256 609d6ffc8ccd2b089062ce4117b37382e923becfe2d88131035272eac773f981, 38 pages",
+    "inventory_rating_source": "override",
+    "evidence_class": "content-overrides.csv"
+   },
+   {
+    "website_id": "w03588",
+    "domain": "yurionair.top",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "ADULT: p24 + p25 verified download (Tcb adapter): CBZ sha256 cf581e64e8f8daea44721c09f7615b4936ce1bc6e801c22a80fed7dbd76149f9, 27 pages",
+    "inventory_rating_source": "override",
+    "evidence_class": "content-overrides.csv"
+   }
+  ],
+  "live_with_download_evidence": [
+   {
+    "website_id": "w03539",
+    "domain": "yaoiscan.me",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "LIVE_DOWNLOAD_VERIFIED",
+    "download_evidence": "yes",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "matrix LIVE + adult-looking host"
+   },
+   {
+    "website_id": "w03579",
+    "domain": "yuri-online.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "",
+    "matrix_status": "LIVE_DOWNLOAD_VERIFIED",
+    "download_evidence": "yes",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   }
+  ],
+  "rows": [
+   {
+    "website_id": "w00070",
+    "domain": "4porncomic.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00084",
+    "domain": "8muses.xxx",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00091",
+    "domain": "9hentai.uk",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00092",
+    "domain": "9hentai.us",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00221",
+    "domain": "arhentai.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00321",
+    "domain": "beta.hentaizone.xyz",
+    "nsfw": 0,
+    "inventory_nsfw": "yes",
+    "excluded_reason": "nsfw",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00341",
+    "domain": "blackparadiseyaoi.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00409",
+    "domain": "cartoonporn.to",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00623",
+    "domain": "de.wporncomics.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00676",
+    "domain": "doudoudoujin.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00680",
+    "domain": "doujin69.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w00691",
+    "domain": "doujinx-h.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00722",
+    "domain": "e-hentai.org",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w00724",
+    "domain": "eahentai.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00755",
+    "domain": "en.thehentai.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00773",
+    "domain": "es.wporncomics.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00790",
+    "domain": "exhentai.org",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00791",
+    "domain": "exhentai55ld2wyap5juskbm67czulomrouspdacjamjeloj7ugjbsad.onion",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00852",
+    "domain": "freeadultcomix.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00871",
+    "domain": "g.e-hentai.org",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w00999",
+    "domain": "hdporncomics.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01008",
+    "domain": "hentai-img.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w01009",
+    "domain": "hentai-ita.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w01010",
+    "domain": "hentai-one.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w01014",
+    "domain": "hentai.name",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w01017",
+    "domain": "hentai.yoga",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w01018",
+    "domain": "hentai1.io",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "ADULT: p24 + p25 verified download (Tcb adapter): CBZ sha256 429eee21862b5c15ac419937f03c7f516568046038121abceee6c057d8b9693f, 18 pages",
+    "inventory_rating_source": "override",
+    "evidence_class": "content-overrides.csv"
+   },
+   {
+    "website_id": "w01019",
+    "domain": "hentai18.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w01020",
+    "domain": "hentai18vn.top",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01021",
+    "domain": "hentai20.ink",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w01023",
+    "domain": "hentai20.lol",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w01027",
+    "domain": "hentaibox.top",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01028",
+    "domain": "hentaicb.xyz",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01029",
+    "domain": "hentaichan.live",
+    "nsfw": 0,
+    "inventory_nsfw": "yes",
+    "excluded_reason": "nsfw",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01030",
+    "domain": "hentaiclap.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01031",
+    "domain": "hentaiclub.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01032",
+    "domain": "hentaicomics.biz",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01035",
+    "domain": "hentaidad.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01036",
+    "domain": "hentaidatia.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01037",
+    "domain": "hentaideck.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01038",
+    "domain": "hentaidesi.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01042",
+    "domain": "hentaifc.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01043",
+    "domain": "hentaiforce.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01045",
+    "domain": "hentaifull.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01046",
+    "domain": "hentaifusion.me",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01050",
+    "domain": "hentaihvn.tv",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01051",
+    "domain": "hentaikai.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01061",
+    "domain": "hentaipaw.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01062",
+    "domain": "hentaipill.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01067",
+    "domain": "hentairun.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01072",
+    "domain": "hentaiteca.online",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01073",
+    "domain": "hentaithai.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01074",
+    "domain": "hentaithai.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01078",
+    "domain": "hentaivn.beer",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01082",
+    "domain": "hentaivn.su",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01083",
+    "domain": "hentaivnhot.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01086",
+    "domain": "hentaivv.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01091",
+    "domain": "hentaiyaoi.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01094",
+    "domain": "hentaizone.me",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01149",
+    "domain": "hqdesexo.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w01501",
+    "domain": "lhentai.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02068",
+    "domain": "mangaworldadult.org",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02244",
+    "domain": "megahentai.biz",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02302",
+    "domain": "mimihentai.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02398",
+    "domain": "neko-hentai.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w02441",
+    "domain": "nhentai.jp.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02442",
+    "domain": "nhentai.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02444",
+    "domain": "nhentai.website",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02449",
+    "domain": "nhentaiyaoi.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "ADULT: p24 + p25 verified download (Tcb adapter): CBZ sha256 609d6ffc8ccd2b089062ce4117b37382e923becfe2d88131035272eac773f981, 38 pages",
+    "inventory_rating_source": "override",
+    "evidence_class": "content-overrides.csv"
+   },
+   {
+    "website_id": "w02549",
+    "domain": "only-yuri-scan-trad.fr",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w02647",
+    "domain": "pornhwa.me",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02649",
+    "domain": "pornhwareader.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02650",
+    "domain": "pornhwascans.fr",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "broken",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02651",
+    "domain": "pornhwaz.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02653",
+    "domain": "pornsticky.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02670",
+    "domain": "pt.wporncomics.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02695",
+    "domain": "quadrinhosdesexo.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02835",
+    "domain": "rule34.xxx",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02873",
+    "domain": "sayhentai.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w02929",
+    "domain": "sexkomix2.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03046",
+    "domain": "superhentai.blog",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03108",
+    "domain": "thehentai.net",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03202",
+    "domain": "truyenhentaivn.club",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03289",
+    "domain": "v1.hentailib.org",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03319",
+    "domain": "v9.yaoi-chan.me",
+    "nsfw": 0,
+    "inventory_nsfw": "yes",
+    "excluded_reason": "nsfw",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03338",
+    "domain": "vi-hentai.pro",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w03345",
+    "domain": "vinahentai.best",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03414",
+    "domain": "webtoonhentai.org",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03461",
+    "domain": "wporncomics.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03464",
+    "domain": "wu55comic.xxx",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03524",
+    "domain": "yaoi.only-yuri-scan-trad.fr",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03525",
+    "domain": "yaoibar.gay",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03527",
+    "domain": "yaoifanclub.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03530",
+    "domain": "yaoihavenreborn.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03534",
+    "domain": "yaoimanga.es",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03539",
+    "domain": "yaoiscan.me",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "LIVE_DOWNLOAD_VERIFIED",
+    "download_evidence": "yes",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "matrix LIVE + adult-looking host"
+   },
+   {
+    "website_id": "w03540",
+    "domain": "yaoitr.fun",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "broken",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03547",
+    "domain": "yespornpics.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03579",
+    "domain": "yuri-online.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "",
+    "matrix_status": "LIVE_DOWNLOAD_VERIFIED",
+    "download_evidence": "yes",
+    "content_override": "",
+    "inventory_rating_source": "hostname",
+    "evidence_class": "inventory hostname signal"
+   },
+   {
+    "website_id": "w03581",
+    "domain": "yurigarden.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "dead",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03582",
+    "domain": "yurigarden.moe",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03587",
+    "domain": "yurinekoz.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   },
+   {
+    "website_id": "w03588",
+    "domain": "yurionair.top",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "ADULT: p24 + p25 verified download (Tcb adapter): CBZ sha256 cf581e64e8f8daea44721c09f7615b4936ce1bc6e801c22a80fed7dbd76149f9, 27 pages",
+    "inventory_rating_source": "override",
+    "evidence_class": "content-overrides.csv"
+   },
+   {
+    "website_id": "w03589",
+    "domain": "yurivan.com",
+    "nsfw": 0,
+    "inventory_nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile",
+    "matrix_status": "",
+    "download_evidence": "no",
+    "content_override": "",
+    "inventory_rating_source": "upstream-nsfw",
+    "evidence_class": "name only"
+   }
+  ]
+ }
+}

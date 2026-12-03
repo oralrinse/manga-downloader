@@ -1,0 +1,510 @@
+file,line,language,pattern,classification,note
+cmd/profiles_activate.go,93,go,if p.Metadata.Adult() && !activateAllowAdult {,active,authorization gate: ADULT profile needs --allow-adult
+cmd/profiles_activate.go,94,go,"return fmt.Errorf(""profile %q is classified ADULT; pass --allow-adult once you are authorized to use adult content on this machine"", activateID)",active,"error text says 'authorized', not 'unsupported'"
+cmd/profiles_activate.go,277,go,"profilesActivateCmd.Flags().BoolVar(&activateAllowAdult, ""allow-adult"", false,",active,--allow-adult flag (acknowledgement)
+cmd/profiles_activate.go,278,go,"""acknowledge that you are authorized to use adult content (required for ADULT-rated profiles)"")",active,flag help: 'authorized to use adult content'
+cmd/profiles_store.go,258,go,if p.Metadata.Adult() && !enableAllowAdult {,active,authorization gate: ADULT profile needs --allow-adult
+cmd/profiles_store.go,259,go,"return fmt.Errorf(""profile %q is classified ADULT; pass --allow-adult once you are authorized to use adult content on this machine"", enableID)",active,"error text says 'authorized', not 'unsupported'"
+cmd/profiles_store.go,674,go,"profilesEnableCmd.Flags().BoolVar(&enableAllowAdult, ""allow-adult"", false,",active,--allow-adult flag (acknowledgement)
+cmd/profiles_store.go,675,go,"""acknowledge that you are authorized to use adult content (required for ADULT-rated profiles)"")",active,flag help: 'authorized to use adult content'
+grabber/mkissa.go,101,go,"variables := fmt.Sprintf(`{""_id"":%q,""search"":{""allowAdult"":false,""allowUnknown"":false,""denyEcchi"":false,""lite"":false,""forMe"":false}}`, id)",active,search body hard-codes allowAdult:false (capability limit)
+tools/p23/analyze_inventory.py,108,python,"and r[""nsfw""].lower() != ""true""",active,candidate set requires nsfw != true
+tools/p23/build_queues.py,33,python,"non = [r for r in rs if r[""nsfw""] != ""yes""]",active,non-adult subset computed
+tools/p23/build_queues.py,46,python,"if r[""nsfw""] == ""yes"":",active,queue builder drops nsfw==yes
+tools/p23/collect_live.py,13,python,"ADULT_WORDS = (""porn"", ""hentai"", ""sex"", ""adult"", ""18+"", ""xxx"", ""nsfw"",",active,ADULT_WORDS keyword list
+tools/p23/collect_live.py,17,python,def is_adult(site):,active,is_adult() definition
+tools/p23/collect_live.py,19,python,return any(w in s for w in ADULT_WORDS),active,substring match on host
+tools/p23/collect_live.py,63,python,"""adult"": is_adult(site),",active,records adult flag
+tools/p23/collect_live.py,91,python,"for r in rows if not r[""l8""] and not r[""adult""] and r[""series_url""]]",active,L8 job selection excludes adult records
+tools/p23/frontier.py,1,python,"""""""P23 frontier extraction: alive, non-adult sites with no known adapter family.",active,"frontier is 'alive, non-adult sites'"
+tools/p23/frontier.py,27,python,"and r[""nsfw""] == ""no""",active,query keeps only nsfw==no
+tools/p23/mk_family_jobs.py,21,python,"ADULT = (""porn"", ""hentai"", ""sex"", ""adult"", ""18+"", ""xxx"", ""nsfw"", ""doujin"", ""lewd"", ""smut"", ""milf"")",active,ADULT token list
+tools/p23/mk_family_jobs.py,55,python,if any(w in site.lower() for w in ADULT):,active,family job dropped on token match
+tools/p23/mk_round.py,5,python,"site (adult sites are dropped), copies each CBZ into the evidence archive",active,module docstring: 'adult sites are dropped'
+tools/p23/mk_round.py,33,python,"ADULT_WORDS = (""porn"", ""hentai"", ""sex"", ""adult"", ""18+"", ""xxx"", ""nsfw"", ""doujin"",",active,ADULT_WORDS keyword list used as a semantic filter
+tools/p23/mk_round.py,72,python,def is_adult(site: str) -> bool:,active,is_adult() definition
+tools/p23/mk_round.py,74,python,return any(w in s for w in ADULT_WORDS),active,substring match on host; yurionair.top escapes it
+tools/p23/mk_round.py,125,python,if not site or is_adult(site):,active,load_live drops the record before archiving
+tools/p23/mk_round.py,155,python,"""ledger recorded a verified download (adult content, aliases)"")",active,--exclude help advertises adult exclusion (manual deny list)
+tools/p23/mk_round.py,170,python,"print(f""live (non-adult) sites: {len(live)}"")",active,prints 'live (non-adult) sites'
+tools/p23/split_profiles.py,6,python,"ADULT = (""porn"", ""hentai"", ""sex"", ""adult"", ""18+"", ""xxx"", ""nsfw"", ""doujin"", ""lewd"", ""smut"", ""milf"")",active,ADULT token list
+tools/p23/split_profiles.py,18,python,if any(a in blob for a in ADULT):,active,candidate dropped on token match
+tools/p23/split_profiles.py,29,python,"print(f""kept={len(keep)} dropped_adult={len(dropped)} {dropped}"")",active,prints dropped_adult
+tools/p23/sweep_size.py,41,python,"if status == ""ok"" and nsfw == ""no"":",active,non-adult + ok sizing subset
+tools/p25/profiles/build_profiles_adult.py,180,python,"ap.add_argument(""--allow-adult"", action=""store_true"")",active,--allow-adult defaults off: adult profiles omitted from stock bundle
+tools/p25/profiles/build_profiles_adult.py,225,python,if not allow_adult:,active,without the flag nsfw=1 sites are excluded from generation
+tools/p25/profiles/build_profiles_adult.py,226,python,"stats[""excluded_nsfw""] += 1",active,counts excluded_nsfw
+tools/p25/profiles/build_profiles_adult.py,244,python,"if (site[""nsfw""] and not allow_adult) or not base_domain:",active,continue skips every nsfw site unless --allow-adult
+tools/p25/profiles/build_profiles_adult.py,270,python,"""nsfw"": bool(site[""nsfw""]) if allow_adult else False,",active,nsfw metadata only set when --allow-adult
+tools/site-audit/build_stats.py,50,python,"inv_eligible = [r for r in inv if not r[""excluded_reason""] and r[""nsfw""] == ""no""]",active,inv_eligible requires nsfw=='no'; report-only
+tools/site-audit/probe_family.py,26,python,"and not rows[d][""nsfw""] and d not in skip]",active,probe candidates filtered with not rows[d]['nsfw']
+tools/site-audit/probe_madara.py,24,python,"and not rows[d][""nsfw""] and d not in skip]",active,probe candidates filtered with not rows[d]['nsfw']
+HEAD^:catalog/catalog_test.go,155,go,if s.NSFW {,removed,deleted by fcfd221: test asserted an NSFW site must not leak into search
+HEAD^:catalog/catalog_test.go,159,go,got = c.Search(Filter{IncludeNSFW: true}),removed,deleted by fcfd221: test that pinned the IncludeNSFW opt-in
+HEAD^:catalog/query.go,41,go,if s.NSFW && !f.IncludeNSFW {,removed,deleted by fcfd221: catalog search dropped NSFW sites by default
+HEAD^:catalog/schema.go,361,go,if sites[i].NSFW != sites[j].NSFW {,removed,deleted by fcfd221: SortSites pushed NSFW sites last
+HEAD^:catalog/schema.go,362,go,return !sites[i].NSFW,removed,deleted by fcfd221: NSFW-last ordering key
+HEAD^:cmd/profiles_activate.go,92,go,if p.Metadata.NSFW && activateAuth != profile.AuthTestFixture {,removed,deleted by fcfd221: NSFW profile could not be activated live
+HEAD^:cmd/profiles_activate.go,93,go,"return fmt.Errorf(""profile %q is NSFW and cannot be activated live"", activateID)",removed,deleted by fcfd221: the 'technically unusable' error removed
+HEAD^:cmd/profiles_store.go,257,go,if p.Metadata.NSFW && enableAuth != profile.AuthTestFixture {,removed,deleted by fcfd221: NSFW profile could not be enabled
+HEAD^:cmd/profiles_store.go,258,go,"return fmt.Errorf(""profile %q is NSFW and cannot be enabled"", enableID)",removed,deleted by fcfd221: the 'technically unusable' error removed
+HEAD^:grabber/generic.go,178,go,if p.Metadata.NSFW {,removed,deleted by fcfd221: adapter refused to identify an adult profile
+HEAD^:grabber/generic_test.go,200,go,func TestProfileAdapterRejectsNSFW(t *testing.T) {,removed,deleted by fcfd221: test that pinned the adult rejection
+HEAD^:tools/site-audit/build_inventory.py,443,python,if nsfw:,removed,deleted by fcfd221: nsfw forced excluded_reason=nsfw
+HEAD^:tools/site-audit/build_inventory.py,444,python,"excluded = ""nsfw""",removed,deleted by fcfd221: content label used as exclusion reason
+HEAD^:tools/site-audit/build_inventory.py,505,python,"eligible = [r for r in rows if r[""excluded_reason""] == """" and r[""nsfw""] == ""no""]",removed,deleted by fcfd221: test-eligible required nsfw=no
+catalog/query.go,19,go,"// pre-filtered feed, so adult sites are listed like any other.",removed,comment: no pre-filtered feed
+catalog/query.go,24,go,// IncludeNSFW is the pre-classification switch. It is retained so old,removed,IncludeNSFW retained but documented as doing nothing
+catalog/query.go,26,go,// anything: adult sites are included by default now.,removed,comment: adult sites are included by default now
+catalog/schema.go,423,go,"// ordering key: an adult site that answers is as usable as any other, and the",removed,comment: the old NSFW-last sort encoded the removed filter
+catalog/schema.go,424,go,"// old ""NSFW last"" rule encoded the filter this round removes.",removed,comment: old 'NSFW last' rule removed
+docs/p25/ledger/inputs/build_inventory-HEAD.py,443,python,if nsfw:,removed,HEAD behaviour: excluded_reason=nsfw
+docs/p25/ledger/inputs/build_inventory-HEAD.py,444,python,"excluded = ""nsfw""",removed,HEAD behaviour: `excluded = 'nsfw'`
+docs/p25/ledger/inputs/build_inventory-HEAD.py,505,python,"eligible = [r for r in rows if r[""excluded_reason""] == """" and r[""nsfw""] == ""no""]",removed,HEAD eligibility required nsfw=='no'
+grabber/generic.go,178,go,// Content classification is not an identification rule. A profile's adult,removed,comment documenting removal of the NSFW short-circuit
+grabber/generic.go,179,go,"// label used to short-circuit here, which made every adult site invisible",removed,comment: adult label used to short-circuit
+grabber/generic.go,181,go,// identical to a general one. Whether an adult profile may be *used* is a,removed,comment/documentation of the removed rule
+tools/site-audit/pick_candidates.py,30,python,# P25.1: content classification is not a candidate filter. An adult site with,removed,comment: content classification is not a candidate filter
+catalog/catalog_test.go,35,go,"Status: ""ok"", NSFW: true,",display-only,test pin/fixture
+catalog/catalog_test.go,146,go,"// a complete directory, so an unfiltered search no longer hides adult sites.",display-only,test pin/fixture
+catalog/catalog_test.go,162,go,"if got := c.Search(Filter{ContentRatings: []string{""adult""}}); len(got) != 1 || got[0].ID != ""w00003"" {",display-only,test pin/fixture
+catalog/catalog_test.go,163,go,"t.Fatalf(""adult filter: %+v"", got)",display-only,test pin/fixture
+catalog/catalog_test.go,172,go,if got := c.Search(Filter{IncludeNSFW: true}); len(got) != 3 {,display-only,test pin/fixture
+catalog/catalog_test.go,173,go,"t.Fatalf(""IncludeNSFW search: got %d sites, want 3"", len(got))",display-only,test pin/fixture
+catalog/catalog_test.go,192,go,"if s := byID[""w00003""]; s.ContentRating != ContentAdult || s.AccessStatus != AccessPublic {",display-only,test pin/fixture
+catalog/catalog_test.go,193,go,"t.Fatalf(""adult/ok site = %+v"", s)",display-only,test pin/fixture
+catalog/catalog_test.go,206,go,"[]byte(`""nsfw"":true`),",display-only,test pin/fixture
+catalog/catalog_test.go,207,go,"[]byte(`""nsfw"":true,""content_rating"":""TEEN"",""age_gate"":""SELF_ATTEST"",""access_status"":""PAYWALL""`), 1)",display-only,test pin/fixture
+catalog/catalog_test.go,209,go,"t.Fatal(""fixture did not contain the expected nsfw field"")",display-only,test pin/fixture
+catalog/catalog_test.go,215,go,var adult Site,display-only,test pin/fixture
+catalog/catalog_test.go,218,go,adult = s,display-only,test pin/fixture
+catalog/catalog_test.go,221,go,if adult.ContentRating != ContentTeen || adult.AgeGate != AgeGateSelfAttest || adult.AccessStatus != AccessPaywall {,display-only,test pin/fixture
+catalog/catalog_test.go,222,go,"t.Fatalf(""explicit classification was overwritten: %+v"", adult)",display-only,test pin/fixture
+catalog/catalog_test.go,224,go,if !adult.NSFW {,display-only,test pin/fixture
+catalog/catalog_test.go,244,go,if c.Stats().ByContent[ContentAdult] != 1 {,display-only,test pin/fixture
+catalog/catalog_test.go,245,go,"t.Fatalf(""adult count = %d, want 1"", c.Stats().ByContent[ContentAdult])",display-only,test pin/fixture
+catalog/query.go,17,go,"// (GENERAL, TEEN, ADULT, UNKNOWN). Empty, or containing ""all"", means",display-only,classification data/accessor; no exclusion
+catalog/query.go,27,go,IncludeNSFW bool,display-only,classification data/accessor; no exclusion
+catalog/query.go,190,go,"NSFW          int            `json:""nsfw""`",display-only,classification data/accessor; no exclusion
+catalog/query.go,226,go,if s.NSFW {,display-only,classification data/accessor; no exclusion
+catalog/query.go,227,go,st.NSFW++,display-only,classification data/accessor; no exclusion
+catalog/schema.go,59,go,// NSFW is the upstream label exactly as exported by MangaResources. It is,display-only,classification data/accessor; no exclusion
+catalog/schema.go,62,go,"NSFW       bool   `json:""nsfw""`",display-only,classification data/accessor; no exclusion
+catalog/schema.go,76,go,"// Content classification. ADULT says nothing about whether the site works, and",display-only,classification data/accessor; no exclusion
+catalog/schema.go,77,go,"// GENERAL is the upstream ""not labelled NSFW"" value, not a content inspection.",display-only,classification data/accessor; no exclusion
+catalog/schema.go,84,go,ContentAdult   = content.Adult,display-only,classification data/accessor; no exclusion
+catalog/schema.go,99,go,"// ContentRating: an ADULT site with PUBLIC access is technically usable, and a",display-only,classification data/accessor; no exclusion
+catalog/schema.go,117,go,"// have is the upstream boolean, so nsfw=1 becomes ADULT and nsfw=0 becomes",display-only,classification data/accessor; no exclusion
+catalog/schema.go,118,go,"// GENERAL (its documented meaning upstream: ""not marked NSFW""). There is no",display-only,classification data/accessor; no exclusion
+catalog/schema.go,122,go,"s.ContentRating = content.Rating(s.ContentRating, s.NSFW)",display-only,classification data/accessor; no exclusion
+cmd/catalog.go,43,go,"fmt.Printf(""sites       %d (general %d, adult %d, unknown %d)\n"",",display-only,CLI display and opt-in --rating/--nsfw flags
+cmd/catalog.go,44,go,"st.Sites, st.ByContent[catalog.ContentGeneral], st.ByContent[catalog.ContentAdult],",display-only,CLI display and opt-in --rating/--nsfw flags
+cmd/catalog.go,64,go,searchNSFW      bool,display-only,CLI display and opt-in --rating/--nsfw flags
+cmd/catalog.go,90,go,"IncludeNSFW:    searchNSFW,",display-only,CLI display and opt-in --rating/--nsfw flags
+cmd/catalog.go,217,go,"fmt.Printf(""content      %s (upstream nsfw=%t)\n"", s.ContentRating, s.NSFW)",display-only,CLI display and opt-in --rating/--nsfw flags
+cmd/catalog.go,242,go,"""limit results to GENERAL, TEEN, ADULT or UNKNOWN (repeatable or comma separated; default: all)"")",display-only,CLI display and opt-in --rating/--nsfw flags
+cmd/catalog.go,245,go,"catalogSearchCmd.Flags().BoolVar(&searchNSFW, ""nsfw"", false,",display-only,CLI display and opt-in --rating/--nsfw flags
+cmd/catalog.go,246,go,"""deprecated: adult sites are included by default; kept so old invocations keep working"")",display-only,CLI display and opt-in --rating/--nsfw flags
+cmd/profiles_activate.go,32,go,activateAllowAdult bool,display-only,flag variable for the authorization gate
+cmd/profiles_store.go,42,go,enableAllowAdult bool,display-only,flag variable for the authorization gate
+content/content.go,5,go,// questions used to be collapsed into one boolean (`nsfw`):,display-only,classification data/accessor; no exclusion
+content/content.go,11,go,// Keeping them apart is what lets an ADULT site with PUBLIC access be treated,display-only,classification data/accessor; no exclusion
+content/content.go,24,go,"// ""not labelled NSFW"" value, not a content inspection, and UNKNOWN means the",display-only,classification data/accessor; no exclusion
+content/content.go,25,go,// source said nothing at all — it is never a synonym for ADULT.,display-only,classification data/accessor; no exclusion
+content/content.go,29,go,"Adult   = ""ADULT""",display-only,classification data/accessor; no exclusion
+content/content.go,55,go,"General: General, Teen: Teen, Adult: Adult, Unknown: Unknown,",display-only,classification data/accessor; no exclusion
+content/content.go,73,go,"func Rating(explicit string, nsfw bool) string {",display-only,classification data/accessor; no exclusion
+content/content.go,77,go,if nsfw {,display-only,classification data/accessor; no exclusion
+content/content.go,78,go,return Adult,display-only,classification data/accessor; no exclusion
+content/content.go,143,go,// IsAdult reports whether a classification is the adult one. Callers must use,display-only,classification data/accessor; no exclusion
+content/content.go,145,go,func IsAdult(rating string) bool { return normalize(rating) == Adult },display-only,classification data/accessor; no exclusion
+content/content_test.go,8,go,nsfw     bool,display-only,test pin/fixture
+content/content_test.go,12,go,"{"""", true, Adult},",display-only,test pin/fixture
+content/content_test.go,13,go,"{""adult"", false, Adult},",display-only,test pin/fixture
+content/content_test.go,16,go,"{""bogus"", true, Adult},  // unrecognised explicit value is ignored",display-only,test pin/fixture
+content/content_test.go,20,go,"if got := Rating(c.explicit, c.nsfw); got != c.want {",display-only,test pin/fixture
+content/content_test.go,21,go,"t.Errorf(""Rating(%q,%v) = %q, want %q"", c.explicit, c.nsfw, got, c.want)",display-only,test pin/fixture
+content/content_test.go,70,go,func TestIsAdult(t *testing.T) {,display-only,test pin/fixture
+content/content_test.go,71,go,"if !IsAdult(Adult) || !IsAdult(""adult"") {",display-only,test pin/fixture
+content/content_test.go,72,go,"t.Fatal(""adult rating not detected"")",display-only,test pin/fixture
+content/content_test.go,75,go,if IsAdult(r) {,display-only,test pin/fixture
+content/content_test.go,76,go,"t.Fatalf(""%q treated as adult"", r)",display-only,test pin/fixture
+docs/p25/ledger/inputs/build_inventory-HEAD.py,65,python,"""profile_enabled"", ""profile_verified"", ""broken"", ""nsfw"",",display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,209,python,"""SELECT website_id, name, aliases, domain, base_domain, repos, files, nsfw, """,display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,311,python,"""nsfw"": False,",display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,325,python,"s[""nsfw""] = s[""nsfw""] or bool(w[""nsfw""])",display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,415,python,"nsfw = s[""nsfw""]",display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,416,python,if not nsfw:,display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,417,python,"nsfw = any(bool((p.get(""metadata"") or {}).get(""nsfw"")) for p in profs)",display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,418,python,if not nsfw and w is not None:,display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,419,python,"nsfw = bool(w[""nsfw""])",display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,477,python,"""nsfw"": ""yes"" if nsfw else ""no"",",display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,538,python,"f""test-eligible rows (excluded_reason empty & nsfw=no): {len(eligible)}"",",display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,542,python,"f""nsfw=yes: {sum(1 for r in rows if r['nsfw'] == 'yes')}"",",display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,594,python,"""seinagi: websites.adulto/online/reader.seinagi.org.es all carry base_domain='org.es' """,display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,622,python,"""excluded_reason precedence is nsfw > broken > dead > no-adapter-no-profile; only one """,display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,628,python,"""test-eligible = excluded_reason empty AND nsfw=no. It is a static/upstream-data label, not """,display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,630,python,"""nsfw uses only profile metadata.nsfw and websites.nsfw; no content classification."",",display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,647,python,"md.append(f""- Test-eligible rows (`excluded_reason` empty and `nsfw=no`): **{len(eligible)}**"")",display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,650,python,"f""`nsfw=yes`: **{sum(1 for r in rows if r['nsfw'] == 'yes')}**. """,display-only,audit/ledger artifact (not product code)
+docs/p25/ledger/inputs/build_inventory-HEAD.py,652,python,"f""{broken_rows - by_excl.get('broken', 0)} as `nsfw` (higher precedence)."")",display-only,audit/ledger artifact (not product code)
+grabber/fanfox.go,52,go,"http.SetCookie(domain, ""isAdult"", ""1"")",display-only,age-consent cookie enables access; not an exclusion
+grabber/generic_test.go,200,go,// TestProfileAdapterRecognisesAdultProfile pins the P25.1 decision: an adult,display-only,test pin/fixture
+grabber/generic_test.go,203,go,// markup that identifies a general site identifies an adult one.,display-only,test pin/fixture
+grabber/generic_test.go,204,go,func TestProfileAdapterRecognisesAdultProfile(t *testing.T) {,display-only,test pin/fixture
+grabber/generic_test.go,208,go,set.Profiles[0].Metadata.NSFW = true,display-only,test pin/fixture
+grabber/generic_test.go,209,go,"set.Profiles[0].Metadata.ContentRating = ""ADULT""",display-only,test pin/fixture
+grabber/generic_test.go,215,go,"t.Fatalf(""adult profile failed identification: %v"", err)",display-only,test pin/fixture
+grabber/generic_test.go,218,go,"t.Fatal(""adult profile not recognised"")",display-only,test pin/fixture
+grabber/generic_test.go,220,go,"if a.prof.Metadata.Rating() != ""ADULT"" {",display-only,test pin/fixture
+grabber/generic_test.go,221,go,"t.Fatalf(""rating = %q, want ADULT"", a.prof.Metadata.Rating())",display-only,test pin/fixture
+grabber/mangahere.go,92,go,"Headers: map[string]string{""Cookie"": ""isAdult=1""},",display-only,age-consent cookie enables access; not an exclusion
+grabber/mangahere.go,115,go,// click-through flag it serves a 16 KiB #checkAdult notice with no,display-only,age-consent cookie enables access; not an exclusion
+grabber/mangahere.go,117,go,"// isAdult=1 is what comic.js sets from the ""I am 18"" button",display-only,age-consent cookie enables access; not an exclusion
+grabber/mangahere.go,118,go,"// ($.cookie(""isAdult"", 1)) - it is a consent flag, not a session or an",display-only,age-consent cookie enables access; not an exclusion
+grabber/mangahere.go,121,go,"Headers: map[string]string{""Cookie"": ""isAdult=1""},",display-only,age-consent cookie enables access; not an exclusion
+grabber/mangahere.go,171,go,// The site serves it instead of the series page when the isAdult consent cookie,display-only,age-consent cookie enables access; not an exclusion
+grabber/mangahere.go,172,go,// is missing; the response is a normal 200 with a #checkAdult notice and no,display-only,age-consent cookie enables access; not an exclusion
+grabber/mangahere.go,176,go,"if doc.Find(""#checkAdult"").Length() == 0 {",display-only,age-consent cookie enables access; not an exclusion
+grabber/mangahere.go,182,go,"return errors.New(""mangahere: the series page answered with its age-consent notice (#checkAdult) instead of the chapter list; the isAdult consent cookie was not honoured"")",display-only,age-consent cookie enables access; not an exclusion
+grabber/mangahere_agegate_test.go,14,go,// is the real response www.mangahere.cc gives without the isAdult consent cookie,display-only,test pin/fixture
+grabber/mangahere_agegate_test.go,15,go,"// (16,350 bytes, #checkAdult notice, zero chapter rows). Before this check the",display-only,test pin/fixture
+grabber/mangahere_agegate_test.go,42,go,"<div id=""checkAdult""><a href=""#"">I am 18 or older</a></div>",display-only,test pin/fixture
+profile/profile.go,94,go,// NSFW is the upstream label as published by the research bundle. It is,display-only,classification data/accessor; no exclusion
+profile/profile.go,96,go,"NSFW bool `json:""nsfw,omitempty""`",display-only,classification data/accessor; no exclusion
+profile/profile.go,100,go,"// of each other — an ADULT profile may be publicly reachable, and a",display-only,classification data/accessor; no exclusion
+profile/profile.go,110,go,"func (m Metadata) Rating() string { return content.Rating(m.ContentRating, m.NSFW) }",display-only,classification data/accessor; no exclusion
+profile/profile.go,112,go,// Adult reports whether the profile is classified as adult content. It is a,display-only,classification data/accessor; no exclusion
+profile/profile.go,114,go,func (m Metadata) Adult() bool { return content.IsAdult(m.Rating()) },display-only,classification data/accessor; no exclusion
+profile/profile.go,260,go,"case content.General, content.Teen, content.Adult, content.Unknown:",display-only,classification data/accessor; no exclusion
+tools/p11/metrics.py,14,python,"print(""nsfw"", Counter(r[""nsfw""] for r in rows))",display-only,historical analysis/report script
+tools/p11/mihon_family_scan.py,22,python,"""GigaViewer"", ""ComiciViewer"", ""Iken"", ""Yiimanga"", ""MangaHub"", ""GalleryAdults""}",display-only,historical analysis/report script
+tools/p11/q_bakamh.py,7,python,"""select website_id,name,domain,base_domain,language,nsfw,check_status,license_status from websites """,display-only,historical analysis/report script
+tools/p11/zh_analysis.py,29,python,"""MangaHub"", ""PizzaReader"", ""WPComics"", ""Iken"", ""Yiimanga"", ""GalleryAdults"",",display-only,historical analysis/report script
+tools/p11/zh_analysis.py,140,python,"""nsfw"": s[""nsfw""], ""primary_eco"": s[""primary_ecosystem""],",display-only,historical analysis/report script
+tools/p11/zh_inventory.py,47,python,"print(f""{w['website_id']}\t{w['language']}\t{w['base_domain']}\t{w['url']}\t{w['name']}\t{w['nsfw']}\t{desc}"")",display-only,historical analysis/report script
+tools/p11/zh_inventory.py,49,python,"print(""\n== nsfw / license_status =="")",display-only,historical analysis/report script
+tools/p11/zh_inventory.py,50,python,"for r in c.execute(""select nsfw, license_status, count(*) n from websites where language like 'zh%' or languages like '%zh%' group by nsfw, license_status""):",display-only,historical analysis/report script
+tools/p23/analyze_inventory.py,57,python,"print(""\n== nsfw"")",display-only,statistics/print
+tools/p23/analyze_inventory.py,58,python,"print("" "", Counter(r[""nsfw""] for r in inv))",display-only,statistics/print
+tools/p23/analyze_inventory.py,62,python,"# cross: family known, no adapter, not nsfw, no profile",display-only,statistics/print
+tools/p23/analyze_inventory.py,70,python,"print(""  nsfw:"", Counter(r[""nsfw""] for r in fam_no_adapter))",display-only,statistics/print
+tools/p23/analyze_inventory.py,101,python,"# candidate set: family known OR adapter family-ish, not in registry/bundle, not nsfw",display-only,statistics/print
+tools/p23/analyze_inventory.py,112,python,"print(""\ncandidate rows (family known, not covered, non-nsfw):"", len(cand),",display-only,statistics/print
+tools/p23/build_queues.py,15,python,"""GigaViewer"", ""ComiciViewer"", ""Iken"", ""Yiimanga"", ""GalleryAdults""}",display-only,statistics/print
+tools/p23/build_queues.py,34,python,"print(f""  {fam:20s} all={len(rs):4d} ok={len(ok):4d} non-nsfw={len(non):4d} """,display-only,statistics/print
+tools/p23/build_queues.py,35,python,"f""ok&non-nsfw={len([r for r in ok if r['nsfw']!='yes']):4d}"")",display-only,statistics/print
+tools/p23/build_queues.py,69,python,"""http_status"", ""final_url"", ""nsfw"", ""broken"", ""ecosystems"", ""rule_files"",",display-only,statistics/print
+tools/p23/classify_unknown.py,32,python,"""MangaHub"", ""GalleryAdults"", ""MangaStream"", ""MangaStreamTheme"",",display-only,statistics/print
+tools/p23/classify_unknown.py,145,python,"""nsfw"": row[""nsfw""],",display-only,statistics/print
+tools/p23/collect_live.py,76,python,"print(f""live sites: {len(rows)}  (adult {sum(1 for r in rows if r['adult'])})  """,display-only,statistics/print
+tools/p23/collect_live.py,80,python,"adult = ""ADULT"" if r[""adult""] else """"",display-only,statistics/print
+tools/p23/collect_live.py,81,python,"print(f""  {flag} {r['site']:32} {str(r['adapter']):12} p={r['pages']} {adult}"")",display-only,statistics/print
+tools/p23/crosstab.py,37,python,"print(""\nnon-nsfw, ok, with a rule file count>0:"")",display-only,statistics/print
+tools/p23/crosstab.py,38,python,"n = [r for r in rows if r[""nsfw""] != ""yes"" and r[""check_status""] == ""ok"" and int(r[""n_files""]) > 0]",display-only,statistics/print
+tools/p23/split_profiles.py,1,python,"""""""Split profile-activation jobs into N files, filtering adult-looking candidates.""""""",display-only,statistics/print
+tools/p23/sweep_size.py,1,python,"""""""Join bundle profiles (612 untested) with inventory reachability + nsfw, to size the C1 sweep.""""""",display-only,statistics/print
+tools/p23/sweep_size.py,37,python,"nsfw = i[""nsfw""] if i else ""?""",display-only,statistics/print
+tools/p23/sweep_size.py,38,python,"st[(p[""family""], status, nsfw)] += 1",display-only,statistics/print
+tools/p23/sweep_size.py,39,python,"rows.append((p[""profile_id""], p[""family""], dom, status, nsfw,",display-only,statistics/print
+tools/p23/sweep_size.py,44,python,"print(""\nuntested profiles by (family, check_status, nsfw) — top 30:"")",display-only,statistics/print
+tools/p23/sweep_size.py,48,python,"print(""\nnon-nsfw + ok untested per family:"", dict(fam_ok), ""total"", sum(fam_ok.values()))",display-only,statistics/print
+tools/p23/sweep_size.py,53,python,"w.writerow([""profile_id"", ""family"", ""domain"", ""check_status"", ""nsfw"", ""notes"", ""name""])",display-only,statistics/print
+tools/p25/ledger/bucket_probe.py,45,python,"rows = [dict(r) for r in con.execute(""SELECT website_id,name,domain,base_domain,nsfw,check_status,http_status,title,notes FROM websites"")]",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/bucket_probe.py,46,python,"nsfw_rows=[r for r in rows if r[""nsfw""]==1]",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/bucket_probe.py,47,python,"print(""nsfw=1"", len(nsfw_rows))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/bucket_probe.py,49,python,for r in nsfw_rows:,display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/bucket_probe.py,71,python,"print(""\n### rows with a profile:"", sum(1 for r in nsfw_rows if prof_dom.get(rk(r[""domain""])) or prof_dom.get(rk(r[""base_domain""]))))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/bucket_probe.py,72,python,"print(""### rows in matrix:"", sum(1 for r in nsfw_rows if matd.get(rk(r[""domain""])) or matd.get(rk(r[""base_domain""]))))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/bucket_probe.py,73,python,"print(""### rows in inventory:"", sum(1 for r in nsfw_rows if invd.get(rk(r[""domain""])) or invd.get(rk(r[""base_domain""]))))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/bucket_probe.py,74,python,"print(""### excluded_reason distribution for nsfw=1:"",",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/bucket_probe.py,75,python,"collections.Counter((invd.get(rk(r[""domain""])) or invd.get(rk(r[""base_domain""])) or {}).get(""excluded_reason"",""MISSING"") for r in nsfw_rows))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/bucket_probe.py,76,python,# profile covered nsfw,display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/bucket_probe.py,78,python,"nsfw_by_dom={rk(r[""domain""]):r[""nsfw""] for r in rows}",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/bucket_probe.py,79,python,"print(""\nprofile domains"", len(pd), ""nsfw=1 among them"", sum(1 for d in pd if nsfw_by_dom.get(d)==1))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,187,python,"nsfw = s[""nsfw""]",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,199,python,"""nsfw_raw"": """" if nsfw is None else str(nsfw),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,200,python,"""content_rating"": ""UNKNOWN"" if nsfw is None else (""ADULT"" if nsfw == 1 else ""GENERAL""),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,236,python,"nsfw_map = {rk(s[""domain""]): s[""nsfw""] for s in sites}",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,237,python,"for s in sites: nsfw_map.setdefault(site_c[s[""website_id""]], s[""nsfw""])",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,238,python,mat_dom_ns = {d: nsfw_map.get(d) for d in mat_d},display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,246,python,"stat[""distinct_canonical_domains""] = {""value"": len(db_canons), ""source"": ""manga.db: COUNT(DISTINCT base_domain) reparsed with 2-level suffix guard (1 row repaired: adulto.seinagi.o",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,247,python,"stat[""nsfw_counts""] = {""0"": sum(1 for s in sites if s[""nsfw""] == 0), ""1"": sum(1 for s in sites if s[""nsfw""] == 1),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,248,python,"""null"": sum(1 for s in sites if s[""nsfw""] is None),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,249,python,"""source"": ""manga.db: SELECT nsfw,COUNT(*) FROM websites GROUP BY nsfw""}",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,277,python,"""what"": ""the P25.1 fix landed in the working tree while this audit ran (mtimes 11:18-11:20), so the repo HEAD and the working tree no longer agree about the nsfw exclusion. This au",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,280,python,"""head_nsfw_excluded"": head_excl.get(""nsfw"", 0),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,281,python,"""worktree_nsfw_excluded"": tree_excl.get(""nsfw"", 0),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,284,python,"""consequence"": ""at HEAD the nsfw filter is a hard exclusion (575 rows); in the working tree it is gone and those rows are excluded only for dead/broken/no-adapter reasons, with con",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,287,python,"""profiles_with_metadata_nsfw_true"": sum(1 for p in profs if (p.get(""metadata"") or {}).get(""nsfw"")),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,288,python,"""domains_nsfw1_in_db"": sum(1 for d in prof_dom if nsfw_map.get(d) == 1)}",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,295,python,"return nsfw_map.get(d, nsfw_map.get(canon(d)))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,296,python,"live_adult = [r[""domain""] for r in live_rows if ns_of_matrow(r) == 1]",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,302,python,"""GENERAL_sites"": {""value"": sum(1 for s in sites if s[""nsfw""] == 0), ""source"": ""manga.db: WHERE nsfw=0""},",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,303,python,"""ADULT_sites"": {""value"": sum(1 for s in sites if s[""nsfw""] == 1), ""source"": ""manga.db: WHERE nsfw=1""},",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,304,python,"""UNKNOWN_sites"": {""value"": sum(1 for s in sites if s[""nsfw""] is None), ""source"": ""manga.db: WHERE nsfw IS NULL (0 rows)""},",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,306,python,"""GENERAL_LIVE"": {""value"": len(live_rows) - len(live_adult), ""source"": ""matrix status=LIVE_DOWNLOAD_VERIFIED joined to manga.db nsfw""},",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,307,python,"""ADULT_LIVE"": {""value"": len(live_adult), ""source"": ""matrix status=LIVE_DOWNLOAD_VERIFIED & manga.db nsfw=1"", ""rows"": live_adult},",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,316,python,"stat[""final_counts""][""ADULT_LIVE_evidence_based""] = {",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,317,python,"""value"": len(live_adult) + sum(1 for d in (""hentai1.io"", ""nhentaiyaoi.com"", ""yurionair.top"") if any(r[""canonical_domain""] == d for r in ledger)),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,318,python,"""source"": ""matrix ADULT_LIVE + docs/site-integration/inventory/content-overrides.csv (3 rows reclassified ADULT with CBZ sha256 evidence)"",",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,319,python,"""note"": ""the report should publish 4 adult sites with download evidence: omegascans.org (matrix LIVE_DOWNLOAD_VERIFIED, nsfw=1) plus hentai1.io / nhentaiyaoi.com / yurionair.top (n",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,320,python,"""rows"": sorted(live_adult + [""hentai1.io"", ""nhentaiyaoi.com"", ""yurionair.top""]),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,376,python,"""evidence"": ""no age-attestation signal exists in any layer: websites has no age gate column, profile metadata in profiles-v1.json.gz carries only {name,language,region,nsfw} (0/682",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,389,python,"HINT = re.compile(r""hentai|porn|nsfw|adult|xxx|18\+|doujin|yaoi|yuri|milf|sex"", re.I)",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,393,python,"if HINT.search(d) and s[""nsfw""] == 0:",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,395,python,"leaks.append({""website_id"": s[""website_id""], ""domain"": d, ""nsfw"": s[""nsfw""],",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,396,python,"""inventory_nsfw"": (inv_prim.get(d) or inv_alt.get(d) or {}).get(""nsfw"", """"),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,404,python,"hostname_adult = {rk(r[""primary_domain""]) for r in inv_tree if r.get(""rating_source"") == ""hostname""}",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,406,python,"x[""content_override""] = (""ADULT: "" + ovr[x[""domain""]][""evidence""]) if x[""domain""] in ovr else """"",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,409,python,"""inventory hostname signal"" if x[""domain""] in hostname_adult else",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,410,python,"""matrix LIVE + adult-looking host"" if x[""matrix_status""].startswith(""LIVE"") else",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,413,python,"wcsv(""label-leaks.csv"", ll, [""website_id"",""domain"",""nsfw"",""inventory_nsfw"",""inventory_rating_source"",""excluded_reason"",",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,415,python,"stat[""adult_label_leaks""] = {",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,417,python,"""definition"": ""domains whose name contains an adult token but whose upstream nsfw label is 0. They are labelled GENERAL, so the frontier generator (tools/p23/frontier.py requires n",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,418,python,"""with_hard_evidence"": sum(1 for x in leaks if x[""evidence_class""] in (""content-overrides.csv"", ""inventory hostname signal"", ""matrix LIVE + adult-looking host"")),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,426,python,"ADULT_HINT = re.compile(r""hentai|porn|nsfw|adult|xxx|18\+|doujin|yaoi|yuri|milf|sex|ero"", re.I)",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,427,python,"inv_nsfw_hosts = {rk(r[""primary_domain""]): r for r in inv if r[""nsfw""] == ""yes""}",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,428,python,"A_hosts = [(d, r) for d, r in inv_nsfw_hosts.items() if d not in db_all]",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,431,python,"if s[""nsfw""] != 1: continue",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,439,python,"bucket, why, usable = ""E"", ""matrix status=%s; inside the LIVE total (154) while the round reports zero adult"" % st, ""yes""",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,444,python,"why = (""bundle profile %s covers %s but declares metadata.nsfw=%r; the site is also enabled=%s / verification_status=%s, so it is never activated. """,display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,445,python,"""Note: grabber/generic.go:178-183 at HEAD no longer rejects on the adult label (the short-circuit was removed; grabber/generic_test.go:200 TestProfileAdapterRecognisesAdultProfile ",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,446,python,"ps[0][""profile_id""], "";"".join(ps[0].get(""domains"") or []), (ps[0].get(""metadata"") or {}).get(""nsfw""),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,457,python,"""evidence"": ""inventory %s primary_domain=%s nsfw=yes excluded_reason=%r; subdomains %s live in the DB but no row exists for the base host"" % (",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,459,python,"""currently_usable"": ""no"", ""reason"": ""adult host known to the inventory but outside the DB universe""})",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,460,python,# matrix adult hosts not in DB,display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,464,python,if ADULT_HINT.search(d) or ns_of_matrow(r) == 1:,display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,468,python,"""reason"": ""adult-looking host tested by the matrix but outside the DB universe""})",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,474,python,"lk = next((x for x in stat[""adult_label_leaks""][""rows""] if x[""domain""] == dom), None)",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,477,python,"""why"": (""upstream websites.nsfw=0, so it is absent from the 588 nsfw=1 population and from filter-chain.csv. It does have verified download evidence (%s) and appears in no LIVE cou",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,479,python,"""inventory_HEAD"": {""nsfw"": lk[""inventory_nsfw""], ""excluded_reason"": lk[""excluded_reason""]} if lk else None,",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,480,python,"""inventory_worktree"": {""content_rating"": ""ADULT"", ""rating_source"": ""override""} if lk and lk.get(""content_override"") else None,",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,481,python,"""harm"": ""the inverse failure: an adult site wearing a GENERAL label, which tools/p23/frontier.py (nsfw==\""no\"") and build_inventory.py both accept as clean. It is the leak that A-E",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,483,python,"json.dump({""counts"": dict(sorted(bcount.items())), ""total_rows"": len(fc), ""adult_rows_in_db"": 588,",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,485,python,"""A"": ""adult host present in a repo artifact (inventory/matrix) but absent from manga.db"",",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,486,python,"""B"": ""in DB, excluded at candidate generation: inventory excluded_reason=nsfw or absent from inventory"",",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,487,python,"""C"": ""a bundle profile covers the same host/registrable domain, but the profile declares metadata.nsfw=false and enabled=false, so it is never activated; at HEAD the adult label do",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,489,python,"""E"": ""matrix status LIVE_DOWNLOAD_VERIFIED: it is inside the 154-site LIVE total while every round reports zero adult sites""},",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,502,python,"""nsfw_raw"": """" if d not in nsfw_map or nsfw_map[d] is None else str(nsfw_map[d]),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,503,python,"""content_rating"": ""UNKNOWN"" if d not in nsfw_map or nsfw_map[d] is None else (""ADULT"" if nsfw_map[d] == 1 else ""GENERAL""),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,505,python,"wcsv(""profile-coverage.csv"", pc, [""domain"",""profile_id"",""family"",""enabled"",""verification_status"",""in_db"",""nsfw_raw"",""content_rating"",""in_matrix"",""matrix_status""])",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,510,python,"""domains_nsfw1"": sum(1 for d in prof_dom if nsfw_map.get(d) == 1),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,511,python,"""nsfw1_domains_with_profile"": [d for d in prof_dom if nsfw_map.get(d) == 1],",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,514,python,"""metadata_nsfw_true"": sum(1 for p in profs if (p.get(""metadata"") or {}).get(""nsfw"")),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,521,python,"""nsfw_raw"",""content_rating"",""age_gate"",""access_status"",""has_adapter"",""adapter_family"",""profile_count"",",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,528,python,"print(""LIVE"", len(live_rows), ""ADULT_LIVE"", live_adult, ""sha"", len(sha_all), ""L7sha"", len(sha_l7), ""L8"", len(l8_rows))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,529,python,"print(""profile doms"", len(prof_dom), ""nsfw1 with profile"", sum(1 for d in prof_dom if nsfw_map.get(d) == 1))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,530,python,"print(""ADULT_HINT matrix live rows:"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_all.py,532,python,"if ADULT_HINT.search(r[""domain""]): print(""   "", r[""domain""], ""db_nsfw="", ns_of_matrow(r))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_ledger.py,2,python,"""""""P25.1 Agent C: dedup resource ledger + NSFW filter-chain audit.",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_ledger.py,226,python,"nsfw = s[""nsfw""]",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_ledger.py,227,python,"content_rating = ""ADULT"" if nsfw == 1 else (""GENERAL"" if nsfw == 0 else ""UNKNOWN"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_ledger.py,243,python,"""nsfw_raw"": """" if nsfw is None else str(nsfw),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_ledger.py,283,python,"if s[""nsfw""] is None: notes.append(""nsfw_blank"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/build_ledger.py,307,python,"LEDGER_COLS = [""website_id"",""canonical_domain"",""alias_domains"",""name"",""language"",""category"",""nsfw_raw"",",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/csv_probe.py,20,python,"print(""\n### inventory nsfw"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/csv_probe.py,21,python,"for k, v in collections.Counter(r[""nsfw""] for r in inv).most_common():",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/diff_sets.py,12,python,"db = {rk(r[""base_domain""]): r[""nsfw""] for r in con.execute(""SELECT base_domain,nsfw FROM websites"")}",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/diff_sets.py,13,python,"db_dom = {rk(r[""domain""]): r[""nsfw""] for r in con.execute(""SELECT domain,nsfw FROM websites"")}",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/diff_sets.py,20,python,"print(""  of those nsfw=yes:"", sum(1 for k,r in invprim.items() if k not in db and r[""nsfw""]==""yes""))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/diff_sets.py,22,python,"if k not in db: print(""   A? %-32s nsfw=%-3s excl=%-22s status=%s"" % (k, r[""nsfw""], r[""excluded_reason""], r[""check_status""]))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/diff_sets.py,24,python,"print(""  of those nsfw=1:"", sum(1 for k in db if k not in invprim and db[k]==1))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/diff_sets.py,31,python,"print(""  adult-looking matrix not-in-db:"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/diff_sets.py,32,python,"AD = (""hentai"",""porn"",""nsfw"",""adult"",""xxx"",""18"",""doujin"",""yuri"",""yaoi"",""milf"",""sex"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/diff_sets.py,41,python,"ns=[p for p in profs if (p.get(""metadata"") or {}).get(""nsfw"")]",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/diff_sets.py,42,python,"print(""\nprofiles"", len(profs), ""nsfw=true profiles"", len(ns))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/diff_sets.py,46,python,"print(""  distinct nsfw profile domains"", len(doms))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/diff_sets.py,52,python,# what nsfw label do those carry?,display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/diff_sets.py,53,python,"print(""  db label of in-db nsfw-profile domains:"", collections.Counter((db_dom.get(d) if d in db_dom else db.get(d)) for d in indb))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/dl_probe.py,6,python,nsfw = {},display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/dl_probe.py,7,python,"for r in con.execute(""SELECT website_id,domain,base_domain,nsfw,name FROM websites""):",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/dl_probe.py,8,python,"nsfw[r[""domain""].lower()] = (r[""nsfw""], r[""website_id""], r[""name""])",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/dl_probe.py,9,python,"nsfw.setdefault(r[""base_domain""].lower(), (r[""nsfw""], r[""website_id""], r[""name""]))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/dl_probe.py,35,python,"print(""\n### hosts with LIVE records that are NSFW=1 in DB"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/dl_probe.py,37,python,"if d[""live""] and h in nsfw and nsfw[h][0] == 1:",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/dl_probe.py,38,python,"print(""  NSFW-LIVE %-34s recs=%d live=%d sha=%s nsfw=%s"" % (h, d[""n""], d[""live""], len(d[""sha""]), nsfw[h]))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/dl_probe.py,41,python,"if d[""live""] and h not in nsfw:",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/dl_probe.py,43,python,"print(""\n### hosts in DB nsfw=1 with ANY record"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/dl_probe.py,46,python,if h in nsfw and nsfw[h][0] == 1: c+=1,display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/finalurl_audit.py,7,python,"rows = list(cur.execute(""SELECT website_id,name,domain,base_domain,url,nsfw,final_url,title,http_status FROM websites ORDER BY website_id""))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/finalurl_audit.py,52,python,"print(""\nnsfw stats for diff-host rows"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/finalurl_audit.py,59,python,"c[(r[""nsfw""], bool([x for x in hostmap.get(fh,[]) if x != r[""website_id""]]))] += 1",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/leak_probe.py,13,python,"nsfw=[dict(r) for r in con.execute(""SELECT website_id,domain,base_domain,nsfw,check_status,http_status,name,title FROM websites WHERE nsfw=1"")]",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/leak_probe.py,14,python,"miss=[r for r in nsfw if rk(r[""domain""]) not in prim and rk(r[""base_domain""]) not in prim]",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/leak_probe.py,15,python,"print(""nsfw rows with NO inventory row by domain or base:"", len(miss))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/leak_probe.py,17,python,# nsfw rows whose inventory row is NOT excluded as nsfw,display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/leak_probe.py,18,python,"other=[r for r in nsfw if (prim.get(rk(r[""domain""])) or prim.get(rk(r[""base_domain""]))) and (prim.get(rk(r[""domain""])) or prim.get(rk(r[""base_domain""])))[""excluded_reason""]!=""nsfw""",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/leak_probe.py,19,python,"print(""\nnsfw rows matched to an inventory row NOT marked excluded_reason=nsfw:"", len(other))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/leak_probe.py,22,python,"print(""  "",r[""website_id""],r[""domain""],""-> inv"",i[""primary_domain""],""excl="",i[""excluded_reason""],""nsfwcol="",i[""nsfw""])",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/leak_probe.py,23,python,# reachability of nsfw rows,display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/leak_probe.py,24,python,"print(""\nnsfw check_status:"", collections.Counter(r[""check_status""] for r in nsfw))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/leak_probe.py,25,python,"print(""nsfw http:"", collections.Counter(r[""http_status""] for r in nsfw).most_common(6))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/lookups.py,13,python,"print(""INV seinagi:"", r[""site_id""], r[""primary_domain""], ""alt="", r[""alt_domains""], ""nsfw="", r[""nsfw""], ""excl="", r[""excluded_reason""], ""adapter="", r[""current_adapter""])",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/lookups.py,15,python,"for r in con.execute(""SELECT website_id,domain,base_domain,nsfw FROM websites WHERE domain LIKE '%seinagi%' OR base_domain LIKE '%seinagi%'""):",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/lookups.py,45,python,"print(""matrix adult-keyword GENERAL:"", [(r[""domain""], r[""status""]) for r in mat if re.search(r""hentai|porn|nsfw|xxx|adult|18\+|yaoi|yuri|doujin"", r[""domain""], re.I)])",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/matrix_nsfw.py,16,python,# DB nsfw map,display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/matrix_nsfw.py,17,python,"db = {r[""website_id""]: dict(r) for r in con.execute(""SELECT website_id,base_domain,domain,nsfw,name FROM websites"")}",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/matrix_nsfw.py,30,python,"print(""### matrix domains that are nsfw=1 in DB"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/matrix_nsfw.py,39,python,"ns = [db[i][""nsfw""] for i in ids]",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/matrix_nsfw.py,41,python,"print(""  NSFW-IN-MATRIX %-32s status=%-26s l8=%s sha=%s ids=%s"" % (d, r[""status""], r[""l8""], r[""cbz_sha256""][:10], ids))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/matrix_nsfw.py,54,python,"print(""\n### matrix status counts by nsfw"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/matrix_nsfw.py,58,python,"ns = ""nsfw"" if any(db[i][""nsfw""] == 1 for i in ids) else (""clean"" if ids else ""notdb"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/offset_test.py,46,python,# nsfw of the matched target,display-only,test pin/fixture
+tools/p25/ledger/offset_test.py,47,python,"ns = {w[""website_id""]: sqlite3.connect(""file:H:/PersonalComputerSoftware/Code/MangaResources/database/manga.db?mode=ro"",uri=True).execute(""SELECT nsfw FROM websites WHERE website_i",display-only,test pin/fixture
+tools/p25/ledger/offset_test.py,49,python,"print(""matched-target nsfw:"", collections.Counter(dom2ns[h] for h in final_hosts if h in dom2ns))",display-only,test pin/fixture
+tools/p25/ledger/offset_test.py,50,python,"print(""self-domain nsfw:"", collections.Counter(w[""website_id""] for w in ws if False))",display-only,test pin/fixture
+tools/p25/ledger/stats_probe.py,20,python,"q(""nsfw values"", ""SELECT nsfw, COUNT(*) FROM websites GROUP BY nsfw"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/stats_probe.py,41,python,"q(""domains nsfw"", ""SELECT nsfw, COUNT(*) FROM domains GROUP BY nsfw"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/stats_probe.py,46,python,"for r in cur.execute(""SELECT website_id, base_domain, notes FROM websites WHERE notes LIKE '%nsfw%' LIMIT 10""):",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/stats_probe.py,48,python,"for r in cur.execute(""SELECT website_id, base_domain, nsfw, notes FROM websites WHERE base_domain LIKE '%hentai%' LIMIT 10""):",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/three_domains.py,9,python,"for r in cur.execute(""SELECT website_id,name,domain,base_domain,nsfw,check_status,http_status,final_url,title,notes FROM websites WHERE base_domain=? OR domain=? OR url LIKE ?"", (n",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/verify.py,49,python,# nsfw=1 rows and their canonical,display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/verify.py,52,python,"ns = dict(con.execute(""SELECT domain, nsfw FROM websites""))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/verify.py,53,python,"print(""\nnsfw=1 in ledger"", sum(1 for r in led if r[""nsfw_raw""] == ""1""))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/verify.py,54,python,"print(""nsfw=0 in ledger"", sum(1 for r in led if r[""nsfw_raw""] == ""0""))",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/verify.py,61,python,"""nsfw1"", [r[""domain""] for r in pc if r[""nsfw_raw""] == ""1""],",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/verify.py,64,python,# adult-keyword LIVE rows that are GENERAL,display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/verify.py,66,python,"HINT = re.compile(r""hentai|porn|nsfw|adult|xxx|18\+|doujin|yaoi|yuri|milf"", re.I)",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/verify.py,67,python,"print(""\nadult-keyword rows in ledger:"")",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/ledger/verify.py,70,python,"print(""  "", r[""website_id""], r[""canonical_domain""], ""nsfw="" + r[""nsfw_raw""], ""probe="" + (r[""probe_status""] or ""-""),",display-only,ledger derives rating from DB flag; no exclusion
+tools/p25/profiles/activate_failed_review.py,8,python,"nsfw-block     the profile/site is adult, or the only failure is one the",display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,9,python,removed NSFW guard used to cause (Test() returning false),display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,24,python,ADULT_WORDS = (,display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,25,python,"""hentai"", ""porn"", ""sex"", ""adult"", ""xxx"", ""nsfw"", ""doujin"", ""lewd"", ""smut"",",display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,26,python,"""milf"", ""erotic"", ""ecchi"", ""18"", ""toonily"", ""manhwa18"", ""hiperdex"", ""adulto"",",display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,28,python,# Reasons that a removed NSFW gate could have produced. A profile Test() that,display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,29,python,"# declined because Metadata.NSFW was true would surface as ""verification failed""",display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,31,python,"NSFW_HINT = (""nsfw"", ""adult"", ""verification failed, profile left disabled: profile"")",display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,73,python,"""adult_db"": """",",display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,74,python,"""profile_nsfw"": """",",display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,104,python,# adult signal from the profile bundle,display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,120,python,"adult_name = bool(re.search(""|"".join(ADULT_WORDS), dom)) or any(",display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,121,python,w in name.lower() for w in ADULT_WORDS),display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,128,python,elif adult_name:,display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,129,python,"cls = ""nsfw-plausible""",display-only,adult census/probe reporting
+tools/p25/profiles/activate_failed_review.py,146,python,"""adult_name_signal"": ""yes"" if adult_name else ""no"",",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,2,python,"""""""P25-B adult profile census.",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,4,python,Universe of adult sites:,display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,5,python,1. every MangaResources ``websites`` row with ``nsfw=1`` (the DB label);,display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,7,python,"adult token (the bundle itself marks none as NSFW, so this is a second",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,9,python,3. every resource-ledger row with ``content_rating=ADULT``.,display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,11,python,"For each adult domain it records whether a profile exists (bundle), whether it",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,16,python,adult-profile-census.csv        one row per adult domain,display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,17,python,family-candidates.csv           adult domains whose rule provenance names a,display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,38,python,ADULT_WORDS = (,display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,39,python,"""hentai"", ""porn"", ""sex"", ""adult"", ""xxx"", ""nsfw"", ""doujin"", ""lewd"", ""smut"",",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,40,python,"""milf"", ""erotic"", ""ecchi"", ""18"", ""toonily"", ""manhwa18"", ""hiperdex"", ""adulto"",",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,43,python,"ADULT_RE = re.compile(""|"".join(re.escape(w) for w in ADULT_WORDS), re.I)",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,102,python,"if ""db_nsfw=1"" in signals and ""ledger_ADULT"" in signals:",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,103,python,"return ""db_nsfw+ledger""",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,104,python,"if ""db_nsfw=1"" in signals:",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,105,python,"return ""db_nsfw""",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,106,python,"if ""ledger_ADULT"" in signals:",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,144,python,"adult: dict[str, dict] = {}",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,150,python,"rec = adult.setdefault(domain, {",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,154,python,"""db_nsfw"": """",",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,162,python,"rec[""db_nsfw""] = str(website.get(""nsfw"") or 0)",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,163,python,"rec[""content_rating""] = ""ADULT""",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,166,python,"if s.get(""nsfw""):",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,167,python,"add(s.get(""base_domain"") or s.get(""domain"") or """", ""db_nsfw=1"", s)",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,171,python,if ADULT_RE.search(dom) or ADULT_RE.search(name):,display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,173,python,"adult[dom][""content_rating""] = adult[dom][""content_rating""] or ""ADULT?""",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,175,python,"if row.get(""content_rating"") == ""ADULT"":",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,176,python,"add(dom, ""ledger_ADULT"", by_domain.get(dom))",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,179,python,"for dom, rec in adult.items():",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,184,python,"rec[""db_nsfw""] = rec[""db_nsfw""] or str(s.get(""nsfw"") or 0)",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,186,python,# A domain is ADULT on the strength of the DB flag or the ledger rating.,display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,188,python,"# catalog rows carry adult-sounding names (e.g. ""Luvyaa"").",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,189,python,"labelled = ""db_nsfw=1"" in rec[""signals""] or ""ledger_ADULT"" in rec[""signals""]",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,190,python,"rec[""content_rating""] = ""ADULT"" if labelled else ""ADULT?""",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,191,python,"rec[""adult_basis""] = led_basis(rec[""signals""], labelled)",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,195,python,"for dom, rec in adult.items():",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,217,python,"""db_nsfw"": rec[""db_nsfw""],",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,219,python,"""db_nsfw_rows"": sum(1 for x in sib if x.get(""nsfw"")),",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,221,python,"""adult_basis"": rec[""adult_basis""],",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,225,python,"""profile_nsfw_flag"": str(bool((p or {}).get(""metadata"", {}).get(""nsfw""))).lower() if p else """",",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,238,python,"with (OUT / ""adult-profile-census.csv"").open(""w"", newline="""", encoding=""utf-8"") as fh:",display-only,adult census/probe reporting
+tools/p25/profiles/adult_census.py,263,python,"print(""adult domains:"", len(rows))",display-only,adult census/probe reporting
+tools/p25/profiles/build_profiles_adult.py,178,python,# nsfw=1 (``excluded_nsfw``).  ``--allow-adult`` keeps them and marks the,display-only,adult census/probe reporting
+tools/p25/profiles/build_profiles_adult.py,179,python,# resulting profile metadata nsfw=true.  Default off = stock behaviour.,display-only,adult census/probe reporting
+tools/p25/profiles/build_profiles_adult.py,182,python,allow_adult = args.allow_adult,display-only,adult census/probe reporting
+tools/p25/profiles/build_profiles_adult.py,214,python,"""excluded_nsfw"": 0,",display-only,adult census/probe reporting
+tools/p25/profiles/build_profiles_adult.py,220,python,nsfw_domains: set[str] = set(),display-only,adult census/probe reporting
+tools/p25/profiles/build_profiles_adult.py,224,python,"if site[""nsfw""]:",display-only,adult census/probe reporting
+tools/p25/profiles/build_profiles_adult.py,228,python,"nsfw_domains.add(base_domain.lower().strip("".""))",display-only,adult census/probe reporting
+tools/p25/profiles/build_profiles_adult.py,231,python,"nsfw_domains.add(base_domain.lower().strip("".""))",display-only,adult census/probe reporting
+tools/p25/profiles/build_profiles_adult.py,271,python,"""content_rating"": ""ADULT"" if (allow_adult and site[""nsfw""]) else ""GENERAL"",",display-only,adult census/probe reporting
+tools/p25/profiles/build_profiles_adult.py,321,python,"w.writerow([""profile_id"", ""family"", ""domain"", ""name"", ""language"", ""nsfw"", ""license"", ""authorization"", ""verification"", ""enabled"", ""repo"", ""file""])",display-only,adult census/probe reporting
+tools/p25/profiles/build_profiles_adult.py,325,python,"p[""metadata""][""language""], p[""metadata""][""nsfw""], p[""license""],",display-only,adult census/probe reporting
+tools/p25/profiles/diff_bundles.py,1,python,"""""""Compare the patched adult bundle with the stock baseline bundle.""""""",display-only,adult census/probe reporting
+tools/p25/profiles/diff_bundles.py,15,python,"adult = load(B / ""profiles-adult"" / ""profiles-v1.json.gz"")",display-only,adult census/probe reporting
+tools/p25/profiles/diff_bundles.py,17,python,"new = [p for p in adult if p[""profile_id""] not in bids]",display-only,adult census/probe reporting
+tools/p25/profiles/diff_bundles.py,18,python,"gone = [p for p in base if p[""profile_id""] not in {x[""profile_id""] for x in adult}]",display-only,adult census/probe reporting
+tools/p25/profiles/diff_bundles.py,19,python,"print(""baseline"", len(base), ""adult"", len(adult), ""new"", len(new), ""dropped"", len(gone))",display-only,adult census/probe reporting
+tools/p25/profiles/diff_bundles.py,21,python,"print(""new nsfw true"", sum(1 for p in new if p[""metadata""].get(""nsfw"")))",display-only,adult census/probe reporting
+tools/p25/profiles/diff_bundles.py,23,python,"print(""adult bundle nsfw true"", sum(1 for p in adult if p[""metadata""].get(""nsfw"")))",display-only,adult census/probe reporting
+tools/p25/profiles/diff_bundles.py,24,python,"print(""enabled any"", sum(1 for p in adult if p[""enabled""]))",display-only,adult census/probe reporting
+tools/p25/profiles/diff_bundles.py,25,python,"print(""verified any"", Counter(p[""verification_status""] for p in adult))",display-only,adult census/probe reporting
+tools/p25/profiles/diff_bundles.py,26,python,"print(""authorization"", Counter(p[""authorization_status""] for p in adult))",display-only,adult census/probe reporting
+tools/p25/profiles/diff_bundles.py,29,python,"Path(B / ""new-adult-profile-ids.txt"").write_text(",display-only,adult census/probe reporting
+tools/p25/profiles/explain_existing.py,1,python,"""""""Explain the 27 adult domains that already have a bundle profile, and the",display-only,adult census/probe reporting
+tools/p25/profiles/explain_existing.py,10,python,"rows = list(csv.DictReader((ROOT / ""docs/p25/agents/b/adult-profile-census.csv"").open(encoding=""utf-8"")))",display-only,adult census/probe reporting
+tools/p25/profiles/explain_existing.py,19,python,"""SELECT website_id, name, nsfw FROM websites WHERE lower(base_domain)=? OR lower(domain)=?"",",display-only,adult census/probe reporting
+tools/p25/profiles/explain_existing.py,21,python,"flags = "","".join(f""{h['website_id']}:nsfw={h['nsfw']}"" for h in hits)",display-only,adult census/probe reporting
+tools/p25/profiles/explain_existing.py,24,python,"print(""\n=== token-only GENERAL (excluded from the adult count) ==="")",display-only,adult census/probe reporting
+tools/p25/profiles/probe_family_markers.py,1,python,"""""""P25-B: HTTP marker probe for adult sites that look like a known family.",display-only,adult census/probe reporting
+tools/p25/profiles/probe_family_markers.py,147,python,"census = list(csv.DictReader((OUT / ""adult-profile-census.csv"").open(encoding=""utf-8"")))",display-only,adult census/probe reporting
+tools/p25/profiles/probe_family_markers.py,149,python,# probe every existing adult profile plus the ranked shortlist,display-only,adult census/probe reporting
+tools/p25/profiles/probe_series.py,135,python,"census = {r[""domain""]: r for r in csv.DictReader((OUT / ""adult-profile-census.csv"").open(encoding=""utf-8""))}",display-only,adult census/probe reporting
+tools/p25/promote_evidence.py,2,python,"""""""Promote the P25.1 adult-LIVE re-verification into the matrix contract.",display-only,mention only; no exclusion
+tools/p25/promote_evidence.py,54,python,"""note"": ""P24 fq ledger-0 LIVE row; adult, PUBLIC, no interstitial"",",display-only,mention only; no exclusion
+tools/p25/promote_evidence.py,63,python,"""note"": ""P24 fq ledger-2 LIVE row; adult, PUBLIC, no interstitial"",",display-only,mention only; no exclusion
+tools/p25/promote_evidence.py,72,python,"""note"": ""P24 fq ledger-4 LIVE row; adult, PUBLIC, one inline ad strip skipped"",",display-only,mention only; no exclusion
+tools/site-audit/append_fixes_mangaball.py,35,python,- 年龄门是**按作品生效**（`world_s_end_harem` 无 `isAdult` 时 0 章、有时 1 章）——cookie 不能删。,display-only,report/probe bookkeeping
+tools/site-audit/append_fixes_mangaball.py,37,python,"**修改**（Lead 直接改，改动小于一个 squad）：`grabber/fanfox.go` 正则锚定 `^https?://(?:www\\.)?(?:fanfox\\.net|mangafox\\.me)(?:$|[/?#])`；`Test()` 对两个域名都写 `isAdult`；新增 `fanfoxUnusablePageError(kind,",display-only,report/probe bookkeeping
+tools/site-audit/build_inventory.py,66,python,"""profile_enabled"", ""profile_verified"", ""broken"", ""nsfw"",",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,72,python,# Hostname signals for adult content. The upstream `websites.nsfw` flag is not,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,73,python,"# reliable (P25.1 found live adult sites labelled nsfw=0), so a site whose own",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,74,python,# registrable label says porn/hentai/... is classified ADULT and the row records,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,76,python,# an adult source from being presented as GENERAL.,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,77,python,ADULT_HOST_WORDS = (,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,78,python,"""porn"", ""hentai"", ""hxntai"", ""xxx"", ""adult"", ""nsfw"", ""sex"", ""ero"", ""ecchi"",",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,133,python,def adult_host_signal(domain: str) -> bool:,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,134,python,"""""""True when the registrable label itself declares adult content.",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,142,python,if tok and tok in ADULT_HOST_WORDS:,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,150,python,The upstream boolean is not authoritative (a live adult site can be stored,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,151,python,"with nsfw=0), so a curated CSV may state the classification with its",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,261,python,"""SELECT website_id, name, aliases, domain, base_domain, repos, files, nsfw, """,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,363,python,"""nsfw"": False,",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,377,python,"s[""nsfw""] = s[""nsfw""] or bool(w[""nsfw""])",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,467,python,"nsfw = s[""nsfw""]",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,468,python,if not nsfw:,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,469,python,"nsfw = any(bool((p.get(""metadata"") or {}).get(""nsfw"")) for p in profs)",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,470,python,if not nsfw and w is not None:,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,471,python,"nsfw = bool(w[""nsfw""])",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,496,python,# The upstream boolean is preserved verbatim in `nsfw`; the labels below,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,499,python,"content_rating = ""ADULT"" if nsfw else ""GENERAL""",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,500,python,"rating_source = ""upstream-nsfw""",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,501,python,if not nsfw and adult_host_signal(key):,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,502,python,"content_rating = ""ADULT""",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,509,python,"if prof_rating in (""GENERAL"", ""TEEN"", ""ADULT"", ""UNKNOWN""):",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,548,python,"notes.append(""content rating from hostname signal; upstream nsfw=0 disagrees"")",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,574,python,"""nsfw"": ""yes"" if nsfw else ""no"",",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,697,python,"""seinagi: websites.adulto/online/reader.seinagi.org.es all carry base_domain='org.es' """,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,727,python,"""adult site is excluded only when it is provably broken, dead or has no implementation path."",",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,734,python,"""nsfw uses only profile metadata.nsfw and websites.nsfw; no content inspection. """,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,735,python,"""content_rating is the declared classification (ADULT when the upstream label is set, """,display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_inventory.py,759,python,"f"" (upstream `nsfw=yes`: {sum(1 for r in rows if r['nsfw'] == 'yes')})"")",display-only,classifies from nsfw/hostname/override; never excludes on content
+tools/site-audit/build_matrix.py,167,python,"x[""nsfw""] = r[""nsfw""]",display-only,report/probe bookkeeping
+tools/site-audit/build_matrix.py,172,python,"cols = [""site_id"", ""domain"", ""adapter"", ""category"", ""broken"", ""nsfw"", ""upstream_check"",",display-only,report/probe bookkeeping
+tools/site-audit/check_genres.py,2,python,"""""""Report the genre line of two Madara series and whether it declares adult tags.""""""",display-only,report/probe bookkeeping
+tools/site-audit/check_genres.py,26,python,"adult = bool(re.search(r""\b(Adult|Smut|Hentai|Ecchi)\b"", text))",display-only,report/probe bookkeeping
+tools/site-audit/check_genres.py,27,python,"print(url.split(""/"")[2], ""| genres:"", text[:140], ""| adult:"", adult)",display-only,report/probe bookkeeping
+tools/site-audit/pick_candidates.py,25,python,"""select website_id, name, domain, base_domain, check_status, http_status, nsfw, language, primary_ecosystem """,display-only,report/probe bookkeeping
+tools/site-audit/probe_family.py,11,python,"""select name, base_domain, check_status, nsfw, language from websites"")}",display-only,report/probe bookkeeping
+tools/site-audit/probe_madara.py,11,python,"""select name, base_domain, check_status, nsfw, language, primary_ecosystem from websites"")}",display-only,report/probe bookkeeping
+tools/site-audit/probe_madara2.py,11,python,"NSFW_HINTS = re.compile(r""(?i)\b(18\+|r18|smut|hentai|adult|nsfw|mature)\b"")",display-only,report/probe bookkeeping
+tools/site-audit/probe_madara2.py,36,python,nsfw = bool(NSFW_HINTS.search(page)),display-only,report/probe bookkeeping
+tools/site-audit/probe_madara2.py,38,python,"rows.append((dom, ""OK"", markers, s, chapters, int(has_holder), f""nsfw_hint={int(nsfw)}""))",display-only,report/probe bookkeeping
+tools/site-audit/record_mangaball.py,69,python,"""isAdult cookie for both hosts, empty title/chapter list now a clear error; """,display-only,report/probe bookkeeping

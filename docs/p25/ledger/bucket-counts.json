@@ -1,0 +1,62 @@
+{
+ "counts": {
+  "A": 1,
+  "B": 583,
+  "C": 4,
+  "E": 1
+ },
+ "total_rows": 589,
+ "adult_rows_in_db": 588,
+ "definitions": {
+  "A": "adult host present in a repo artifact (inventory/matrix) but absent from manga.db",
+  "B": "in DB, excluded at candidate generation: inventory excluded_reason=nsfw or absent from inventory",
+  "C": "a bundle profile covers the same host/registrable domain, but the profile declares metadata.nsfw=false and enabled=false, so it is never activated; at HEAD the adult label does not block Test() either (grabber/generic.go:178-183)",
+  "D": "download evidence exists but the row carries no LIVE_* matrix status",
+  "E": "matrix status LIVE_DOWNLOAD_VERIFIED: it is inside the 154-site LIVE total while every round reports zero adult sites"
+ },
+ "precedence": "A > E > D > C > B, assigned once per row (last stage the row provably reached)",
+ "three_named_domains": {
+  "hentai1.io": {
+   "bucket": "D (in substance) - and it only becomes D after the label is corrected",
+   "why": "upstream websites.nsfw=0, so it is absent from the 588 nsfw=1 population and from filter-chain.csv. It does have verified download evidence (ADULT: p24 + p25 verified download (Tcb adapter): CBZ sha256 429eee21862b5c15ac419937f03c7f516568046038121abceee6c057d8b9693f, 18 pages) and appears in no LIVE count, which is exactly what bucket D describes; the missing precondition is the label, not the behaviour.",
+   "website_id": "w01018",
+   "inventory_HEAD": {
+    "nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile"
+   },
+   "inventory_worktree": {
+    "content_rating": "ADULT",
+    "rating_source": "override"
+   },
+   "harm": "the inverse failure: an adult site wearing a GENERAL label, which tools/p23/frontier.py (nsfw==\"no\") and build_inventory.py both accept as clean. It is the leak that A-E cannot see."
+  },
+  "nhentaiyaoi.com": {
+   "bucket": "D (in substance) - and it only becomes D after the label is corrected",
+   "why": "upstream websites.nsfw=0, so it is absent from the 588 nsfw=1 population and from filter-chain.csv. It does have verified download evidence (ADULT: p24 + p25 verified download (Tcb adapter): CBZ sha256 609d6ffc8ccd2b089062ce4117b37382e923becfe2d88131035272eac773f981, 38 pages) and appears in no LIVE count, which is exactly what bucket D describes; the missing precondition is the label, not the behaviour.",
+   "website_id": "w02449",
+   "inventory_HEAD": {
+    "nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile"
+   },
+   "inventory_worktree": {
+    "content_rating": "ADULT",
+    "rating_source": "override"
+   },
+   "harm": "the inverse failure: an adult site wearing a GENERAL label, which tools/p23/frontier.py (nsfw==\"no\") and build_inventory.py both accept as clean. It is the leak that A-E cannot see."
+  },
+  "yurionair.top": {
+   "bucket": "D (in substance) - and it only becomes D after the label is corrected",
+   "why": "upstream websites.nsfw=0, so it is absent from the 588 nsfw=1 population and from filter-chain.csv. It does have verified download evidence (ADULT: p24 + p25 verified download (Tcb adapter): CBZ sha256 cf581e64e8f8daea44721c09f7615b4936ce1bc6e801c22a80fed7dbd76149f9, 27 pages) and appears in no LIVE count, which is exactly what bucket D describes; the missing precondition is the label, not the behaviour.",
+   "website_id": "w03588",
+   "inventory_HEAD": {
+    "nsfw": "no",
+    "excluded_reason": "no-adapter-no-profile"
+   },
+   "inventory_worktree": {
+    "content_rating": "ADULT",
+    "rating_source": "override"
+   },
+   "harm": "the inverse failure: an adult site wearing a GENERAL label, which tools/p23/frontier.py (nsfw==\"no\") and build_inventory.py both accept as clean. It is the leak that A-E cannot see."
+  }
+ }
+}

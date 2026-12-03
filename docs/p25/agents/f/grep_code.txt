@@ -1,0 +1,184 @@
+catalog/catalog_test.go:35:				Status: "ok", NSFW: true,
+catalog/catalog_test.go:146:// a complete directory, so an unfiltered search no longer hides adult sites.
+catalog/catalog_test.go:162:	if got := c.Search(Filter{ContentRatings: []string{"adult"}}); len(got) != 1 || got[0].ID != "w00003" {
+catalog/catalog_test.go:163:		t.Fatalf("adult filter: %+v", got)
+catalog/catalog_test.go:172:	if got := c.Search(Filter{IncludeNSFW: true}); len(got) != 3 {
+catalog/catalog_test.go:173:		t.Fatalf("IncludeNSFW search: got %d sites, want 3", len(got))
+catalog/catalog_test.go:192:	if s := byID["w00003"]; s.ContentRating != ContentAdult || s.AccessStatus != AccessPublic {
+catalog/catalog_test.go:193:		t.Fatalf("adult/ok site = %+v", s)
+catalog/catalog_test.go:206:		[]byte(`"nsfw":true`),
+catalog/catalog_test.go:207:		[]byte(`"nsfw":true,"content_rating":"TEEN","age_gate":"SELF_ATTEST","access_status":"PAYWALL"`), 1)
+catalog/catalog_test.go:209:		t.Fatal("fixture did not contain the expected nsfw field")
+catalog/catalog_test.go:215:	var adult Site
+catalog/catalog_test.go:218:			adult = s
+catalog/catalog_test.go:221:	if adult.ContentRating != ContentTeen || adult.AgeGate != AgeGateSelfAttest || adult.AccessStatus != AccessPaywall {
+catalog/catalog_test.go:222:		t.Fatalf("explicit classification was overwritten: %+v", adult)
+catalog/catalog_test.go:224:	if !adult.NSFW {
+catalog/catalog_test.go:244:	if c.Stats().ByContent[ContentAdult] != 1 {
+catalog/catalog_test.go:245:		t.Fatalf("adult count = %d, want 1", c.Stats().ByContent[ContentAdult])
+catalog/query.go:17:	// (GENERAL, TEEN, ADULT, UNKNOWN). Empty, or containing "all", means
+catalog/query.go:19:	// pre-filtered feed, so adult sites are listed like any other.
+catalog/query.go:24:	// IncludeNSFW is the pre-classification switch. It is retained so old
+catalog/query.go:26:	// anything: adult sites are included by default now.
+catalog/query.go:27:	IncludeNSFW bool
+catalog/query.go:190:	NSFW          int            `json:"nsfw"`
+catalog/query.go:226:		if s.NSFW {
+catalog/query.go:227:			st.NSFW++
+catalog/schema.go:59:	// NSFW is the upstream label exactly as exported by MangaResources. It is
+catalog/schema.go:62:	NSFW       bool   `json:"nsfw"`
+catalog/schema.go:76:// Content classification. ADULT says nothing about whether the site works, and
+catalog/schema.go:77:// GENERAL is the upstream "not labelled NSFW" value, not a content inspection.
+catalog/schema.go:84:	ContentAdult   = content.Adult
+catalog/schema.go:99:// ContentRating: an ADULT site with PUBLIC access is technically usable, and a
+catalog/schema.go:117:// have is the upstream boolean, so nsfw=1 becomes ADULT and nsfw=0 becomes
+catalog/schema.go:118:// GENERAL (its documented meaning upstream: "not marked NSFW"). There is no
+catalog/schema.go:122:	s.ContentRating = content.Rating(s.ContentRating, s.NSFW)
+catalog/schema.go:423:// ordering key: an adult site that answers is as usable as any other, and the
+catalog/schema.go:424:// old "NSFW last" rule encoded the filter this round removes.
+cmd/catalog.go:43:		fmt.Printf("sites       %d (general %d, adult %d, unknown %d)\n",
+cmd/catalog.go:44:			st.Sites, st.ByContent[catalog.ContentGeneral], st.ByContent[catalog.ContentAdult],
+cmd/catalog.go:64:	searchNSFW      bool
+cmd/catalog.go:90:			IncludeNSFW:    searchNSFW,
+cmd/catalog.go:217:	fmt.Printf("content      %s (upstream nsfw=%t)\n", s.ContentRating, s.NSFW)
+cmd/catalog.go:242:		"limit results to GENERAL, TEEN, ADULT or UNKNOWN (repeatable or comma separated; default: all)")
+cmd/catalog.go:245:	catalogSearchCmd.Flags().BoolVar(&searchNSFW, "nsfw", false,
+cmd/catalog.go:246:		"deprecated: adult sites are included by default; kept so old invocations keep working")
+cmd/profiles_activate.go:32:	activateAllowAdult bool
+cmd/profiles_activate.go:93:		if p.Metadata.Adult() && !activateAllowAdult {
+cmd/profiles_activate.go:94:			return fmt.Errorf("profile %q is classified ADULT; pass --allow-adult once you are authorized to use adult content on this machine", activateID)
+cmd/profiles_activate.go:277:	profilesActivateCmd.Flags().BoolVar(&activateAllowAdult, "allow-adult", false,
+cmd/profiles_activate.go:278:		"acknowledge that you are authorized to use adult content (required for ADULT-rated profiles)")
+cmd/profiles_store.go:42:	enableAllowAdult bool
+cmd/profiles_store.go:258:		if p.Metadata.Adult() && !enableAllowAdult {
+cmd/profiles_store.go:259:			return fmt.Errorf("profile %q is classified ADULT; pass --allow-adult once you are authorized to use adult content on this machine", enableID)
+cmd/profiles_store.go:674:	profilesEnableCmd.Flags().BoolVar(&enableAllowAdult, "allow-adult", false,
+cmd/profiles_store.go:675:		"acknowledge that you are authorized to use adult content (required for ADULT-rated profiles)")
+grabber/fanfox.go:52:		http.SetCookie(domain, "isAdult", "1")
+grabber/generic.go:178:	// Content classification is not an identification rule. A profile's adult
+grabber/generic.go:179:	// label used to short-circuit here, which made every adult site invisible
+grabber/generic.go:181:	// identical to a general one. Whether an adult profile may be *used* is a
+grabber/generic_test.go:200:// TestProfileAdapterRecognisesAdultProfile pins the P25.1 decision: an adult
+grabber/generic_test.go:203:// markup that identifies a general site identifies an adult one.
+grabber/generic_test.go:204:func TestProfileAdapterRecognisesAdultProfile(t *testing.T) {
+grabber/generic_test.go:208:	set.Profiles[0].Metadata.NSFW = true
+grabber/generic_test.go:209:	set.Profiles[0].Metadata.ContentRating = "ADULT"
+grabber/generic_test.go:215:		t.Fatalf("adult profile failed identification: %v", err)
+grabber/generic_test.go:218:		t.Fatal("adult profile not recognised")
+grabber/generic_test.go:220:	if a.prof.Metadata.Rating() != "ADULT" {
+grabber/generic_test.go:221:		t.Fatalf("rating = %q, want ADULT", a.prof.Metadata.Rating())
+grabber/mangahere.go:92:		Headers: map[string]string{"Cookie": "isAdult=1"},
+grabber/mangahere.go:115:		// click-through flag it serves a 16 KiB #checkAdult notice with no
+grabber/mangahere.go:117:		// isAdult=1 is what comic.js sets from the "I am 18" button
+grabber/mangahere.go:118:		// ($.cookie("isAdult", 1)) - it is a consent flag, not a session or an
+grabber/mangahere.go:121:		Headers: map[string]string{"Cookie": "isAdult=1"},
+grabber/mangahere.go:171:// The site serves it instead of the series page when the isAdult consent cookie
+grabber/mangahere.go:172:// is missing; the response is a normal 200 with a #checkAdult notice and no
+grabber/mangahere.go:176:	if doc.Find("#checkAdult").Length() == 0 {
+grabber/mangahere.go:182:	return errors.New("mangahere: the series page answered with its age-consent notice (#checkAdult) instead of the chapter list; the isAdult consent cookie was not honoured")
+grabber/mangahere_agegate_test.go:14:// is the real response www.mangahere.cc gives without the isAdult consent cookie
+grabber/mangahere_agegate_test.go:15:// (16,350 bytes, #checkAdult notice, zero chapter rows). Before this check the
+grabber/mangahere_agegate_test.go:42:<div id="checkAdult"><a href="#">I am 18 or older</a></div>
+grabber/mkissa.go:101:	variables := fmt.Sprintf(`{"_id":%q,"search":{"allowAdult":false,"allowUnknown":false,"denyEcchi":false,"lite":false,"forMe":false}}`, id)
+profile/profile.go:94:	// NSFW is the upstream label as published by the research bundle. It is
+profile/profile.go:96:	NSFW bool `json:"nsfw,omitempty"`
+profile/profile.go:100:	// of each other — an ADULT profile may be publicly reachable, and a
+profile/profile.go:110:func (m Metadata) Rating() string { return content.Rating(m.ContentRating, m.NSFW) }
+profile/profile.go:112:// Adult reports whether the profile is classified as adult content. It is a
+profile/profile.go:114:func (m Metadata) Adult() bool { return content.IsAdult(m.Rating()) }
+profile/profile.go:260:		case content.General, content.Teen, content.Adult, content.Unknown:
+tools/p11/metrics.py:14:print("nsfw", Counter(r["nsfw"] for r in rows))
+tools/p11/mihon_family_scan.py:22:           "GigaViewer", "ComiciViewer", "Iken", "Yiimanga", "MangaHub", "GalleryAdults"}
+tools/p11/q_bakamh.py:7:    "select website_id,name,domain,base_domain,language,nsfw,check_status,license_status from websites "
+tools/p11/zh_analysis.py:29:    "MangaHub", "PizzaReader", "WPComics", "Iken", "Yiimanga", "GalleryAdults",
+tools/p11/zh_analysis.py:140:            "nsfw": s["nsfw"], "primary_eco": s["primary_ecosystem"],
+tools/p11/zh_inventory.py:47:    print(f"{w['website_id']}\t{w['language']}\t{w['base_domain']}\t{w['url']}\t{w['name']}\t{w['nsfw']}\t{desc}")
+tools/p11/zh_inventory.py:49:print("\n== nsfw / license_status ==")
+tools/p11/zh_inventory.py:50:for r in c.execute("select nsfw, license_status, count(*) n from websites where language like 'zh%' or languages like '%zh%' group by nsfw, license_status"):
+tools/p23/analyze_inventory.py:57:    print("\n== nsfw")
+tools/p23/analyze_inventory.py:58:    print(" ", Counter(r["nsfw"] for r in inv))
+tools/p23/analyze_inventory.py:62:    # cross: family known, no adapter, not nsfw, no profile
+tools/p23/analyze_inventory.py:70:    print("  nsfw:", Counter(r["nsfw"] for r in fam_no_adapter))
+tools/p23/analyze_inventory.py:101:    # candidate set: family known OR adapter family-ish, not in registry/bundle, not nsfw
+tools/p23/analyze_inventory.py:108:            and r["nsfw"].lower() != "true"
+tools/p23/analyze_inventory.py:112:    print("\ncandidate rows (family known, not covered, non-nsfw):", len(cand),
+tools/p23/build_queues.py:15:               "GigaViewer", "ComiciViewer", "Iken", "Yiimanga", "GalleryAdults"}
+tools/p23/build_queues.py:33:        non = [r for r in rs if r["nsfw"] != "yes"]
+tools/p23/build_queues.py:34:        print(f"  {fam:20s} all={len(rs):4d} ok={len(ok):4d} non-nsfw={len(non):4d} "
+tools/p23/build_queues.py:35:              f"ok&non-nsfw={len([r for r in ok if r['nsfw']!='yes']):4d}")
+tools/p23/build_queues.py:46:        if r["nsfw"] == "yes":
+tools/p23/build_queues.py:69:                  "http_status", "final_url", "nsfw", "broken", "ecosystems", "rule_files",
+tools/p23/classify_unknown.py:32:    "MangaHub", "GalleryAdults", "MangaStream", "MangaStreamTheme",
+tools/p23/classify_unknown.py:145:            "nsfw": row["nsfw"],
+tools/p23/collect_live.py:13:ADULT_WORDS = ("porn", "hentai", "sex", "adult", "18+", "xxx", "nsfw",
+tools/p23/collect_live.py:17:def is_adult(site):
+tools/p23/collect_live.py:19:    return any(w in s for w in ADULT_WORDS)
+tools/p23/collect_live.py:63:            "adult": is_adult(site),
+tools/p23/collect_live.py:76:    print(f"live sites: {len(rows)}  (adult {sum(1 for r in rows if r['adult'])})  "
+tools/p23/collect_live.py:80:        adult = "ADULT" if r["adult"] else ""
+tools/p23/collect_live.py:81:        print(f"  {flag} {r['site']:32} {str(r['adapter']):12} p={r['pages']} {adult}")
+tools/p23/collect_live.py:91:                for r in rows if not r["l8"] and not r["adult"] and r["series_url"]]
+tools/p23/crosstab.py:37:    print("\nnon-nsfw, ok, with a rule file count>0:")
+tools/p23/crosstab.py:38:    n = [r for r in rows if r["nsfw"] != "yes" and r["check_status"] == "ok" and int(r["n_files"]) > 0]
+tools/p23/frontier.py:1:"""P23 frontier extraction: alive, non-adult sites with no known adapter family.
+tools/p23/frontier.py:27:        and r["nsfw"] == "no"
+tools/p23/mk_family_jobs.py:21:ADULT = ("porn", "hentai", "sex", "adult", "18+", "xxx", "nsfw", "doujin", "lewd", "smut", "milf")
+tools/p23/mk_family_jobs.py:55:            if any(w in site.lower() for w in ADULT):
+tools/p23/mk_round.py:5:site (adult sites are dropped), copies each CBZ into the evidence archive
+tools/p23/mk_round.py:33:ADULT_WORDS = ("porn", "hentai", "sex", "adult", "18+", "xxx", "nsfw", "doujin",
+tools/p23/mk_round.py:72:def is_adult(site: str) -> bool:
+tools/p23/mk_round.py:74:    return any(w in s for w in ADULT_WORDS)
+tools/p23/mk_round.py:125:            if not site or is_adult(site):
+tools/p23/mk_round.py:155:                         "ledger recorded a verified download (adult content, aliases)")
+tools/p23/mk_round.py:170:    print(f"live (non-adult) sites: {len(live)}")
+tools/p23/split_profiles.py:1:"""Split profile-activation jobs into N files, filtering adult-looking candidates."""
+tools/p23/split_profiles.py:6:ADULT = ("porn", "hentai", "sex", "adult", "18+", "xxx", "nsfw", "doujin", "lewd", "smut", "milf")
+tools/p23/split_profiles.py:18:        if any(a in blob for a in ADULT):
+tools/p23/split_profiles.py:29:    print(f"kept={len(keep)} dropped_adult={len(dropped)} {dropped}")
+tools/p23/sweep_size.py:1:"""Join bundle profiles (612 untested) with inventory reachability + nsfw, to size the C1 sweep."""
+tools/p23/sweep_size.py:37:        nsfw = i["nsfw"] if i else "?"
+tools/p23/sweep_size.py:38:        st[(p["family"], status, nsfw)] += 1
+tools/p23/sweep_size.py:39:        rows.append((p["profile_id"], p["family"], dom, status, nsfw,
+tools/p23/sweep_size.py:41:        if status == "ok" and nsfw == "no":
+tools/p23/sweep_size.py:44:    print("\nuntested profiles by (family, check_status, nsfw) — top 30:")
+tools/p23/sweep_size.py:48:    print("\nnon-nsfw + ok untested per family:", dict(fam_ok), "total", sum(fam_ok.values()))
+tools/p23/sweep_size.py:53:        w.writerow(["profile_id", "family", "domain", "check_status", "nsfw", "notes", "name"])
+tools/site-audit/append_fixes_mangaball.py:35:- 年龄门是**按作品生效**（`world_s_end_harem` 无 `isAdult` 时 0 章、有时 1 章）——cookie 不能删。
+tools/site-audit/append_fixes_mangaball.py:37:**修改**（Lead 直接改，改动小于一个 squad）：`grabber/fanfox.go` 正则锚定 `^https?://(?:www\\.)?(?:fanfox\\.net|mangafox\\.me)(?:$|[/?#])`；`Test()` 对两个域名都写 `isAdult`；新增 `fanfoxUnusablePageError(kind, uri)`，标题为空/章节为空时返回明确错误（点名 parked/geo-blocked/age-gated/removed）；新增 `grabber/fanfox_page_test.go`（12 条 host 锚定、真实 Tomie 目录解析 32+ 章、停放页两类错误）与 `grabber/testdata/fanfox/{series.html,parked.html,MANIFEST.md}`（真实抓取，sha 记录在 MANIFEST）。
+tools/site-audit/build_inventory.py:65:    "profile_enabled", "profile_verified", "broken", "nsfw",
+tools/site-audit/build_inventory.py:210:        "SELECT website_id, name, aliases, domain, base_domain, repos, files, nsfw, "
+tools/site-audit/build_inventory.py:312:                "nsfw": False,
+tools/site-audit/build_inventory.py:326:        s["nsfw"] = s["nsfw"] or bool(w["nsfw"])
+tools/site-audit/build_inventory.py:416:        nsfw = s["nsfw"]
+tools/site-audit/build_inventory.py:417:        if not nsfw:
+tools/site-audit/build_inventory.py:418:            nsfw = any(bool((p.get("metadata") or {}).get("nsfw")) for p in profs)
+tools/site-audit/build_inventory.py:419:        if not nsfw and w is not None:
+tools/site-audit/build_inventory.py:420:            nsfw = bool(w["nsfw"])
+tools/site-audit/build_inventory.py:445:        # The upstream boolean is preserved verbatim in `nsfw`; the three
+tools/site-audit/build_inventory.py:448:        content_rating = "ADULT" if nsfw else "GENERAL"
+tools/site-audit/build_inventory.py:496:            "nsfw": "yes" if nsfw else "no",
+tools/site-audit/build_inventory.py:560:        f"test-eligible rows (excluded_reason empty & nsfw=no): {len(eligible)}",
+tools/site-audit/build_inventory.py:564:        f"nsfw=yes: {sum(1 for r in rows if r['nsfw'] == 'yes')}",
+tools/site-audit/build_inventory.py:616:        "seinagi: websites.adulto/online/reader.seinagi.org.es all carry base_domain='org.es' "
+tools/site-audit/build_inventory.py:644:        "excluded_reason precedence is nsfw > broken > dead > no-adapter-no-profile; only one "
+tools/site-audit/build_inventory.py:650:        "test-eligible = excluded_reason empty AND nsfw=no. It is a static/upstream-data label, not "
+tools/site-audit/build_inventory.py:652:        "nsfw uses only profile metadata.nsfw and websites.nsfw; no content classification.",
+tools/site-audit/build_inventory.py:669:    md.append(f"- Test-eligible rows (`excluded_reason` empty and `nsfw=no`): **{len(eligible)}**")
+tools/site-audit/build_inventory.py:672:              f"`nsfw=yes`: **{sum(1 for r in rows if r['nsfw'] == 'yes')}**. "
+tools/site-audit/build_inventory.py:674:              f"{broken_rows - by_excl.get('broken', 0)} as `nsfw` (higher precedence).")
+tools/site-audit/build_matrix.py:167:                x["nsfw"] = r["nsfw"]
+tools/site-audit/build_matrix.py:172:    cols = ["site_id", "domain", "adapter", "category", "broken", "nsfw", "upstream_check",
+tools/site-audit/build_stats.py:50:    inv_eligible = [r for r in inv if not r["excluded_reason"] and r["nsfw"] == "no"]
+tools/site-audit/check_genres.py:2:"""Report the genre line of two Madara series and whether it declares adult tags."""
+tools/site-audit/check_genres.py:26:        adult = bool(re.search(r"\b(Adult|Smut|Hentai|Ecchi)\b", text))
+tools/site-audit/check_genres.py:27:        print(url.split("/")[2], "| genres:", text[:140], "| adult:", adult)
+tools/site-audit/pick_candidates.py:25:    "select website_id, name, domain, base_domain, check_status, http_status, nsfw, language, primary_ecosystem "
+tools/site-audit/pick_candidates.py:30:    ok = [d for d in doms if d in rows and rows[d]["check_status"] == "ok" and not rows[d]["nsfw"]]
+tools/site-audit/pick_candidates.py:34:    print(f"\n{fam}: profile domains={len(doms)} db-ok-nonnsfw={len(ok)}")
+tools/site-audit/probe_family.py:11:    "select name, base_domain, check_status, nsfw, language from websites")}
+tools/site-audit/probe_family.py:26:         and not rows[d]["nsfw"] and d not in skip]
+tools/site-audit/probe_madara.py:11:    "select name, base_domain, check_status, nsfw, language, primary_ecosystem from websites")}
+tools/site-audit/probe_madara.py:24:         and not rows[d]["nsfw"] and d not in skip]
+tools/site-audit/probe_madara2.py:11:NSFW_HINTS = re.compile(r"(?i)\b(18\+|r18|smut|hentai|adult|nsfw|mature)\b")
+tools/site-audit/probe_madara2.py:36:        nsfw = bool(NSFW_HINTS.search(page))
+tools/site-audit/probe_madara2.py:38:        rows.append((dom, "OK", markers, s, chapters, int(has_holder), f"nsfw_hint={int(nsfw)}"))
+tools/site-audit/record_mangaball.py:69:            "isAdult cookie for both hosts, empty title/chapter list now a clear error; "
