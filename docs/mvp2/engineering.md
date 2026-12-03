@@ -309,3 +309,25 @@ the 7 promoted sources (279 pages, 54,459,713 bytes, all L8), each promoted by
 `tools/site-matrix/gen_matrix.py` instead of carrying its own copy, so a new
 evidence round cannot leave the reports quoting the previous round's counts.
 
+
+## 10. Final gate at the shipped tree
+
+Everything below was run on the committed tree, not on a worktree with pending
+edits, after the release candidate was published.
+
+- `gofmt -l cmd downloader grabber packer profile catalog content tools` — empty.
+- `CGO_ENABLED=0 go vet ./...` — clean; `CGO_ENABLED=0 go test ./... -count=1` —
+  every package with tests passes; `CGO_ENABLED=1 go test -race ./... -count=1` —
+  exit 0, 15 packages `ok`, no `DATA RACE`.
+- `tools/mvp2/regress.sh` with the shipped `linux-amd64` binary re-downloaded
+  nine recorded sources and compared whole-archive sha256: 9 checked, 0
+  differences (arbxcomix.com, flash-manga.net, hentai1.io, jjmhw.cc,
+  manwauu.cc, readfairytail.com, tonarinoyj.jp, w85.thetowerofgod.com,
+  webtoonoku.org).
+- `tools/verify-cbz` over the round `mvp2b-20261203` archives: 7/7 `OK`.
+- `tools/mvp2/data/verify_claims.py` — `all checks passed`; `gen_matrix.py` —
+  no changes; `ledger.py` — 219 live, 58 at L8; `report_numbers.py` — round
+  `mvp2b-20261203`, matrix 277 / 210 / 203.
+- `tools/mvp2/make_sums.py --check` — 532 entries, 0 problems.
+- `git diff --stat af36414 d7db486 -- '*.go'` — empty: the candidate's binaries
+  and the shipped tree contain the same Go code.
