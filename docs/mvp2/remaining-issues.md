@@ -116,15 +116,18 @@ goes anywhere public.
     landed, so their zip comment says `pages=16 declared=16`. The bytes are the
     real evidence; re-running them today produces no comment. Re-download before
     quoting their comments.
-19. **A progress-bar write sits outside the new mutex.** `cmd/root.go` still
-    renders the mpb bar to `barOutput` (the same writer as `progressOutput` on a
-    terminal) outside `progressMu`. The race detector accepted it because mpb owns
-    its own synchronisation, but the two writers are not serialised against each
-    other; a future refactor should route the bar through one owner.
-20. **Twenty-two one-off `tools/mvp2/_*.py` scripts are still in the tree.** They
-    can rewrite docs, ledgers or sources if run blindly. Only `_revert_flatcard`
-    is documented. They are kept because they are the reproduction trail for this
-    round; a later hygiene pass should either document or delete them.
+19. **A progress-bar write sat outside the mutex — fixed.** `cmd/root.go` rendered
+    the mpb bar straight to `barOutput` (the same writer as `progressOutput` on a
+    terminal) while chapter workers wrote "saved file" lines under `progressMu`.
+    The bar now draws through `lockedWriter`, which takes the same mutex, so a bar
+    refresh cannot cut a log line in half. `cmd/progress_writer_test.go` proves it
+    with a writer that fails if two writers are ever inside `Write` at once.
+20. **The one-off `tools/mvp2/_*` scripts are now documented — resolved.** The
+    audit was right that they can rewrite docs, ledgers or sources if run blindly.
+    `tools/mvp2/README.md` classifies every tool as permanent, read-only reporter,
+    anchor-asserting document patch, or state mutator, and names what each mutator
+    changes. The four superseded `_update_install*.py` installers were deleted in
+    favour of `update_install.py`, which re-hashes the artifacts it documents.
 
 ## 2. Unresolvable external blocks (do not re-invest)
 

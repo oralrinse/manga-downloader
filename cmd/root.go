@@ -177,6 +177,19 @@ func printProgress(format string, args ...any) {
 	fmt.Fprintf(progressOutput, format, args...)
 }
 
+// lockedWriter routes a writer's bytes through progressMu. The progress bar
+// repaints from its own goroutine while chapter workers print "saved file"
+// lines, and both end up on the same terminal: without this the bar can cut a
+// log line in half (P25 audit S4 #19). The bar library has its own internal
+// lock, but it does not know about progressOutput.
+type lockedWriter struct{ w io.Writer }
+
+func (l lockedWriter) Write(p []byte) (int, error) {
+	progressMu.Lock()
+	defer progressMu.Unlock()
+	return l.w.Write(p)
+}
+
 // errorOutput is where diagnostics go. It is deliberately separate from stdout
 // so a caller can pipe the result stream and still see warnings and failures
 // (P14 audit R-06: everything used to land on stdout).
@@ -485,7 +498,7 @@ func runRoot(cmd *cobra.Command, args []string) int {
 	// progress bar. When stdout is not a terminal (a pipe, a log file, a CI
 	// run) mpb would repaint every frame on its own line and bury the result;
 	// keep the textual log clean and let the "saved file" lines tell the story.
-	barOutput := progressOutput
+	barOutput := io.Writer(lockedWriter{progressOutput})
 	if !term.IsTerminal(int(os.Stdout.Fd())) {
 		barOutput = io.Discard
 	}
