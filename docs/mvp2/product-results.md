@@ -67,6 +67,12 @@ $ echo $?
   silently succeeds with zero chapters.
 - Ranges support `1,3-5,7`, reversed `4-2`, decimals (`24.3`), and a whole-series
   run with confirmation (`-y`).
+- Output names are sanitised from remote titles for every platform, not just the
+  one the build happens to run on: path separators, `: ? " * < > |` and control
+  characters are replaced, trailing dots and spaces are trimmed, an all-control
+  title becomes `untitled`, and a name whose stem is a Windows device (`CON`,
+  `NUL`, `COM1`…) is prefixed with `_`. `packer/filename_test.go` covers each of
+  those, because a title such as `Re:Zero *` used to fail on Windows only.
 
 Verified on the release candidate against a live source (`manwauu.cc`,
 `https://manwauu.cc/comic/94789`, 25 chapters):

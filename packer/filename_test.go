@@ -34,3 +34,51 @@ func TestSanitizeFilenameIndependent(t *testing.T) {
 		}
 	}
 }
+
+// TestSanitizeFilenameWindowsIllegal covers the characters Windows rejects but
+// POSIX accepts. A title like "Re:Zero *" or "A|B" used to produce a name that
+// only failed on Windows, which is the worst kind of platform-specific bug.
+func TestSanitizeFilenameWindowsIllegal(t *testing.T) {
+	cases := []struct{ in, want string }{
+		{"Re:Zero *", "Re;Zero _"},
+		{"A|B", "A_B"},
+		{"x < y > z", "x _ y _ z"},
+		{"a*b*c", "a_b_c"},
+	}
+	for _, c := range cases {
+		if got := SanitizeFilename(c.in); got != c.want {
+			t.Errorf("SanitizeFilename(%q) = %q, want %q", c.in, got, c.want)
+		}
+	}
+}
+
+// TestSanitizeFilenameReservedDeviceNames keeps the Windows device names from
+// becoming a hard failure at file creation time: "CON", "NUL", "COM1" are
+// devices even when they carry an extension.
+func TestSanitizeFilenameReservedDeviceNames(t *testing.T) {
+	cases := []struct{ in, want string }{
+		{"CON", "_CON"},
+		{"con", "_con"},
+		{"NUL", "_NUL"},
+		{"COM1", "_COM1"},
+		{"LPT9", "_LPT9"},
+		{"aux.", "_aux"},
+		{"CONSOLE", "CONSOLE"},
+		{"COM10", "COM10"},
+	}
+	for _, c := range cases {
+		if got := SanitizeFilename(c.in); got != c.want {
+			t.Errorf("SanitizeFilename(%q) = %q, want %q", c.in, got, c.want)
+		}
+	}
+}
+
+// TestSanitizeFilenameNeverEmpty: a title that is nothing but control
+// characters must still produce something the caller can write.
+func TestSanitizeFilenameNeverEmpty(t *testing.T) {
+	for _, in := range []string{"\x00\x01\x02", "\x7f", "   ", "..."} {
+		if got := SanitizeFilename(in); got == "" {
+			t.Errorf("SanitizeFilename(%q) returned an empty name", in)
+		}
+	}
+}

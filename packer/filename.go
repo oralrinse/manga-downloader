@@ -70,6 +70,18 @@ func paddedChapterNumber(number float64) string {
 	return fmt.Sprintf("%04d%s", intVal, fracPart)
 }
 
+// windowsReservedNames are the device names Windows refuses to create, with or
+// without an extension ("CON", "con.cbz", "aux.txt"). A series called "CON" is
+// unlikely, but a chapter titled "NUL" or "PRN" is not impossible, and the
+// failure is a hard error at file creation time.
+var windowsReservedNames = map[string]bool{
+	"CON": true, "PRN": true, "AUX": true, "NUL": true,
+	"COM1": true, "COM2": true, "COM3": true, "COM4": true, "COM5": true,
+	"COM6": true, "COM7": true, "COM8": true, "COM9": true,
+	"LPT1": true, "LPT2": true, "LPT3": true, "LPT4": true, "LPT5": true,
+	"LPT6": true, "LPT7": true, "LPT8": true, "LPT9": true,
+}
+
 // SanitizeFilename sanitizes a filename
 func SanitizeFilename(filename string) string {
 	sanitized := strings.Replace(filename, "/", "_", -1)
@@ -77,6 +89,16 @@ func SanitizeFilename(filename string) string {
 	sanitized = strings.Replace(sanitized, ":", ";", -1)
 	sanitized = strings.Replace(sanitized, "?", "¿", -1)
 	sanitized = strings.Replace(sanitized, `"`, "'", -1)
+	// The remaining Windows-forbidden characters: a title like "Re:Zero *" or
+	// "A|B" would otherwise fail on Windows only, which is the worst kind of
+	// platform-specific bug to debug from a bug report.
+	sanitized = strings.Map(func(r rune) rune {
+		switch r {
+		case '*', '<', '>', '|':
+			return '_'
+		}
+		return r
+	}, sanitized)
 
 	// Drop ASCII control characters: they come from remote HTML (chapter or
 	// series titles) and can make file creation fail or corrupt terminal
@@ -91,5 +113,23 @@ func SanitizeFilename(filename string) string {
 
 	// Windows rejects trailing dots and spaces in file names; trimming them
 	// here keeps behavior identical across platforms.
-	return strings.TrimRight(sanitized, " .")
+	sanitized = strings.TrimRight(sanitized, " .")
+
+	// A title made only of control characters would leave an empty name; the
+	// caller appends " - .cbz" and the file would be unusable.
+	if sanitized == "" {
+		return "untitled"
+	}
+
+	// Windows treats "CON", "NUL", "COM1"… as devices even with an extension,
+	// so a name whose stem matches one is prefixed rather than rejected.
+	stem := sanitized
+	if i := strings.IndexByte(stem, '.'); i > 0 {
+		stem = stem[:i]
+	}
+	if windowsReservedNames[strings.ToUpper(stem)] {
+		sanitized = "_" + sanitized
+	}
+
+	return sanitized
 }
