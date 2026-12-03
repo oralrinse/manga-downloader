@@ -1,0 +1,295 @@
+# mvp2 install verification — clean environment acceptance
+
+This document records what was actually executed against the release-candidate
+binaries, on which machine, and what came back. It is the evidence behind
+`install.md`.
+
+- Date: 2026-12-03
+- Source: commit `b6180b076f94032d01f7fbd8e2a1286a15522a93` (HEAD `b6180b0`), clean worktree
+- Build: Go 1.26.5 linux/amd64, `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`
+- Host: Windows 11 家庭版 中文版 10.0.26200.0, PowerShell 7.7.0
+- Linux runtime: WSL2 Ubuntu 24.04.4 LTS, kernel 6.18.33.2-microsoft-standard-WSL2, x86_64
+- Proxy available for testing: `http://127.0.0.1:10808`
+
+## 1. Build provenance
+
+Built from a throwaway clone, never from the worktree, so uncommitted changes
+cannot leak into a binary:
+
+```bash
+git clone -q --shared --no-checkout /mnt/h/PersonalComputerSoftware/Code/repository/manga-downloader /tmp/mvp2-src
+git -C /tmp/mvp2-src checkout -q b6180b0
+git -C /tmp/mvp2-src status --porcelain          # empty
+
+env CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
+  /home/larva/.local/go/bin/go build -trimpath -tags nodynamic \
+  -ldflags "-X github.com/elboletaire/manga-downloader/cmd.Version=b6180b0 -X github.com/elboletaire/manga-downloader/cmd.Tag=v1.9.1-mvp2" \
+  -o /tmp/mvp2-dist/linux-amd64/manga-downloader .
+```
+
+| target | bytes | sha256 |
+|---|---:|---|
+| linux/amd64 | 27458175 | `210d50ccaae434a046a58c735b14a13357b84f5dbccf3f3051660faa4a0093a8` |
+| linux/arm64 | 26001665 | `f79d5b265cfd21291a11a379102e79e96317e8f84006a19a99820ad48ead8add` |
+| windows/amd64 | 28162048 | `9411111a8dffab8bcca7ba5666eadd855a8d2833b3617491d57d9de1322b8486` |
+| verify-cbz (linux/amd64) | 9845013 | `c8332c28bdcb94b01a776c122a931791ba0c220630d0a0af37d253b8802dc2e1` |
+| verify-cbz (windows/amd64) | 10246656 | `5074ff3371a7e98844a799bb114d139252644337c9c8ccb5fd8721b4c2e21add` |
+
+Embedded build info (`go version -m`, full dump in `build-info.txt`):
+
+```
+go1.26.5
+mod	github.com/elboletaire/manga-downloader	v1.9.1-0.20261203053612-b6180b076f94
+build	-tags=nodynamic
+build	-trimpath=true
+build	CGO_ENABLED=0
+build	vcs=git
+build	vcs.revision=b6180b076f94032d01f7fbd8e2a1286a15522a93
+build	vcs.time=2026-12-03T05:36:12Z
+build	vcs.modified=false
+```
+
+`file(1)` identifies the artifacts as `ELF 64-bit LSB executable, x86-64,
+statically linked`, `ELF 64-bit LSB executable, ARM aarch64, statically linked`
+and `PE32+ executable (console) x86-64`. Static linking and `CGO_ENABLED=0`
+mean the Linux binaries have no libc dependency at all. A `grep -ac` for the
+build directory path (`/tmp/mvp2-src`) over all three binaries returns 0, i.e.
+`-trimpath` left no build-path strings behind.
+
+Reproducibility: `tools/mvp2/package/build.sh` was then run again from a second
+independent clone (`SRC=/tmp/mvp2-src-repro OUT=/tmp/mvp2-dist-repro`) and
+produced the same SHA256 hashes for all five artifacts, so the builds are
+reproducible from the same commit, toolchain and flags. Finally,
+`sha256sum -c sha256sums.txt` in `docs/mvp2/install/` reports `OK` for all ten
+entries (five in `/tmp/mvp2-dist`, five durable copies under
+`H:\...\artifacts\manga-downloader-cbz\mvp2-dist`).
+
+## 2. Linux clean environment
+
+Run directory `/tmp/mvp2-clean` with an empty `HOME`, no `~/.config` overlay, no
+repo CWD, and a minimal environment:
+
+```bash
+cd /tmp/mvp2-clean
+BIN=/tmp/mvp2-dist/linux-amd64/manga-downloader
+env -i HOME=/tmp/mvp2-clean/home PATH=/usr/local/bin:/usr/bin:/bin TERM=dumb "$BIN" <args>
+```
+
+`/tmp/mvp2-clean/home` was empty before and after the whole run (no config
+store is written for plain downloads).
+
+| # | step | command (after the `env -i …` prefix) | exit | result |
+|---|---|---|---:|---|
+| 1 | help | `--help` | 0 | PASS — 80 lines |
+| 2 | version | `--version` | 0 | PASS — real version + revision |
+| 3 | catalog | `catalog stats` | 0 | PASS — schema v1, 3627 sites |
+| 4 | adapters | `sites` | 0 | PASS — 57 adapters |
+| 5 | search | `search "女友是触手怪" --site zaimanhua -n 5` | 0 | PASS — 1 hit with URL |
+| 6 | download | `-o /tmp/mvp2-clean/out "https://manhua.zaimanhua.com/details/81759" 1` | 0 | PASS — 7577330-byte CBZ, 5 pages |
+| 7 | verify | `/tmp/mvp2-dist/verify-cbz <cbz>` | 0 | PASS — `OK` |
+| 8 | resume | `-o /tmp/mvp2-clean/out --resume "https://manhua.zaimanhua.com/details/81759" 1` | 0 | PASS — skipped, no new bytes |
+| 9 | error | `"https://manga.example.invalid/series/xyz" 1` | 1 | PASS — non-zero, readable error |
+
+### Step 1 — help
+
+First and last lines:
+
+```
+With manga-downloader you can easily convert/download web based mangas to CBZ files.
+...
+Use "manga-downloader [command] --help" for more information about a command.
+```
+
+### Step 2 — version
+
+```
+Manga Downloader - Manga volumes downloading tool
+All Rights Reserved © 2023-2026 Òscar Casajuana Alonso
+Version: b6180b0 (v1.9.1-mvp2) - App is outdated. Download latest (28.0.0) from:
+https://github.com/elboletaire/manga-downloader/releases/tag/v28.0.0
+```
+
+The revision (`b6180b0`) and release tag (`v1.9.1-mvp2`) are both real values
+injected with `-ldflags`. The "App is outdated" tail is the upstream
+self-update check: upstream really does publish a tag `28.0.0`, so it compares
+`v1.9.1-mvp2` against it and reports a newer release. Cosmetic noise for this
+RC, not a failure; the command still exits 0.
+
+An earlier build stamped with `Tag=mvp2-rc1` printed
+`Error checking for updates: failed to parse mvp2-rc1, Malformed version:
+mvp2-rc1` because the update checker requires semver, which is why the tag
+stamp is `v1.9.1-mvp2`.
+
+### Step 3 — catalog stats
+
+```
+schema      v1
+generated   2026-11-28T17:03:55+00:00
+digest      8f7344ca0cf6d918845efa3e07e5a9f016ddf8dca501579191327321e891a6ac
+sites       3627 (general 3039, adult 588, unknown 0)
+rules       4802
+repos       65
+content        GENERAL=3039 ADULT=588
+access         PUBLIC=2110 UNKNOWN=1008 CAPTCHA=336 WAF_BLOCKED=96 DEAD=58 LOGIN_REQUIRED=18 PAYWALL=1
+```
+
+The catalogue is embedded, so this works with no network and no config.
+
+### Step 4 — sites
+
+```
+#   ID                     MODE         DOMAINS ...
+1   plain-html-browser     browser      toongod.org,...
+...
+57 adapters
+```
+
+57 adapters including `zaimanhua`, `renrensm`, `plain-html` and four
+declarative profiles. No `flash-manga` adapter exists in this build — the
+Flash Manga URL suggested for the live test cannot be used, so the live test
+uses Zaimanhua instead.
+
+### Step 5 — search
+
+```
+女友是触手怪                                   再漫画 (Zaimanhua)          zh     https://manhua.zaimanhua.com/details/81759
+```
+
+Searches for titles absent from the Zaimanhua catalogue (e.g.
+`search "海贼王" --site zaimanhua`) print `no results (1 providers searched)`
+and exit 0. That is ordinary "no match" behaviour, not an error.
+
+### Step 6 — first download
+
+```
+$BIN -o /tmp/mvp2-clean/out "https://manhua.zaimanhua.com/details/81759" 1
+```
+
+Exit 0. Output is the chapter progress line:
+
+```
+女友是触手怪 - 第01话 女友的身体裂开了:…
+```
+
+Result: `女友是触手怪 1 - 第01话 女友的身体裂开了.cbz`, 7577330 bytes, 5
+entries (`000.jpg` … `004.jpg`). No `.cbz` was written to the CWD, i.e. `-o`
+fully controls the destination.
+
+### Step 7 — archive verification
+
+```
+/tmp/mvp2-dist/verify-cbz "/tmp/mvp2-clean/out/女友是触手怪 1 - 第01话 女友的身体裂开了.cbz"
+OK   /tmp/mvp2-clean/out/女友是触手怪 1 - 第01话 女友的身体裂开了.cbz
+```
+
+Exit 0.
+
+### Step 8 — resume
+
+Same command plus `--resume`:
+
+```
+- 第01话 女友的身体裂开了: already archived, skipping (女友是触手怪 1 - 第01话 女友的身体裂开了.cbz)
+1 of 1 chapters were already archived and were skipped (--resume)
+```
+
+Exit 0. The CBZ mtime is unchanged (`1796289182` before and after) and the
+output directory still contains exactly one archive, so nothing was
+re-downloaded or duplicated.
+
+### Step 9 — deliberate error
+
+```
+$BIN "https://manga.example.invalid/series/xyz" 1
+```
+
+```
+Errors testing site (a site may be down):
+blocked host "manga.example.invalid": cannot resolve: lookup manga.example.invalid on 10.255.255.254:53: no such host
+Site not recognised
+```
+
+Exit code 1, readable message. (A first attempt with
+`https://example.com/not-a-manga` also exited 1 but printed
+`Get "https://example.com/not-a-manga": net/http: TLS handshake timeout`
+before `Site not recognised`; the TLS timeout was incidental network noise, so
+the `.invalid` case above is the recorded evidence.)
+
+## 3. Windows binary
+
+The linux binary cannot be run on Windows, but the windows/amd64 `.exe` was
+executed natively from PowerShell with a throwaway profile, from a directory
+that contains only the binary and logs:
+
+```powershell
+$d   = 'H:\PersonalComputerSoftware\Code\artifacts\manga-downloader-cbz\mvp2-dist'
+$run = Join-Path $d 'clean-run'
+$exe = Join-Path $d 'manga-downloader-windows-amd64.exe'
+$env:USERPROFILE = Join-Path $run 'home'
+$env:HOME        = $env:USERPROFILE
+$env:APPDATA     = Join-Path $env:USERPROFILE 'AppData\Roaming'
+$env:LOCALAPPDATA= Join-Path $env:USERPROFILE 'AppData\Local'
+Set-Location $run
+
+& $exe --help
+& $exe --version
+& $exe catalog stats
+& $exe sites
+& $exe -x http://127.0.0.1:10808 -o (Join-Path $run 'out') 'https://manhua.zaimanhua.com/details/81759' 1
+```
+
+| step | exit | result |
+|---|---:|---|
+| `--help` | 0 | PASS — 80 lines, same text as Linux |
+| `--version` | 0 | PASS — `Version: b6180b0 (v1.9.1-mvp2)` |
+| `catalog stats` | 0 | PASS — same schema/digest/3627 sites |
+| `sites` | 0 | PASS — 57 adapters |
+| download with `-x` | 0 | PASS — 7577330-byte CBZ |
+
+The CBZ from Windows is byte-identical to the Linux one:
+`sha256 bc4868b2e6d7c2f1e36d9ccd02c8db67b304836a2875f619f8f16c277004b183`.
+The native Windows verifier was run against it and exited 0:
+
+```
+$v   = Join-Path $d 'verify-cbz-windows-amd64.exe'
+$cbz = (Get-ChildItem (Join-Path $d 'clean-run\out') -Filter *.cbz | Select-Object -First 1).FullName
+& $v $cbz
+OK   H:\...\manga-downloader-cbz\mvp2-dist\clean-run\out\女友是触手怪 1 - 第01话 女友的身体裂开了.cbz
+```
+
+The run created only log `.txt` files in the
+CWD; the fake home directory tree contained just empty
+`AppData\Roaming`/`AppData\Local` directories, i.e. no config was written and
+no `%AppData%\manga-downloader\profiles.json` was needed.
+
+Proxy reachability was checked before the download: the Zaimanhua detail API
+returned HTTP 200 (0.126 s) and a page image returned HTTP 200 (1302917 bytes,
+0.199 s) through `http://127.0.0.1:10808`.
+
+## 4. arm64 status
+
+`linux/arm64` was **built but not executed**: no `qemu-aarch64` /
+`qemu-aarch64-static` binary and no aarch64 binfmt handler are registered in
+this WSL distribution, so there is no way to run it here. Evidence is limited
+to `file(1)` identifying a statically linked ARM aarch64 ELF and `go version -m`
+showing `GOOS=linux GOARCH=arm64`. Do not read this as "arm64 tested".
+
+## 5. Not covered by this pass
+
+- Only one live site (Zaimanhua) and two live chapter downloads were used, as
+  budgeted. Site-specific adapters, adult sites, bilingual/multi-language
+  providers and auth-gated sites were not exercised.
+- `--bundle`, `--convert-images` (avif), `-c`/`-C` concurrency, `--allow-partial`,
+  `--timeout`, profiles/auth (`MANGA_DOWNLOADER_PROFILE_STORE`) and `-r/--retry`
+  were not exercised end-to-end.
+- Exit codes 3 (partial) and 130 (interrupt) are documented in `cmd/root.go`
+  (`exitOK=0, exitPartial=3, exitFailure=1, exitInterrupt=130`) but only 0 and 1
+  were observed.
+- No installer, code signing, Windows Defender/SmartScreen behaviour, or
+  `--bundle` overflow handling was tested.
+- The self-update check reports upstream `28.0.0` as newer than this RC; that is
+  expected for a fork build and not a functional failure.
+
+Raw logs from the Linux clean run live in `/tmp/mvp2-clean/` (`help2.txt`,
+`ver2.txt`, `stats2.txt`, `sites2.txt`, `search2.txt`, `dl1.log`, `resume2.txt`,
+`err2.log`); Windows logs are in the artifact `clean-run/` directory.

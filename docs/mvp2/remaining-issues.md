@@ -1,0 +1,114 @@
+# mvp2 — remaining issues
+
+Split by what a reader should do about each one. Nothing here blocks the local
+delivery; the "blocks public release" list is what must be settled before this
+goes anywhere public.
+
+## 1. Non-blocking defects and work for a later round
+
+1. **210 sites are recognised by a series URL but not by any adapter.** This is
+   the honest parser backlog, not a filter artefact. Three clusters have
+   evidence attached (`docs/mvp2/agents/sweep-probe-a/`):
+   - the `readfairytail` network (`readfairytail`, `read7deadlysins`,
+     `readjujutsukaisen`, `readkingdom`): 588 chapter anchors and static
+     `cdn.readfairytail.com` images exist, so a PlainHTML selector entry would
+     probably cover all four;
+   - the `w-number` single-series WordPress network (`w85.thetowerofgod.com`,
+     `w14.maid-sama`, `w22.thebeginningaftertheendmanga`,
+     `w5.theexiledheavyknight`): homepage *is* the series page, chapters under
+     `#Chapters_List`, images on `googleusercontent`;
+   - `hentaireader.org`: `#chapterlist .eplister`, `div.readerarea`, gallery
+     pagination ("Imagenes 1/10").
+   A later round should add those as shared selectors with fixtures, then re-run
+   the 210.
+2. **The remaining 1,057 "no series link" and 1,237 "dead" sites are mostly
+   rule-collection debris.** Re-probing them costs days and yields nothing; the
+   states are recorded so nobody repeats that work by accident.
+3. **61 domains are rejected by the Go TLS client** (expired certificates, e.g.
+   `sushiscan.fr` expired 2026-11-21). An external condition; relaxing
+   verification is not an option.
+4. **The embedded catalog snapshot still carries the upstream NSFW boolean**
+   (`GENERAL 3039 / ADULT 588`), while the inventory derives `2785 / 594` after
+   overrides and the hostname signal. Both are documented in
+   `docs/mvp2/data/report.md`; the snapshot is generated upstream and was not
+   regenerated without authorization.
+5. **`check_results.final_url` is corrupted upstream** by a permutation:
+   2,529/2,682 non-null values name a host that is not the row's own domain.
+   2,129 were deterministically realigned, 1,337 remain unknown.
+   Consequently `access_status` in every derived table is a **lower bound**, and
+   the reports say so.
+6. **Six LIVE pairs in the matrix are the same content on two domains**
+   (`drakecomic.net/org`, `genztoons.org/genzupdates.com`,
+   `guya.moe/guya.cubari.moe`, `cnbzmg.com/twmanga.com`,
+   `manhuabug.com/manhuathai.com`, `renrensm.com/.org`). They are labelled, not
+   deleted: the rows are historical evidence. Alias grouping gives 193 grouped
+   LIVE sites from 200 rows.
+7. **The MANWA mirrors carry upstream labels that disagree with each other**
+   (`manwari.cc` ADULT, `manwali.cc`/`mwuu.cc`/`manwadz.cc` GENERAL, `manwauu.cc`
+   absent). Only `manwauu.cc` was downloaded and verified; the others are marked
+   `identified`. A user filtering by `--content-rating` should not be surprised
+   by these, and the fix belongs in the upstream catalogue, not in a guess here.
+8. **`baozimhChapterNumber` cannot parse season tags** (`[第二季] 第170話` →
+   positional numbering, so chapter 170 returns `[第78話]`). Deliberately
+   unchanged: guessing season semantics risks fetching the wrong chapter.
+9. **`verify-cbz` success is not proof of complete content.** It proves the zip,
+   the images and (now) that the reader declared the page count. A parser that
+   silently drops pages is caught for Tcb and for the generic path, but a
+   *site-specific* adapter could still be lossy; per-site page-count checks are
+   the honest next step.
+10. **`mangarama.com.ua` needs `-C 2`**: its media CDN answers 429 above that
+    page concurrency. The rate limit is the site's, not ours; raising our own
+    retries would only generate more 429s.
+11. **`hotcabaretscan.com` renamed chapter 1 during the round.** The output
+    filename changed while the archive bytes stayed identical (same sha256), so
+    the evidence is stable but the filename is not.
+12. **Reruns of a *different* engine version legitimately change archive bytes**
+    (the zip comment, mtime normalisation, image re-encode). Evidence always
+    records the binary sha256 for that reason; an L8 claim is only valid for the
+    pinned binary.
+
+## 2. Unresolvable external blocks (do not re-invest)
+
+- **252 blocked sites**: Cloudflare `cf-ray` challenges, `Attention Required!`
+  pages, hard 403/429/451, login walls. Not bypassed, not to be bypassed.
+- `18comic.vip`, `bakamh.com`, `18mh.org` (Cloudflare), `mycomic.com`
+  (Cloudflare on every header combination, with and without proxy),
+  `kalamhw.com` (Chinese click challenge), `yurinekoz.com` (login 405),
+  `hentaizone.xyz` (403), `sayhentai.net` (429 + JS shell).
+- `manhuagui.com`: the chapter page has zero `<img>` and its payload is a decoy
+  (`['\x73\x70\x6c\x69\x63']` = "splic"). Adapting it would mean implementing
+  their obfuscation, which is out of scope by policy.
+
+## 3. Needs a user decision
+
+- **The 938 generated profiles (256 net-new) are not installed.** They pass
+  `profiles validate` but were never enabled; enabling them would add candidate
+  sites whose quality is unproven. Do you want them installed in the user
+  profile store as `enabled: false` for review, or left as a repository
+  artefact?
+- **Upstream `MangaResources` fixes.** The `check_results` mis-join and the
+  stale NSFW labels are upstream data defects. Fixing them needs authorization
+  to modify the research DB, which this round deliberately did not take.
+- **Public release.** Nothing has been pushed or published. A public release
+  needs: a decision on adult-catalogue display, licence/provenance review of the
+  test fixtures and CBZ archives, and (optionally) an installer and code
+  signing.
+- **arm64 hardware testing.** The Linux arm64 binary is built and reproducible
+  but was never executed (no aarch64 emulation here). If the Ubuntu tablet is
+  available, one smoke run would close that gap.
+
+## 4. Blocks public release
+
+None of these blocks the local delivery. For a public release:
+
+1. **No code signing / no installer.** The Windows `.exe` is unsigned, so
+   SmartScreen will warn. Acceptable for a CLI, not for a "product".
+2. **arm64 unexecuted** (see above) — keep it labelled build-only.
+3. **Test fixtures and CBZ archives are local-only.** They contain third-party
+   page images; they must not be published with a release. The licence review of
+   fixtures, dependencies and the adult-catalogue display policy is a release
+   gate, not a code task.
+4. **The embedded catalog snapshot is upstream-stale.** A public release that
+   claims "3,627 sites with content ratings" would be quoting upstream labels,
+   not verified classification. The wording in `product-results.md` and
+   `site-results.md` keeps the distinction; a release note must keep it too.

@@ -1,0 +1,12 @@
+rank,domain,final_host,home_status,markers,series_pattern,series_count,series_url,title,score,reason
+1000,webnex.cc,webnex.cc,200,next,extracted,7,https://webnex.cc/manga/reincarnation-of-the-fist-king-nelvnk0t37,Webnex | Read comics for free,300,E_js-extracted
+1001,namicomi.com,namicomi.com,200,foolslide|nuxt,extracted,22,https://namicomi.com/en/title/5RQ8kadk/bride-of-the-crow-tengu,NamiComi - Read Comics and Manga Online,300,E_js-extracted
+1002,oremanga.net,www.oremanga.net,200,foolslide|next,extracted,32,https://www.oremanga.net/manga/isekai-walking,Oremanga โอเระมังงะ – อ่านการ์ตูน มังงะ มังฮวา แปลไทยออนไลน์,300,E_js-extracted
+1003,9grid.cc,9grid.cc,200,next,extracted,1,https://9grid.cc/series/17610,NineGrid — читать комиксы онлайн,300,E_js-extracted
+1004,hatsu.to,new.hatsu.to,200,foolslide|nuxt,extracted,20,https://new.hatsu.to/manga/i-became-the-daughter-of-the-runaway-second-female-lead,Hatsu Komik,300,E_js-extracted
+1005,toongrab.com,toongrab.com,200,foolslide|next,extracted,32,https://toongrab.com/manga/log-into-the-future,"Read Manhwa, Manhua &amp; Manga Free Online",300,E_js-extracted
+1006,readhindimanga.app,readhindimanga.app,200,foolslide|next,extracted,51,https://readhindimanga.app/manga/20th-century-boys,Read Hindi Manga — Manga &amp; Manhwa Library,300,E_js-extracted
+1007,softkomik.app,softkomik.app,200,next,extracted,23,https://softkomik.app/komik/type/manga,"Softkomik — Baca Manga, Manhwa, dan Manhua Bahasa Indonesia",300,E_js-extracted
+1008,softkomik.co,softkomik.app,200,next,extracted,23,https://softkomik.app/komik/type/manga,"Softkomik — Baca Manga, Manhwa, dan Manhua Bahasa Indonesia",300,E_js-extracted
+1009,wurmz.net,wurmz.net,200,next,extracted,12,https://wurmz.net/detail/manga/sang-putri-gila-merebut-kembali-takhta,Komik Terbaru Wurmz,300,E_js-extracted
+1010,mangayi.com,mangayi.com,200,nuxt,extracted,393,https://mangayi.com/read/black-clover/,Mangayi - Read Manga &amp; Manhwa Online for Free,300,E_js-extracted

@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type">
+    <meta content="no-transform" http-equiv="content-type" />
+    <meta content="no-siteapp" http-equiv="content-type" />
+    <meta content="ie=edge" http-equiv="x-ua-compatible">
+    <meta content="webkit" name="renderer" />
+    <meta content="webkit" name="force-rendering" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport" />
+    <meta content="telephone=no" name="format-detection" />
+    <meta content="email=no" name="format-detection" />
+    <script data-cfasync="false">
+                (function() {
+            var theme = localStorage.getItem('app_theme_preference') || 'dark';
+            var htmlEl = document.documentElement;
+            var isSystemLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            var applyDark = theme === 'dark' || (theme === 'auto' && !isSystemLight);
+
+            htmlEl.setAttribute('data-theme', theme);
+
+            if (applyDark) {
+                htmlEl.classList.remove('light-mode');
+                htmlEl.style.backgroundColor = '#1c2433';
+            } else {
+                htmlEl.classList.add('light-mode');
+                htmlEl.style.backgroundColor = '#f5f5f5';
+            }
+        })();
+    </script>
+    <link href="/static/assets/css/style.css?v=164" rel="stylesheet" type="text/css" />
+    <link href="/static/assets/css/announcement.css?v=814" rel="stylesheet" type="text/css" />
+    <link href="/static/assets/css/sweetalert2.min.css?v=0508" rel="stylesheet" type="text/css" />
+    
+    <link href="/static/mh/css/comic.css?v=20260420" rel="stylesheet" type="text/css" />
+    <link href="/static/mh/css/comment.css" rel="stylesheet" type="text/css" />
+    <style>
+        html.light-mode .tab-item {
+            color: #666666 !important;
+        }
+
+            html.light-mode .tab-item:hover {
+                background-color: rgba(0, 0, 0, 0.03) !important;
+            }
+
+        .chapter-grid .chapter-item {
+            display: none;
+        }
+
+      
+        .chapter-grid.show-page-1 .chapter-page-1, .chapter-grid.show-page-2 .chapter-page-2, .chapter-grid.show-page-3 .chapter-page-3, .chapter-grid.show-page-4 .chapter-page-4, .chapter-grid.show-page-5 .chapter-page-5, .chapter-grid.show-page-6 .chapter-page-6, .chapter-grid.show-page-7 .chapter-page-7, .chapter-grid.show-page-8 .chapter-page-8, .chapter-grid.show-page-9 .chapter-page-9, .chapter-grid.show-page-10 .chapter-page-10, .chapter-grid.show-page-11 .chapter-page-11, .chapter-grid.show-page-12 .chapter-page-12, .chapter-grid.show-page-13 .chapter-page-13, .chapter-grid.show-page-14 .chapter-page-14, .chapter-grid.show-page-15 .chapter-page-15, .chapter-grid.show-page-16 .chapter-page-16, .chapter-grid.show-page-17 .chapter-page-17, .chapter-grid.show-page-18 .chapter-page-18, .chapter-grid.show-page-19 .chapter-page-19, .chapter-grid.show-page-20 .chapter-page-20, .chapter-grid.show-page-21 .chapter-page-21, .chapter-grid.show-page-22 .chapter-page-22, .chapter-grid.show-page-23 .chapter-page-23, .chapter-grid.show-page-24 .chapter-page-24, .chapter-grid.show-page-25 .chapter-page-25, .chapter-grid.show-page-26 .chapter-page-26, .chapter-grid.show-page-27 .chapter-page-27, .chapter-grid.show-page-28 .chapter-page-28, .chapter-grid.show-page-29 .chapter-page-29, .chapter-grid.show-page-30 .chapter-page-30, .chapter-grid.show-page-31 .chapter-page-31, .chapter-grid.show-page-32 .chapter-page-32, .chapter-grid.show-page-33 .chapter-page-33, .chapter-grid.show-page-34 .chapter-page-34, .chapter-grid.show-page-35 .chapter-page-35, .chapter-grid.show-page-36 .chapter-page-36, .chapter-grid.show-page-37 .chapter-page-37, .chapter-grid.show-page-38 .chapter-page-38, .chapter-grid.show-page-39 .chapter-page-39, .chapter-grid.show-page-40 .chapter-page-40, .chapter-grid.show-page-41 .chapter-page-41, .chapter-grid.show-page-42 .chapter-page-42, .chapter-grid.show-page-43 .chapter-page-43, .chapter-grid.show-page-44 .chapter-page-44, .chapter-grid.show-page-45 .chapter-page-45, .chapter-grid.show-page-46 .chapter-page-46, .chapter-grid.show-page-47 .chapter-page-47, .chapter-grid.show-page-48 .chapter-page-48, .chapter-grid.show-page-49 .chapter-page-49, .chapter-grid.show-page-50 .chapter-page-50, .chapter-grid.show-page-51 .chapter-page-51, .chapter-grid.show-page-52 .chapter-page-52, .chapter-grid.show-page-53 .chapter-page-53, .chapter-grid.show-page-54 .chapter-page-54, .chapter-grid.show-page-55 .chapter-page-55, .chapter-grid.show-page-56 .chapter-page-56, .chapter-grid.show-page-57 .chapter-page-57, .chapter-grid.show-page-58 .chapter-page-58, .chapter-grid.show-page-59 .chapter-page-59, .chapter-grid.show-page-60 .chapter-page-60, .chapter-grid.show-page-61 .chapter-page-61, .chapter-grid.show-page-62 .chapter-page-62, .chapter-grid.show-page-63 .chapter-page-63, .chapter-grid.show-page-64 .chapter-page-64, .chapter-grid.show-page-65 .chapter-page-65, .chapter-grid.show-page-66 .chapter-page-66, .chapter-grid.show-page-67 .chapter-page-67, .chapter-grid.show-page-68 .chapter-page-68, .chapter-grid.show-page-69 .chapter-page-69, .chapter-grid.show-page-70 .chapter-page-70, .chapter-grid.show-page-71 .chapter-page-71, .chapter-grid.show-page-72 .chapter-page-72, .chapter-grid.show-page-73 .chapter-page-73, .chapter-grid.show-page-74 .chapter-page-74, .chapter-grid.show-page-75 .chapter-page-75, .chapter-grid.show-page-76 .chapter-page-76, .chapter-grid.show-page-77 .chapter-page-77, .chapter-grid.show-page-78 .chapter-page-78, .chapter-grid.show-page-79 .chapter-page-79, .chapter-grid.show-page-80 .chapter-page-80, .chapter-grid.show-page-81 .chapter-page-81, .chapter-grid.show-page-82 .chapter-page-82, .chapter-grid.show-page-83 .chapter-page-83, .chapter-grid.show-page-84 .chapter-page-84, .chapter-grid.show-page-85 .chapter-page-85, .chapter-grid.show-page-86 .chapter-page-86, .chapter-grid.show-page-87 .chapter-page-87, .chapter-grid.show-page-88 .chapter-page-88, .chapter-grid.show-page-89 .chapter-page-89, .chapter-grid.show-page-90 .chapter-page-90, .chapter-grid.show-page-91 .chapter-page-91, .chapter-grid.show-page-92 .chapter-page-92, .chapter-grid.show-page-93 .chapter-page-93, .chapter-grid.show-page-94 .chapter-page-94, .chapter-grid.show-page-95 .chapter-page-95, .chapter-grid.show-page-96 .chapter-page-96, .chapter-grid.show-page-97 .chapter-page-97, .chapter-grid.show-page-98 .chapter-page-98, .chapter-grid.show-page-99 .chapter-page-99 {
+            display: block;
+        }
+
+        .chapter-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vip-tag {
+            position: absolute;
+            top: -1px;
+            right: -1px;
+            background-color: #ffc107;
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 5px;
+            border-bottom-left-radius: 6px;
+        }
+
+        .chapter-bookmark-icon {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            filter: drop-shadow(0 1px 3px rgba(0,0,0,0.6));
+        }
+
+        #bottomFavoriteBtn i.icon-star {
+            display: block;
+            overflow: hidden;
+            margin: .2rem auto 0;
+            width: .6rem;
+            height: .6rem;
+            background-repeat: no-repeat;
+            background-image: url('/static/assets/img/favorited.png');
+            background-position: 50%;
+            background-size: 100%;
+        }
+
+        #bottomFavoriteBtn.favorited i.icon-star {
+            background-image: url('/static/assets/img/favorited_1.png');
+        }
+
+        #bottomFavoriteBtn.favorited span {
+            color: var(--accent-color);
+        }
+
+        .list-sub-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .current-list-title {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .sort-options {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+            user-select: none;
+        }
+
+        .sort-item {
+            cursor: pointer;
+            transition: color 0.2s, font-weight 0.2s;
+            padding: 0 5px;
+        }
+
+            .sort-item:hover, .sort-item.active {
+                color: var(--text-primary);
+            }
+
+        .sort-divider {
+            margin: 0 2px;
+            color: var(--border-color);
+            font-size: 12px;
+        }
+
+        .tab-nav {
+            display: flex;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            margin: 15px 0;
+            padding: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: sticky;
+            top: 0;
+            z-index: 110;
+        }
+
+        .tab-item {
+            flex: 1;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 15px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+            .tab-item.active {
+                color: var(--primary-color);
+                background-color: transparent;
+            }
+
+                .tab-item.active::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 33%;
+                    height: 3px;
+                    background: var(--accent-color);
+                    border-radius: 3px 3px 0 0;
+                }
+
+        .tab-pane {
+            display: none;
+        }
+
+            .tab-pane.active {
+                display: block;
+                animation: tabFadeIn 0.3s ease;
+            }
+
+        @keyframes tabFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #comment-count {
+            display: none;
+            background: #22c55e;
+            color: white;
+            border-radius: 10px;
+            padding: 1px 5px;
+            font-size: 10px;
+            line-height: 1.2;
+            position: relative;
+            top: -8px;
+            margin-left: 2px;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+
+            #comment-count.show {
+                display: inline-block;
+            }
+
+        .comment-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            display: none;
+            align-items: center;
+            padding: 0 15px;
+            z-index: 100;
+            gap: 10px;
+        }
+
+            .comment-bottom-bar input {
+                flex: 1;
+                height: 36px;
+                background: rgba(255,255,255,0.1);
+                border: 1px solid var(--border-color);
+                border-radius: 18px;
+                padding: 0 15px;
+                color: var(--text-primary);
+                font-size: 14px;
+                outline: none;
+            }
+
+                .comment-bottom-bar input::placeholder {
+                    color: var(--text-secondary);
+                }
+
+            .comment-bottom-bar button {
+                background: var(--accent-color);
+                color: #fff;
+                border: none;
+                height: 36px;
+                padding: 0 16px;
+                border-radius: 18px;
+                font-size: 14px;
+                cursor: pointer;
+                white-space: nowrap;
+            }
+
+        .comment-input-container {
+            display: none;
+        }
+
+        .comic-tags-wrapper {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .comic-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 10px;
+            overflow: hidden;
+            max-height: 26px;
+            flex: 1;
+        }
+
+            .comic-tags.expanded {
+                max-height: none;
+            }
+
+        .tags-toggle-btn {
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            white-space: nowrap;
+            margin-left: 10px;
+            display: none;
+            align-items: center;
+            height: 26px;
+        }
+
+        .recommend-section {
+            padding-top: 5px;
+        }
+
+        .recommend-header {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .recommend-title-text {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .recommend-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .recommend-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recommend-cover {
+            width: 100%;
+            padding-top: 133.33%;
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: var(--bg-secondary);
+            margin-bottom: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+            .recommend-cover img {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .recommend-name {
+            font-size: 13px;
+            color: var(--text-primary);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .refresh-recommends {
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            user-select: none;
+        }
+
+            .refresh-recommends:hover {
+                color: var(--accent-color);
+            }
+
+        .refresh-icon {
+            transition: transform 0.4s ease;
+        }
+
+        .tag-action-line {
+            margin-bottom: 15px;
+            padding: 0 2px;
+        }
+
+        .tag-manage-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            color: var(--accent-color);
+            cursor: pointer;
+            padding: 4px 8px;
+            border: 1px dashed var(--accent-color);
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+            .tag-manage-btn:hover {
+                background: rgba(255, 102, 0, 0.05);
+            }
+
+        .tag-modal {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-secondary);
+            border-radius: 16px 16px 0 0;
+            z-index: 1000;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            max-height: 85vh;
+        }
+
+            .tag-modal.show {
+                transform: translateY(0);
+            }
+
+        .tag-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tag-modal-title {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .tag-modal-close {
+            font-size: 24px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .tag-modal-body {
+            padding: 10px 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .tag-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .tag-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .tag-name-txt {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .tag-score-txt {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .tag-votes {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .v-btn {
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+            .v-btn.active.up {
+                border-color: var(--accent-color);
+                color: var(--accent-color);
+                background: rgba(255,102,0,0.1);
+            }
+
+            .v-btn.active.down {
+                border-color: #ef4444;
+                color: #ef4444;
+                background: rgba(239,68,68,0.1);
+            }
+
+        .tag-input-area {
+            padding: 15px 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 10px;
+            padding-bottom: calc(15px + env(safe-area-inset-bottom));
+        }
+
+        .tag-input {
+            flex: 1;
+            height: 38px;
+            border: 1px solid var(--border-color);
+            border-radius: 19px;
+            padding: 0 15px;
+            background: rgba(0,0,0,0.03);
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .tag-sub-btn {
+            background: var(--accent-color);
+            color: #fff;
+            border: none;
+            border-radius: 19px;
+            padding: 0 18px;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .tag-score-txt.clickable {
+            cursor: pointer;
+            color: var(--accent-color);
+        }
+
+        .voter-section {
+            margin-bottom: 15px;
+        }
+
+        .voter-section-title {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+            .voter-section-title.up span {
+                color: var(--accent-color);
+            }
+
+            .voter-section-title.down span {
+                color: #ef4444;
+            }
+
+        .voter-avatars {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .voter-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+    </style>
+
+    <script src="/static/assets/js/jquery.min.js?v=0508" type="text/javascript"></script>
+    <script src="/static/assets/js/mescroll.min.js?v=0508" type="text/javascript"></script>
+    <title>《Mr. A's Farm (台版)》漫画完整版免费在线阅读_漫蛙漫画(网页入口)</title>
+    <meta name="keywords" content="Mr. A's Farm (台版)漫画完整版,Mr. A's Farm (台版)漫画免费在线阅读" />
+    <meta name="description" content="Mr. A's Farm (台版)漫画完整版简介：男主角小A为了去见从小就照顾自己的舅舅，拿着舅舅拜托他管理农场的一封信前往舅舅的农场。但是等待他的只有「没有舅舅的农场」以及…「一本照顾家畜的秘笈」？正当小A觉得情况有点不对时，环顾四周，发现出现在眼前的并不是动物…而是人类?!" />
+    <style>
+    
+    </style>
+</head>
+
+<body>
+    <div class="cm-topbar bg-white">
+        <div class="cm-topbar__container">
+            <img src="/static/home_icon_his.png" width="20" height="20" alt="漫蛙漫画" onerror="this.style.display='none'" />
+            <h2 class="center-title page-title" id="page-title">Mr. A&#x27;s Farm (&#x53F0;&#x7248;)</h2>
+            <div class="pull-left">
+                <button class="back-btn" onclick="handleBack()">返回</button>
+            </div>
+            <div class="action icon search">
+                <button class="icon-search-btn" onclick="location.href='/search/'">搜索</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="header-content">
+            <img class="comic-cover lazy " alt="封面" data-src="https://52.128.238.250:5367/en_images/202605/cover/94789.jpg" data-original-cover="https://52.128.238.250:5367/en_images/202605/cover/94789.jpg" src="/static/assets/img/no_cover.webp">
+            <div class="comic-info">
+                <div class="comic-meta">
+                    <div>
+                        作者：<span id="author-container">
+                                        <a href="/search?author=&#xB098;&#xCD78;&#xC18C;&#xB144;">&#xB098;&#xCD78;&#xC18C;&#xB144;</a>
+                        </span>
+                    </div>
+
+
+                    <div>更新：<span id="updateTime">2026-12-01</span></div>
+                    <div>最新章节：<span><a id="newch" href="/comic/94789/2224677">&#x56DE;&#x5F52;&#x9884;&#x544A;&#xFF5C;@Gakki &#x2077;&#x2077;</a></span></div>
+                    <div>人气值：<span id="thits">14543058</span></div>
+                    <div>收藏数：<span id="collection">95069</span></div>
+
+                    <div style="display: flex; align-items: center; gap: 3px;">
+                        <span class="tag" id="status">连载中</span>
+                        <span class="tag" id="chapterCount"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tab-nav">
+            <div class="tab-item active" data-target="tab-details">详情</div>
+            <div class="tab-item" data-target="tab-comments">
+                评论 <span id="comment-count" class="show">999&#x2B;</span>
+            </div>
+            <div class="tab-item" data-target="tab-recommends">推荐</div>
+        </div>
+
+        <div class="tab-content">
+            <div class="tab-pane active" id="tab-details">
+                <div class="comic-tags-wrapper">
+                    <div class="comic-tags" id="tagsContainer">
+                                <a href="/cate/韩漫"><span class="tag">韩漫</span></a>
+                                <a href="/cate/19r"><span class="tag">19r</span></a>
+                                <a href="/cate/完整版"><span class="tag">完整版</span></a>
+                                <a href="/cate/色气受"><span class="tag">色气受</span></a>
+                                <a href="/cate/傲娇受"><span class="tag">傲娇受</span></a>
+                                <a href="/cate/台版"><span class="tag">台版</span></a>
+                                <a href="/cate/年下攻"><span class="tag">年下攻</span></a>
+                                <a href="/cate/BL"><span class="tag">BL</span></a>
+                                <a href="/cate/男孕"><span class="tag">男孕</span></a>
+                                <a href="/cate/可爱受"><span class="tag">可爱受</span></a>
+                                <a href="/cate/温柔攻"><span class="tag">温柔攻</span></a>
+                                <a href="/cate/暴躁受"><span class="tag">暴躁受</span></a>
+                                <a href="/cate/纯爱"><span class="tag">纯爱</span></a>
+                                <a href="/cate/痴汉攻"><span class="tag">痴汉攻</span></a>
+                                <a href="/cate/纯情受"><span class="tag">纯情受</span></a>
+                                <a href="/cate/美人攻"><span class="tag">美人攻</span></a>
+                                <a href="/cate/创伤攻"><span class="tag">创伤攻</span></a>
+                                <a href="/cate/心机攻"><span class="tag">心机攻</span></a>
+                                <a href="/cate/天然攻"><span class="tag">天然攻</span></a>
+                                <a href="/cate/人外"><span class="tag">人外</span></a>
+                                <a href="/cate/壮受"><span class="tag">壮受</span></a>
+                                <a href="/cate/哭包攻"><span class="tag">哭包攻</span></a>
+                                <a href="/cate/奇幻"><span class="tag">奇幻</span></a>
+                                <a href="/cate/兽人"><span class="tag">兽人</span></a>
+                                <a href="/cate/巨乳"><span class="tag">巨乳</span></a>
+                                <a href="/cate/神作"><span class="tag">神作</span></a>
+                                <a href="/cate/无码"><span class="tag">无码</span></a>
+                                <a href="/cate/大叔受"><span class="tag">大叔受</span></a>
+                                <a href="/cate/年下"><span class="tag">年下</span></a>
+                                <a href="/cate/双性"><span class="tag">双性</span></a>
+                                <a href="/cate/大型犬攻"><span class="tag">大型犬攻</span></a>
+                                <a href="/cate/全彩"><span class="tag">全彩</span></a>
+                                <a href="/cate/Cuntboy"><span class="tag">Cuntboy</span></a>
+                                <a href="/cate/产乳"><span class="tag">产乳</span></a>
+                                <a href="/cate/产卵"><span class="tag">产卵</span></a>
+                                <a href="/cate/失禁"><span class="tag">失禁</span></a>
+                                <a href="/cate/阴蒂"><span class="tag">阴蒂</span></a>
+                                <a href="/cate/狗攻"><span class="tag">狗攻</span></a>
+                                <a href="/cate/重口"><span class="tag">重口</span></a>
+                                <a href="/cate/舔阴"><span class="tag">舔阴</span></a>
+                                <a href="/cate/彩漫"><span class="tag">彩漫</span></a>
+                                <a href="/cate/反差攻"><span class="tag">反差攻</span></a>
+                                <a href="/cate/射尿"><span class="tag">射尿</span></a>
+                                <a href="/cate/1v1"><span class="tag">1v1</span></a>
+                                <a href="/cate/白切黑攻"><span class="tag">白切黑攻</span></a>
+                                <a href="/cate/母胎单身攻"><span class="tag">母胎单身攻</span></a>
+                                <a href="/cate/高水位"><span class="tag">高水位</span></a>
+                                <a href="/cate/农场"><span class="tag">农场</span></a>
+                                <a href="/cate/俊帅受"><span class="tag">俊帅受</span></a>
+                                <a href="/cate/主攻"><span class="tag">主攻</span></a>
+                                <a href="/cate/阴蒂高潮"><span class="tag">阴蒂高潮</span></a>
+                                <a href="/cate/萌攻"><span class="tag">萌攻</span></a>
+                    </div>
+                    <div class="tags-toggle-btn" id="tagsToggleBtn">展开 <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7 10l5 5 5-5H7z" /></svg></div>
+                </div>
+
+                <div class="tag-action-line">
+                    <div class="tag-manage-btn" id="openTagManage">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                        完善标签/纠错
+                    </div>
+                </div>
+
+                <p class="comic-desc">男主角小A为了去见从小就照顾自己的舅舅，拿着舅舅拜托他管理农场的一封信前往舅舅的农场。但是等待他的只有「没有舅舅的农场」以及…「一本照顾家畜的秘笈」？正当小A觉得情况有点不对时，环顾四周，发现出现在眼前的并不是动物…而是人类?!</p>
+
+                <div class="chapter-header" style="margin-top: 25px;">
+                    <h3 class="chapter-title">章节列表</h3>
+                    <div class="chapter-controls">
+                        <button class="action-btn" id="favoriteBtn">收藏</button>
+                        <button class="ctrl-btn" id="jumpBtn">跳转</button>
+                        <button class="ctrl-btn" id="sortBtn">正序 ↓</button>
+                    </div>
+                </div>
+                <div class="pagination-controls"></div>
+                <div class="chapter-grid" id="chapter-grid-container">
+                            <a href="/comic/94789/1361313"
+                               class="chapter-item chapter-page-1"
+                               data-id="1361313"
+                               data-title="第1话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第1话</div>
+                                <div class="chapter-meta">
+                                    <span>60 图</span>
+                                    <span>2025-05-10</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1508027"
+                               class="chapter-item chapter-page-1"
+                               data-id="1508027"
+                               data-title="第2话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第2话</div>
+                                <div class="chapter-meta">
+                                    <span>39 图</span>
+                                    <span>2025-05-15</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1508032"
+                               class="chapter-item chapter-page-1"
+                               data-id="1508032"
+                               data-title="第3话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第3话</div>
+                                <div class="chapter-meta">
+                                    <span>35 图</span>
+                                    <span>2025-05-15</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1508034"
+                               class="chapter-item chapter-page-1"
+                               data-id="1508034"
+                               data-title="第4话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第4话</div>
+                                <div class="chapter-meta">
+                                    <span>42 图</span>
+                                    <span>2025-05-15</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1508037"
+                               class="chapter-item chapter-page-1"
+                               data-id="1508037"
+                               data-title="第5话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第5话</div>
+                                <div class="chapter-meta">
+                                    <span>34 图</span>
+                                    <span>2025-05-15</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1508040"
+                               class="chapter-item chapter-page-1"
+                               data-id="1508040"
+                               data-title="第6话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第6话</div>
+                                <div class="chapter-meta">
+                                    <span>50 图</span>
+                                    <span>2025-05-15</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1691465"
+                               class="chapter-item chapter-page-1"
+                               data-id="1691465"
+                               data-title="第7话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第7话</div>
+                                <div class="chapter-meta">
+                                    <span>56 图</span>
+                                    <span>2025-06-25</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1691471"
+                               class="chapter-item chapter-page-1"
+                               data-id="1691471"
+                               data-title="第8话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第8话</div>
+                                <div class="chapter-meta">
+                                    <span>41 图</span>
+                                    <span>2025-06-25</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1691475"
+                               class="chapter-item chapter-page-1"
+                               data-id="1691475"
+                               data-title="第9话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第9话</div>
+                                <div class="chapter-meta">
+                                    <span>34 图</span>
+                                    <span>2025-06-25</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1691480"
+                               class="chapter-item chapter-page-1"
+                               data-id="1691480"
+                               data-title="第10话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第10话</div>
+                                <div class="chapter-meta">
+                                    <span>35 图</span>
+                                    <span>2025-06-25</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1724799"
+                               class="chapter-item chapter-page-1"
+                               data-id="1724799"
+                               data-title="第11话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第11话</div>
+                                <div class="chapter-meta">
+                                    <span>27 图</span>
+                                    <span>2025-07-08</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1734654"
+                               class="chapter-item chapter-page-1"
+                               data-id="1734654"
+                               data-title="第12话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第12话</div>
+                                <div class="chapter-meta">
+                                    <span>31 图</span>
+                                    <span>2025-07-14</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1745351"
+                               class="chapter-item chapter-page-1"
+                               data-id="1745351"
+                               data-title="第13话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第13话</div>
+                                <div class="chapter-meta">
+                                    <span>39 图</span>
+                                    <span>2025-07-24</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1758771"
+                               class="chapter-item chapter-page-1"
+                               data-id="1758771"
+                               data-title="休刊公告"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">休刊公告</div>
+                                <div class="chapter-meta">
+                                    <span>2 图</span>
+                                    <span>2025-08-05</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1776202"
+                               class="chapter-item chapter-page-1"
+                               data-id="1776202"
+                               data-title="第14话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第14话</div>
+                                <div class="chapter-meta">
+                                    <span>53 图</span>
+                                    <span>2025-08-24</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1799091"
+                               class="chapter-item chapter-page-1"
+                               data-id="1799091"
+                               data-title="第15话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第15话</div>
+                                <div class="chapter-meta">
+                                    <span>32 图</span>
+                                    <span>2025-09-14</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1811634"
+                               class="chapter-item chapter-page-1"
+                               data-id="1811634"
+                               data-title="第16话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第16话</div>
+                                <div class="chapter-meta">
+                                    <span>32 图</span>
+                                    <span>2025-09-24</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1819010"
+                               class="chapter-item chapter-page-1"
+                               data-id="1819010"
+                               data-title="第17话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第17话</div>
+                                <div class="chapter-meta">
+                                    <span>29 图</span>
+                                    <span>2025-10-04</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1826651"
+                               class="chapter-item chapter-page-1"
+                               data-id="1826651"
+                               data-title="第18话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第18话</div>
+                                <div class="chapter-meta">
+                                    <span>27 图</span>
+                                    <span>2025-10-14</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1861041"
+                               class="chapter-item chapter-page-1"
+                               data-id="1861041"
+                               data-title="第19话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第19话</div>
+                                <div class="chapter-meta">
+                                    <span>31 图</span>
+                                    <span>2025-11-24</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1868362"
+                               class="chapter-item chapter-page-2"
+                               data-id="1868362"
+                               data-title="第20话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第20话</div>
+                                <div class="chapter-meta">
+                                    <span>45 图</span>
+                                    <span>2025-12-04</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1876810"
+                               class="chapter-item chapter-page-2"
+                               data-id="1876810"
+                               data-title="第21话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第21话</div>
+                                <div class="chapter-meta">
+                                    <span>27 图</span>
+                                    <span>2025-12-14</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1888089"
+                               class="chapter-item chapter-page-2"
+                               data-id="1888089"
+                               data-title="第22话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第22话</div>
+                                <div class="chapter-meta">
+                                    <span>29 图</span>
+                                    <span>2025-12-24</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1898678"
+                               class="chapter-item chapter-page-2"
+                               data-id="1898678"
+                               data-title="第23话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第23话</div>
+                                <div class="chapter-meta">
+                                    <span>28 图</span>
+                                    <span>2026-01-04</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1906271"
+                               class="chapter-item chapter-page-2"
+                               data-id="1906271"
+                               data-title="第24话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第24话</div>
+                                <div class="chapter-meta">
+                                    <span>37 图</span>
+                                    <span>2026-01-14</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1906410"
+                               class="chapter-item chapter-page-2"
+                               data-id="1906410"
+                               data-title="第24话 第一季 最终话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第24话 第一季 最终话</div>
+                                <div class="chapter-meta">
+                                    <span>37 图</span>
+                                    <span>2026-01-15</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1916822"
+                               class="chapter-item chapter-page-2"
+                               data-id="1916822"
+                               data-title="第一季 后记"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">第一季 后记</div>
+                                <div class="chapter-meta">
+                                    <span>15 图</span>
+                                    <span>2026-01-24</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/1945588"
+                               class="chapter-item chapter-page-2"
+                               data-id="1945588"
+                               data-title="特别篇 第1话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">特别篇 第1话</div>
+                                <div class="chapter-meta">
+                                    <span>55 图</span>
+                                    <span>2026-03-01</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/2001144"
+                               class="chapter-item chapter-page-2"
+                               data-id="2001144"
+                               data-title="特别篇 第2话"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">特别篇 第2话</div>
+                                <div class="chapter-meta">
+                                    <span>68 图</span>
+                                    <span>2026-04-13</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/2019280"
+                               class="chapter-item chapter-page-2"
+                               data-id="2019280"
+                               data-title="生日小剧场"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">生日小剧场</div>
+                                <div class="chapter-meta">
+                                    <span>1 图</span>
+                                    <span>2026-05-05</span>
+                                </div>
+                            </a>
+                            <a href="/comic/94789/2224677"
+                               class="chapter-item chapter-page-2"
+                               data-id="2224677"
+                               data-title="回归预告｜@Gakki ⁷⁷"
+                               data-locked="false">
+
+
+                                <div class="chapter-name">回归预告｜@Gakki ⁷⁷</div>
+                                <div class="chapter-meta">
+                                    <span>1 图</span>
+                                    <span>2026-12-01</span>
+                                </div>
+                            </a>
+                </div>
+            </div>
+
+            <div class="tab-pane" id="tab-comments">
+                <div class="comment-section">
+                    <div class="list-sub-header">
+                        <span class="current-list-title" id="currentListTitle">最新评论</span>
+                        <div class="sort-options" id="sortOptions">
+                            <svg class="sort-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" /></svg>
+                            <span class="sort-item active" data-sort="time">按时间</span>
+                            <span class="sort-divider"></span>
+                            <svg class="sort-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" /></svg>
+                            <span class="sort-item " data-sort="hot">按热度</span>
+                        </div>
+                    </div>
+                    <div class="comment-list"></div>
+                    <div class="comment-pagination">
+                        <button class="comment-page-btn prev-btn" disabled>上一页</button>
+                        <span class="comment-page-info">第 <span class="current-page">1</span> 页</span>
+                        <button class="comment-page-btn next-btn">下一页</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane" id="tab-recommends">
+                <div class="recommend-section">
+                    <div class="recommend-header">
+                        <h3 class="recommend-title-text">相关推荐</h3>
+                        <div class="refresh-recommends" id="refreshRecommendsBtn">
+                            <svg class="refresh-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                                <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+                            </svg>
+                            换一换
+                        </div>
+                    </div>
+                    <div class="recommend-grid" id="recommendGrid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div style="height: 70px"></div>
+    <div class="read-bar" id="standardReadBar">
+        <div class="read-bar__container">
+            <div class="action">
+                <a href="javascript:void(0)" id="chapterUrl" class="read-link">开始阅读</a>
+            </div>
+            <div class="body">
+                <div class="chapter" id="chapterNum">暂无章节</div>
+                <div class="title basetitle"></div>
+                <div class="home">
+                    <a href="javascript:void(0);" id="bottomFavoriteBtn">
+                        <i class="icon-star"></i>
+                        <span>收藏</span>
+                    </a>
+                </div>
+                <div class="home">
+                    <a href="/cate/">
+                        <i class="icon-home"></i>
+                        <span>分类</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="comment-bottom-bar" id="commentBottomBar">
+        <input type="text" id="bottomCommentInput" placeholder="说点什么吧..." autocomplete="off" />
+        <button id="bottomCommentSubmit">发送</button>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="jump-modal" id="jumpModal">
+        <div class="modal-header">
+            <span class="modal-title">选择章节</span>
+            <button class="close-modal">×</button>
+        </div>
+        <div class="chapter-list"></div>
+    </div>
+    <div class="error-message" style="display: none;">加载失败，请刷新重试</div>
+    <div class="fadein" id="vip-prompt-modal" style="">
+        <div class="fadein-wrap tipsBox">
+            <div class="qnico"></div>
+                <p class="title">VIP会员抢先看</p>
+                <p class="content">此为VIP会员抢先阅读章节，<br>预计<span id="countdown-display" data-unlock-time="0" style="color: #ff6600; font-weight: bold;">计算中...</span>后对所有用户开放。<br>立即开通VIP，无需等待即刻解锁！</p>
+            <div class="modal-buttons" style="margin:.4rem;">
+                <button class="btn btn-primary" id="goto-vip-page">立即开通VIP</button>
+            </div>
+            <div class="close close-vip-prompt">x</div>
+        </div>
+    </div>
+    <div class="fadein" id="category-modal-overlay" style="visibility: hidden; opacity: 0;"></div>
+
+    <div class="overlay" id="tagOverlay" style="display:none; z-index: 999;"></div>
+    <div class="tag-modal" id="tagCommunityModal">
+        <div class="tag-modal-header">
+            <span class="tag-modal-title">完善标签/纠错</span>
+            <span class="tag-modal-close" id="closeTagManage">&times;</span>
+        </div>
+        <div class="tag-modal-body" id="tagListContent">
+        </div>
+        <div class="tag-input-area">
+            <input type="text" id="newTagName" class="tag-input" placeholder="输入缺少的标签..." maxlength="10">
+            <button class="tag-sub-btn" id="submitNewTag">提议</button>
+        </div>
+    </div>
+
+    <div class="tag-modal" id="voterModal" style="z-index: 1001;">
+        <div class="tag-modal-header">
+            <span class="tag-modal-title" id="voterModalTitle">投票用户</span>
+            <span class="tag-modal-close" id="closeVoterModal">&times;</span>
+        </div>
+        <div class="tag-modal-body" id="voterListContent">
+        </div>
+    </div>
+    <script src="/static/mh/js/marked.min.js"></script>
+    <script src="/static/mh/js/purify.min.js"></script>
+
+    <script src="/static/mh/js/comic.js?v=20260410"></script>
+    <script src="/static/mh/js/comment.js?v=20260411"></script>
+    <script src="/static/mh/js/favorite.js"></script>
+    <script>
+            window.COMIC_ID = "94789";
+            window.IS_USER_VIP = false;
+            const referrer = document.referrer;
+            const currentUrl = window.location.href;
+            const isInternalReferrer = referrer.includes('/comic/');
+
+            if (referrer && !isInternalReferrer) {
+                sessionStorage.setItem('entry_page_a', referrer);
+            }
+
+       
+            function loadChapterBookmarks() {
+                const token = localStorage.getItem('authToken');
+                if (!token) return;
+
+                $.ajax({
+                    url: `/api/user/bookmark/comic?comic_id=${window.COMIC_ID}`,
+                    type: 'GET',
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    success: function (res) {
+                        if (res.code === 200 && res.data && res.data.length > 0) {
+                            res.data.forEach(function (bm) {
+                                const $chapter = $(`.chapter-item[data-id="${bm.chapter_id}"]`);
+                          
+                                if ($chapter.length > 0 && $chapter.find('.chapter-bookmark-icon').length === 0) {
+                                    const color = bm.color || '#f59e0b';
+                                    const remark = (bm.remark || "").replace(/"/g, '&quot;');
+                                
+                                    $chapter.append(`
+                                        <div class="chapter-bookmark-icon" style="color: ${color};" title="${remark}">
+                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                                            </svg>
+                                        </div>
+                                    `);
+                                }
+                            });
+                        }
+                    }
+                });
+            }
+
+            $(document).ready(function () {
+                    if ($.fn.lazyload) {
+                    $('.lazy').lazyload();
+                } else if (typeof LazyLoadModule !== 'undefined') {
+                    LazyLoadModule(document.querySelectorAll('.lazy'));
+                }
+                loadChapterBookmarks();
+
+                const $tags = $('#tagsContainer');
+                const $tagsBtn = $('#tagsToggleBtn');
+                if ($tags[0] && $tags[0].scrollHeight > $tags[0].clientHeight) {
+                    $tagsBtn.css('display', 'flex');
+                }
+                $tagsBtn.on('click', function () {
+                    $tags.toggleClass('expanded');
+                    if ($tags.hasClass('expanded')) {
+                        $(this).html('收起 <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="transform:rotate(180deg);"><path d="M7 10l5 5 5-5H7z"/></svg>');
+                    } else {
+                        $(this).html('展开 <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7 10l5 5 5-5H7z"/></svg>');
+                    }
+                });
+
+
+                const $blockBtn = $('#blockComicBtn');
+                const $comicTitle = $('.comic-title');
+                const $comicCover = $('.comic-cover');
+
+                const originalTitle = $comicTitle.attr('data-original-title');
+                const originalCover = $comicCover.attr('data-original-cover');
+                const defaultCover = '/static/assets/img/image_cover.webp';
+                const blockedTitle = '此漫画已被屏蔽';
+                const $headerBg = $('.header-bg');
+                const coverSrc = $comicCover.attr('data-src');
+
+
+
+        const updateHeaderBackground = (src) => {
+            if ($headerBg.length) {
+                $headerBg.css('background-image', `url('${src}')`);
+            }
+        };
+
+
+        if (coverSrc && coverSrc !== defaultCover) {
+            const img = new Image();
+            img.onload = function() {
+
+                updateHeaderBackground(coverSrc);
+            };
+            img.onerror = function() {
+
+                updateHeaderBackground(defaultCover);
+            };
+            img.src = coverSrc;
+        } else {
+
+            updateHeaderBackground(defaultCover);
+        }
+            $blockBtn.on('click', function () {
+                const token = localStorage.getItem('authToken');
+                if (!token) {
+                    alert('请先登录');
+                    return;
+                }
+
+                const isCurrentlyBlocked = $blockBtn.hasClass('is-blocked');
+                $blockBtn.prop('disabled', true).text('处理中...');
+
+                $.ajax({
+                    url: '/api/user/blocked-comics/' + window.COMIC_ID,
+                    type: isCurrentlyBlocked ? 'DELETE' : 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    success: function (res) {
+                        if (res.code === 200) {
+                            if (isCurrentlyBlocked) {
+                                $blockBtn.removeClass('is-blocked').text('屏蔽漫画');
+                                $comicTitle.text(originalTitle);
+                                $comicCover.attr('src', originalCover);
+                                if (typeof showToast === 'function') showToast('已取消屏蔽');
+                            } else {
+                                $blockBtn.addClass('is-blocked').text('取消屏蔽');
+                                $comicTitle.text(blockedTitle);
+                                $comicCover.attr('src', defaultCover);
+                                if (typeof showToast === 'function') showToast('已屏蔽该漫画');
+                            }
+                        } else {
+                            alert(res.message || '操作失败');
+                            $blockBtn.text(isCurrentlyBlocked ? '取消屏蔽' : '屏蔽漫画');
+                        }
+                    },
+                    error: function() {
+                        alert('网络请求失败');
+                        $blockBtn.text(isCurrentlyBlocked ? '取消屏蔽' : '屏蔽漫画');
+                    },
+                    complete: function() {
+                        $blockBtn.prop('disabled', false);
+                    }
+                });
+            });
+                const countdownElements = $('#countdown-display');
+                if (countdownElements.length > 0) {
+                    const initialUnlockTime = parseInt(countdownElements.data('unlockTime'), 10);
+                    const initialCurrentTime = Math.floor(Date.now() / 1000);
+
+                    if (initialUnlockTime > initialCurrentTime) {
+                        let countdownInterval;
+                        function updateAllCountdowns() {
+                            countdownElements.each(function () {
+                                const element = $(this);
+                                const unlockTime = parseInt(element.data('unlockTime'), 10);
+                                const currentTime = Math.floor(Date.now() / 1000);
+                                const remainingSeconds = unlockTime - currentTime;
+
+                                if (remainingSeconds <= 0) {
+                                    clearInterval(countdownInterval);
+                                    window.location.reload();
+                                } else {
+                                    const hours = Math.floor(remainingSeconds / 3600);
+                                    const minutes = Math.floor((remainingSeconds % 3600) / 60);
+                                    const seconds = remainingSeconds % 60;
+                                    const pad = (num) => num.toString().padStart(2, '0');
+                                    element.text(`${pad(hours)}:${pad(minutes)}:${pad(seconds)}`);
+                                }
+                            });
+                        }
+                        updateAllCountdowns();
+                        countdownInterval = setInterval(updateAllCountdowns, 1000);
+                    } else {
+                        countdownElements.text('已开放');
+                    }
+                }
+
+                      function loadRecommends() {
+            $.get(`/api/comic/${window.COMIC_ID}/recommends`, function (res) {
+                if (res && res.length > 0) {
+                    const grid = $('#recommendGrid');
+                    grid.empty();
+                    res.forEach(item => {
+                        const imgUrl = item.pic || '/static/assets/img/image_cover.webp';
+                        const html = `
+                        <a href="/comic/${item.id}" class="recommend-item rec-item-group" style="display:none;">
+                            <div class="recommend-cover">
+                                <img class="lazy" data-src="${imgUrl}" data-original="${imgUrl}" src="/static/assets/img/image_cover.webp" alt="${item.title}" onerror="this.src='/static/assets/img/image_cover.webp'" />
+                            </div>
+                            <div class="recommend-name">${item.title}</div>
+                        </a>
+                        `;
+                        grid.append(html);
+                    });
+                    $('.rec-item-group').fadeIn(300);
+                    setTimeout(() => {
+                        if (window.jQuery && $.fn.lazyload) {
+                            grid.find('.lazy').lazyload();
+                        } else if (typeof LazyLoadModule !== 'undefined') {
+                            LazyLoadModule(grid[0].querySelectorAll('.lazy'));
+                        }
+                    }, 50);
+                }
+            });
+        }
+
+                $('.tab-item').on('click', function () {
+                    var targetId = $(this).data('target');
+                    $('.tab-item').removeClass('active');
+                    $(this).addClass('active');
+                    $('.tab-pane').removeClass('active');
+                    $('#' + targetId).addClass('active');
+
+                    if (targetId === 'tab-comments') {
+                        $('#standardReadBar').hide();
+                        $('#commentBottomBar').css('display', 'flex');
+                        if (window.commentManager) {
+                            window.commentManager.initLoad();
+                        }
+                    } else {
+                        $('#standardReadBar').show();
+                        $('#commentBottomBar').hide();
+                    }
+
+                    if (targetId === 'tab-recommends') {
+                        if ($('#recommendGrid').children().length === 0) {
+                            loadRecommends();
+                        }
+                    }
+                });
+
+                          if (window.location.hash && /^#\d+$/.test(window.location.hash)) {
+            $('[data-target="tab-comments"]').click();
+
+        }
+                $('#refreshRecommendsBtn').on('click', function () {
+                    let currentRotation = $(this).data('rotation') || 0;
+                    currentRotation += 360;
+                    $(this).data('rotation', currentRotation);
+                    $(this).find('.refresh-icon').css('transform', `rotate(${currentRotation}deg)`);
+                    loadRecommends();
+                });
+
+                const $tagModal = $('#tagCommunityModal');
+                const $tagOverlay = $('#tagOverlay');
+                const $voterModal = $('#voterModal');
+
+                $('#openTagManage').on('click', function() {
+                    const token = localStorage.getItem('authToken');
+                    if(!token && !window.IS_USER_VIP && (typeof getCookie !== 'function' || !getCookie('token'))) {
+                        alert('请先登录后参与维护');
+                        return;
+                    }
+                    loadCommunityTags();
+                    $tagOverlay.fadeIn(200);
+                    $tagModal.addClass('show');
+                });
+
+                $('#closeTagManage, #tagOverlay').on('click', function() {
+                    if ($voterModal.hasClass('show')) {
+                        $voterModal.removeClass('show');
+                    } else {
+                        $tagOverlay.fadeOut(200);
+                        $tagModal.removeClass('show');
+                    }
+                });
+
+                $('#closeVoterModal').on('click', function() {
+                    $voterModal.removeClass('show');
+                });
+
+                function loadCommunityTags() {
+                    const token = localStorage.getItem('authToken');
+                    $.ajax({
+                        url: `/api/tag/${window.COMIC_ID}`,
+                        type: 'GET',
+                        headers: { 'Authorization': 'Bearer ' + token },
+                        success: function (res) {
+                            if (res.code === 200) {
+                                renderTagList(res.data);
+                            }
+                        }
+                    });
+                }
+
+                        function renderTagList(data) {
+            let html = '';
+            data.forEach(item => {
+                const upClass = item.myVote === 1 ? 'active' : '';
+                const downClass = item.myVote === -1 ? 'active' : '';
+                const statusText = item.isApproved ? '<span style="color:#22c55e">[生效]</span>' : '<span style="color:#999">[待定]</span>';
+
+                html += `
+                <div class="tag-item-row">
+                    <div class="tag-info">
+                        <span class="tag-name-txt">${item.tagName} ${statusText}</span>
+                        <div>
+                            <span class="tag-score-txt clickable" onclick="viewVoters('${item.tagName}')">认可度: ${item.score}</span>
+                        </div>
+                    </div>
+                    <div class="tag-votes">
+                        <button class="v-btn up ${upClass}" onclick="voteTag('${item.tagName}', 1)">赞同</button>
+                        <button class="v-btn down ${downClass}" onclick="voteTag('${item.tagName}', -1)">反对</button>
+                    </div>
+                </div>`;
+            });
+            $('#tagListContent').html(html || '<p style="text-align:center;padding:20px;color:#999;">暂无完善标签，快来提议第一个吧！</p>');
+        }
+
+               window.viewVoters = function(tagName) {
+            $('#voterModalTitle').text(`「${tagName}」的投票记录`);
+            $('#voterListContent').html('<p style="text-align:center;padding:20px;color:#999;">加载中...</p>');
+            $('#voterModal').addClass('show');
+
+            const token = localStorage.getItem('authToken');
+            $.ajax({
+                url: '/api/tag/voters',
+                type: 'GET',
+                data: { comicId: window.COMIC_ID, tagName: tagName },
+                headers: { 'Authorization': 'Bearer ' + token },
+                success: function(res) {
+                    if(res.code === 200 && res.data && res.data.length > 0) {
+                        const upVoters = res.data.filter(v => v.voteType === 1);
+                        const downVoters = res.data.filter(v => v.voteType === -1);
+
+                        let html = '';
+
+                        if(upVoters.length > 0) {
+                            html += `<div class="voter-section">
+                                <div class="voter-section-title up"><span>赞同</span> (${upVoters.length})</div>
+                                <div class="voter-avatars">`;
+                            upVoters.forEach(v => {
+                                html += `<a href="/user/space/${v.userId}"><img src="${v.avatar || '/static/assets/img/avatar.png'}" class="voter-avatar" onerror="this.src='/static/assets/img/avatar.png'" /></a>`;
+                            });
+                            html += `</div></div>`;
+                        }
+
+                        if(downVoters.length > 0) {
+                            html += `<div class="voter-section">
+                                <div class="voter-section-title down"><span>反对</span> (${downVoters.length})</div>
+                                <div class="voter-avatars">`;
+                            downVoters.forEach(v => {
+                                html += `<a href="/user/space/${v.userId}"><img src="${v.avatar || '/static/assets/img/avatar.png'}" class="voter-avatar" onerror="this.src='/static/assets/img/avatar.png'" /></a>`;
+                            });
+                            html += `</div></div>`;
+                        }
+
+                        $('#voterListContent').html(html);
+                    } else {
+                        $('#voterListContent').html('<p style="text-align:center;padding:20px;color:#999;">暂无投票记录</p>');
+                    }
+                },
+                error: function() {
+                    $('#voterListContent').html('<p style="text-align:center;padding:20px;color:#ef4444;">加载失败</p>');
+                }
+            });
+        };
+
+               window.voteTag = function(name, type) {
+                    const token = localStorage.getItem('authToken');
+                    $.ajax({
+                        url: '/api/tag/vote',
+                        type: 'POST',
+                        data: { comicId: window.COMIC_ID, tagName: name, voteType: type },
+                        headers: { 'Authorization': 'Bearer ' + token },
+                        success: function (json) {
+                            if (json.code === 200) {
+                                if (typeof showToast === 'function') showToast(json.msg || json.message);
+                                else alert(json.msg || json.message);
+                                loadCommunityTags();
+                            } else {
+                                if (typeof showToast === 'function') showToast(json.msg || json.message);
+                                else alert(json.msg || json.message);
+                            }
+                        }
+                    });
+                };
+
+                $('#submitNewTag').on('click', function() {
+                    const token = localStorage.getItem('authToken');
+                    const name = $('#newTagName').val().trim();
+                    if(!name) return;
+
+                    $.ajax({
+                        url: '/api/tag/propose',
+                        type: 'POST',
+                        data: { comicId: window.COMIC_ID, tagName: name },
+                        headers: { 'Authorization': 'Bearer ' + token },
+                        success: function (json) {
+                            if (json.code === 200) {
+                                if (typeof showToast === 'function') showToast(json.msg || json.message);
+                                else alert(json.msg || json.message);
+
+                                $('#newTagName').val('');
+                                loadCommunityTags();
+                            } else {
+                                if (typeof showToast === 'function') showToast(json.msg || json.message);
+                                else alert(json.msg || json.message);
+                            }
+                        }
+                    });
+                });
+
+            });
+
+            function handleBack() {
+                const entryPage = sessionStorage.getItem('entry_page_a');
+                const currentUrl = window.location.href;
+                const isChapterPage = /\/comic\/\d+\/\d+/.test(currentUrl);
+
+                if (document.referrer.includes('/history')) {
+                    history.back();
+                    return;
+                }
+
+                if (isChapterPage) {
+                    const detailPage = currentUrl.match(/.*\/comic\/\d+\//);
+                    location.href = detailPage ? detailPage[0] : '/';
+                    return;
+                }
+
+                if (entryPage) {
+                    sessionStorage.removeItem('entry_page_a');
+                    if (document.referrer === entryPage) {
+                        history.back();
+                    } else {
+                        location.href = entryPage;
+                    }
+                } else if (document.referrer) {
+                    history.back();
+                } else {
+                    location.href = '/cate/';
+                }
+            }
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"65c046836a474f8287408d0262b186e3","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+<div class="announcement-modal" id="classModal" style="display: none;">
+    <div class="announcement-container" style="max-width: 400px; height: auto;">
+        <div class="announcement-header">
+            <h3>选择分类</h3>
+            <button class="close-btn" id="closeClassModal">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="modal-options">
+                <a href="javascript:;" data-id="1">
+                    <img src="/static/assets/images/ICON-NORMAL.png">
+                    <span style="color: #f4ac57;">一般向</span>
+                </a>
+                <a href="javascript:;" data-id="2">
+                    <img src="/static/assets/images/ICON-BL.png">
+                    <span style="color:#ec77a7;">BL向</span>
+                </a>
+                <a href="javascript:;" data-id="3">
+                    <img src="/static/assets/images/ICON-TL.png">
+                    <span style="color:#e7204b;">TL向</span>
+                </a>
+                <a href="javascript:;" data-id="5">
+                    <img src="/static/assets/images/ICON-GL.png">
+                    <span style="color:#a855f7;">GL向</span>
+                </a>
+                <a href="javascript:;" data-id="4">
+                    <img src="/static/assets/images/ICON-18.png">
+                    <span style="color:#006ab5;">禁漫</span>
+                </a>
+                <a href="javascript:;" data-id="0">
+                    <img src="/static/assets/images/ICON-ALL.png">
+                    <span style="color: #3a9b82;">全部</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    window.GLOBAL_IMAGE_ROUTES = [{"Name":"\u7EBF\u8DEF1","Url":"https://52.128.238.250:5367"},{"Name":"\u7EBF\u8DEF2","Url":"https://38.147.106.154:8088"},{"Name":"\u7EBF\u8DEF3","Url":"https://38.246.114.12:8067"},{"Name":"\u7EBF\u8DEF4","Url":"https://mwtusi.cc"},{"Name":"\u5907\u7528","Url":"https://tu.mwzu.cc"}];
+</script>
+
+<div class="announcement-modal" id="routeModal" style="display: none;">
+    <div class="announcement-container" style="max-width: 400px; height: auto;">
+        <div class="announcement-header">
+            <h3>封面图片线路切换（右上角弹出）</h3>
+            <button class="close-btn" id="closeRouteModal">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="modal-options">
+                <a href="javascript:;" class="img-route-btn random-route-btn">随机</a>
+
+                        <a href="javascript:;" class="img-route-btn specific-route-btn" data-route-index="0">&#x7EBF;&#x8DEF;1</a>
+                        <a href="javascript:;" class="img-route-btn specific-route-btn" data-route-index="1">&#x7EBF;&#x8DEF;2</a>
+                        <a href="javascript:;" class="img-route-btn specific-route-btn" data-route-index="2">&#x7EBF;&#x8DEF;3</a>
+                        <a href="javascript:;" class="img-route-btn specific-route-btn" data-route-index="3">&#x7EBF;&#x8DEF;4</a>
+                        <a href="javascript:;" class="img-route-btn specific-route-btn" data-route-index="4">&#x5907;&#x7528;</a>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/static/assets/js/base.js?v=73" type="text/javascript"></script>
+ <script src="/static/assets/js/sweetalert2.all.min.js?v=0508" type="text/javascript"></script>
+ <script src="/static/assets/js/signalr.min.js"></script>
+<script> var _mtj = _mtj || []; (function () { var mtj = document.createElement("script"); mtj.src = "https://node96.aizhantj.com:21233/tjjs/?k=pizxzixoj3l"; var s = document.getElementsByTagName("script")[0]; s.parentNode.insertBefore(mtj, s); })(); </script>
+<script> var _mtj = _mtj || []; (function () { var mtj = document.createElement("script"); mtj.src = "https://node93.aizhantj.com:21233/tjjs/?k=9uojfdgaiuq"; var s = document.getElementsByTagName("script")[0]; s.parentNode.insertBefore(mtj, s); })(); </script>
+</html>
+<noscript><div style="position:fixed;top:0;left:0;width:100%;height:100%"></div></noscript>

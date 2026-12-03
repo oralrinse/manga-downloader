@@ -1,0 +1,163 @@
+# mvp2 — site results
+
+This round started from 3,379 distinct content sites (`docs/mvp2/queue.csv`) and
+closed every one of them. "Closed" does not mean "LIVE": each site ends in a
+state backed by evidence recorded on disk, and a site that could not be
+downloaded is reported with the reason instead of being quietly dropped.
+
+Numbers in this page are written by `tools/mvp2/report_numbers.py` from the
+canonical matrix (`docs/site-integration/inventory/site-test-matrix.csv`), the
+remaining-site ledger (`docs/mvp2/remaining-ledger.csv`), the queue and the raw
+evidence ledgers (`docs/site-integration/raw/*.jsonl`). Rerun it to refresh.
+
+## 1. Headline
+
+| metric | value |
+|---|---:|
+| canonical matrix rows | 267 |
+| LIVE_DOWNLOAD_VERIFIED (all rounds) | 200 |
+| ... GENERAL / ADULT / UNKNOWN | 158 / 38 / 4 |
+| L8 (two independent runs, identical archives) | 193 |
+| distinct CBZ sha256 among LIVE rows | 194 |
+| BLOCKED / HISTORICAL / UNREACHABLE / ALIAS | 24 / 22 / 20 / 1 |
+| **new independent sources this round** | **24** |
+| pages / bytes across those sources | 603 / 357,591,577 |
+| archives written this round | 24 |
+
+The matrix grew from 233 rows / 166 LIVE / 159 L8 (end of the MVP round) to
+267 / 200 / 193. Of the 34 new LIVE rows, 12 are the MVP round finally being
+published in the matrix (it had never been merged) and 24 are this round's own
+downloads.
+
+## 2. Every site has a closure state
+
+| closure | sites | meaning |
+|---|---:|---|
+| DEAD | 1237 | research-DB check says parked/gone; not re-probed |
+| CLOSED_NO_SERIES | 1057 | homepage answered, no series link found |
+| CLOSED_BLOCKED | 252 | 401/403/429/451 or Cloudflare/WAF; **not bypassed** |
+| BROKEN | 213 | inventory marks the adapter/rule broken |
+| CLOSED_UNRECOGNISED | 210 | a series URL exists, no adapter identifies it |
+| CLOSED_LIVE | 164 | verified download recorded (an earlier round) |
+| CLOSED_UNREACHABLE | 81 | DNS/TLS/connect failure |
+| CLOSED_LIVE_L8 | 37 | verified twice this round, byte-identical |
+| CLOSED_NO_CHAPTERS | 29 | series page parsed, chapter list empty |
+| CLOSED_FAILED | 28 | chapter listed, download failed |
+| HISTORICAL | 22 | was LIVE in 2026-11-29, no current record |
+| NOT_REACHABLE | 21 | pre-check rejected the host |
+| CLOSED_ALIAS | 11 | mirror or redirect of a counted source |
+| CLOSED_MVP_PENDING_MERGE | 10 | MVP evidence not yet in the matrix (now merged) |
+| CLOSED_SHORT_CHAPTER | 5 | chapter is genuinely <3 pages |
+| CLOSED_OTHER | 2 | not a site (shared hosting suffix) |
+| **UNPROCESSED** | **0** | — |
+
+The distinction that matters: `CLOSED_UNRECOGNISED` (210) is a *parser* gap,
+`CLOSED_BLOCKED` (252) is an *access* wall, and `CLOSED_NO_SERIES` (1057) is a
+*content-shape* problem. Mixing them is how a round convinces itself it is done
+when it is not.
+
+## 3. The 24 new independent sources
+
+All at L8: two independent CLI runs, separate output directories, identical
+page names/counts and identical whole-archive sha256, both `verify-cbz` clean.
+Archives live in `artifacts/manga-downloader-cbz/mvp2-20261203/`.
+
+| site | adapter | pages | bytes | sha256 |
+|---|---|---:|---:|---|
+| 108read.com | plain-html (tcb route) | 60 | 15,597,802 | `b90468e0dc1cb17c` |
+| topcomicporno.com | tcb | 39 | 12,683,210 | `4618b4593fc03951` |
+| hentai20.io | tcb | 15 | 12,324,752 | `7b01d0f5fe655ede` |
+| manhwaddict.com | tcb | 14 | 13,369,863 | `47f7fdb306d477de` |
+| bymichiby.com | plain-html | 54 | 10,863,811 | `fc7dcbc7b14c4f9f` |
+| komiktap.info | tcb | 13 | 8,708,279 | `6e98878bbbc1aea7` |
+| god-doujin.com | plain-html | 7 | 32,601,309 | `bed789f35050d87c` |
+| mangadistrict.com | tcb | 45 | 41,092,907 | `5ddff5b44952faf0` |
+| cafecomyaoi.com.br | plain-html | 37 | 18,753,355 | `fc832f754f899c8a` |
+| petrotechsociety.org | plain-html | 17 | 1,185,553 | `b3f8e7c0545000fe` |
+| euphoriascan.com | plain-html | 8 | 5,565,310 | `7eb0fb07209d92b1` |
+| mihentai.net | plain-html | 65 | 14,162,976 | `4a912495d0f83481` |
+| moondaisyscans.pro | plain-html | 7 | 21,273,812 | `2f6c88a7e1ad0f10` |
+| doujinmoon.com | tcb | 46 | 22,653,472 | `3544da63df18007f` |
+| mangahub.us | tcb | 6 | 1,254,223 | `0135520125e9c3fd` |
+| speed-manga.com | tcb | 23 | 12,156,203 | `baca9683b04e6ceb` |
+| manwauu.cc | **manwa** (new) | 60 | 9,336,411 | `73bb582783d22e6f` |
+| covendasbruxonas.com | tcb | 2 | 6,955,045 | `a2f826420738320e` |
+| leermanhwas.com | tcb | 7 | 9,251,039 | `18dbec82b48f7828` |
+| manga18fx.com | tcb | 20 | 6,083,994 | `70dcc569ffadbb54` |
+| mangadna.com | tcb | 14 | 7,127,777 | `5149040ac4b3c696` |
+| mangadass.com | tcb | 24 | 7,899,108 | `d57842d6e8fe04bf` |
+| kuroimanga.com | tcb | 4 | 28,726,970 | `6e37348e884a83b6` |
+| azorafly.com | tcb | 16 | 37,964,396 | `1b9ac6d47a5f1735` |
+
+`mangahub.us` and `speed-manga.com` were only reachable as redirect targets
+(`mangafox.fun`, `speed-manga.net`); both were re-run directly on their own host
+before being counted (`docs/mvp2/agents/lead/canonical.jsonl`).
+
+## 4. Mirrors folded, not counted
+
+| host | relation | evidence |
+|---|---|---|
+| bzmanga.com, kukuc.co, dinnerku.com, webmota.com | mirror of the same baozimh front-end | chapter 1 of one shared slug gave the identical CBZ `2ba0bb2aa9f1afa1` on all four |
+| czmanga.com | 301 → twmanga.com | redirect target already LIVE |
+| elftoon.com | 301 → elftoon.net | redirect target already LIVE |
+| hentai20.ink | mirror of hentai20.io | same three series on both catalogues |
+| natsu.id | mirror of natsu.one | identical `wp-theme-natsu` catalogue, generic portal title |
+| inu-manga.com | 301 → inu-manga.net | same archive sha256 |
+| komikindo.cam / komikindo.live | 301 → komikindo.click | series host differs from queue host |
+| mangafox.fun, speed-manga.net | entry points | only redirect to mangahub.us / speed-manga.com |
+
+`docs/mvp2/identity-manual.csv` is the decision record; `dedupe.py` flags the
+heuristic cases and the manual file overrides it. A second source is counted
+only when a different host serves different bytes; a different hash alone is not
+proof (the same site re-encodes on its CDN), which is why the mirror calls above
+rest on *catalogue* evidence, not only on hashes.
+
+## 5. Chinese sources
+
+- **MANWA** — new native adapter (`manwauu.cc`, `manwadz.cc`, `manwali.cc`,
+  `manwari.cc`, `mwuu.cc`). 60-page chapter, two runs, identical sha256. This
+  needed a real engine fix: the chapter API returns encrypted WebP that must be
+  transformed before it can be validated, and the old order validated first.
+- **久久 / jjmhw** — one adapter covering `jjmhw.cc`, `jjmhw2.top`, `mxshm.top`,
+  `mxs12.cc`, `ikanhm.top`. A 220-page chapter verified, second run
+  byte-identical, inline ad strips skipped and reported (`skipped 5 inline ad
+  strip(s)`). Five hostnames, one content source.
+- **manhuagui.com** — documented as blocked rather than adapted: the chapter
+  page contains zero `<img>` elements and its JS payload is a decoy
+  (`['\x73\x70\x6c\x69\x63']` = "splic"). Not a selector problem.
+- **zaimanhua.com** — already LIVE since p18; re-verified this round (21 pages).
+- **twbzmg.com** — baozimh mirror family, 36 pages verified; `baozimh.com`
+  itself is dead.
+- **renrensm.org** — 40 pages, but its CDN re-encodes between runs (20 of 40
+  WebP entries differ while page names match), so it stays **L7**, honestly
+  labelled rather than promoted.
+- **mycomic.com** — Cloudflare 403 on a plain client, with browser headers, with
+  and without proxy. Recorded as blocked, not bypassed.
+
+## 6. What was not worth more investment
+
+- **252 blocked** sites: Cloudflare/`cf-ray` challenges, 403s, 429s, login
+  walls. None were bypassed; the set is recorded with the wall type so nobody
+  re-invests in it by accident.
+- **1057 no-series** + **1237 dead**: mostly rule-collection debris and parked
+  domains. Re-probing them again would cost days for no downloads.
+- **210 unrecognised**: the honest parser backlog. Three concrete clusters were
+  identified with evidence (readfairytail network, the `w-number` single-series
+  WordPress network, `hentaireader.org`); they are listed in
+  `remaining-issues.md` rather than claimed as done.
+- **61 domains** whose TLS the Go client rejects (e.g. `sushiscan.fr`, expired
+  2026-11-21) — an external condition, not a parser bug.
+
+## 7. Matrix integrity
+
+- `tools/mvp2/queue.py` was renamed `build_queue.py`: the old name shadowed the
+  Python stdlib `queue` module and broke `ThreadPoolExecutor`.
+- The matrix now carries `content_rating` per row and a per-round split, so this
+  round's 24 downloads are visible as `mvp2-20261203=24` and can never be
+  mistaken for older evidence.
+- Six LIVE pairs in the matrix are still the same content on two domains
+  (`drakecomic.net/org`, `genztoons.org/genzupdates.com`, `guya.moe/guya.cubari.moe`,
+  `cnbzmg.com/twmanga.com`, `manhuabug.com/manhuathai.com`, `renrensm.com/.org`).
+  They are listed rather than deleted: the rows are real evidence, and the
+  de-duplicated count is what the reports quote (200 rows → 194 distinct
+  archives; alias grouping gives 185 grouped sites in `docs/mvp2/data/stats.json`).

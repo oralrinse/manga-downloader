@@ -1,0 +1,195 @@
+# mvp2 — engineering results
+
+Production changes, tests, builds and agent results for this round. Everything
+below was executed; nothing is quoted from an earlier round without saying so.
+
+## 1. Commits (all local, none pushed)
+
+```
+763c72c fix(mvp2): serialise progress writes, accept --content-rating all and show L8 evidence
+e132ff1 chore(mvp2): publish the mvp2 round in the matrix generator
+345acd2 feat(mvp2): record the MANWA and sweep sources, retry sweeps at real chapters, show L8 evidence
+5bf1eec feat(mvp2): identify adapters, backfill evidence metadata and sweep the remaining C2 rows
+5abce79 fix(mvp2): fail a Tcb chapter that lost reader pages, and only mark genuinely short archives
+96220d1 feat(mvp2): add the jjmhw and MANWA native adapters
+a19d84e feat(mvp2): site directory, config precedence, typed exit codes and clearer identification errors
+04f8756 fix(mvp2): validate transform output, refuse page loss, and let verify-cbz accept reader-declared short chapters
+d8e52de feat(mvp2): queue the remaining candidates and publish the MVP round
+```
+
+31 Go files changed, +4,610 / −99 against `b6180b0` (the MVP commit), plus the
+Python tooling under `tools/mvp2/` and the `docs/mvp2/` evidence set.
+
+## 2. Production changes and why
+
+### Download engine (`downloader/`)
+
+- **Validate after the transform, not before** (`fetch.go`). A page whose bytes
+  are produced by a `Transform` (MANWA's AES-256 decryption) was being checked
+  as ciphertext, so it was always rejected. `fetchFileOnce(params, validate
+  bool)` now lets the caller skip validation when a transform follows, and the
+  transformed output is validated where it is produced: empty → permanent
+  `page transform produced an empty body`; unusable → retryable
+  `page transform produced an unusable image: %w`.
+- **Fetch Metadata headers for page images** (`fetch.go`). `media.mangarama.com.ua`
+  answered 403 to every request that lacked `Sec-Fetch-Site: same-site`,
+  `Sec-Fetch-Dest: image`, `Sec-Fetch-Mode: no-cors`; with them it served the
+  page. These are browser request metadata, not a challenge: no cookie, token,
+  JavaScript or captcha is involved. Test: `fetch_accept_test.go`
+  `TestFetchChapterSendsFetchMetadataHeaders`.
+- **A page that cannot be read now fails the chapter** (`grabber/tcb.go`). The
+  Tcb adapter printed a warning and `continue`d on a per-page failure, then
+  reported `PagesCount = len(pages)` — a silently short archive that verified
+  clean. It now counts lost pages and refuses:
+  `chapter %q: %d of %d reader page(s) could not be read; refusing to archive a chapter with missing pages`.
+  Tests: `TestTcbFetchChapterRefusesMissingPages`, `TestTcbFetchChapterReadsEveryPage`.
+- **Flat-card rejection was reverted.** The integrity agent proposed rejecting
+  images that are ≥90 % one colour with a small centred inset. `ErrPlaceholder`
+  means "skip this page and still succeed", so a legitimate white page with a
+  centred "To be continued" would have been deleted from the chapter while the
+  download reported success. That is a false kill, which the brief forbids, so
+  the rule and its test were removed (`tools/mvp2/_revert_flatcard.py`). The
+  P24 note about placeholder cards remains a documented hole, not a "fix".
+
+### Packing and verification (`packer/`, `tools/verify-cbz/`)
+
+- **Reader-declared short chapters** (`packer/short.go`, `packer/cbz.go`,
+  `tools/verify-cbz/main.go`). A genuinely 2-page chapter is now accepted via a
+  zip comment `mangadl-short:v1 pages=N declared=N`, minted only when the reader
+  declared that exact page count, and honoured by `verify-cbz` only at the
+  default `-min-pages` and only when `N` equals the real image-entry count. The
+  global 3-page minimum is unchanged; raising `-min-pages` disables the
+  exception. `ShortChapterMinimum = 3` keeps ordinary archives from carrying the
+  marker at all (it used to add 37 bytes to every archive for no reason).
+- **Zero-length entries are refused**, and the archive comment is verified by
+  reopening the finished file.
+
+### CLI (`cmd/`)
+
+- **Site directory `sites`** (`cmd/sites.go`, 747 lines): merges the adapter
+  registry, the embedded catalogue and the matrix into one row per canonical
+  domain, with `--adapter`, `--content-rating` (incl. `all`), `--language`,
+  `--status`, `--json`, `--evidence-csv`. Verification state distinguishes
+  `verified` / `historical` / `blocked` / `unreachable` / `alias` / `identified`,
+  and a site with `l8=yes` shows `L8` rather than the matrix's older `L7`.
+- **Config file with one precedence rule** (`cmd/config.go`): flag > env
+  (`MANGA_DOWNLOADER_*`) > file > default; unknown keys rejected by name; a
+  proxy URL carrying credentials is refused from the file.
+- **Typed failures** (`cmd/errors.go`): access denied / not found / rate limited
+  / server error / timeout / cancellation, each with its own message; exit codes
+  0 / 3 / 1 / 130 are a documented contract.
+- **Concurrent progress writes serialised** (`cmd/root.go`). Chapter workers each
+  print a "saved file" line; `fmt.Fprintf` on a shared writer is not atomic, so
+  `-race` caught interleaved writes (and corruption for any non-file writer).
+  `printProgress` now holds a mutex. Found by the race suite, fixed, re-verified.
+
+### Adapters (`grabber/`)
+
+- **MANWA** (`manwa.go`, 388 lines): public chapter API, 168 chapters, AES-256-CBC
+  → WebP, five hostnames. 60-page chapter verified twice.
+- **久久 / jjmhw** (`jjmhw.go`, 293 lines): five hostnames, `/book/<id>` series,
+  inline ad-strip skipping. 220-page chapter verified twice.
+- Both registered in `registry.go` with tests; the native-adapter count in
+  `regression_matrix_test.go` moved 54 → 55.
+
+## 3. Tests
+
+`gofmt -l content catalog cmd downloader grabber packer profile tools/verify-cbz`
+→ empty; `go vet ./...` → clean;
+`CGO_ENABLED=0 go test ./... -count=1` → all packages ok;
+`CGO_ENABLED=1 go test -race ./... -count=1` → all packages ok.
+
+The race suite is what found the progress-writer defect above; before the fix
+`cmd` reported
+
+```
+WARNING: DATA RACE
+Write at … cmd.runRoot.func6() … cmd/root.go:688
+```
+
+and after the fix `go test -race ./cmd/ -count=1` is `ok 7.574s`. One other
+timing-sensitive test (`TestFetchChapterCancelsSiblingsOnPageError`) was
+investigated in the MVP round and shown to fail under full-package load with and
+without the changes; it is pre-existing and is not papered over.
+
+New test files this round: `cmd/config_test.go`, `cmd/errors_test.go`,
+`cmd/selection_test.go`, `cmd/sites_test.go`, `downloader/fetch_transform_test.go`,
+`grabber/jjmhw_test.go`, `grabber/manwa_test.go`, `grabber/tcb_manhva_test.go`,
+`packer/short_test.go`, `tools/verify-cbz/main_test.go`.
+
+## 4. Builds and clean-environment acceptance
+
+Built twice from independent `git archive` clones, `-trimpath -tags nodynamic
+CGO_ENABLED=0`, so the worktree can never leak into a release binary.
+
+| target | size | sha256 (RC at `e132ff1`) |
+|---|---:|---|
+| linux/amd64 | 27,635,631 | `bf38c878467d57e3ec30084d437fa1c60bdd802aa24064cb5f6661c1e3b53a6a` |
+| linux/arm64 | 26,178,169 | `b2eb8d95b6a283539f7febff4f42b122f3f17deb07e7ee162c7fa39a6b1120ac` |
+| windows/amd64 | 28,333,056 | `9919fe3a3f28af0b36cf098a9f9cd0bed6e07dd2f550f1e6443e775b1d4dd877` |
+| verify-cbz linux | 9,845,013 | `2bd2f98d23cb0d30dd0ae5edead81d53f39b3ee7ee1cbdab16e25357e3ddf0db` |
+| verify-cbz windows | 10,246,656 | `ab6d5e103b2490923999b94acf9fb486e2a12f8c5c02da99e8fe78469c1a8a1a` |
+
+Final RC hashes are regenerated at the delivery commit; `docs/mvp2/install/`
+holds the authoritative manifest and `SHA256SUMS.txt` covers it.
+
+Clean-environment run (empty `HOME`, `env -i`, cwd outside the repo, no profile
+store, no matrix file):
+
+```
+$ manga-downloader --version
+Version: e132ff1 (v1.9.2-mvp2)
+$ manga-downloader sites | tail -1
+105 site(s) · identified 105
+$ manga-downloader "https://manwauu.cc/comic/94789" 1 -f cbz -o /tmp/clean2/out -x http://127.0.0.1:10808
+Selected 1 of 25 listed chapter(s): 1
+- saved file Mr. A's Farm (台版) 1 - 第1话.cbz
+$ verify-cbz /tmp/clean2/out/*.cbz
+OK   …/Mr. A's Farm (台版) 1 - 第1话.cbz
+$ sha256sum …            # 73bb582783d22e6f… — identical to the repo-build evidence
+$ manga-downloader <same> 1 --resume
+1 of 1 chapters were already archived and were skipped (--resume)
+```
+
+`HOME` stayed empty (no config invented itself), and the clean-env archive is
+byte-identical to the one certified in the raw ledgers. Windows native run of
+the `.exe` passed the same smoke set in the MVP round and produced a CBZ
+byte-identical to Linux. **Linux arm64 is build-only: this machine has no
+aarch64 emulation, so it was not executed** — stated plainly rather than
+implied by a successful cross-build.
+
+## 5. Agent results
+
+| agent | owned files | outcome |
+|---|---|---|
+| `sweep-family` | `docs/mvp2/agents/sweep-family/` | 200/200 C1 rows classified, 8 archives, 8/8 L8, 2 new independent sources |
+| `sweep-probe-a` | `docs/mvp2/agents/sweep-probe-a/` | 733 probed, 90 tested, 8 LIVE (all L8), 64 unrecognised; three parser gaps with evidence |
+| `sweep-probe-b` | `docs/mvp2/agents/sweep-probe-b/` | died at 59 results; rows kept, remainder re-run by the Lead |
+| `hard-sites` | `grabber/registry.go`, new adapters | jjmhw + MANWA implemented and tested; manhuagui documented blocked; MANWA E2E unblocked by the engine fix |
+| `integrity-qa` | `downloader/`, `packer/` | transform validation, short-chapter comment, resume/quarantine proofs; flat-card rule rejected by review |
+| `product-cli` | `cmd/` | site directory, config, exit codes, chapter-selection output |
+| `data-identity` | `tools/mvp2/data/`, `docs/mvp2/data/` | 3,425 real sources, catalogue reconciliation, mis-join permutation proof, `stats.json` |
+| `packaging` | `tools/mvp2/package/`, `docs/mvp2/install/` | reproducible builds, clean-env acceptance, honest arm64 note |
+| `verify-l8-c0` (MVP round) | `docs/mvp/verify-l8-final.md` | 12/12 independent verification |
+| `auditor-mvp` (MVP round) | `docs/mvp/audit/` | 11 defects, all dispositioned |
+
+Nine agents failed mid-round in one burst (`data-identity`, `unrecognised-triage`,
+`sweep-probe-b`, `hard-sites`, `integrity-qa`, `product-cli`, `sweep-probe-a`
+among them). Their partial work stayed on disk and was triaged rather than
+discarded: the compile error they left (`fetchFileOnce` call/definition
+mismatch) was completed, one unsafe change was reverted, and the site sweep was
+re-run by the Lead with the chapter-retry fix. The round did not block on any of
+them, which is what the brief asked for.
+
+## 6. Tooling added (`tools/mvp2/`)
+
+`build_queue.py` (queue construction), `ledger.py` (closure states),
+`promote_sweep.py` (evidence promotion with sha/verify refusal),
+`dedupe.py` (alias/duplicate decisions), `sweep2.py` (probe → one chapter →
+verify → second run), `backfill_ledger.py` (adapter/timestamp backfill),
+`identify/main.go` (adapter identification), `report_numbers.py` (all quoted
+numbers), `package/build.sh` (reproducible builds), `data/` (catalogue and
+identity reconciliation, with `verify_claims.py` pinning every claim).
+
+None of these write outside `docs/`, `tools/` and the artifacts directory, and
+none modify `MangaResources`.

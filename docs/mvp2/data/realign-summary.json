@@ -1,0 +1,41 @@
+{
+  "db_sha256": "ea5d04fb8b78eb08cc1e4d27dbe5b06b5aabad0877f81bd2dff338877b47a17c",
+  "generated_at": "2026-12-03T10:23:15+00:00",
+  "generated_by": "tools/mvp2/data/realign_check_results.py",
+  "misjoin_metrics": {
+    "host_not_in_catalog": 107,
+    "host_other_base_domain": 32,
+    "host_other_exact_domain": 2382,
+    "host_self": 161,
+    "host_self_base": 6,
+    "host_self_exact": 153,
+    "host_self_subdomain": 2,
+    "non_null_final_url": 2682,
+    "null_final_url": 945,
+    "total_checks": 3627
+  },
+  "prior_claim": {
+    "another_rows_domain": "exact other row domain: 2382; plus other base-domain hosts: 32",
+    "non_own_exact_domain": "2529 of 2682 non-null final_url rows do not name their own exact domain (2682 - 153 exact self rows); 2521 have no self domain/base relation at all",
+    "prior_2526": "p25 claimed 2526/2682 non-own; our exact-own count gives 2529 and the stricter own-base count gives 2521, so 2526 is within the definitional spread (www / subdomain / base handling), not a separate defect"
+  },
+  "realign_domain_relation": {
+    "different_registrable": 2129
+  },
+  "realign_evidence": {
+    "base_domain": 24,
+    "exact_domain": 2105
+  },
+  "status": {
+    "aligned": 161,
+    "realigned": 2129,
+    "unknown": 1337
+  },
+  "total_checks": 3627,
+  "unknown_reasons": {
+    "ambiguous_targets": 1,
+    "final_host_claimed_by_other_check": 284,
+    "final_host_not_in_catalog": 107,
+    "no_final_url": 945
+  }
+}

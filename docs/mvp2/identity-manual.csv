@@ -1,0 +1,13 @@
+domain,relation,canonical,note
+natsu.id,MIRROR,natsu.one,same Natsu portal on two TLDs; identical wp-theme-natsu catalogue; own reachability evidence retained but not an independent content source
+hentai20.ink,MIRROR,hentai20.io,same Hentai20 catalogue (affair-agency / bought-and-bound / banging-my-friend-s-mom on both); .io is the record of source
+inu-manga.com,ALIAS,inu-manga.net,redirects to inu-manga.net and produced the identical CBZ sha256
+komikindo.cam,ALIAS,komikindo.click,queue host redirects to komikindo.click which is already LIVE since p17
+mangafox.fun,ENTRY_POINT,mangahub.us,the queue host only redirects; the series and pages came from mangahub.us, which was then verified directly
+speed-manga.net,ENTRY_POINT,speed-manga.com,the queue host only redirects; the series and pages came from speed-manga.com, which was then verified directly
+czmanga.com,ALIAS,twmanga.com,301 to www.twmanga.com
+elftoon.com,ALIAS,elftoon.net,301 to elftoon.net
+bzmanga.com,MIRROR,twmanga.com,baozimh cluster; identical 5-page CBZ sha256 across cn.bzmanga.com / cn.kukuc.co / cn.dinnerku.com / cn.webmota.com
+kukuc.co,MIRROR,twmanga.com,baozimh cluster; identical CBZ sha256
+dinnerku.com,MIRROR,twmanga.com,baozimh cluster; identical CBZ sha256
+webmota.com,MIRROR,twmanga.com,baozimh cluster; identical CBZ sha256

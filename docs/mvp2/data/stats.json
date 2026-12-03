@@ -1,0 +1,392 @@
+{
+  "breakdown": {
+    "catalog": {
+      "change_kinds": {
+        "group-adult": 20,
+        "hostname": 16,
+        "override": 5
+      },
+      "changed": 41,
+      "derived": {
+        "ADULT": 629,
+        "GENERAL": 2998
+      },
+      "path": "catalog/data/catalog-v1.json.gz",
+      "rating_diff": "docs/mvp2/data/rating-diff.csv",
+      "sites": 3627,
+      "snapshot": {
+        "derived_ratings": {
+          "ADULT": 629,
+          "GENERAL": 2998
+        },
+        "path": "docs/mvp2/data/catalog-mvp2.json.gz",
+        "sha256_gzip": "f84f268a7b37b655262f83913de788b15489c360d88785fe74738362d5fb3237",
+        "sha256_json": "faf5e8541d50e01d8dec4eab2c09af6435c8bf68ff8f650234c8064e58090cc3",
+        "sites": 3627,
+        "source_sites": 3627
+      },
+      "upstream": {
+        "ADULT": 588,
+        "GENERAL": 3039
+      }
+    },
+    "cbz_hash_identity_gaps": {
+      "count": 2,
+      "hashes": [
+        {
+          "cbz_sha256": "05f4426b0af54805b2421357b90fd7f529721e037d8bab6b100f7649b52a2e0f",
+          "domains": [
+            "manhuabug.com",
+            "manhuathai.com"
+          ],
+          "site_ids": [
+            "M155786AF",
+            "MC82FDB7A"
+          ]
+        },
+        {
+          "cbz_sha256": "1fd10402e374e524040cd693f3baf42e53cb646d4ef59588d93a7b291431762b",
+          "domains": [
+            "drakecomic.net",
+            "drakecomic.org"
+          ],
+          "site_ids": [
+            "M1E7FEC4C",
+            "M3EC8AD46"
+          ]
+        }
+      ]
+    },
+    "identity": {
+      "identity_groups": 3428,
+      "inventory_collapsed_ids": [
+        "S0318",
+        "S2193",
+        "S3220"
+      ],
+      "inventory_collapsed_rows": 3,
+      "inventory_rows": 3379,
+      "inventory_rows_mapped": 3379,
+      "inventory_rows_unmapped": 0,
+      "merged_roots": {
+        "seinagi.org.es": 2
+      },
+      "placeholder_groups": 3,
+      "skipped_families": [
+        [
+          "plain-html-browser",
+          "generic matcher; merging would be wrong"
+        ],
+        [
+          "jjmhw",
+          "inventory names differ: ['', 'mangaxiaosi']"
+        ]
+      ],
+      "split_alias_group_detail": [],
+      "split_alias_groups": 0,
+      "total_sites": 3425,
+      "universe_domains": 4047
+    },
+    "matrix": {
+      "alias_rows": [
+        {
+          "domain": "mangapark.page",
+          "group_matrix_status": "LIVE",
+          "mirror_group": "mangapark.page",
+          "site_id": "M880426F2"
+        }
+      ],
+      "domains_unmapped": [],
+      "group_status": {
+        "ALIAS": 0,
+        "BLOCKED": 20,
+        "HISTORICAL": 20,
+        "LIVE": 193,
+        "UNREACHABLE": 17
+      },
+      "groups": 250,
+      "matrix_mtime_utc": "2026-12-03T10:15:30.996964+00:00",
+      "matrix_sha256": "8167aa5d4f5d2e541b362f44c990e0a3e207206dd6f548199ab5eeec57e172ba",
+      "multi_row_groups": [
+        {
+          "domains": [
+            "baozimh.com",
+            "cn.bzmgcn.com",
+            "cnbzmg.com",
+            "twbzmg.com",
+            "twmanga.com"
+          ],
+          "mirror_group": "baozimh.com",
+          "rows": 5,
+          "site_id": "M0C10E873",
+          "statuses": {
+            "BLOCKED": 2,
+            "LIVE_DOWNLOAD_VERIFIED": 3
+          }
+        },
+        {
+          "domains": [
+            "aurorascans.com",
+            "qimanga.com",
+            "qimanhwa.com"
+          ],
+          "mirror_group": "qimanga.com",
+          "rows": 3,
+          "site_id": "M43D8D94C",
+          "statuses": {
+            "LIVE_DOWNLOAD_VERIFIED": 3
+          }
+        },
+        {
+          "domains": [
+            "renrensm.com",
+            "renrensm.org"
+          ],
+          "mirror_group": "renrensm.org",
+          "rows": 2,
+          "site_id": "M4D584192",
+          "statuses": {
+            "LIVE_DOWNLOAD_VERIFIED": 2
+          }
+        },
+        {
+          "domains": [
+            "mangapark.page",
+            "mangapark.to",
+            "mangapark1.com"
+          ],
+          "mirror_group": "mangapark.page",
+          "rows": 3,
+          "site_id": "M880426F2",
+          "statuses": {
+            "ALIAS": 1,
+            "BLOCKED": 1,
+            "LIVE_DOWNLOAD_VERIFIED": 1
+          }
+        },
+        {
+          "domains": [
+            "mangabats.com",
+            "mangakakalot.com",
+            "manganelo.com",
+            "natomanga.com"
+          ],
+          "mirror_group": "manganelo.com",
+          "rows": 4,
+          "site_id": "M94D89532",
+          "statuses": {
+            "LIVE_HISTORICAL_2026-11-29": 2,
+            "UNREACHABLE": 2
+          }
+        },
+        {
+          "domains": [
+            "danke.moe",
+            "guya.cubari.moe",
+            "guya.moe"
+          ],
+          "mirror_group": "guya.moe",
+          "rows": 3,
+          "site_id": "MA3E3B5A8",
+          "statuses": {
+            "LIVE_DOWNLOAD_VERIFIED": 2,
+            "LIVE_HISTORICAL_2026-11-29": 1
+          }
+        },
+        {
+          "domains": [
+            "genztoons.org",
+            "genzupdates.com"
+          ],
+          "mirror_group": "genzupdates.com",
+          "rows": 2,
+          "site_id": "MC81B2BDF",
+          "statuses": {
+            "LIVE_DOWNLOAD_VERIFIED": 2
+          }
+        },
+        {
+          "domains": [
+            "mangitto.com",
+            "mangtto.com"
+          ],
+          "mirror_group": "mangtto.com",
+          "rows": 2,
+          "site_id": "MF2F9E38A",
+          "statuses": {
+            "BLOCKED": 2
+          }
+        },
+        {
+          "domains": [
+            "manhua.zaimanhua.com",
+            "zaimanhua.com"
+          ],
+          "mirror_group": "zaimanhua.com",
+          "rows": 2,
+          "site_id": "MFA0E2313",
+          "statuses": {
+            "LIVE_DOWNLOAD_VERIFIED": 1,
+            "UNREACHABLE": 1
+          }
+        }
+      ],
+      "path": "docs/site-integration/inventory/site-test-matrix.csv",
+      "row_status": {
+        "ALIAS": 1,
+        "BLOCKED": 24,
+        "LIVE_DOWNLOAD_VERIFIED": 200,
+        "LIVE_HISTORICAL_2026-11-29": 22,
+        "UNREACHABLE": 20
+      },
+      "rows": 267
+    },
+    "realign": {
+      "artifact": "docs/mvp2/data/realign.csv",
+      "misjoin_metrics": {
+        "host_not_in_catalog": 107,
+        "host_other_base_domain": 32,
+        "host_other_exact_domain": 2382,
+        "host_self": 161,
+        "host_self_base": 6,
+        "host_self_exact": 153,
+        "host_self_subdomain": 2,
+        "non_null_final_url": 2682,
+        "null_final_url": 945,
+        "total_checks": 3627
+      },
+      "realign_evidence": {
+        "base_domain": 24,
+        "exact_domain": 2105
+      },
+      "status": {
+        "aligned": 161,
+        "realigned": 2129,
+        "unknown": 1337
+      },
+      "total_checks": 3627,
+      "unknown_reasons": {
+        "ambiguous_targets": 1,
+        "final_host_claimed_by_other_check": 284,
+        "final_host_not_in_catalog": 107,
+        "no_final_url": 945
+      }
+    }
+  },
+  "generated_at": "2026-12-03T10:23:15+00:00",
+  "generated_by": "tools/mvp2/data/build_stats.py",
+  "headline": {
+    "adult_live": {
+      "derivation": "live_total groups whose content_rating is ADULT",
+      "source": "docs/mvp2/data/site-identity.csv + site-test-matrix.csv",
+      "value": 39
+    },
+    "adult_sites": {
+      "derivation": "total_sites groups whose content_rating is ADULT under the same ADULT-dominant mirror-group rule",
+      "source": "docs/mvp2/data/site-identity.csv",
+      "value": 600
+    },
+    "alias_sites": {
+      "derivation": "identity groups whose aggregated matrix bucket is ALIAS. The single ALIAS row (mangapark.page) belongs to group mangapark.page which also has a LIVE row, so the max-rank rule yields 0 standalone ALIAS sources",
+      "source": "site-test-matrix.csv + site-identity.csv",
+      "value": 0
+    },
+    "blocked_sites": {
+      "derivation": "identity groups whose aggregated matrix bucket is BLOCKED (max-rank; no higher LIVE/HISTORICAL row in the group)",
+      "source": "site-test-matrix.csv + site-identity.csv",
+      "value": 20
+    },
+    "distinct_cbz_hashes": {
+      "derivation": "distinct non-empty cbz_sha256 across all 267 matrix rows; a hash on several mirror domains counts once, and a different hash inside one identity group (twmanga vs twbzmg) does not create a new source",
+      "source": "site-test-matrix.csv",
+      "value": 216
+    },
+    "distinct_l8_cbz_hashes": {
+      "derivation": "distinct non-empty cbz_sha256 attached to the l8_sites groups",
+      "source": "site-test-matrix.csv + site-identity.csv",
+      "value": 188
+    },
+    "distinct_live_cbz_hashes": {
+      "derivation": "distinct non-empty cbz_sha256 attached to identity groups in live_total",
+      "source": "site-test-matrix.csv + site-identity.csv",
+      "value": 195
+    },
+    "general_live": {
+      "derivation": "live_total groups whose content_rating is GENERAL",
+      "source": "docs/mvp2/data/site-identity.csv + site-test-matrix.csv",
+      "value": 149
+    },
+    "general_sites": {
+      "derivation": "total_sites groups whose content_rating is GENERAL under the precedence override > upstream ADULT member > ADULT hostname token > upstream nsfw=false > UNKNOWN",
+      "source": "docs/mvp2/data/site-identity.csv",
+      "value": 2817
+    },
+    "historical_sites": {
+      "derivation": "identity groups whose aggregated matrix bucket is HISTORICAL (LIVE_HISTORICAL_2026-11-29) and have no LIVE row",
+      "source": "site-test-matrix.csv + site-identity.csv",
+      "value": 20
+    },
+    "l8_sites": {
+      "derivation": "identity groups with at least one matrix row whose l8 column is yes",
+      "source": "site-test-matrix.csv + site-identity.csv",
+      "value": 187
+    },
+    "live_total": {
+      "derivation": "identity groups whose aggregated matrix status bucket is LIVE (a LIVE_DOWNLOAD_VERIFIED or LIVE row); 267 matrix rows fold into 250 groups and the group takes the max rank LIVE > HISTORICAL > BLOCKED > UNREACHABLE > ALIAS",
+      "source": "docs/site-integration/inventory/site-test-matrix.csv + docs/mvp2/data/site-identity.csv",
+      "value": 193
+    },
+    "total_sites": {
+      "derivation": "distinct identity group (site_id M + 8 hex) with is_placeholder != yes: 3428 groups minus 3 bare-public-suffix placeholders; one group is one content source even when it has many domains or different CBZ hashes",
+      "source": "docs/mvp2/data/site-identity.csv",
+      "value": 3425
+    },
+    "unknown_live": {
+      "derivation": "live_total groups whose content_rating is UNKNOWN",
+      "source": "docs/mvp2/data/site-identity.csv + site-test-matrix.csv",
+      "value": 5
+    },
+    "unknown_sites": {
+      "derivation": "total_sites groups with no upstream nsfw label, no ADULT hostname token, no override",
+      "source": "docs/mvp2/data/site-identity.csv",
+      "value": 8
+    },
+    "unreachable_sites": {
+      "derivation": "identity groups whose aggregated matrix bucket is UNREACHABLE",
+      "source": "site-test-matrix.csv + site-identity.csv",
+      "value": 17
+    }
+  },
+  "inputs": {
+    "alias_groups": {
+      "path": "docs/p25/ledger/alias-groups.csv",
+      "sha256": "9667c738efda764f780af1b760cc5d91f3c4d385abae30a0dfd3b49a0ca1df2f"
+    },
+    "catalog": {
+      "path": "catalog/data/catalog-v1.json.gz",
+      "sha256": "7e6292f661cddfff8d6bd0e4aa9104ff355dfbb3b2e74c767315ce72a184446b"
+    },
+    "db": {
+      "path": "/mnt/h/PersonalComputerSoftware/Code/MangaResources/database/manga.db",
+      "sha256": "ea5d04fb8b78eb08cc1e4d27dbe5b06b5aabad0877f81bd2dff338877b47a17c"
+    },
+    "inventory": {
+      "path": "docs/site-integration/inventory/site-inventory.csv",
+      "sha256": "1d21b368ddefdc1dc297485ab659d6401a1abd02c5d9be40763df7d395a1b783"
+    },
+    "matrix": {
+      "mtime": "2026-12-03T10:15:30.996964+00:00",
+      "path": "docs/site-integration/inventory/site-test-matrix.csv",
+      "sha256": "8167aa5d4f5d2e541b362f44c990e0a3e207206dd6f548199ab5eeec57e172ba"
+    },
+    "overrides": {
+      "path": "docs/site-integration/inventory/content-overrides.csv",
+      "sha256": "c848a4412db9ab901fabbf1d9cb40333d21d0d069c0e1ba211a4f2a854cefa8a"
+    },
+    "registry": {
+      "path": "grabber/registry.go",
+      "sha256": "534ca756067863c519c953a4f0052ac9eaf34d214e0dfa3f839635c7e4e1a6ba"
+    }
+  },
+  "schema_version": 1
+}

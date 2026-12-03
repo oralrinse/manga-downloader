@@ -1,0 +1,189 @@
+{
+  "slice_hosts": 733,
+  "probed": 733,
+  "home_status": {
+    "200": 526,
+    "503": 104,
+    "403": 66,
+    "522": 14,
+    "523": 7,
+    "0": 6,
+    "404": 3,
+    "401": 1,
+    "302": 1,
+    "500": 1,
+    "530": 1,
+    "301": 1,
+    "402": 1,
+    "521": 1
+  },
+  "site_kind": {
+    "other": 327,
+    "http-error": 201,
+    "series": 99,
+    "chapters": 51,
+    "parked": 40,
+    "unreachable": 6,
+    "redirect-other": 6,
+    "blog": 3
+  },
+  "markers": {
+    "foolslide": 231,
+    "cloudflare": 96,
+    "next": 61,
+    "wp_manga": 24,
+    "madara_theme": 21,
+    "mangathemesia": 6,
+    "nuxt": 5,
+    "svelte": 5,
+    "mangastream": 3,
+    "astro": 1
+  },
+  "series_link_present": 101,
+  "chapter_links_5plus": 75,
+  "candidates": 90,
+  "candidate_tiers": {
+    "A": 12,
+    "B": 19,
+    "C": 59
+  },
+  "candidates_by_marker": {
+    "foolslide": 59,
+    "cloudflare": 26,
+    "wp_manga": 12,
+    "madara_theme": 10,
+    "mangastream": 3,
+    "next": 2,
+    "mangathemesia": 2
+  },
+  "tested": 90,
+  "status": {
+    "UNRECOGNISED": 64,
+    "LIVE": 8,
+    "CHAPTER_FAIL": 7,
+    "NO_CHAPTERS": 4,
+    "SHORT_CHAPTER": 3,
+    "BLOCKED": 2,
+    "TIMEOUT": 2
+  },
+  "live": 8,
+  "l8": 8,
+  "l7": 0,
+  "blocked": 2,
+  "timeouts": 2,
+  "unrecognised": 64,
+  "no_chapters": 4,
+  "short_chapters": [
+    {
+      "domain": "laviniafansub.shop",
+      "pages": 1
+    },
+    {
+      "domain": "tonizu.top",
+      "pages": 1
+    },
+    {
+      "domain": "noxsubs.net",
+      "pages": 2
+    }
+  ],
+  "chapter_fail": 7,
+  "archive_ok_on_fail": 1,
+  "live_by_marker": {
+    "foolslide": {
+      "tested": 59,
+      "live": 8
+    },
+    "cloudflare": {
+      "tested": 26,
+      "live": 3
+    },
+    "wp_manga": {
+      "tested": 12,
+      "live": 2
+    },
+    "madara_theme": {
+      "tested": 10,
+      "live": 1
+    },
+    "mangastream": {
+      "tested": 3,
+      "live": 0
+    },
+    "next": {
+      "tested": 2,
+      "live": 0
+    },
+    "mangathemesia": {
+      "tested": 2,
+      "live": 1
+    }
+  },
+  "live_hosts": [
+    {
+      "domain": "topcomicporno.com",
+      "series_url": "https://topcomicporno.com/manga/metelo-en-la-cesta/",
+      "pages": 39,
+      "bytes": 12683210,
+      "cbz_sha256": "4618b4593fc039513dfb597ab659f954579316b6429278b94a0891d8b6335e34",
+      "adult": true
+    },
+    {
+      "domain": "mangafox.fun",
+      "series_url": "https://mangahub.us/manga/star-martial-god-technique",
+      "pages": 6,
+      "bytes": 1254223,
+      "cbz_sha256": "0135520125e9c3fd27498c5fc1967c2fe1a5a63d0712850f33af440c4318c60c",
+      "adult": false
+    },
+    {
+      "domain": "hentai20.io",
+      "series_url": "https://hentai20.io/manga/my-sex-partners-were-actually-family/",
+      "pages": 15,
+      "bytes": 12324752,
+      "cbz_sha256": "7b01d0f5fe655ede7abe2e6433d9e3c7f766b0620000528759cec857c818e0d0",
+      "adult": true
+    },
+    {
+      "domain": "manhwaddict.com",
+      "series_url": "https://manhwaddict.com/manga/my-girlfriend-was-already-fully-trained/",
+      "pages": 14,
+      "bytes": 13369863,
+      "cbz_sha256": "47f7fdb306d477de07ab8fc839ce3769bd4cb881c6608f3f948a78c24d5d6b99",
+      "adult": true
+    },
+    {
+      "domain": "bymichiby.com",
+      "series_url": "https://bymichiby.com/manga/me-converti-en-el-objeto-del-ansioso-amor-del-sr-segawa/",
+      "pages": 54,
+      "bytes": 10863811,
+      "cbz_sha256": "fc7dcbc7b14c4f9fe825a3d21d0d99fbc5fb4594c2751d37b6bbd52d76d150bb",
+      "adult": false
+    },
+    {
+      "domain": "komiktap.info",
+      "series_url": "https://komiktap.info/manga/the-billionaires-monster-cock-son-in-law/",
+      "pages": 13,
+      "bytes": 8708279,
+      "cbz_sha256": "6e98878bbbc1aea7115a773e4b7873a45b24a4da24a76f6f5cffeb3af41bbca7",
+      "adult": true
+    },
+    {
+      "domain": "god-doujin.com",
+      "series_url": "https://god-doujin.com/manga/wireless-onahole/",
+      "pages": 7,
+      "bytes": 32601309,
+      "cbz_sha256": "bed789f35050d87c49ea55a28c9577939a53ffcccd4223d19a71f25aef2f9f69",
+      "adult": true
+    },
+    {
+      "domain": "komikindo.cam",
+      "series_url": "https://komikindo.click/manga/oideyo-mizuryu-kei-land-mizuryu/",
+      "pages": 42,
+      "bytes": 5957280,
+      "cbz_sha256": "2e2047c3f64f37eb1d6586c1ad369cf3d03c8db6c083f3837e46450586131e05",
+      "adult": false
+    }
+  ],
+  "hosts_with_archive": 12
+}

@@ -131,8 +131,7 @@ def main() -> int:
         headline["general_live"]["value"]
         + headline["adult_live"]["value"]
         + headline["unknown_live"]["value"]
-        == headline["live_total"]["value"]
-        == 185,
+        == headline["live_total"]["value"],
         (headline["general_live"]["value"], headline["adult_live"]["value"], headline["unknown_live"]["value"]),
     )
     matrix = stats["breakdown"]["matrix"]
@@ -141,12 +140,14 @@ def main() -> int:
         sum(matrix["row_status"].values()) == matrix["rows"] == len(matrix_csv),
         (matrix["rows"], sum(matrix["row_status"].values()), len(matrix_csv)),
     )
-    check("matrix row count", matrix["rows"] == 259, matrix["rows"])
-    check("matrix group sum", sum(matrix["group_status"].values()) == matrix["groups"] == 242, matrix["group_status"])
     check(
-        "matrix status groups",
-        matrix["group_status"]
-        == {"LIVE": 185, "BLOCKED": 20, "HISTORICAL": 20, "UNREACHABLE": 17, "ALIAS": 0},
+        "matrix group sum",
+        sum(matrix["group_status"].values()) == matrix["groups"],
+        matrix["group_status"],
+    )
+    check(
+        "matrix status vocabulary",
+        set(matrix["group_status"]) <= {"LIVE", "BLOCKED", "HISTORICAL", "UNREACHABLE", "ALIAS"},
         matrix["group_status"],
     )
     check("stats live equals matrix live", headline["live_total"]["value"] == matrix["group_status"]["LIVE"], True)

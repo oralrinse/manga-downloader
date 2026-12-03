@@ -1,0 +1,8 @@
+{"domain": "bzmanga.com", "status": "ALIAS", "note": "baozimh mirror: chapter 1 of the shared slug produced the identical CBZ sha256 2ba0bb2aa9f1afa1 as cn.kukuc.co, cn.dinnerku.com and cn.webmota.com, so it is one content source behind four hostnames", "l7": false, "l8": false, "pages": 0, "agent": "lead"}
+{"domain": "czmanga.com", "status": "ALIAS", "note": "301 to www.twmanga.com, which is already a verified source", "l7": false, "l8": false, "pages": 0, "agent": "lead"}
+{"domain": "dinnerku.com", "status": "ALIAS", "note": "baozimh mirror: identical CBZ sha256 2ba0bb2aa9f1afa1 for the shared slug", "l7": false, "l8": false, "pages": 0, "agent": "lead"}
+{"domain": "kukuc.co", "status": "ALIAS", "note": "baozimh mirror: identical CBZ sha256 2ba0bb2aa9f1afa1 for the shared slug", "l7": false, "l8": false, "pages": 0, "agent": "lead"}
+{"domain": "webmota.com", "status": "ALIAS", "note": "baozimh mirror: identical CBZ sha256 2ba0bb2aa9f1afa1 for the shared slug", "l7": false, "l8": false, "pages": 0, "agent": "lead"}
+{"domain": "elftoon.com", "status": "ALIAS", "note": "301 to elftoon.net, which is already a verified source", "l7": false, "l8": false, "pages": 0, "agent": "lead"}
+{"domain": "mangaball.net", "status": "BLOCKED", "note": "serves a Cloudflare /cdn-cgi/content interstitial to a plain client; not bypassed", "l7": false, "l8": false, "pages": 0, "agent": "lead"}
+{"domain": "dbook.docomo.ne.jp", "status": "NOT_A_SITE", "note": "shared hosting suffix, not a manga site: the research DB carries it because a rule file named a docomo.ne.jp URL", "l7": false, "l8": false, "pages": 0, "agent": "lead", "host": "dbook.docomo.ne.jp"}

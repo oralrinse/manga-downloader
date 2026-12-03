@@ -23,8 +23,12 @@ QUEUE = os.path.join(ROOT, "docs/mvp2/queue.csv")
 AGENTS = os.path.join(ROOT, "docs/mvp2/agents")
 OUT = os.path.join(ROOT, "docs/mvp2/remaining-ledger.csv")
 
+# Multi-label public suffixes we have actually met. Without "ne.jp" a host
+# such as dbook.docomo.ne.jp collapses to "ne.jp", which both merges unrelated
+# hosts and leaves its queue row unmatched (the site then shows UNPROCESSED).
 SUFFIXES = {"co.uk", "org.uk", "com.tr", "com.ua", "my.id", "org.es", "co.id",
-            "co.jp", "com.br", "com.au", "com.cn", "com.tw", "com.ar", "com.mx"}
+            "co.jp", "com.br", "com.au", "com.cn", "com.tw", "com.ar", "com.mx",
+            "ne.jp", "or.jp", "ac.jp", "go.jp", "ed.jp", "gr.jp", "lg.jp"}
 
 
 def registrable(host: str) -> str:

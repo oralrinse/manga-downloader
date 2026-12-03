@@ -1,0 +1,19 @@
+# SHA256 manifest for the mvp2 release-candidate artifacts.
+# Source commit: b6180b076f94032d01f7fbd8e2a1286a15522a93 (b6180b0), tag stamp v1.9.1-mvp2.
+# Built 2026-12-03 with Go 1.26.5 linux/amd64, CGO_ENABLED=0, -trimpath, -tags nodynamic.
+# Check with: sha256sum -c sha256sums.txt   (the /tmp section is ephemeral; the
+# /mnt/h section is the durable copy, i.e. H:\...\artifacts\manga-downloader-cbz\mvp2-dist on Windows).
+#
+# --- canonical build output (/tmp) ---
+210d50ccaae434a046a58c735b14a13357b84f5dbccf3f3051660faa4a0093a8  /tmp/mvp2-dist/linux-amd64/manga-downloader
+f79d5b265cfd21291a11a379102e79e96317e8f84006a19a99820ad48ead8add  /tmp/mvp2-dist/linux-arm64/manga-downloader
+9411111a8dffab8bcca7ba5666eadd855a8d2833b3617491d57d9de1322b8486  /tmp/mvp2-dist/windows-amd64/manga-downloader.exe
+c8332c28bdcb94b01a776c122a931791ba0c220630d0a0af37d253b8802dc2e1  /tmp/mvp2-dist/verify-cbz
+5074ff3371a7e98844a799bb114d139252644337c9c8ccb5fd8721b4c2e21add  /tmp/mvp2-dist/verify-cbz.exe
+#
+# --- durable copies (Windows filesystem) ---
+210d50ccaae434a046a58c735b14a13357b84f5dbccf3f3051660faa4a0093a8  /mnt/h/PersonalComputerSoftware/Code/artifacts/manga-downloader-cbz/mvp2-dist/manga-downloader-linux-amd64
+f79d5b265cfd21291a11a379102e79e96317e8f84006a19a99820ad48ead8add  /mnt/h/PersonalComputerSoftware/Code/artifacts/manga-downloader-cbz/mvp2-dist/manga-downloader-linux-arm64
+9411111a8dffab8bcca7ba5666eadd855a8d2833b3617491d57d9de1322b8486  /mnt/h/PersonalComputerSoftware/Code/artifacts/manga-downloader-cbz/mvp2-dist/manga-downloader-windows-amd64.exe
+c8332c28bdcb94b01a776c122a931791ba0c220630d0a0af37d253b8802dc2e1  /mnt/h/PersonalComputerSoftware/Code/artifacts/manga-downloader-cbz/mvp2-dist/verify-cbz-linux-amd64
+5074ff3371a7e98844a799bb114d139252644337c9c8ccb5fd8721b4c2e21add  /mnt/h/PersonalComputerSoftware/Code/artifacts/manga-downloader-cbz/mvp2-dist/verify-cbz-windows-amd64.exe

@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>死刑執行官-死刑執行官更新至第35話-死刑執行官下拉式阅读-大树漫画</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+        <meta name="keywords" content="死刑執行官,死刑執行官第35話,死刑執行官下拉式观看,免费漫画,连载漫画,完结漫画,大树漫画">
+        <meta name="description" content="大树漫画提供《死刑執行官》漫画免费下拉式观看！最新章节已更新至第35話，本漫画正在连载中。想看更多优质人气漫画，就来大树漫画！">
+        <meta http-equiv="Cache-Control" content="no-transform" />
+        <meta http-equiv="Cache-Control" content="no-siteapp" />
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <link rel="shortcut icon" href="https://www.dashumanhua.com/favicon.ico" type="image/x-icon" />
+        <link rel="stylesheet" href="https://static.taozi.icu/dashuhuwai/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://static.taozi.icu/dashuhuwai/static/css/swiper.min.css">
+    <link rel="stylesheet" href="https://static.taozi.icu/dashuhuwai/static/css/font_924531.css">
+    <link rel="stylesheet" href="https://static.taozi.icu/dashuhuwai/static/css/style.css?v=1.0">
+    <link rel="stylesheet" href="https://static.taozi.icu/dashuhuwai/static/css/mobile.css">
+            
+    </head>
+
+    <body>
+            <!-- 页面头部 -->
+        <aside id="setnmh-sidebar" class="setnmh-sidebar">
+        <nav class="setnmh-sidebar-menu" style="padding-top: 0">
+            <dl style="padding-top: 0">
+                <dt><a href="https://www.dashumanhua.com/">首页</a><i></i></dt>
+                <dt><a href="https://www.dashumanhua.com/category/all/">全部漫画</a><i></i></dt>
+                <dt><a href="https://www.dashumanhua.com/hotcomic.html">排行榜</a><i></i></dt>
+                <dt><a href="https://www.dashumanhua.com/newcomic.html">最新上架</a><i></i></dt>
+                <dt><a href="https://www.dashumanhua.com/updatecomic.html">最近更新</a><i></i></dt>
+            </dl>
+        </nav>
+    </aside>
+    <header id="setnmh-header">
+        <div class="container">
+            <div class="row">
+                <div id="setnmh-header1" class="setnmh-header1">
+                    <div id="setnmh-mobmenu" class="setnmh-mobmenu visible-xs">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div id="setnmh-logo" class="setnmh-logo"><a href="https://www.dashumanhua.com/"><img src="https://static.taozi.icu/dashuhuwai/static/img/logo.png" alt="大树漫画" title="大树漫画" /></a></div>
+                    <div id="setnmh-menu" class="setnmh-menu hidden-xs">
+                        <dl>
+                            <dt> <a href="https://www.dashumanhua.com/">首页</a><i></i></dt>
+                            <dt> <a href="https://www.dashumanhua.com/category/all/">全部漫画</a><i></i></dt>
+                            <dt> <a href="https://www.dashumanhua.com/hotcomic.html">排行榜</a><i></i></dt>
+                            <dt> <a href="https://www.dashumanhua.com/newcomic.html">最新上架</a><i></i></dt>
+                            <dt> <a href="https://www.dashumanhua.com/updatecomic.html">最近更新</a><i></i></dt>
+                            
+                        </dl>
+                    </div>
+                    <div id="setnmh-search" class="setnmh-search">
+                        <form action="/search">
+                            <div class="btn-group">
+                                <button class="btn btn-default btn-lg dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-cloak>
+                                    {{cg(stype)}}<input type="hidden" name="types" v-model="stype"><span class="caret"></span>
+                                </button>
+                                <dl class="dropdown-menu">
+                                    <dt @click="stype='comic'"><a href="javascript:void(0)">漫画搜索</a></dt>
+                                    
+                                </dl>
+                            </div>
+                            <div class="setnmh-ip">
+                                <input type="text" name="searhword" v-model="searhword" placeholder="输入漫画名或作者" @focus='sexp=true' @click.stop='sexp=true' autocomplete="off">
+                                <div class="setnmh-searchtj" v-if="sexp" v-cloak>
+                                    <dl v-if="!sw">
+                                        <dt v-for="item in tjlist">
+                                            <a :href="item.url">
+                                                <span class="bookname">{{item.title}}</span>
+                                                <span class="lasthua" v-if="item.last!=0">{{item.last}}</span>
+                                                <span class="lasthua" v-else></span>
+                                            </a>
+                                        </dt>
+                                    </dl>
+                                    <dl v-if="sw">
+                                        <dt v-for="item in slist">
+                                            <a :href="item.url">
+                                                <span class="bookname">{{item.title}}</span>
+                                                <span class="lasthua" v-if="item.last!=0">{{item.last}}</span>
+                                                <span class="lasthua" v-else></span>
+                                            </a>
+                                        </dt>
+                                    </dl>
+                                </div>
+                            </div>
+                            <div class="setnmh-btns"><i class="mhicon icon--fangdajing"></i></div>
+                        </form>
+                    </div>
+                    <div class="other">
+                        <a href="javascript:void">观看历史</a>
+                        <div class="tandiv">
+                            <dl v-if="bookhistory.length>0">
+                                <dd v-for="item in bookhistory">
+                                    <a :href="item.url">
+                                        <div class="text">
+                                            <div class="ti">{{item.title}}</div>
+                                            <div class="ms">读到第{{item.cur}}话 <span class="light">续看</span></div>
+                                        </div>
+                                    </a>
+                                </dd>
+                            </dl>
+                            <div v-else style="text-align: center">没有观看历史</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+        <div id="setnmh-detailspage" class="setnmh-detailspage">
+            <div class="container" style="padding:0">
+                <div class="deone">
+                <div id="setnmh-position" class="position">
+                    <a href="https://www.dashumanhua.com/" title='大树漫画'>大树漫画</a><span class="mhicon icon-jiantou-right"></span><a href="/category/qita/">其他</a><span class="mhicon icon-jiantou-right"></span>死刑執行官</div>
+                <div id="setnmh-bookms" class="bookms">
+                    <div class="img"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/501c243fd6a2bf55d88333be3eef3e32516eb0bd" title="死刑執行官" alt="死刑執行官"  referrerPolicy="no-referrer" /></div>
+                    <div class="text">
+                        <div class="booknamerenqi">
+                            <h1 class="bookname">死刑執行官</h1>
+                            <div class="renqi"><span class="num">0</span><i>人气</i></div>
+                        </div>
+                        <div class="shuxin">
+                            <dl>
+                                <dd><span class="gray">作者：</span>                                            
+                                            <a href="https://www.dashumanhua.com/author/Lee-4757-1.html">Lee</a>                                            
+                                            <a href="https://www.dashumanhua.com/author/PARK-4885-1.html">PARK</a>                                            
+                                            <a href="https://www.dashumanhua.com/author/HWAN-15411-1.html">HWAN</a>                                            
+                                            <a href="https://www.dashumanhua.com/author/JE-35856-1.html">JE</a>                                            
+                                            <a href="https://www.dashumanhua.com/author/Bumjin-37232-1.html">Bumjin</a>                                
+                                </dd>
+                                <dd><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/qita/">其他</a></dd>
+                                <dd><span class="gray">状态：</span>连载中</dd>
+                                
+                            </dl>
+                            <dl>
+                                <dd><span class="gray">上架时间：</span>2025-03-19</dd>
+                                <dd><span class="gray">更新时间：</span>2025-03-20 09:00</dd>
+                            </dl>
+                        </div>
+                         <div class="tags">
+                                                                    
+                                <a href="https://www.dashumanhua.com/tag/qita-226-1.html">其它</a>                                
+                        </div> 
+                        <div align="center"></div>
+                        <div class="ms" style="margin-top: 10px">曾經身爲英雄的徐康宥，在歷經重大轉折後，決心轉職成爲獄警！他將成爲死刑執行官，親手處決那些他送進監獄的惡人們。</div>
+                        <div class="adh adh2">
+                            <!-- 广告代码上部 -->
+                        </div>
+                        <div class="userdos">
+                            <div class="twobtn">                                <a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-0.html" class="ksyd">开始阅读</a>                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <div class="adh adh1">
+                    <div style="margin-bottom:5px;margin-top:5px;">
+                        <div id="shadouyouAsfile-1"></div>                    </div>
+                </div>
+                <div class="mulu thek" id="chapter_list">
+                    <div class="allmulu light "><i class="mhicon icon-xiashuangjiantou"></i><span>全部目录</span></div>
+                   
+                    <div class="tktitle">
+                        <div class="titname"><p>章节目录</p></div>
+                        <div class="seejilu">
+                            
+                                            
+                        </div>
+                        <div class="more"><a href="#" style="display: none" class="light chapter_order_by" value="1">反序<i class="mhicon icon-droparrow"></i></a><a href="#" class="light chapter_order_by" value="2">正序<i class="mhicon icon-uparrow"></i></a></div>
+                    </div>
+                    <div class="tkcon" style="z-index: 1">
+                        <ul id="ul_chapter1">                        
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='35' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-34.html">第35話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='34' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-33.html">第34話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='33' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-32.html">第33話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='32' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-31.html">第32話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='31' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-30.html">第31話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='30' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-29.html">第30話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='29' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-28.html">第29話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='28' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-27.html">第28話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='27' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-26.html">第27話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='26' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-25.html">第23話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='25' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-24.html">第22話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='24' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-23.html">第21話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='23' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-22.html">第20話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='22' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-21.html">第19話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='21' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-20.html">第18話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='20' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-19.html">第17話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='19' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-18.html">第16話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='18' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-17.html">第15話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='17' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-16.html">第14話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='16' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-15.html">第13話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='15' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-14.html">第12話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='14' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-13.html">第7話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='13' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-12.html">第6話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='12' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-11.html">第5話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='11' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-10.html">第4話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='10' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-9.html">第3話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='9' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-8.html">第2話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='8' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-7.html">第1話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='7' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-6.html">第26話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='6' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-5.html">第25話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='5' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-4.html">第24話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='4' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-3.html">第11話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='3' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-2.html">第10話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='2' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-1.html">第9話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='1' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-0.html">第8話（50P）</a></li>
+                                                        
+                        </ul>
+                        <ul id="ul_chapter2" style='display:none'>                        
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='1' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-0.html">第8話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='2' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-1.html">第9話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='3' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-2.html">第10話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='4' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-3.html">第11話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='5' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-4.html">第24話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='6' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-5.html">第25話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='7' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-6.html">第26話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='8' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-7.html">第1話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='9' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-8.html">第2話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='10' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-9.html">第3話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='11' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-10.html">第4話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='12' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-11.html">第5話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='13' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-12.html">第6話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='14' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-13.html">第7話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='15' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-14.html">第12話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='16' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-15.html">第13話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='17' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-16.html">第14話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='18' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-17.html">第15話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='19' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-18.html">第16話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='20' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-19.html">第17話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='21' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-20.html">第18話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='22' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-21.html">第19話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='23' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-22.html">第20話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='24' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-23.html">第21話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='25' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-24.html">第22話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='26' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-25.html">第23話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='27' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-26.html">第27話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='28' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-27.html">第28話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='29' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-28.html">第29話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='30' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-29.html">第30話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='31' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-30.html">第31話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='32' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-31.html">第32話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='33' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-32.html">第33話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='34' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-33.html">第34話（50P）</a></li>
+                                                    
+                            <li class="col-md-3 col-sm-4 col-xs-6 focus" data-sort='35' data-chapter_type='1'><a href="https://www.dashumanhua.com/comic/sixingzhixingguan/read-34.html">第35話（50P）</a></li>
+                                                        
+                        </ul>
+                    </div>
+                    
+                </div>
+                <div></div>
+                <div id="setnmh-partothers" class="partothers">
+                    <div id="setnmh-left" class="left">
+                        <div class="same thek">
+                            <div class="tktitle">
+                                <div class="titname"><p>推荐观看</p></div>
+                            </div>
+                            <div class="tkcon">
+                                <dl class="cls list">                                
+                                    <dt>
+                                        <div class="gx">                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/zhentanshouze893/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/57d925fc43468ffafc8b7b831cd900189e0d1064" alt="侦探守则893" title="侦探守则893" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/zhentanshouze893/">侦探守则893</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/baozhongguijiariji/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/292b0dec644f5f90035e2cf44c313a218c0224e5" alt="宝冢鬼嫁日记" title="宝冢鬼嫁日记" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/baozhongguijiariji/">宝冢鬼嫁日记</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        
+                                            <a href="https://www.dashumanhua.com/comic/xunxingshizhe/read-9.html" title="巡行使者-特别篇07">特别篇07</a>                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/xunxingshizhe/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/41a1ea15bf27499958cf70166a3bcb2f681094f7" alt="巡行使者" title="巡行使者" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/xunxingshizhe/">巡行使者</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/nigui/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/6140029dd38238b6729e7088d62ebc6d340eefd1" alt="泥鬼" title="泥鬼" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/nigui/">泥鬼</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/liuchaoguaitan/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/60408a1f22055ac902c92ac6a002b915d1c56cd2" alt="六朝怪谈" title="六朝怪谈" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/liuchaoguaitan/">六朝怪谈</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/qingshangangchangduanpianji/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/5d6de62dea62708172e6b131ceac8c5e939574f8" alt="青山冈昌短篇集" title="青山冈昌短篇集" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/qingshangangchangduanpianji/">青山冈昌短篇集</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/tuilingzhiwu/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/3de1092f56610f5cc212cc5a4e90548d6616b7d8" alt="退灵之舞" title="退灵之舞" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/tuilingzhiwu/">退灵之舞</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/sixianLine/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/9382a802f64b99d4ef2ba1caef7e14e2ef3a99fc" alt="死线Line" title="死线Line" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/sixianLine/">死线Line</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        
+                                            <a href="https://www.dashumanhua.com/comic/gediersideshengjie/read-3.html" title="哥帝尔斯的绳结-第4卷">第4卷</a>                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/gediersideshengjie/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/42e43752ba51348c5462a79bf92ffebc64471945" alt="哥帝尔斯的绳结" title="哥帝尔斯的绳结" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/gediersideshengjie/">哥帝尔斯的绳结</a></div>
+                                        </div>
+                                    </dt>                                    
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="setnmh-right" class="right">
+                        <div class="same thek">
+                            <div class="tktitle">
+                                <div class="titname"><p>同作者漫画</p></div>
+                            </div>
+                            <div class="tkcon">
+                                <dl class="cls list">                                
+                                    <dt>
+                                        <div class="gx">                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/jietoubawang4/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/456470028d5ea2e40fe47ea318e618da1031dc0a" alt="街头霸王4" title="街头霸王4" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/jietoubawang4/">街头霸王4</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        
+                                            <a href="https://www.dashumanhua.com/comic/womenyiguotongju/read-63.html" title="我们，异国同居-第63话 突然消失">第63话 突然消失</a>                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/womenyiguotongju/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/29adbd2446759ecd363bfdf83de9af55df0ee7ee" alt="我们，异国同居" title="我们，异国同居" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/womenyiguotongju/">我们，异国同居</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        
+                                            <a href="https://www.dashumanhua.com/comic/nidexuehentian/read-174.html" title="你的血很甜-第1话">第1话</a>                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/nidexuehentian/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/7756db627e0483a8dec7ab0b2d468dda7721ec35" alt="你的血很甜" title="你的血很甜" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/nidexuehentian/">你的血很甜</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        
+                                            <a href="https://www.dashumanhua.com/comic/chenfuyuwo/read-6.html" title="臣服于我-请假条">请假条</a>                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/chenfuyuwo/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/f488748375a604ffb257bce17fbfec72e65b2b57" alt="臣服于我" title="臣服于我" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/chenfuyuwo/">臣服于我</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        
+                                            <a href="https://www.dashumanhua.com/comic/yishijiehuangfei/read-256.html" title="异世界皇妃-256.代代相传的责任">256.代代相传的责任</a>                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/yishijiehuangfei/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/38f7834608dd4ff0c8a8774b8b7fe4678ae0e49a" alt="异世界皇妃" title="异世界皇妃" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/yishijiehuangfei/">异世界皇妃</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        
+                                            <a href="https://www.dashumanhua.com/comic/xixieguiyunvpu/read-29.html" title="吸血鬼与女仆-18.我相信主人">18.我相信主人</a>                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/xixieguiyunvpu/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/137b0d9608ceb48ee41b854e8d79b851ade0d82b" alt="吸血鬼与女仆" title="吸血鬼与女仆" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/xixieguiyunvpu/">吸血鬼与女仆</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        
+                                            <a href="https://www.dashumanhua.com/comic/gongjuefurendehongchawuyu/read-61.html" title="公爵夫人的红茶物语-停更通知">停更通知</a>                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/gongjuefurendehongchawuyu/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/f7cd365fbdbcbb54411c10120c77d98ab15baba6" alt="公爵夫人的红茶物语" title="公爵夫人的红茶物语" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/gongjuefurendehongchawuyu/">公爵夫人的红茶物语</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        
+                                            <a href="https://www.dashumanhua.com/comic/wodeshenjibijiben/read-31.html" title="我的神级笔记本-第45话 赝品！">第45话 赝品！</a>                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/wodeshenjibijiben/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/e5e5cf4f3e73e1ff28bca676375b90c9543c54c7" alt="我的神级笔记本" title="我的神级笔记本" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/wodeshenjibijiben/">我的神级笔记本</a></div>
+                                        </div>
+                                    </dt>                                
+                                    <dt>
+                                        <div class="gx">                                        
+                                            <a href="https://www.dashumanhua.com/comic/meiyoufengdudeshenshi/read-13.html" title="没有风度的绅士-14">14</a>                                        </div>
+                                        <div class="img">
+                                            <a href="https://www.dashumanhua.com/comic/meiyoufengdudeshenshi/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/0dc074681e93de5b83ac6d1ec5101f6333c018f6" alt="没有风度的绅士" title="没有风度的绅士" referrerPolicy="no-referrer" /></a>
+                                        </div>
+                                        <div class="text">
+                                            <div class="ti"><a href="https://www.dashumanhua.com/comic/meiyoufengdudeshenshi/">没有风度的绅士</a></div>
+                                        </div>
+                                    </dt>                                    
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="setnmh-right" class="right">
+                        <div id="setnmh-hotxg" class="hot thek">
+                            <div class="tktitle">
+                                <div class="titname"><p>人气新更</p></div>
+                                <div class="more"><a href="https://www.dashumanhua.com/updatecomic.html">更多<i class="mhicon icon-jiantou-right"></i></a></div>
+                            </div>
+                            <div class="tkcon">
+                                <div class="tkconn" style="height: auto">
+                                    <dl>                                    
+                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><a href="https://www.dashumanhua.com/comic/jianqifengyun/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/0ad941c9bea2dedc20e841582cc8b8f7d7ad1e44" alt="剑起·风云" title="剑起·风云" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/jianqifengyun/">剑起·风云</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/huoxingdongman-37088-1.html">火星動漫</a>                                                            
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/zhentantuili/">侦探推理</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/jianqifengyun/read-58.html" title="剑起·风云-34-北伐">34-北伐</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                    
+                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><a href="https://www.dashumanhua.com/comic/xinxiquanzhizhe/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/c5a3834fa1115b24beff9b27a9b55962f56c9ea1" alt="信息全知者" title="信息全知者" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/xinxiquanzhizhe/">信息全知者</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/yiyuedongman-37454-1.html">衣月動漫</a>                                                            
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/qita/">其他</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/xinxiquanzhizhe/read-24.html" title="信息全知者-挾持">挾持</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                    
+                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><a href="https://www.dashumanhua.com/comic/shanguishanshenguilu/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/597b034975847f3c1ed88b50e290b05dad5f456a" alt="山傀：山神诡录" title="山傀：山神诡录" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/shanguishanshenguilu/">山傀：山神诡录</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/papashe-28384-1.html">爬爬社</a>                                                            
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/zhentantuili/">侦探推理</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/shanguishanshenguilu/read-115.html" title="山傀：山神诡录-踏破歸墟（三三）">踏破歸墟（三三）</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                    
+                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><a href="https://www.dashumanhua.com/comic/dushijipinyishen/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/1579e8eda5cee5740a908a35b5f6de1babb3bcbd" alt="都市极品医神" title="都市极品医神" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/dushijipinyishen/">都市极品医神</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/yuewenmanhua-5835-1.html">阅文漫画</a>                                                            
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/qita/">其他</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/dushijipinyishen/read-544.html" title="都市极品医神-228 秦嶺">228 秦嶺</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                    
+                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><a href="https://www.dashumanhua.com/comic/jingshenbingmianqianguidongxisuangeqiu/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/dc85c375e3763371c47f95cc3236e4285b921b1b" alt="精神病面前，鬼东西算个球" title="精神病面前，鬼东西算个球" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/jingshenbingmianqianguidongxisuangeqiu/">精神病面前，鬼东西算个球</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/zhongyuedongman-31384-1.html">众阅动漫</a>                                                            
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/qita/">其他</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/jingshenbingmianqianguidongxisuangeqiu/read-139.html" title="精神病面前，鬼东西算个球-捉鬼敢死隊！">捉鬼敢死隊！</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                    
+                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><a href="https://www.dashumanhua.com/comic/hunduntiandijue/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/df3972dc6a86ce4d51d84ef77f8c7b055d823459" alt="混沌天帝诀" title="混沌天帝诀" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/hunduntiandijue/">混沌天帝诀</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/huoxingdongman-6489-1.html">火星动漫</a>                                                            
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/xuanhuankehuan/">玄幻科幻</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/hunduntiandijue/read-198.html" title="混沌天帝诀-第128话 出價">第128话 出價</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                    
+                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><a href="https://www.dashumanhua.com/comic/xunshoushizaimowudeweiraoxiashenghuo/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/b39772c1e27964e27f8adcc3098d9a9fd732dae2" alt="驯兽师在魔物的围绕下生活" title="驯兽师在魔物的围绕下生活" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/xunshoushizaimowudeweiraoxiashenghuo/">驯兽师在魔物的围绕下生活</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/qixiaolong-30856-1.html">七篠龙</a>                                                            
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/xuanhuankehuan/">玄幻科幻</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/xunshoushizaimowudeweiraoxiashenghuo/read-101.html" title="驯兽师在魔物的围绕下生活-第21.2話">第21.2話</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                    
+                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><a href="https://www.dashumanhua.com/comic/wojiadenvpuxiaojie/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/069b45da78ef8e4396024ae726789bb7edc2d754" alt="我家的女仆小姐" title="我家的女仆小姐" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/wojiadenvpuxiaojie/">我家的女仆小姐</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/dayuan-13248-1.html">大原ロロン</a>                                                            
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/shenghuomanhua/">生活漫画</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/wojiadenvpuxiaojie/read-120.html" title="我家的女仆小姐-第37話">第37話</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                        
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kong20"></div>
+                        <div id="setnmh-hotph" class="hot thek">
+                            <div class="tktitle">
+                                <div class="titname"><p>热门排行</p></div>
+                                <div class="more"><a href="https://www.dashumanhua.com/hotcomic.html">更多<i class="mhicon icon-jiantou-right"></i></a></div>
+                            </div>
+                            <div class="tkcon">
+                                <div class="tkconn" style="height: auto">
+                                    <dl>                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><i><em>1</em></i><a href="https://www.dashumanhua.com/comic/wode14nanyou/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/c23f6ea07bc8a28774f6118dc0891561c997e2aa" alt="我的1/4男友" title="我的1/4男友" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/wode14nanyou/">我的1/4男友</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/liangzhimao-7737-1.html">两只猫</a>                                                        
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/maoxianrexue/">冒险热血</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/wode14nanyou/read-123.html">120话 只有我能唤醒棣</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><i><em>2</em></i><a href="https://www.dashumanhua.com/comic/yirenzhixia/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/dc71c5b99e9a6b7ccee1efac30e3cba86790e4d0" alt="一人之下" title="一人之下" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/yirenzhixia/">一人之下</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/X-4850-1.html">X</a>                                                        
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/xuanhuankehuan/">玄幻科幻</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/yirenzhixia/read-1244.html">第694话</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><i><em>3</em></i><a href="https://www.dashumanhua.com/comic/tianmijinji/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/6ae577a384775b0f00f01de42ab55675f42efa21" alt="甜蜜禁忌" title="甜蜜禁忌" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/tianmijinji/">甜蜜禁忌</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/shushu-5199-1.html">鼠叔</a>                                                        
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/danmeiaiqing/">耽美爱情</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/tianmijinji/read-369.html">完结篇 甜蜜再也无需禁忌</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><i><em>4</em></i><a href="https://www.dashumanhua.com/comic/woduzishengji/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/48a705fc208c0e7179d9acd799ac1bea4762e4cd" alt="我独自升级" title="我独自升级" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/woduzishengji/">我独自升级</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/DUBUzhubi-11842-1.html">DUBU(主笔)</a>                                                        
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/shenghuomanhua/">生活漫画</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/woduzishengji/read-187.html">《我独自升级》单行本1 2上线！</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><i><em>5</em></i><a href="https://www.dashumanhua.com/comic/mengdongshoushi/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/cee59b52a9e43e9d5c7688790109744ae7f23f4f" alt="萌动兽世" title="萌动兽世" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/mengdongshoushi/">萌动兽世</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/yuewenmanhua-5835-1.html">阅文漫画</a>                                                        
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/maoxianrexue/">冒险热血</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/mengdongshoushi/read-97.html">92 你以后就是我的人了</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><i><em>6</em></i><a href="https://www.dashumanhua.com/comic/yangdiweihuan/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/f5874f43d51ebb97e147abd682ac9c1d1a108847" alt="养敌为患" title="养敌为患" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/yangdiweihuan/">养敌为患</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/fengyuziranyuanzhuboyidongman-27117-1.html">风与自然（原著）博易动漫</a>                                                        
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/xuanhuankehuan/">玄幻科幻</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/yangdiweihuan/read-281.html">第70话 契约结束？</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><i><em>7</em></i><a href="https://www.dashumanhua.com/comic/erenxiangyaoqiangjiuyixia/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/47e57e77017f766a6b1caa54ca905e4f51067cad" alt="恶人想要抢救一下" title="恶人想要抢救一下" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/erenxiangyaoqiangjiuyixia/">恶人想要抢救一下</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/BVshe-26726-1.html">BV社</a>                                                        
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/qita/">其他</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/erenxiangyaoqiangjiuyixia/read-272.html">147 Y與秦</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                        <dt>
+                                            <div class="styletwo cls">
+                                                <div class="img col-xs-5"><i><em>8</em></i><a href="https://www.dashumanhua.com/comic/douluodaluIIjueshitangmen/"><img src="/static/img/grey2.gif" data-original="https://res.taozi.icu/7bec4772d0709f9b44d9fea72dcc4a01efefe7d9" alt="斗罗大陆II绝世唐门" title="斗罗大陆II绝世唐门" referrerPolicy="no-referrer" /></a></div>
+                                                <div class="text col-xs-7">
+                                                    <div class="title"><a href="https://www.dashumanhua.com/comic/douluodaluIIjueshitangmen/">斗罗大陆II绝世唐门</a></div>
+                                                    <div class="other">
+                                                        <div><span class="gray">作者：</span>                                            
+                                                            <a href="https://www.dashumanhua.com/author/jueshitangmenmanhuachuangzuozu-8180-1.html">《绝世唐门》漫画创作组</a>                                                        
+                                                        </div>
+                                                        <div><span class="gray">类型：</span><a href="https://www.dashumanhua.com/category/xuanhuankehuan/">玄幻科幻</a></div>
+                                                        <div class="zx"><span class="gray">最新：</span>                                    
+                                                            <a href="https://www.dashumanhua.com/comic/douluodaluIIjueshitangmen/read-425.html">415 出关</a>                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </dt>                                        
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://static.taozi.icu/dashuhuwai/static/js/jquery.min.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/jquery.cookie.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/bootstrap.min.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/vue.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/iosOverlay.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/spin.min.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/lazyload.js?v=1.0"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/swiper.min.js"></script>
+    <script src="https://static.taozi.icu/dashuhuwai/static/js/comm.js"></script>
+    <script>
+     $(function() {
+            //圖片延遲加載
+            $("img").lazyload({ effect: "fadeIn" });
+            //
+            var li = $(".hotpai .tab li")
+            var ul = $(".hotpai .cons ul")
+            var li1 = $(".hotpai1 .tab li")
+            var ul1 = $(".hotpai1 .cons ul")
+            var sc=$(window).scrollTop()
+            $(window).scroll(function(){
+                sc=$(window).scrollTop()
+            })
+            li.bind('click', function(event) {
+                $(this).addClass('on').siblings().removeClass('on')
+                var inx = $(this).index()
+                ul.eq(inx).fadeIn().siblings().hide()
+                if(inx==1){
+                    $(window).scrollTop(sc+1)
+                }else{
+                    $(window).scrollTop(sc-1)
+                }
+            });
+            li1.bind('click', function(event) {
+                $(this).addClass('on').siblings().removeClass('on')
+                var inx = $(this).index()
+                ul1.eq(inx).fadeIn().siblings().hide()
+                if(inx==1){
+                    $(window).scrollTop(sc+1)
+                }else{
+                    $(window).scrollTop(sc-1)
+                }
+            });
+        })
+    </script>
+    
+        <script>
+        $(function() {
+            //正序反序点击事件
+            $(".chapter_order_by").click(function() {
+                var value = $(this).attr("value");
+                $(".chapter_order_by").show();
+                $(this).hide();
+                if(value == 1){
+                    $('#ul_chapter2').hide();
+                    $('#ul_chapter1').show();
+                }
+                else{
+                    $('#ul_chapter1').hide();
+                    $('#ul_chapter2').show();
+                }
+                
+                return false;
+            });
+        
+            function isMobile() {
+                var userAgentInfo = navigator.userAgent;
+        
+                var mobileAgents = [ "Android", "iPhone", "SymbianOS", "Windows Phone", "iPad","iPod"];
+        
+                var mobile_flag = false;
+        
+                //根据userAgent判断是否是手机
+                for (var v = 0; v < mobileAgents.length; v++) {
+                    if (userAgentInfo.indexOf(mobileAgents[v]) > 0) {
+                        mobile_flag = true;
+                        break;
+                    }
+                }
+                var screen_width = window.screen.width;
+                var screen_height = window.screen.height;
+        
+                //根据屏幕分辨率判断是否是手机
+                if(screen_width < 500 && screen_height < 800){
+                    mobile_flag = true;
+                }
+        
+                return mobile_flag;
+            }
+            if(isMobile())
+            {
+                $("#setnmh-bookms img").css('height','298');
+            }
+        });
+        var exp = false;
+        var $allmulu = $(".setnmh-detailspage .mulu .allmulu ")
+        var $tkcon = $(".setnmh-detailspage .mulu .tkcon")
+        $allmulu.bind('click', function(event) {
+            if (!exp) {
+                exp = true
+                $(this).find("span").text("缩起")
+                $(this).find("i").removeClass('icon-xiashuangjiantou')
+                $(this).find("i").addClass('icon-shangshuangjiantou')
+                $tkcon.addClass('exp')
+            } else {
+                exp = false
+                $(this).find("span").text("全部目录")
+                $(this).find("i").removeClass('icon-shangshuangjiantou')
+                $(this).find("i").addClass('icon-xiashuangjiantou')
+                $tkcon.removeClass('exp')
+        
+            }
+        });
+        </script>
+        <footer id="setnmh-footer">
+        <nav>
+            <dl>
+                <dt><a href="#">关于我们</a></dt>
+                <dt><a href="#">联系我们</a></dt>
+                <dt><a href="#">使用帮助</a></dt>
+                <dt><a href="https://www.dashumanhua.com/sitemapindex.xml" target="_blank">网站地图</a></dt>
+            </dl>
+        </nav>
+        <div class="setnmh-cp">
+            连载漫画来自网友分享。若喜欢漫画，请支持购买正版！若侵犯到您的权益，请立即联系我们删除。<br />Copyright www.dashumanhua.com 大树漫画 All rights reserved<br /><a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank" rel="nofollow">闽ICP备10010838号</a> |         </div>
+    </footer>
+    <div id="setnmh-totop" class="totop"><i class="mhicon icon-uparrow"></i></div>
+    <script>
+        $(".totop").bind('click', function(event) {
+            $('body,html').animate({
+                scrollTop: 0
+            }, 800);
+        });
+        var header = new Vue({
+            el: 'header',
+            data: {
+                searhword: '', //搜索关键字
+                sexp: false, //是否打开搜索下啦
+                sw: false, //是否推荐的API还是搜索API
+                stype: 'comic', //搜索類型
+                tjlist: '', //推荐搜索数据
+                slist: '', //搜索数据
+                bookhistory:''
+            },
+            watch: {
+                sexp: {
+                    immediate: true,
+                    handler(value) {
+                        var _this = this
+                        if (value) {
+                            //加载搜索框默认提示 BEGIN
+                            var postdata = '';
+                            leeapi(this.stype, 'post', postdata, function(data) {
+                                var code = data.code //1为成功，-1不成功
+                                var msg = data.message
+                                if (code == 1) {
+                                    _this.tjlist = data.data.list
+                                } else {
+                                    codechuli(code, msg)
+                                }
+                            })
+                            //加载搜索框默认提示 END
+                        }
+                    }
+                },
+                searhword: {
+                    immediate: true,
+                    handler(value) {
+                        value1 = value.replace(/\s+/g, "");
+                        if (value1.length > 0) {
+                            this.sw = true
+                            this.loaddata(this.stype, value)
+                        } else {
+                            this.sw = false
+                        }
+                    }
+                },
+                stype: {
+                    immediate: true,
+                    handler(value) {
+                        var searhword1 = this.searhword.replace(/\s+/g, "");
+                        if (searhword1.length > 0) {
+                            this.loaddata(this.stype, searhword)
+                        }
+                    }
+                }
+            },
+            methods: {
+                loaddata(stype, keyword) {
+                    var _this = this
+                    var postdata = {
+                        v: keyword
+                    }
+                    leeapi(stype, 'post', postdata, function(data) {
+                        var code = data.code //1为成功，-1不成功
+                        var msg = data.message
+                        if (code == 1) {
+                            _this.slist = data.data.list
+                        } else {
+                            codechuli(code, msg)
+                        }
+                    })
+                },
+                cg(stype) {
+                    switch (stype) {
+                        case 'comic':
+                            return '漫画搜索'
+                            break;
+                        case 'animation':
+                            return '动画搜索'
+                            break;
+                    }
+                }
+            },
+            mounted() {
+                if ($.cookie("bookhistory")) {
+                    var bookhistory = $.parseJSON($.cookie("bookhistory"))
+                    this.bookhistory = bookhistory
+                }
+        
+            }
+        })
+        $(document).click(function(event) {
+            header.sexp = false;
+        });
+    </script>
+            <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XCTF52YMCE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-XCTF52YMCE');
+</script>    
+    
+    
+    </body>
+
+</html>

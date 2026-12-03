@@ -1,0 +1,154 @@
+{
+  "artifacts": {
+    "catalog-mvp2.json.gz": {
+      "bytes": 547663,
+      "path": "docs/mvp2/data/catalog-mvp2.json.gz",
+      "sha256": "f84f268a7b37b655262f83913de788b15489c360d88785fe74738362d5fb3237"
+    },
+    "rating-diff-inventory.csv": {
+      "bytes": 413085,
+      "path": "docs/mvp2/data/rating-diff-inventory.csv",
+      "sha256": "70cb1cab8eff7d63cfbd51f84ff821adc7003fa4e921a263b20056cf1110d274"
+    },
+    "rating-diff.csv": {
+      "bytes": 797265,
+      "path": "docs/mvp2/data/rating-diff.csv",
+      "sha256": "f59bf52c5c46d496e75426a68354edb93d2e164c396f1dbad620b7b9fa94b5b0"
+    },
+    "realign-summary.json": {
+      "bytes": 1452,
+      "path": "docs/mvp2/data/realign-summary.json",
+      "sha256": "37fb9adcada6340b80a870653161da00ab168a87e5dcccaf60eb3bdcad32f42b"
+    },
+    "realign.csv": {
+      "bytes": 649121,
+      "path": "docs/mvp2/data/realign.csv",
+      "sha256": "7eb983f073d70f5d21f8d78b48a1efee38ad11244df76a5e311c76ff5fe01f6b"
+    },
+    "site-identity.csv": {
+      "bytes": 1080437,
+      "path": "docs/mvp2/data/site-identity.csv",
+      "sha256": "6b2b324830ffab1a9e5521db9105ee68984b5c41a11c3ac70657e70d1705f20c"
+    },
+    "stats.json": {
+      "bytes": 12355,
+      "path": "docs/mvp2/data/stats.json",
+      "sha256": "47523bb1acaab5200e87616acc2e40e3a493e82456af9fdde57b92931415bafb"
+    }
+  },
+  "attempts": 1,
+  "catalog": {
+    "change_kinds": {
+      "group-adult": 20,
+      "hostname": 16,
+      "override": 5
+    },
+    "changed": 41,
+    "derived_ratings": {
+      "ADULT": 629,
+      "GENERAL": 2998
+    },
+    "inventory_rating_changes": 16,
+    "sites": 3627,
+    "upstream_ratings": {
+      "ADULT": 588,
+      "GENERAL": 3039
+    }
+  },
+  "generated_at": "2026-12-03T10:23:15+00:00",
+  "generated_by": "tools/mvp2/data/build_all.py",
+  "identity": {
+    "identity_groups": 3428,
+    "inventory_collapsed_rows": 3,
+    "inventory_rows_mapped": 3379,
+    "inventory_rows_unmapped": 0,
+    "placeholder_groups": 3,
+    "ratings": {
+      "ADULT": 600,
+      "GENERAL": 2817,
+      "UNKNOWN": 8
+    },
+    "skipped_families": [
+      [
+        "plain-html-browser",
+        "generic matcher; merging would be wrong"
+      ],
+      [
+        "jjmhw",
+        "inventory names differ: ['', 'mangaxiaosi']"
+      ]
+    ],
+    "total_sites": 3425,
+    "universe_domains": 4047,
+    "with_matrix": 250
+  },
+  "inputs": {
+    "alias-groups.csv": {
+      "sha256": "9667c738efda764f780af1b760cc5d91f3c4d385abae30a0dfd3b49a0ca1df2f"
+    },
+    "catalog-v1.json.gz": {
+      "sha256": "7e6292f661cddfff8d6bd0e4aa9104ff355dfbb3b2e74c767315ce72a184446b"
+    },
+    "content-overrides.csv": {
+      "sha256": "c848a4412db9ab901fabbf1d9cb40333d21d0d069c0e1ba211a4f2a854cefa8a"
+    },
+    "grabber/registry.go": {
+      "sha256": "534ca756067863c519c953a4f0052ac9eaf34d214e0dfa3f839635c7e4e1a6ba"
+    },
+    "manga.db": {
+      "sha256": "ea5d04fb8b78eb08cc1e4d27dbe5b06b5aabad0877f81bd2dff338877b47a17c"
+    },
+    "site-inventory.csv": {
+      "sha256": "1d21b368ddefdc1dc297485ab659d6401a1abd02c5d9be40763df7d395a1b783"
+    },
+    "site-test-matrix.csv": {
+      "sha256": "8167aa5d4f5d2e541b362f44c990e0a3e207206dd6f548199ab5eeec57e172ba"
+    }
+  },
+  "matrix_mtime_utc": "2026-12-03T10:15:30.996964+00:00",
+  "realign": {
+    "misjoin_metrics": {
+      "host_not_in_catalog": 107,
+      "host_other_base_domain": 32,
+      "host_other_exact_domain": 2382,
+      "host_self": 161,
+      "host_self_base": 6,
+      "host_self_exact": 153,
+      "host_self_subdomain": 2,
+      "non_null_final_url": 2682,
+      "null_final_url": 945,
+      "total_checks": 3627
+    },
+    "status": {
+      "aligned": 161,
+      "realigned": 2129,
+      "unknown": 1337
+    },
+    "total_checks": 3627,
+    "unknown_reasons": {
+      "ambiguous_targets": 1,
+      "final_host_claimed_by_other_check": 284,
+      "final_host_not_in_catalog": 107,
+      "no_final_url": 945
+    }
+  },
+  "schema_version": 1,
+  "stats_headline": {
+    "adult_live": 39,
+    "adult_sites": 600,
+    "alias_sites": 0,
+    "blocked_sites": 20,
+    "distinct_cbz_hashes": 216,
+    "distinct_l8_cbz_hashes": 188,
+    "distinct_live_cbz_hashes": 195,
+    "general_live": 149,
+    "general_sites": 2817,
+    "historical_sites": 20,
+    "l8_sites": 187,
+    "live_total": 193,
+    "total_sites": 3425,
+    "unknown_live": 5,
+    "unknown_sites": 8,
+    "unreachable_sites": 17
+  }
+}

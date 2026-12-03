@@ -1,0 +1,1436 @@
+
+<!DOCTYPE html>
+<html lang="tr" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <script data-no-optimize="1">
+    (function() {
+        const defaultMode = "dark";
+        const disableToggle = true;
+
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const stored = localStorage.getItem("darkMode");
+
+        let isDark;
+
+        if (disableToggle && (defaultMode === "dark" || defaultMode === "light")) {
+            isDark = (defaultMode === "dark");
+        } else {
+            if (stored === "true") {
+                isDark = true;
+            } else if (stored === "false") {
+                isDark = false;
+            } else {
+                if (defaultMode === "dark") {
+                    isDark = true;
+                } else if (defaultMode === "light") {
+                    isDark = false;
+                } else {
+                    isDark = prefersDark;
+                }
+            }
+        }
+
+        const html = document.documentElement;
+        if (isDark) {
+            html.classList.add("uk-light", "uk-background-secondary", "init-dark-mode-pending");
+        }
+
+        const theme = isDark ? "dark" : "light";
+        const plugins = [
+            "InitPluginSuiteLiveSearchConfig",
+            "InitPluginSuiteEmbedPostsConfig",
+            "InitPluginSuiteUserEngineConfig",
+            "InitPluginSuiteReviewSystemConfig",
+        ];
+        // v4.2.2: nhớ các plugin để "auto" để nút sáng/tối (main.js) đổi theo luôn
+        window.InitMangaAutoThemePlugins = [];
+        plugins.forEach(function(plugin) {
+            window[plugin] = window[plugin] || { theme: "auto" };
+            if (window[plugin].theme === "auto") {
+                window[plugin].theme = theme;
+                window.InitMangaAutoThemePlugins.push(plugin);
+            }
+        });
+    })();
+    </script>
+
+    <style data-no-optimize="1">
+                    .init-dark-mode-pending .mode-checkbox-label { background: linear-gradient(to right, #2c3e50, #2980b9) !important; }
+            .init-dark-mode-pending .mode-checkbox-label:after { display: none !important; }
+            .init-dark-mode-pending .mode-checkbox-label:before { content: '' !important; position: absolute !important; width: 10px !important; height: 10px !important; top: 2px !important; left: 15px !important; background: url('data:image/svg+xml,<svg viewBox="0 0 24 24" fill="%23fff" xmlns="http://www.w3.org/2000/svg"><path d="M7.45 2.71a1.13 1.13 0 0 1 2.1 0l1.16 2.95q.18.45.63.63l2.95 1.16c.95.38.95 1.72 0 2.1l-2.95 1.16q-.45.18-.63.63L9.55 14.3c-.38.95-1.72.95-2.1 0L6.3 11.34a1.1 1.1 0 0 0-.63-.63L2.7 9.55a1.13 1.13 0 0 1 0-2.1L5.66 6.3q.45-.18.63-.63zm9.47 10.69a.62.62 0 0 1 1.16 0l.9 2.28q.1.24.34.34l2.29.9c.52.21.52.95 0 1.16l-2.29.9a.6.6 0 0 0-.34.34l-.9 2.29a.62.62 0 0 1-1.16 0l-.9-2.29a.6.6 0 0 0-.34-.34l-2.29-.9a.62.62 0 0 1 0-1.16l2.29-.9a.6.6 0 0 0 .34-.34z" /></svg>') !important; animation: fade-stars 3s ease infinite !important; pointer-events: none !important; z-index: 0 !important; }
+            .init-dark-mode-pending .mode-checkbox-label .ball { transform: translateX(28px) !important; }
+        
+            </style>
+        <style id="im-theme-vars">
+    :root {
+        --im-theme-color: #4900b0;
+        --im-theme-color-rgb: 73,0,176;
+        --im-theme-hover: #6d33bf;
+        --im-gradient-color: #ff33e4;
+                --im-theme-glass: rgba(73, 0, 176, 0.800);
+            }
+    </style>
+    
+<!-- Rank Math&#039;a Göre Arama Motoru Optimizasyonu - https://rankmath.com/ -->
+<title>Page Not Found - RuhManga</title>
+<meta name="robots" content="follow, noindex"/>
+<meta property="og:locale" content="tr_TR" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Page Not Found - RuhManga" />
+<meta property="og:site_name" content="MangaRuhu" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Page Not Found - RuhManga" />
+<script type="application/ld+json" class="rank-math-schema">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://ruhmanga.net/#person","name":"MangaRuhu","url":"https://ruhmanga.net"},{"@type":"WebSite","@id":"https://ruhmanga.net/#website","url":"https://ruhmanga.net","name":"MangaRuhu","publisher":{"@id":"https://ruhmanga.net/#person"},"inLanguage":"tr"},{"@type":"WebPage","@id":"#webpage","url":"","name":"Page Not Found - RuhManga","isPartOf":{"@id":"https://ruhmanga.net/#website"},"inLanguage":"tr"}]}</script>
+<!-- /Rank Math WordPress SEO eklentisi -->
+
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+ 
+
+<link rel='stylesheet' id='init-embed-ui-css' href='https://ruhmanga.net/wp-content/plugins/init-embed-posts/assets/css/style.css?ver=2.0.0' media='all' />
+<link rel='stylesheet' id='init-plugin-suite-live-search-style-css' href='https://ruhmanga.net/wp-content/plugins/init-live-search/assets/css/style.css?ver=2.0.2' media='all' />
+<link rel='stylesheet' id='init-review-system-style-css' href='https://ruhmanga.net/wp-content/plugins/init-review-system/assets/css/style.css?ver=2.0.3' media='all' />
+<link rel='stylesheet' id='init-user-engine-toast-css' href='https://ruhmanga.net/wp-content/plugins/init-user-engine/assets/css/toast.css?ver=1.8.0' media='all' />
+<link rel='stylesheet' id='init-user-engine-guest-css' href='https://ruhmanga.net/wp-content/plugins/init-user-engine/assets/css/style-guest.css?ver=1.8.0' media='all' />
+<style id="init-user-engine-guest-inline-css">
+:root {
+        --iue-theme-color: #4900b0;
+        --iue-theme-active-color: #6d33bf;
+    }
+/*# sourceURL=init-user-engine-guest-inline-css */
+</style>
+<link rel='stylesheet' id='init-plugin-suite-view-count-style-css' href='https://ruhmanga.net/wp-content/plugins/init-view-count/assets/css/style.css?ver=2.0.7' media='all' />
+<link rel='stylesheet' id='uikit-css' href='https://ruhmanga.net/wp-content/themes/init-manga/assets/uikit/css/uikit.min.css?ver=3.25.31' media='all' />
+<link rel='stylesheet' id='init-style-css' href='https://ruhmanga.net/wp-content/themes/init-manga/assets/css/main.min.css?ver=4.2.9.1' media='all' />
+<link rel='stylesheet' id='init-manga-skin-glass-css' href='https://ruhmanga.net/wp-content/themes/init-manga/assets/css/skin-glass.min.css?ver=4.2.9.1' media='all' />
+<style id="init-manga-skin-glass-inline-css">
+html:root{--im-glass-photo:url("https://ruhmanga.net/wp-content/uploads/2026/12/9.webp");--im-glass-dim:0.45}body:not(.im-has-page-bg):has(#chapter-content.text-based){--im-glass-dim:0.65}body:not(.im-has-page-bg):has(#chapter-content.text-based)::before{filter:blur(14px);transform:scale(1.08) translateZ(0)}html body:not(.im-has-page-bg){background:none}html:not(.uk-light){--im-bg-dim-rgb:255 255 255}body:not(.im-has-page-bg)::before{content:"";position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-2;pointer-events:none;background:linear-gradient(rgb(var(--im-bg-dim-rgb,0 0 0)/var(--im-glass-dim)) 0 0),var(--im-glass-photo) 50%/cover no-repeat;transform:translateZ(0);backface-visibility:hidden;contain:strict}
+/*# sourceURL=init-manga-skin-glass-inline-css */
+</style>
+<script type="text/javascript">
+            window._nslDOMReady = (function () {
+                const executedCallbacks = new Set();
+            
+                return function (callback) {
+                    /**
+                    * Third parties might dispatch DOMContentLoaded events, so we need to ensure that we only run our callback once!
+                    */
+                    if (executedCallbacks.has(callback)) return;
+            
+                    const wrappedCallback = function () {
+                        if (executedCallbacks.has(callback)) return;
+                        executedCallbacks.add(callback);
+                        callback();
+                    };
+            
+                    if (document.readyState === "complete" || document.readyState === "interactive") {
+                        wrappedCallback();
+                    } else {
+                        document.addEventListener("DOMContentLoaded", wrappedCallback);
+                    }
+                };
+            })();
+        </script><script src="https://ruhmanga.net/wp-content/themes/init-manga/assets/uikit/js/uikit.min.js?ver=3.25.31" data-no-defer="1"></script>
+
+<!-- Site Kit tarafından eklenen Google etiketi (gtag.js) snippet&#039;i -->
+<!-- Google Analytics snippet&#039;i, Site Kit tarafından eklendi -->
+<script id="google_gtagjs-js" src="https://www.googletagmanager.com/gtag/js?id=GT-P3HWRTVB" async></script>
+<script id="google_gtagjs-js-after">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["ruhmanga.net"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "GT-P3HWRTVB");
+ window._googlesitekit = window._googlesitekit || {}; window._googlesitekit.throttledEvents = []; window._googlesitekit.gtagEvent = (name, data) => { var key = JSON.stringify( { name, data } ); if ( !! window._googlesitekit.throttledEvents[ key ] ) { return; } window._googlesitekit.throttledEvents[ key ] = true; setTimeout( () => { delete window._googlesitekit.throttledEvents[ key ]; }, 5 ); gtag( "event", name, { ...data, event_source: "site-kit", ...( data && data.user_data ? {"developer_id.dZjRkOT":true} : {} ) } ); }; 
+//# sourceURL=google_gtagjs-js-after
+</script>
+<link rel="https://api.w.org/" href="https://ruhmanga.net/wp-json/" /><meta name="generator" content="Site Kit by Google 1.193.0" /><meta name="generator" content="webp-uploads 2.7.1">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "MangaRuhu",
+      "url": "https://ruhmanga.net/",
+      "logo": "https://ruhmanga.net/wp-content/uploads/2026/06/Basliksiz-2.webp",
+      "sameAs": [
+        "https://www.youtube.com/@MangaRuhu"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "MangaRuhu",
+      "url": "https://ruhmanga.net/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://ruhmanga.net/?s={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <meta name="theme-color" content="#4900b0">
+<style class="wpcode-css-snippet">.yzkx-ozet-kap{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;margin:24px 0!important;padding:0!important}
+a.yzkx-ozet-btn{position:relative!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:16px!important;box-sizing:border-box!important;margin:0!important;padding:14px 24px 14px 14px!important;border-radius:20px!important;text-decoration:none!important;color:#fff!important;line-height:1.2!important;cursor:pointer;overflow:hidden!important;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.28)!important;-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:0 10px 34px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.4)!important;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+a.yzkx-ozet-btn::before{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:yzkx-parilti 5s ease-in-out infinite}
+a.yzkx-ozet-btn:hover{transform:translateY(-3px);border-color:rgba(255,130,180,.75)!important;box-shadow:0 16px 44px rgba(255,80,150,.4),inset 0 1px 0 rgba(255,255,255,.5)!important}
+a.yzkx-ozet-btn:active{transform:translateY(-1px) scale(.98)}
+.yzkx-ozet-ikon{position:relative!important;display:block!important;flex:0 0 48px;width:48px!important;height:48px!important;border-radius:14px!important;background:linear-gradient(135deg,#ff5aa5,#8a5cff)!important;box-shadow:0 4px 14px rgba(255,90,160,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.yzkx-ozet-ikon::before{content:"";position:absolute;inset:0;margin:auto;width:26px;height:26px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z'/%3E%3Cpath d='M20 3v4M22 5h-4M4 17v2M5 18H3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z'/%3E%3Cpath d='M20 3v4M22 5h-4M4 17v2M5 18H3'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .4s ease}
+a.yzkx-ozet-btn:hover .yzkx-ozet-ikon::before{transform:rotate(14deg) scale(1.12)}
+.yzkx-ozet-metin{display:flex!important;flex-direction:column!important;gap:3px}
+.yzkx-ozet-ust{display:block!important;font-size:11px!important;font-weight:500!important;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)!important}
+.yzkx-ozet-ana{display:block!important;font-size:20px!important;font-weight:700!important;letter-spacing:.02em;color:#fff!important}
+.yzkx-ozet-ok{position:relative;display:block!important;flex:0 0 22px;width:22px;height:22px;margin-left:4px;transition:transform .3s ease}
+.yzkx-ozet-ok::before{content:"";position:absolute;inset:0;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+a.yzkx-ozet-btn:hover .yzkx-ozet-ok{transform:translateX(5px)}
+@keyframes yzkx-parilti{0%,60%{left:-80%}100%{left:140%}}
+@media (prefers-reduced-motion:reduce){a.yzkx-ozet-btn::before{animation:none}}
+@media (max-width:480px){a.yzkx-ozet-btn{width:100%!important;max-width:340px}.yzkx-ozet-ok{margin-left:auto}}</style><style class="wpcode-css-snippet">@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap');
+
+#mrVipPgRoot, #mrVipPgRoot * { box-sizing: border-box; }
+
+#mrVipPgRoot {
+  --mrVipPg-bg-panel: #1c1030;
+  --mrVipPg-bg-panel-alt: #241640;
+  --mrVipPg-border: #8b5cf6;
+  --mrVipPg-violet-900: #170b28;
+  --mrVipPg-violet-700: #6d28d9;
+  --mrVipPg-violet-500: #a78bfa;
+  --mrVipPg-gold-500: #f0b83c;
+  --mrVipPg-gold-300: #ffdd8a;
+  --mrVipPg-text: #f3ecff;
+  --mrVipPg-text-dim: #b6a6dd;
+
+  display: block !important;
+  background: transparent !important;
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  padding: 40px 18px 64px !important;
+  font-family: 'Inter', -apple-system, sans-serif !important;
+  color: var(--mrVipPg-text) !important;
+  overflow-x: clip !important;
+}
+
+#mrVipPgRoot .mrVipPg-paperShell {
+  display: block !important;
+  background: var(--mrVipPg-bg-panel) !important;
+  border: 2.5px solid var(--mrVipPg-border) !important;
+  box-shadow: 6px 6px 0 var(--mrVipPg-violet-700) !important;
+  position: relative !important;
+}
+
+#mrVipPgRoot .mrVipPg-halftone {
+  display: block !important;
+  position: absolute !important;
+  width: 70px !important;
+  height: 70px !important;
+  background-image: radial-gradient(var(--mrVipPg-gold-300) 1.6px, transparent 1.6px) !important;
+  background-size: 9px 9px !important;
+  opacity: 0.10 !important;
+  pointer-events: none !important;
+}
+
+/* ============================================================
+   MOBİL VARSAYILAN (media query YOK — her zaman geçerli taban hâl)
+   ============================================================ */
+
+/* ---- HERO ---- */
+#mrVipPgRoot .mrVipPg-hero {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 28px !important;
+  align-items: center !important;
+  margin: 0 0 40px !important;
+  width: 100% !important;
+}
+#mrVipPgRoot .mrVipPg-heroCaption { border-radius: 6px 22px 6px 22px !important; padding: 30px 26px !important; }
+#mrVipPgRoot .mrVipPg-heroCaption .mrVipPg-halftone { top: -14px !important; left: -14px !important; border-radius: 50% !important; }
+
+#mrVipPgRoot .mrVipPg-heroTitle {
+  display: block !important;
+  font-family: 'Anton', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.7rem, 6vw, 3.1rem) !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.2px !important;
+  margin: 0 0 16px !important;
+  padding: 0 !important;
+  background: linear-gradient(100deg, var(--mrVipPg-gold-300) 0%, var(--mrVipPg-violet-500) 55%, var(--mrVipPg-gold-500) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  clip-path: inset(0 100% 0 0);
+  animation: mrVipPg-inkReveal 1.1s cubic-bezier(.65,0,.35,1) 0.15s forwards !important;
+}
+
+#mrVipPgRoot .mrVipPg-heroText {
+  display: block !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  color: var(--mrVipPg-text-dim) !important;
+  margin: 0 0 22px !important;
+  max-width: 46ch !important;
+  opacity: 0;
+  animation: mrVipPg-fadeUp 0.7s ease 0.9s forwards !important;
+}
+
+#mrVipPgRoot .mrVipPg-ctaBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: linear-gradient(135deg, var(--mrVipPg-gold-300), var(--mrVipPg-gold-500)) !important;
+  color: var(--mrVipPg-violet-900) !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  text-decoration: none !important;
+  padding: 13px 26px !important;
+  border: 3px solid var(--mrVipPg-violet-900) !important;
+  border-radius: 30px 8px 30px 8px !important;
+  box-shadow: 5px 5px 0 var(--mrVipPg-violet-700) !important;
+  transition: transform .18s ease, box-shadow .18s ease !important;
+  opacity: 0;
+  animation: mrVipPg-fadeUp 0.7s ease 1.1s forwards !important;
+}
+#mrVipPgRoot .mrVipPg-ctaBtn:hover { transform: translate(-3px, -3px) !important; box-shadow: 8px 8px 0 var(--mrVipPg-violet-700) !important; }
+#mrVipPgRoot .mrVipPg-ctaBtn:active { transform: translate(0,0) !important; box-shadow: 3px 3px 0 var(--mrVipPg-violet-700) !important; }
+#mrVipPgRoot .mrVipPg-ctaBtn svg { width: 18px !important; height: 18px !important; display: inline-block !important; }
+
+#mrVipPgRoot .mrVipPg-cardWrap { display: flex !important; justify-content: center !important; perspective: 900px !important; }
+#mrVipPgRoot .mrVipPg-card {
+  display: flex !important;
+  width: min(300px, 100%) !important;
+  aspect-ratio: 1.55 / 1 !important;
+  border-radius: 20px !important;
+  border: 3px solid var(--mrVipPg-border) !important;
+  background:
+    radial-gradient(circle at 25% 15%, rgba(255,255,255,.18), transparent 45%),
+    linear-gradient(135deg, var(--mrVipPg-violet-500), var(--mrVipPg-violet-900) 70%) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  box-shadow: 9px 9px 0 var(--mrVipPg-gold-500) !important;
+  padding: 20px !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  color: var(--mrVipPg-text) !important;
+  opacity: 0;
+  transform: translateY(18px) rotate(-4deg);
+  animation: mrVipPg-cardIn 0.85s cubic-bezier(.2,.9,.3,1.2) 0.55s forwards !important;
+}
+#mrVipPgRoot .mrVipPg-card::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  top: -60% !important; left: -30% !important;
+  width: 45% !important; height: 220% !important;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.3), transparent) !important;
+  transform: rotate(20deg);
+  animation: mrVipPg-shine 4.5s ease-in-out 1.6s infinite !important;
+}
+#mrVipPgRoot .mrVipPg-cardTop { display: flex !important; justify-content: space-between !important; align-items: flex-start !important; }
+#mrVipPgRoot .mrVipPg-cardTop svg { width: 26px !important; height: 26px !important; color: var(--mrVipPg-gold-300) !important; display: inline-block !important; }
+#mrVipPgRoot .mrVipPg-cardTag {
+  display: inline-block !important;
+  font-family: 'Anton', sans-serif !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 1px !important;
+  color: var(--mrVipPg-gold-300) !important;
+  border: 1.5px solid var(--mrVipPg-gold-300) !important;
+  border-radius: 20px !important;
+  padding: 3px 10px !important;
+}
+#mrVipPgRoot .mrVipPg-cardName { display: block !important; font-family: 'Anton', sans-serif !important; font-size: 1.35rem !important; letter-spacing: 0.5px !important; margin: 0 !important; }
+#mrVipPgRoot .mrVipPg-cardSub { display: block !important; font-size: 0.75rem !important; opacity: 0.75 !important; margin-top: 4px !important; color: var(--mrVipPg-text) !important; }
+
+/* ---- AVANTAJ PANELLERİ (mobil: her zaman tek sütun) ---- */
+#mrVipPgRoot .mrVipPg-benefits {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 16px !important;
+  margin: 0 0 32px !important;
+  width: 100% !important;
+}
+#mrVipPgRoot .mrVipPg-panel {
+  padding: 22px 20px !important;
+  transition: transform .22s ease, box-shadow .22s ease !important;
+  position: relative !important;
+  grid-column: auto !important;
+}
+#mrVipPgRoot .mrVipPg-panel:nth-child(6),
+#mrVipPgRoot .mrVipPg-panel:nth-child(7) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 14px !important;
+  text-align: left !important;
+}
+
+#mrVipPgRoot .mrVipPg-panel:hover { transform: translate(-3px, -3px) rotate(-0.4deg) !important; box-shadow: 9px 9px 0 var(--mrVipPg-violet-700) !important; }
+
+#mrVipPgRoot .mrVipPg-panelIcon {
+  display: flex !important;
+  width: 40px !important; height: 40px !important;
+  border: 2.5px solid var(--mrVipPg-border) !important;
+  border-radius: 50% !important;
+  align-items: center !important; justify-content: center !important;
+  background: var(--mrVipPg-bg-panel-alt) !important;
+  margin: 0 0 12px !important;
+  flex-shrink: 0 !important;
+}
+#mrVipPgRoot .mrVipPg-panelIcon svg { width: 20px !important; height: 20px !important; color: var(--mrVipPg-gold-300) !important; display: inline-block !important; }
+
+#mrVipPgRoot .mrVipPg-panelTitle { display: block !important; font-family: 'Anton', sans-serif !important; font-weight: 400 !important; font-size: 1.1rem !important; margin: 0 0 8px !important; letter-spacing: 0.3px !important; color: var(--mrVipPg-text) !important; }
+#mrVipPgRoot .mrVipPg-panelText { display: block !important; font-size: 0.92rem !important; line-height: 1.55 !important; color: var(--mrVipPg-text-dim) !important; margin: 0 !important; }
+
+#mrVipPgRoot .mrVipPg-panel--teaser { border-style: dashed !important; background: var(--mrVipPg-bg-panel-alt) !important; box-shadow: 7px 7px 0 var(--mrVipPg-gold-500) !important; }
+#mrVipPgRoot .mrVipPg-panel--teaser .mrVipPg-panelIcon { background: transparent !important; border-style: dashed !important; margin: 0 !important; animation: mrVipPg-pulseGlow 3s ease-in-out infinite !important; }
+#mrVipPgRoot .mrVipPg-panel--teaser .mrVipPg-panelIcon svg { color: var(--mrVipPg-gold-500) !important; }
+
+/* ---- KARŞILAŞTIRMA (mobil: alt alta) ---- */
+#mrVipPgRoot .mrVipPg-compare { margin: 0 0 32px !important; padding: 30px 24px !important; border-radius: 22px 6px 22px 6px !important; width: 100% !important; }
+#mrVipPgRoot .mrVipPg-compare .mrVipPg-halftone { top: -14px !important; left: -14px !important; border-radius: 50% !important; }
+
+#mrVipPgRoot .mrVipPg-compareHead { display: block !important; text-align: center !important; margin: 0 0 24px !important; }
+#mrVipPgRoot .mrVipPg-compareHead h2 { display: block !important; font-family: 'Anton', sans-serif !important; font-weight: 400 !important; font-size: clamp(1.3rem, 5vw, 1.9rem) !important; color: var(--mrVipPg-gold-300) !important; margin: 0 0 8px !important; }
+#mrVipPgRoot .mrVipPg-compareHead p { display: block !important; margin: 0 !important; color: var(--mrVipPg-text-dim) !important; font-size: 0.9rem !important; }
+
+#mrVipPgRoot .mrVipPg-compareTable { display: block !important; position: relative !important; }
+#mrVipPgRoot .mrVipPg-vsBadge { display: none !important; }
+#mrVipPgRoot .mrVipPg-compareRow--head { display: none !important; }
+
+#mrVipPgRoot .mrVipPg-compareRow {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  text-align: center !important;
+  gap: 4px !important;
+  padding: 14px 4px !important;
+  border-bottom: 2px dashed rgba(167,139,250,.3) !important;
+  width: 100% !important;
+}
+#mrVipPgRoot .mrVipPg-compareRow:last-child { border-bottom: none !important; }
+#mrVipPgRoot .mrVipPg-compareLabel { display: block !important; font-weight: 600 !important; font-size: 0.95rem !important; color: var(--mrVipPg-text) !important; margin-bottom: 4px !important; }
+#mrVipPgRoot .mrVipPg-compareVal { display: flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; font-size: 0.88rem !important; text-align: center !important; }
+#mrVipPgRoot .mrVipPg-compareVal svg { width: 15px !important; height: 15px !important; flex-shrink: 0 !important; display: inline-block !important; }
+#mrVipPgRoot .mrVipPg-compareVal--std { color: var(--mrVipPg-text-dim) !important; }
+#mrVipPgRoot .mrVipPg-compareVal--std svg { color: #7a6ba0 !important; }
+#mrVipPgRoot .mrVipPg-compareVal--vip { color: var(--mrVipPg-gold-300) !important; font-weight: 600 !important; }
+#mrVipPgRoot .mrVipPg-compareVal--vip svg { color: var(--mrVipPg-gold-500) !important; }
+#mrVipPgRoot .mrVipPg-compareVal--std::before { content: 'Standart: ' !important; font-weight: 600 !important; }
+#mrVipPgRoot .mrVipPg-compareVal--vip::before { content: 'VIP: ' !important; font-weight: 600 !important; }
+
+/* ---- CTA BANNER ---- */
+#mrVipPgRoot .mrVipPg-ctaBanner {
+  border-radius: 10px 28px 10px 28px !important;
+  padding: 32px 26px !important;
+  text-align: center !important;
+  background: linear-gradient(160deg, var(--mrVipPg-bg-panel), var(--mrVipPg-bg-panel-alt)) !important;
+  width: 100% !important;
+}
+#mrVipPgRoot .mrVipPg-ctaBanner .mrVipPg-halftone { bottom: -14px !important; right: -14px !important; border-radius: 50% !important; }
+#mrVipPgRoot .mrVipPg-ctaBanner h2 { display: block !important; font-family: 'Anton', sans-serif !important; font-weight: 400 !important; font-size: clamp(1.4rem, 5vw, 2rem) !important; margin: 0 0 10px !important; color: var(--mrVipPg-gold-300) !important; }
+#mrVipPgRoot .mrVipPg-ctaBanner p { display: block !important; margin: 0 0 20px !important; color: var(--mrVipPg-text-dim) !important; font-size: 0.98rem !important; }
+
+/* ============================================================
+   MASAÜSTÜ — SADECE min-width ile SONRADAN eklenir.
+   Bu blok hiç çalışmasa bile mobil hâli zaten güvenli kalır.
+   ============================================================ */
+@media (min-width: 900px) {
+  #mrVipPgRoot { padding: 48px 20px 72px !important; }
+
+  #mrVipPgRoot .mrVipPg-hero { grid-template-columns: 1.15fr 0.85fr !important; gap: 40px !important; margin-bottom: 56px !important; }
+  #mrVipPgRoot .mrVipPg-heroCaption { padding: 38px 40px !important; }
+
+  #mrVipPgRoot .mrVipPg-benefits { grid-template-columns: repeat(6, 1fr) !important; gap: 18px !important; margin-bottom: 40px !important; }
+  #mrVipPgRoot .mrVipPg-panel { padding: 26px 24px !important; }
+
+  #mrVipPgRoot .mrVipPg-panel:nth-child(1) { grid-column: span 3 !important; border-radius: 18px 6px 18px 6px !important; }
+  #mrVipPgRoot .mrVipPg-panel:nth-child(2) { grid-column: span 3 !important; border-radius: 6px 18px 6px 18px !important; }
+  #mrVipPgRoot .mrVipPg-panel:nth-child(3) { grid-column: span 2 !important; border-radius: 14px 4px 22px 4px !important; }
+  #mrVipPgRoot .mrVipPg-panel:nth-child(4) { grid-column: span 2 !important; border-radius: 4px 22px 4px 14px !important; }
+  #mrVipPgRoot .mrVipPg-panel:nth-child(5) { grid-column: span 2 !important; border-radius: 20px 4px 4px 20px !important; }
+  #mrVipPgRoot .mrVipPg-panel:nth-child(6) { grid-column: span 6 !important; border-radius: 4px 20px 20px 4px !important; flex-direction: row !important; align-items: center !important; gap: 22px !important; text-align: left !important; }
+  #mrVipPgRoot .mrVipPg-panel:nth-child(7) { grid-column: span 6 !important; border-radius: 20px 4px 20px 4px !important; flex-direction: row !important; align-items: center !important; gap: 22px !important; text-align: left !important; }
+  #mrVipPgRoot .mrVipPg-panel:nth-child(6) .mrVipPg-panelIcon,
+  #mrVipPgRoot .mrVipPg-panel:nth-child(7) .mrVipPg-panelIcon { margin: 0 !important; }
+
+  #mrVipPgRoot .mrVipPg-panel:hover { transform: translate(-4px, -4px) rotate(-0.6deg) !important; box-shadow: 11px 11px 0 var(--mrVipPg-violet-700) !important; }
+  #mrVipPgRoot .mrVipPg-panel:nth-child(6):hover, #mrVipPgRoot .mrVipPg-panel:nth-child(7):hover { transform: translate(-4px,-4px) rotate(0.3deg) !important; }
+
+  #mrVipPgRoot .mrVipPg-compare { padding: 40px 44px 34px !important; margin-bottom: 40px !important; }
+  #mrVipPgRoot .mrVipPg-vsBadge {
+    display: flex !important;
+    position: absolute !important; top: -14px !important; left: 50% !important;
+    transform: translateX(-50%) rotate(-8deg) !important;
+    width: 50px !important; height: 50px !important; border-radius: 50% !important;
+    background: var(--mrVipPg-violet-900) !important; color: var(--mrVipPg-gold-300) !important;
+    align-items: center !important; justify-content: center !important;
+    font-family: 'Anton', sans-serif !important; font-size: 0.92rem !important;
+    border: 3px solid var(--mrVipPg-gold-500) !important;
+    box-shadow: 3px 3px 0 var(--mrVipPg-violet-700) !important;
+    z-index: 2 !important;
+  }
+  #mrVipPgRoot .mrVipPg-compareRow--head { display: grid !important; padding: 6px 4px 20px !important; }
+  #mrVipPgRoot .mrVipPg-compareRow--head .mrVipPg-colStandart,
+  #mrVipPgRoot .mrVipPg-compareRow--head .mrVipPg-colVip {
+    display: block !important; text-align: center !important; font-family: 'Anton', sans-serif !important; letter-spacing: 0.4px !important; font-size: 1rem !important; padding: 7px 0 !important;
+  }
+  #mrVipPgRoot .mrVipPg-compareRow--head .mrVipPg-colStandart { color: var(--mrVipPg-text-dim) !important; }
+  #mrVipPgRoot .mrVipPg-compareRow--head .mrVipPg-colVip {
+    color: var(--mrVipPg-violet-900) !important;
+    background: linear-gradient(135deg, var(--mrVipPg-gold-300), var(--mrVipPg-gold-500)) !important;
+    border-radius: 20px 6px 20px 6px !important;
+    border: 2px solid var(--mrVipPg-violet-900) !important;
+  }
+  #mrVipPgRoot .mrVipPg-compareRow {
+    grid-template-columns: 1.3fr 1fr 1fr !important;
+    text-align: initial !important;
+    gap: 10px !important;
+    padding: 14px 4px !important;
+  }
+  #mrVipPgRoot .mrVipPg-compareLabel { margin-bottom: 0 !important; }
+  #mrVipPgRoot .mrVipPg-compareVal--std::before,
+  #mrVipPgRoot .mrVipPg-compareVal--vip::before { content: '' !important; }
+
+  #mrVipPgRoot .mrVipPg-ctaBanner { padding: 42px 44px !important; }
+}
+
+/* ================= KEYFRAMES ================= */
+@keyframes mrVipPg-inkReveal { to { clip-path: inset(0 0 0 0); } }
+@keyframes mrVipPg-fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes mrVipPg-cardIn { to { opacity: 1; transform: translateY(0) rotate(0deg); } }
+@keyframes mrVipPg-shine {
+  0% { transform: translateX(0) rotate(20deg); opacity: 0; }
+  15% { opacity: 1; }
+  45% { transform: translateX(340%) rotate(20deg); opacity: 0; }
+  100% { transform: translateX(340%) rotate(20deg); opacity: 0; }
+}
+@keyframes mrVipPg-pulseGlow { 0%, 100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.14); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #mrVipPgRoot * { animation: none !important; transition: none !important; }
+  #mrVipPgRoot .mrVipPg-heroTitle { clip-path: inset(0 0 0 0) !important; }
+  #mrVipPgRoot .mrVipPg-heroText, #mrVipPgRoot .mrVipPg-ctaBtn, #mrVipPgRoot .mrVipPg-card { opacity: 1 !important; transform: none !important; }
+}</style><style class="wpcode-css-snippet">@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap');
+
+.nv {
+  --nv-bg: #140a24;
+  --nv-bg-2: #1a0838;
+  --nv-card: #20123f;
+  --nv-card-2: #2a1660;
+  --nv-border: #8b5cf6;
+  --nv-c1: #a78bfa;
+  --nv-c2: #7c3aed;
+  --nv-c3: #4900b0;
+  --nv-violet-900: #170b28;
+  --nv-gold: #f0b83c;
+  --nv-gold-300: #ffdd8a;
+  --nv-vip: #c4b5fd;
+  --nv-text: #f3eeff;
+  --nv-muted: #b9aed6;
+  --nv-sans: inherit;
+  --nv-display: 'Anton', sans-serif;
+
+  container-type: inline-size;
+  container-name: nv;
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 18px;
+  overflow: visible;
+  font-family: var(--nv-sans);
+  color: var(--nv-text);
+  background: linear-gradient(180deg, var(--nv-bg-2), var(--nv-bg));
+  border: 2.5px solid var(--nv-border);
+  border-radius: 20px 8px 20px 8px;
+  box-shadow: 6px 6px 0 var(--nv-c3);
+}
+
+.nv *,
+.nv *::before,
+.nv *::after { box-sizing: border-box; }
+
+/* halftone doku — köşe süsü, VIP sayfasındaki ile aynı teknik */
+.nv-halftone {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-image: radial-gradient(var(--nv-gold-300) 1.6px, transparent 1.6px);
+  background-size: 9px 9px;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nv-pin {
+  position: absolute;
+  top: -14px;
+  left: 16px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(100deg, var(--nv-gold-300), var(--nv-gold));
+  color: var(--nv-violet-900);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border: 2px solid var(--nv-violet-900);
+  border-radius: 20px 6px 20px 6px;
+  box-shadow: 3px 3px 0 var(--nv-c3);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: rotate(-3deg);
+  animation: nv-bounce 2.8s ease-in-out infinite;
+}
+.nv-pin svg { width: 12px; height: 12px; flex-shrink: 0; }
+.nv[open] .nv-pin { display: none; }
+
+@keyframes nv-bounce {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(-3deg) translateY(-3px); }
+}
+
+.nv-head {
+  position: relative;
+  z-index: 1;
+  display: block;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  padding: 22px 18px 16px;
+  border-radius: 18px 6px 0 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.nv[open] .nv-head { border-radius: 18px 6px 0 0; }
+.nv-head::-webkit-details-marker { display: none; }
+.nv-head::marker { content: ""; }
+.nv-head:hover { background-color: rgba(167, 139, 250, 0.07); }
+.nv-head:focus-visible { outline: 2px solid var(--nv-c1); outline-offset: -3px; }
+
+.nv-head__row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nv-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2.5px solid var(--nv-border);
+  background: var(--nv-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nv-gold-300);
+}
+.nv-icon svg { width: 20px; height: 20px; }
+.nv[open] .nv-icon { animation: nv-icon-pop 0.45s ease; }
+
+@keyframes nv-icon-pop {
+  0% { transform: scale(1) rotate(0deg); }
+  45% { transform: scale(1.12) rotate(-6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.nv-head__text { flex: 1; min-width: 0; }
+
+.nv-kicker {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--nv-muted);
+}
+
+.nv-title {
+  display: block;
+  font-family: var(--nv-display);
+  font-weight: 400;
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+  background: linear-gradient(100deg, var(--nv-gold-300) 0%, var(--nv-c1) 55%, var(--nv-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.nv-toggle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--nv-muted);
+  padding: 6px 11px;
+  border-radius: 20px 6px 20px 6px;
+  background: var(--nv-card);
+  border: 1.5px solid var(--nv-border);
+}
+.nv-toggle__label::after { content: "Aç"; }
+.nv[open] .nv-toggle__label::after { content: "Kapat"; }
+.nv-toggle svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.3s ease;
+}
+.nv[open] .nv-toggle svg { transform: rotate(180deg); }
+
+.nv-teaser {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+.nv[open] .nv-teaser { display: none; }
+
+.nv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  color: var(--nv-muted);
+  background: var(--nv-card);
+  border: 1.5px solid var(--nv-border);
+  padding: 5px 11px;
+  border-radius: 20px;
+}
+.nv-chip svg { width: 12px; height: 12px; flex-shrink: 0; color: var(--nv-gold-300); }
+.nv-chip b { color: var(--nv-gold-300); font-weight: 800; }
+
+.nv-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+.nv[open] .nv-body { grid-template-rows: 1fr; }
+
+.nv-body__inner {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  padding: 0 18px;
+  border-radius: 0 0 18px 6px;
+}
+.nv[open] .nv-body__inner {
+  opacity: 1;
+  transform: none;
+  padding: 8px 18px 20px;
+}
+
+.nv-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.4), transparent);
+  margin-bottom: 18px;
+}
+
+.nv-section { margin-bottom: 18px; }
+.nv-section:last-of-type { margin-bottom: 0; }
+
+.nv-section__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--nv-muted);
+  margin: 0 0 10px;
+}
+.nv-section__label svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--nv-gold-300); }
+.nv-section__label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(167, 139, 250, 0.3), transparent);
+}
+
+.nv-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.nv-card {
+  position: relative;
+  display: block;
+  background: linear-gradient(160deg, var(--nv-card), var(--nv-card-2));
+  border: 2px solid var(--nv-border);
+  border-radius: 14px 5px 14px 5px;
+  box-shadow: 4px 4px 0 var(--nv-c3);
+  padding: 16px 8px 13px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  opacity: 0;
+  transform: translateY(8px);
+  -webkit-tap-highlight-color: transparent;
+}
+.nv-row .nv-card:nth-child(2) { border-radius: 5px 14px 5px 14px; }
+.nv[open] .nv-card {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.28s ease, transform 0.28s ease, box-shadow 0.2s ease;
+}
+.nv[open] .nv-section:nth-of-type(1) .nv-card:nth-child(1) { transition-delay: 0.06s; }
+.nv[open] .nv-section:nth-of-type(1) .nv-card:nth-child(2) { transition-delay: 0.12s; }
+.nv[open] .nv-section:nth-of-type(2) .nv-card:nth-child(1) { transition-delay: 0.18s; }
+.nv[open] .nv-section:nth-of-type(2) .nv-card:nth-child(2) { transition-delay: 0.24s; }
+.nv[open] .nv-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--nv-c3);
+  color: inherit;
+}
+.nv-card:focus-visible {
+  outline: 2px solid var(--nv-c1);
+  outline-offset: 2px;
+}
+
+.nv-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--nv-c1), var(--nv-c2));
+  pointer-events: none;
+}
+.nv-card--vip::before { background: linear-gradient(90deg, var(--nv-c2), var(--nv-vip)); }
+.nv-card--gold::before { background: linear-gradient(90deg, var(--nv-gold-300), var(--nv-gold)); }
+.nv-card--gold,
+.nv-card--best { box-shadow: 4px 4px 0 var(--nv-gold); }
+.nv[open] .nv-card--gold:hover,
+.nv[open] .nv-card--best:hover { box-shadow: 6px 6px 0 var(--nv-gold); }
+
+.nv-card__price {
+  display: block;
+  font-family: var(--nv-display);
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  margin-bottom: 5px;
+  color: var(--nv-text);
+}
+.nv-card__price b { font-size: 0.7rem; font-weight: 600; font-family: var(--nv-sans); opacity: 0.85; }
+.nv-card__amount {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e4dcf7;
+  margin-bottom: 2px;
+}
+.nv-card__label {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--nv-muted);
+}
+
+.nv-card--vip .nv-card__price { color: var(--nv-vip); }
+.nv-card--gold .nv-card__price { color: var(--nv-gold-300); }
+.nv-card--best,
+.nv-card--gold { padding-top: 28px; }
+
+.nv-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: linear-gradient(90deg, var(--nv-gold-300), var(--nv-gold));
+  color: var(--nv-violet-900);
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border: 1.5px solid var(--nv-violet-900);
+  border-radius: 20px 5px 20px 5px;
+  white-space: nowrap;
+}
+.nv-badge--soft {
+  background: linear-gradient(90deg, var(--nv-c1), var(--nv-c2));
+  color: #fff;
+  border-color: var(--nv-violet-900);
+}
+
+.nv-ctaRow {
+  display: flex;
+  gap: 8px;
+  margin: 8px auto 14px;
+  width: 100%;
+}
+
+.nv-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 13px 16px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--nv-gold-300), var(--nv-gold));
+  color: var(--nv-violet-900);
+  font-weight: 800;
+  font-size: 0.85rem;
+  border: 2.5px solid var(--nv-violet-900);
+  border-radius: 30px 8px 30px 8px;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--nv-c3);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.nv-cta svg { width: 16px; height: 16px; flex-shrink: 0; }
+.nv-cta:hover,
+.nv-cta:visited { color: var(--nv-violet-900); }
+.nv-cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--nv-c3);
+}
+.nv-cta:focus-visible {
+  outline: 2px solid var(--nv-c1);
+  outline-offset: 3px;
+}
+.nv-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+  background: linear-gradient(115deg, transparent, rgba(255,255,255,.4), transparent);
+  transform: translateX(-160%) skewX(-15deg);
+  animation: nv-shine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.nv-cta--ghost {
+  background: transparent;
+  color: var(--nv-vip);
+  border: 2.5px solid var(--nv-border);
+  box-shadow: none;
+}
+.nv-cta--ghost:hover,
+.nv-cta--ghost:visited { color: var(--nv-vip); }
+.nv-cta--ghost:hover {
+  background: rgba(167, 139, 250, 0.12);
+  border-color: var(--nv-c1);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--nv-c2);
+}
+.nv-cta--ghost::after { content: none; }
+
+@keyframes nv-shine {
+  0% { transform: translateX(-160%) skewX(-15deg); opacity: 0; }
+  8% { opacity: .85; }
+  28% { transform: translateX(260%) skewX(-15deg); opacity: 0; }
+  100% { transform: translateX(260%) skewX(-15deg); opacity: 0; }
+}
+
+.nv-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  color: var(--nv-muted);
+}
+.nv-note--soft { opacity: 0.75; }
+
+.nv-dot {
+  width: 6px;
+  height: 6px;
+  background: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 7px #22c55e;
+  animation: nv-pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes nv-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@container nv (max-width: 380px) {
+  .nv-ctaRow { flex-direction: column; }
+}
+
+@container nv (min-width: 420px) {
+  .nv-head { padding: 26px 24px 18px; }
+  .nv-icon { width: 48px; height: 48px; }
+  .nv-icon svg { width: 23px; height: 23px; }
+  .nv-title { font-size: 1.65rem; }
+  .nv[open] .nv-body__inner { padding: 10px 24px 24px; }
+  .nv-card { padding: 20px 10px 15px; border-radius: 16px 6px 16px 6px; }
+  .nv-row .nv-card:nth-child(2) { border-radius: 6px 16px 6px 16px; }
+  .nv-card--best,
+  .nv-card--gold { padding-top: 30px; }
+  .nv-card__price { font-size: 1.6rem; }
+  .nv-cta { font-size: 0.92rem; padding: 15px 18px; }
+}
+
+@container nv (min-width: 560px) {
+  .nv-head { padding: 30px 30px 20px; }
+  .nv-icon { width: 54px; height: 54px; }
+  .nv-title { font-size: 1.9rem; }
+  .nv[open] .nv-body__inner { padding: 12px 30px 28px; }
+  .nv-row { gap: 16px; }
+  .nv-card { padding: 24px 12px 17px; }
+  .nv-card__price { font-size: 1.75rem; }
+}
+
+@container nv (min-width: 760px) {
+  .nv-head { padding: 34px 36px 22px; }
+  .nv-icon { width: 58px; height: 58px; }
+  .nv-title { font-size: 2.1rem; }
+  .nv[open] .nv-body__inner { padding: 14px 36px 32px; }
+  .nv-ctaRow { max-width: 460px; margin-left: auto; margin-right: auto; }
+}
+
+@container nv (max-width: 220px) {
+  .nv-row { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-pin,
+  .nv-dot,
+  .nv-cta::after,
+  .nv[open] .nv-icon { animation: none !important; }
+  .nv-body,
+  .nv-body__inner,
+  .nv[open] .nv-card,
+  .nv-cta,
+  .nv-cta--ghost,
+  .nv-toggle svg { transition: none !important; }
+}</style><link rel="icon" href="https://ruhmanga.net/wp-content/uploads/2026/06/cropped-Basliksiz-2-32x32.webp" sizes="32x32" />
+<link rel="icon" href="https://ruhmanga.net/wp-content/uploads/2026/06/cropped-Basliksiz-2-192x192.webp" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://ruhmanga.net/wp-content/uploads/2026/06/cropped-Basliksiz-2-180x180.webp" />
+<meta name="msapplication-TileImage" content="https://ruhmanga.net/wp-content/uploads/2026/06/cropped-Basliksiz-2-270x270.webp" />
+<style id="wp-custom-css">
+.badge-new {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 5px;
+    font-size: clamp(9px, 2.2vw, 11px);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+/* Mobil cihazlar için ekstra küçültme */
+@media (max-width: 768px) {
+    .badge-new {
+        padding: 1.5px 4px;
+        font-size: 9px;
+        border-radius: 2.5px;
+    }
+}
+
+
+</style>
+<!-- W3TC-include-css -->
+</head>
+<body class="error404 wp-theme-init-manga im-pg-rounded im-reduce-mobile-fx">
+
+
+
+<header id="im-header">
+    <nav class="uk-navbar-container">
+        <div class="uk-container uk-container-xmedium">
+            <div uk-navbar>
+
+                <div class="uk-navbar-left">
+
+                    
+                    
+                    <div class="uk-navbar-item uk-logo uk-margin-remove site-title" data-site-title="RuhManga">
+                        <a href="https://ruhmanga.net">
+                            <img src="https://ruhmanga.net/wp-content/uploads/2026/06/Basliksiz-2.webp"
+                                 class="site-logo"
+                                 width="1024"
+                                 height="1024"
+                                 alt="RuhManga Logo"
+                                 loading="lazy"
+                                 decoding="async">
+                                                    </a>
+                    </div>
+
+                    <div>
+                        <a class="uk-navbar-toggle uk-navbar-toggle-animate" uk-navbar-toggle-icon href="#"></a>
+
+                        <div class="uk-navbar-dropdown uk-navbar-dropdown-width-4"
+                             uk-drop="boundary: .uk-navbar-container; stretch: x; flip: false; boundary-align: true">
+                            <div class="uk-drop-grid uk-child-width-1-2 uk-child-width-1-4@s" uk-grid>
+
+                                                                    <div>
+                                        <ul class="uk-nav uk-navbar-dropdown-nav">
+                                            <li class="uk-nav-header uk-text-truncate">
+                                                Seriler                                            </li>
+                                            <li id="menu-item-48" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-48"><a href="https://ruhmanga.net/recently-updated/">Son Güncellemeler</a></li>
+<li id="menu-item-49" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-49"><a href="https://ruhmanga.net/a-to-z-listing/">A-Z Listesi</a></li>
+<li id="menu-item-50" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-50"><a href="https://ruhmanga.net/completed-manga/">Final Yapanlar</a></li>
+<li id="menu-item-51" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51"><a href="https://ruhmanga.net/trending-manga/">Trend Seriler</a></li>
+<li id="menu-item-16915" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-16915"><a href="https://ruhmanga.net/seri-istek/">Seri İstek</a></li>
+                                        </ul>
+                                    </div>
+                                                                    <div>
+                                        <ul class="uk-nav uk-navbar-dropdown-nav">
+                                            <li class="uk-nav-header uk-text-truncate">
+                                                Sıralamalar                                            </li>
+                                            <li id="menu-item-52" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-52"><a href="https://ruhmanga.net/manga-ranking/">Seri Sıralaması</a></li>
+<li id="menu-item-53" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-53"><a href="https://ruhmanga.net/power-ranking/">Tılsım Sıralaması</a></li>
+<li id="menu-item-54" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-54"><a href="https://ruhmanga.net/top-rated-manga/">Oylama Sıralaması</a></li>
+<li id="menu-item-55" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-55"><a href="https://ruhmanga.net/top-follow/">Takip Sıralaması</a></li>
+<li id="menu-item-20656" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-20656"><a href="https://ruhmanga.net/rewind/">Neler Yaptın</a></li>
+                                        </ul>
+                                    </div>
+                                                                    <div>
+                                        <ul class="uk-nav uk-navbar-dropdown-nav">
+                                            <li class="uk-nav-header uk-text-truncate">
+                                                Kullanıcılar                                            </li>
+                                            <li id="menu-item-56" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-56"><a href="https://ruhmanga.net/my-library/">Kütüphane</a></li>
+<li id="menu-item-57" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-57"><a href="https://ruhmanga.net/reading-history/">Okuma Geçmişi</a></li>
+<li id="menu-item-58" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-58"><a href="https://ruhmanga.net/unlock-center/">Kilidi Açılmışlar</a></li>
+<li id="menu-item-59" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-59"><a href="https://ruhmanga.net/user-ranking/">Kullanıcı Sıralaması</a></li>
+<li id="menu-item-60" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-60"><a href="https://ruhmanga.net/reading-ranking/">Okuma Sıralaması</a></li>
+                                        </ul>
+                                    </div>
+                                                                    <div>
+                                        <ul class="uk-nav uk-navbar-dropdown-nav">
+                                            <li class="uk-nav-header uk-text-truncate">
+                                                Arşivler                                            </li>
+                                            <li id="menu-item-61" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-61"><a href="https://ruhmanga.net/manga/">Tüm Seriler</a></li>
+<li id="menu-item-62" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-62"><a href="https://ruhmanga.net/novel/">Novel</a></li>
+<li id="menu-item-63" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-63"><a href="https://ruhmanga.net/recent-reviews/">Son İncelemeler</a></li>
+<li id="menu-item-28697" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-28697"><a href="https://ruhmanga.net/son-yorumlar/">Son Yorumlar</a></li>
+                                        </ul>
+                                    </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul id="menu-main" class="uk-navbar-nav"><li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-1707 uk-navbar-item-first"><a href="https://ruhmanga.net/">Ana Sayfa</a></li><li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-1709 uk-visible@s"><a href="https://ruhmanga.net/manga/">Arşiv</a></li><li class=" menu-item menu-item-type-post_type menu-item-object-page menu-item-1708 uk-visible@m"><a href="https://ruhmanga.net/advanced-filter/">Gelişmiş Arama</a></li><li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-5128 uk-visible@l"><a href="https://edit-rehber.vercel.app/">Manga Edit Rehber</a></li><li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-7151 uk-visible@l"><a href="https://ruhmanga.net/manga-webtoon-ve-manhwa-oku/">Manga Oku</a></li><li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-7152 uk-visible@l"><a href="https://ruhmanga.net/manga-webtoon-ve-manhwa-oku/">Webtoon Oku</a></li></ul>                </div>
+
+                <div class="uk-navbar-right">
+
+                    
+                    
+                    <div class="uk-navbar-item">
+                        <a href="#init-live-search" uk-search-icon></a>
+                    </div>
+
+                    
+                                            <div class="uk-navbar-item">
+                            
+<div class="iue-avatar-wrapper">
+	<div class="iue-avatar is-guest" id="init-user-engine-avatar">
+		<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 200 200"><path fill="#C5C5C5" d="M200-.5H0v200h26.1c2.9-35.3 24-64.4 52.4-74.3a45 45 0 1 1 42.7-.1c28.5 9.8 49.8 39 52.7 74.4H200z"/><path fill="#FFF" d="M121.2 125a45 45 0 1 0-42.7.2c-28.3 10-49.5 39-52.4 74.3h147.8c-2.9-35.4-24.2-64.6-52.7-74.4"/></svg>
+	</div>
+</div>
+                        </div>
+                    
+                </div>
+
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+
+<main class="uk-section uk-flex uk-flex-middle uk-flex-center uk-text-center" uk-height-viewport="offset-top: true; offset-bottom: true">
+    <div class="uk-container">
+
+        <div class="uk-animation-slide-bottom-small">
+            <svg class="uk-text-secondary" width="200px" height="200px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" xml:space="preserve" fill="currentColor"><path d="M47.5 8.6q.9 9.1-.8 16-1.4 4.2-4.5 8C36.6 39.3 33.5 46 35 52.1c2.4 8.4 7.9 10.2 13.3 10.2 8 0 12-5 12-13.2 0-6.9-3.2-11-8.5-11.2-4-.2-9.6 2.8-8.4 9.7 1.2 4 4 4.5 7.5 4-3.6-1.5-4.6-3.2-4.3-5q.8-4.7 5.2-4.5c3.5.6 5.4 3.9 4.6 8q-1.7 8.3-9.5 7.5c-5.3-.6-8.7-4.7-7.4-11 .3-2 1.3-5.6 5.3-10.5s4.6-10 4.6-10c1.3-5.2-.2-16.3-1.9-17.6"/><path d="M63.2 44c.2.6.2 2.8.2 3.3a23 23 0 0 1-1.9 9.4c-.6 1.2-1.6 3-2.5 4q-2.2 2.1-4.8 3.7a35 35 0 0 0-4.8 3.7 16 16 0 0 0-3.4 4A18 18 0 0 0 44.1 83q.5 2.6 2 4.7l1.6 2c.5.6 1.4 1.3 1.6 2-1.8-5-2.6-10-1-14.9q2.3-4.5 8.7-9.1 2.6-1.7 4.5-4.1a15 15 0 0 0 2.6-5.7q1.6-6.2-.2-12.2z"/></svg>
+
+            <h1 class="uk-heading-large uk-text-bold uk-text-uppercase uk-margin-remove">404</h1>
+            <p class="uk-text-lead uk-margin-small-top uk-margin-bottom">
+                Oops! Aradığınız sayfa mevcut değil veya taşındı.            </p>
+
+            <a href="https://ruhmanga.net" class="uk-button uk-button-primary uk-border-pill uk-button-large uk-margin-top">
+                Ana Sayfaya Geri Dön            </a>
+        </div>
+
+    </div>
+</main>
+
+
+
+
+
+<footer id="im-footer" class="uk-section uk-section-small uk-section-muted">
+    <div class="uk-container uk-container-xmedium">
+        <div class="uk-child-width-expand@s" uk-grid>
+            <div class="uk-width-1-3@s">
+                <div class="uk-margin-bottom">
+                    <a class="uk-logo footer-logo" href="https://ruhmanga.net">
+                        <img src="https://ruhmanga.net/wp-content/uploads/2026/06/Basliksiz-2.webp"
+                             class="site-logo"
+                             width="1024"
+                             height="1024"
+                             alt="RuhManga"
+                             loading="lazy"
+                             decoding="async">
+                    </a>
+                </div>
+
+                <div class="social-icons uk-margin-small-bottom uk-flex uk-flex-wrap">
+                    <a class="uk-margin-small-right"
+                                    href="https://www.instagram.com/mangaruhu/"
+                                    uk-icon="icon: instagram"
+                                    uk-tooltip="title: Instagram; pos: top; delay: 150"
+                                    aria-label="Instagram"
+                                    title="Instagram"
+                                    target="_blank"
+                                    rel="noopener noreferrer nofollow">
+                                </a><a class="uk-margin-small-right"
+                                    href="https://www.youtube.com/@MangaRuhu"
+                                    uk-icon="icon: youtube"
+                                    uk-tooltip="title: YouTube; pos: top; delay: 150"
+                                    aria-label="YouTube"
+                                    title="YouTube"
+                                    target="_blank"
+                                    rel="noopener noreferrer nofollow">
+                                </a>                    </div>
+
+                <div class="footer-text">
+                    <p>
+                        &copy; 2026 RuhManga v4.2.9                    </p>
+                                    </div>
+            </div>
+
+            <div uk-slider="autoplay: true">
+                <div class="uk-grid-small uk-slider-items uk-child-width-1-2 uk-child-width-1-3@m">
+                                                <div>
+                                <h3 class="uk-h5 uk-text-bold init-title-pill">Politikalar</h3>
+                                <ul class="uk-nav uk-nav-default">
+                                    <li id="menu-item-2435" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-2435"><a rel="privacy-policy" href="https://ruhmanga.net/gizlilik-politikasi/">Gizlilik Politikası</a></li>
+<li id="menu-item-27830" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-27830"><a href="https://ruhmanga.net/sorumluluk-reddi/">Sorumluluk Reddi</a></li>
+<li id="menu-item-27831" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-27831"><a href="https://ruhmanga.net/dmca/">DMCA</a></li>
+                                </ul>
+                            </div>
+                                                    <div>
+                                <h3 class="uk-h5 uk-text-bold init-title-pill">SEO</h3>
+                                <ul class="uk-nav uk-nav-default">
+                                    <li id="menu-item-7784" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7784"><a href="https://ruhmanga.net/manga-webtoon-ve-manhwa-oku/">Manga, Webtoon ve Manhwa Oku</a></li>
+<li id="menu-item-7785" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-7785"><a href="https://ruhmanga.net/">Manga Oku</a></li>
+<li id="menu-item-7786" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-7786"><a href="https://ruhmanga.net/">Webtoon Oku</a></li>
+                                </ul>
+                            </div>
+                                                    <div>
+                                <h3 class="uk-h5 uk-text-bold init-title-pill">İletişim-Destek</h3>
+                                <ul class="uk-nav uk-nav-default">
+                                    <li id="menu-item-11149" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11149"><a href="https://ruhmanga.net/destek-merkezi/">Destek Merkezi</a></li>
+<li id="menu-item-16914" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-16914"><a href="https://ruhmanga.net/seri-istek/">Seri İstek</a></li>
+<li id="menu-item-20657" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-20657"><a href="https://ruhmanga.net/rewind/">Neler Yaptın ?</a></li>
+                                </ul>
+                            </div>
+                                        </div>
+            </div>
+        </div>
+
+        <div class="footer-disclaimer uk-card uk-card-default uk-card-body uk-background-default uk-text-small uk-text-justify uk-margin-top">Bu web sitesindeki tüm çizgi romanlar, orijinal çizgi romanların yalnızca önizlemeleridir, birçok dil hatası, karakter adı ve hikaye satırı olabilir. Orijinal versiyonu için lütfen çizgi romanı şehrinizde mevcutsa satın alın.</div>    </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/init-manga/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+    <div id="init-user-engine-login-modal">
+        <div class="iue-overlay"></div>
+        <div class="iue-content">
+            <div class="iue-header">
+                <h3>Giriş Yap</h3>
+                <button class="iue-close" id="init-user-engine-modal-close">
+                    <svg width="20" height="20" viewBox="0 0 24 24"><path d="m21 21-9-9m0 0L3 3m9 9 9-9m-9 9-9 9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+            </div>
+            <div class="iue-body">
+                
+<div id="iue-form-login" class="iue-login-form">
+	<form name="loginform" id="loginform" action="https://ruhmanga.net/wp-login.php" method="post"><p class="login-username">
+				<label for="user_login">Kullanıcı adı ya da e-posta adresi</label>
+				<input type="text" name="log" id="user_login" autocomplete="username" class="input" value="" size="20" />
+			</p><p class="login-password">
+				<label for="user_pass">Parola</label>
+				<input type="password" name="pwd" id="user_pass" autocomplete="current-password" spellcheck="false" class="input" value="" size="20" />
+			</p>	<div id="iue-turnstile-login" class="cf-turnstile"
+		data-sitekey="0x4AAAAAAC836yt9W5cw1MnQ"
+		data-theme="dark"
+		data-size="normal"
+		style="margin-bottom:10px">
+	</div>
+	<p class="login-remember"><label><input name="rememberme" type="checkbox" id="rememberme" value="forever" /> Beni hatırla</label></p><p class="login-submit">
+				<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="Oturum aç" />
+				<input type="hidden" name="redirect_to" value="https://ruhmanga.net/manga/yeni-gecit/ajax/chapters" />
+			</p></form></div>
+
+	<div id="iue-form-register" class="iue-register-form iue-hidden">
+		
+<form id="iue-register-form" class="iue-form" onsubmit="return false;">
+	<p class="iue-form-group iue-register-username">
+		<label for="iue_register_username">Kullanıcı adı</label><br>
+		<input type="text" name="username" id="iue_register_username" class="iue-input" autocomplete="username"
+			placeholder="Havalı bir kullanıcı adı seçin" required>
+	</p>
+
+	<p class="iue-form-group iue-register-email">
+		<label for="iue_register_email">E-posta</label><br>
+		<input type="email" name="email" id="iue_register_email" class="iue-input" autocomplete="email"
+			placeholder="Size asla spam göndermeyeceğiz" required>
+	</p>
+
+	<p class="iue-form-group iue-register-password">
+		<label for="iue_register_password">Şifre</label><br>
+		<input type="password" name="password" id="iue_register_password" class="iue-input" autocomplete="new-password"
+			placeholder="Güçlü yapın" required>
+	</p>
+
+	<p class="iue-form-group iue-hidden">
+		<label for="iue_hp">Leave this field empty</label>
+		<input type="text" name="iue_hp" id="iue_hp" autocomplete="off" tabindex="-1">
+	</p>
+
+	
+						<p class="iue-form-group iue-register-captcha">
+				<div id="iue-turnstile"
+					data-sitekey="0x4AAAAAAC836yt9W5cw1MnQ"
+					data-theme="dark"
+					data-size="normal">
+				</div>
+			</p>
+			
+	<p class="iue-form-group iue-register-submit">
+		<button type="submit" class="iue-submit">
+			Kayıt Ol		</button>
+	</p>
+</form>
+	</div>
+
+	<div id="iue-form-lostpassword" class="iue-lostpassword-form iue-hidden">
+		
+<form id="iue-lostpassword-form" name="lostpasswordform" class="iue-form" action="https://ruhmanga.net/wp-login.php?action=lostpassword" method="post">
+	<p class="iue-lostpassword-intro">
+		Lütfen kullanıcı adınızı veya e-posta adresinizi girin. Şifrenizi nasıl sıfırlayacağınızla ilgili talimatların yer aldığı bir e-posta alacaksınız.	</p>
+
+	<p class="iue-form-group iue-lostpassword-user">
+		<label for="iue_lostpassword_user_login">Kullanıcı Adı veya E-posta Adresi</label><br>
+		<input type="text" name="user_login" id="iue_lostpassword_user_login" class="iue-input" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+	</p>
+
+	<div class="iue-wp-form-captcha">
+			<div id="iue-turnstile-wplostpassword" class="cf-turnstile"
+		data-sitekey="0x4AAAAAAC836yt9W5cw1MnQ"
+		data-theme="dark"
+		data-size="normal"
+		style="margin-bottom:10px">
+	</div>
+		</div>
+
+	<input type="hidden" name="redirect_to" value="">
+	<input type="hidden" name="iue_lostpassword" value="1">
+
+	<p class="iue-form-group iue-lostpassword-submit">
+		<button type="submit" class="iue-submit">
+			Yeni Şifre Al		</button>
+	</p>
+</form>
+	</div>
+
+<div class="iue-reset-link">
+	<a href="https://ruhmanga.net/wp-login.php?action=lostpassword" id="iue-lostpass-link" data-iue-modal="1">
+		Şifrenizi mi unuttunuz?	</a>
+</div>
+
+	<div class="iue-register-link">
+					<a href="#" id="iue-register-link" data-has-custom-url="0">
+				Yeni bir hesap oluştur			</a>
+			</div>
+            </div>
+        </div>
+    </div>
+    <script id="init-plugin-suite-fx-inline-js-before">
+window.INIT_FX = window.INIT_FX || {}; window.INIT_FX.i18n = {"tap_to_reveal":"Tap to reveal"};
+//# sourceURL=init-plugin-suite-fx-inline-js-before
+</script>
+<script data-wp-strategy="defer" defer id="init-plugin-suite-fx-inline-js" src="https://ruhmanga.net/wp-content/plugins/init-fx-engine/assets/js/fx-inline.js?ver=2.0.4"></script>
+<script id="init-plugin-suite-live-search-script-js-extra">
+var InitPluginSuiteLiveSearch = {"api":"https://ruhmanga.net/wp-json/initlise/v1/search","debounce":"500","nonce":"2ab406cebe","suggested":[],"use_cache":"1","enable_voice":"1","voice_auto_restart":"","voice_auto_stop":"1","max_select_word":"0","per_page":"10","cache_ttl":"3600","enable_slash":"1","utm":"","trigger":{"triple_click":false,"ctrl_slash":true,"input_focus":true},"post_id":"0","default_thumb":"https://ruhmanga.net/wp-content/plugins/init-live-search/assets/img/thumbnail.svg","search_page":"https://ruhmanga.net/","i18n":{"placeholder":"Type to search...","no_results":"No results found.","error":"Error loading results.","all":"All","cache_cleared":"Cache cleared successfully.","fav_cleared":"Favorite list has been cleared.","cache_failed":"Failed to clear cache.","quick_search":"Quick search","views":"views","on_sale":"Sale","out_of_stock":"Sold out","supported_commands":"Supported Commands:","no_history":"You haven't searched for anything yet.","history_cleared":"Past search keywords have been cleared."},"commands":{"recent":"Show latest posts","popular":"Show most viewed posts (all time)","trending":"Show trending posts right now","day":"Show most viewed posts today","week":"Show most viewed posts this week","month":"Show most viewed posts this month","read":"Show posts you recently read (local only)","related":"Find posts related to the current page","fav":"Show your favorited posts","fav_clear":"Clear all favorite posts","random":"Open a random post","category":"Filter by category","tag":"Filter by tag","categories":"Show list of categories","tags":"Show list of tags","date":"Filter by date (Y, Y/m, or Y/m/d)","id":"Go to post by ID","history":"Show past search keywords","history_clear":"Clear past search keywords","clear":"Clear local cache","reset":"Reset search field","power":"En g\u00fc\u00e7l\u00fc mangay\u0131 g\u00f6ster (Power Stone'a g\u00f6re)","completed":"Sadece tamamlanm\u0131\u015f mangay\u0131 g\u00f6ster"},"default_command":"","cross_sites":[],"related_only_single":"","related_exclude_slugs":[]};
+//# sourceURL=init-plugin-suite-live-search-script-js-extra
+</script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="init-plugin-suite-live-search-script-js" src="https://ruhmanga.net/wp-content/plugins/init-live-search/assets/js/script.js?ver=2.0.2"></script>
+<script id="init-user-engine-toast-js-extra">
+var InitUserEngineToastConfig = {"position":"bottom-left","duration":"6000","max":"4","i18n":{"close":"Kapat","notifications":"Bildirimler","success":"Ba\u015far\u0131","error":"Hata","warning":"Uyar\u0131","info":"Bilgi"}};
+//# sourceURL=init-user-engine-toast-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="init-user-engine-toast-js" src="https://ruhmanga.net/wp-content/plugins/init-user-engine/assets/js/toast.js?ver=1.8.0"></script>
+<script id="init-user-engine-guest-js-extra">
+var InitUserEngineData = {"rest_url":"https://ruhmanga.net/wp-json/inituser/v1","i18n":{"title_login":"Giri\u015f Yap","title_register":"Kay\u0131t Ol","back_to_login":"Giri\u015fe geri d\u00f6n","register":"Yeni bir hesap olu\u015ftur","registering":"Kay\u0131t yap\u0131l\u0131yor...","register_success":"Ho\u015f geldiniz! Art\u0131k giri\u015f yapabilirsiniz.","register_success_auto_login":"Ho\u015f geldiniz! Giri\u015f yap\u0131yorsunuz\u2026","username_too_short":"Kullan\u0131c\u0131 ad\u0131 en az 3 karakter olmal\u0131d\u0131r.","username_invalid":"Kullan\u0131c\u0131 ad\u0131 yaln\u0131zca harf, rakam ve alt \u00e7izgi i\u00e7erebilir.","email_invalid":"L\u00fctfen ge\u00e7erli bir e-posta adresi girin.","password_too_short":"\u015eifre en az 6 karakter olmal\u0131d\u0131r.","password_weak":"\u015eifre hem harf hem de rakam i\u00e7ermelidir.","captcha_required":"L\u00fctfen captcha'y\u0131 tamamlay\u0131n.","captcha_not_loaded":"Captcha y\u00fcklenmedi. L\u00fctfen bekleyin...","captcha_expired":"Captcha s\u00fcresi doldu. Yenisi y\u00fckleniyor...","too_many_attempts":"\u00c7ok fazla deneme. Tekrar denemeden \u00f6nce l\u00fctfen bekleyin.","registration_failed":"Kay\u0131t ba\u015far\u0131s\u0131z oldu","placeholder_username":"Kullan\u0131c\u0131 Ad\u0131 veya E-posta Adresi","placeholder_password":"\u015eifre","login_error_invalid_username":"Bu kullan\u0131c\u0131 ad\u0131 mevcut de\u011fil.","login_error_invalid_email":"Bu e-posta adresi kay\u0131tl\u0131 de\u011fil.","login_error_incorrect_password":"Yanl\u0131\u015f \u015fifre. L\u00fctfen tekrar deneyin.","login_error_empty_username":"L\u00fctfen kullan\u0131c\u0131 ad\u0131n\u0131z\u0131 veya e-posta adresinizi girin.","login_error_empty_password":"L\u00fctfen \u015fifrenizi girin.","login_error_account_blocked":"Hesab\u0131n\u0131z engellenmi\u015ftir. L\u00fctfen site y\u00f6neticisiyle ileti\u015fime ge\u00e7in.","login_error_generic":"Yanl\u0131\u015f kullan\u0131c\u0131 ad\u0131 veya \u015fifre. L\u00fctfen tekrar deneyin.","title_lostpassword":"\u015eifremi Unuttum","processing":"\u0130\u015fleniyor...","lostpass_sent":"\u015eifrenizi s\u0131f\u0131rlamak i\u00e7in e-postan\u0131zda yer alan onay ba\u011flant\u0131s\u0131n\u0131 kontrol edin.","lostpass_error_empty":"L\u00fctfen bir kullan\u0131c\u0131 ad\u0131 veya e-posta adresi girin.","lostpass_error_invalid":"Bu kullan\u0131c\u0131 ad\u0131 veya e-posta adresine ait bir hesap bulunmamaktad\u0131r.","lostpass_error_email":"E-posta g\u00f6nderilemedi. L\u00fctfen site y\u00f6neticisiyle ileti\u015fime ge\u00e7in.","lostpass_error_not_allowed":"Bu hesap i\u00e7in \u015fifre s\u0131f\u0131rlama i\u015flemi yap\u0131lamaz.","lostpass_error_captcha":"Captcha do\u011frulamas\u0131 ba\u015far\u0131s\u0131z oldu. L\u00fctfen tekrar deneyin.","lostpass_error_generic":"\u0130ste\u011finiz i\u015fleme al\u0131namad\u0131. L\u00fctfen tekrar deneyin."}};
+//# sourceURL=init-user-engine-guest-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="init-user-engine-guest-js" src="https://ruhmanga.net/wp-content/plugins/init-user-engine/assets/js/guest.js?ver=1.8.0"></script>
+<script id="uikit-icons-js" src="https://ruhmanga.net/wp-content/themes/init-manga/assets/uikit/js/uikit-icons.min.js?ver=3.25.31"></script>
+<script id="init-main-js-extra">
+var InitMangaData = {"restUrl":"https://ruhmanga.net/wp-json/initmanga/v1","nonce":"2ab406cebe","cardArchiveUrl":"https://ruhmanga.net/kart/","lootBoxActive":"","decryption_key":"","cryptoJsUrl":"","headlessMonitorMode":"","guardDebug":"","currentChapterId":"0","canvasBinKey":"","showBackToTop":"","readerLayout":"default","allowImageUpload":"1","continueReadingEnabled":"1","chapterSwipeEnabled":"1","clickStepScrollEnabled":"1","clickStepScrollPercent":"82","readerStickyNavbarEnabled":"1","jsContentProtectionEnabled":"1","jsContentProtectionGlobal":"","headlessGuardEnabled":"","ttsReaderEnabled":"1","commentOrder":"asc","postId":"0","postCommentCount":"0","blockedUsers":[],"blockProfileHash":"","forumWysiwygEnabled":"1","forumCoverEnabled":"1","forumTitleMaxLength":"200","forumContentMaxLength":"20000","seriesRequestCoverEnabled":"1","continueReadingData":null,"i18n":{"search":{"popular_searches":"Pop\u00fcler aramalar","find_your_series":"Serinizi bulun","search_chapter":"Arama b\u00f6l\u00fcmleri..."},"card":{"new_card":"Yeni Kart!","rarity":"Nadirlik","guaranteed":"Nadirli\u011fi Garantili!","milestone":"Dizi Sona Erdi!","set_completed":"Kart Seti Tamamland\u0131!","load_failed":"Kartlar y\u00fcklenemiyor."},"reviews":{"load_failed":"Yorumlar y\u00fcklenemedi."},"global":{"manga_label":"manga","chat_seen_by":"G\u00f6r\u00fcld\u00fc\u011f\u00fc gibi","chat_seen_others":"ve %s di\u011ferleri","loading_playlist":"\u00c7alma listeleriniz y\u00fckleniyor...","playlist_delete_confirm":"\"%s\" \u00e7alma listesini silmek istiyor musunuz? Bu i\u015flem geri al\u0131namaz.","playlist_copied":"\u00c7alma listesi kitapl\u0131\u011f\u0131n\u0131za kopyaland\u0131.","playlist_link_copied":"\u00c7alma listesi ba\u011flant\u0131s\u0131 kopyaland\u0131.","playlist_error":"Bir \u015feyler yanl\u0131\u015f gitti. L\u00fctfen tekrar deneyin.","reply":"Yan\u0131tla","spoiler":"Spoiler","spoiler_reveal":"G\u00f6r\u00fcnt\u00fclemek i\u00e7in t\u0131klay\u0131n","admin_label":"Y\u00f6netici","mod_label":"Mod"},"headless_guard":{"blocked_message":"B\u00f6l\u00fcm i\u00e7eri\u011fi y\u00fcklenemiyor. L\u00fctfen standart bir taray\u0131c\u0131 kullanarak tekrar deneyin.","challenge_message":"Bu b\u00f6l\u00fcm\u00fc okumaya devam etmek i\u00e7in l\u00fctfen onaylay\u0131n.","challenge_button":"B\u00f6l\u00fcm\u00fc y\u00fckle","loading_label":"Y\u00fckleniyor...","rate_limited":"B\u00f6l\u00fcmleri \u00e7ok h\u0131zl\u0131 y\u00fckl\u00fcyorsunuz. L\u00fctfen bir an bekleyin ve tekrar deneyin.","stale_page":"Bu sayfa g\u00fcncel de\u011fil. Okumaya devam etmek i\u00e7in l\u00fctfen yeniden y\u00fckleyin.","load_error":"B\u00f6l\u00fcm i\u00e7eri\u011fi y\u00fcklenemedi.","retry_label":"Tekrar deneyin","reload_label":"Sayfay\u0131 yeniden y\u00fckle"},"common":{"cancel":"\u0130ptal","submit":"G\u00f6nder","close":"Kapat","delete":"Silme"},"report":{"report_title":"Bir sorunu bildir","report_desc":"Sorunun ne oldu\u011funu bize bildirin. Bildiriminiz, sorunu daha h\u0131zl\u0131 \u00e7\u00f6zmemize yard\u0131mc\u0131 olur.","titles":{"post":"Bu i\u00e7erikle ilgili bir sorunu bildir","comment":"Bu yorumu bildir","badge":"Bu rozetle ilgili bir sorunu bildir","assistant":"Bu cevab\u0131 bildir"},"category_label":"Sorun nedir?","details_label":"Ayr\u0131nt\u0131lar","details_optional":"Ayr\u0131nt\u0131lar (iste\u011fe ba\u011fl\u0131)","report_placeholder":"Sebebinizi buraya girin...","report_required":"L\u00fctfen bir neden belirtin.","category_required":"L\u00fctfen bir sorun se\u00e7in.","report_success":"Raporunuz i\u00e7in te\u015fekk\u00fcr ederiz!","report_success_track":"Bunu \u201cRaporlar\u0131m\u201d b\u00f6l\u00fcm\u00fcnden takip edebilirsiniz.","view_reports":"G\u00f6r\u00fcnt\u00fcle","report_failed":"Rapor g\u00f6nderilemedi. L\u00fctfen daha sonra tekrar deneyin.","banned":"Rapor g\u00f6ndermenize izin verilmiyor.","report_answer":"Bu cevab\u0131 bildir","cancel":"\u0130ptal","submit":"G\u00f6nder","types":{"post":{"label":"\u0130\u00e7erik","categories":{"broken":"G\u00f6rseller veya metinler y\u00fcklenmiyor","wrong_order":"Yanl\u0131\u015f b\u00f6l\u00fcm ya da yanl\u0131\u015f s\u0131ra","missing":"Eksik sayfalar veya i\u00e7erik","wrong_info":"Yanl\u0131\u015f dizi bilgisi","inappropriate":"Uygunsuz i\u00e7erik","other":"Di\u011fer"}},"comment":{"label":"Yorum","categories":{"spam":"Spam veya reklam","harassment":"Taciz veya nefret s\u00f6ylemi","spoiler":"\u0130\u015faretsiz spoiler","inappropriate":"Uygunsuz i\u00e7erik","other":"Di\u011fer"}},"badge":{"label":"Rozet","categories":{"not_received":"Ko\u015fulu yerine getirdim ama alamad\u0131m","wrong_info":"Yanl\u0131\u015f a\u00e7\u0131klama veya durum","other":"Di\u011fer"}},"assistant":{"label":"Asistan","categories":{"wrong_answer":"Yanl\u0131\u015f veya g\u00fcncel olmayan cevap","not_helpful":"Yararl\u0131 de\u011fil","inappropriate":"Uygunsuz cevap","other":"Di\u011fer"}}},"my_reports_url":"https://ruhmanga.net/raporlarim/"},"reader":{"settings":"Ayarlar","config_title":"Okuma Konfig\u00fcrasyonu","font":"Yaz\u0131 Tipi","font_size":"Yaz\u0131 Tipi Boyutu","line_height":"Hat Y\u00fcksekli\u011fi","text_align":"Metin Hizalama","text_color":"Metin Rengi","background":"Arka plan","bold":"Daha karanl\u0131k","normal":"Normal","light":"\u00c7akmak","left":"Sol","right":"Do\u011fru","justify":"Gerek\u00e7elendir","enable_p_comment":"Paragraf Yorumlama","enable_share_quote":"Al\u0131nt\u0131 Payla\u015f\u0131m\u0131","enabled":"Etkin","disabled":"Engelli","failed_load_settings":"Ayarlar y\u00fcklenemedi.","no_settings":"Ayarlar mevcut de\u011fil."},"tts":{"play":"Dinle","pause":"Duraklat","prev":"\u00d6nceki c\u00fcmle","next":"Sonraki c\u00fcmle","speed":"H\u0131z","close":"Kapat","autonext":"Sonraki b\u00f6l\u00fcm\u00fc otomatik oynat","autonext_on":"Otomatik-sonraki: A\u00e7\u0131k","autonext_off":"Otomatik-sonraki: Kapal\u0131"},"follow":{"follow":"Takip et","followed":"Takip edildi","unfollowed":"Takip B\u0131rak\u0131ld\u0131","unfollow":"Takip edildi","follow_error":"Takip edilemiyor/takipten \u00e7\u0131k\u0131lam\u0131yor. L\u00fctfen tekrar deneyin.","followers_title":"Takip\u00e7iler","load_more":"Daha fazla y\u00fckle","no_followers":"Hen\u00fcz takip\u00e7i yok.","followers_failed":"Takip\u00e7iler y\u00fcklenemedi."},"history":{"remove_history":"Okuma ge\u00e7mi\u015finden kald\u0131r","confirm_remove_history":"Kald\u0131rmay\u0131 onaylamak i\u00e7in tekrar t\u0131klay\u0131n","history_removed":"Okuma ge\u00e7mi\u015finden kald\u0131r\u0131ld\u0131."},"unlock":{"unlock_success_1":"B\u00f6l\u00fcm kilidi ba\u015far\u0131yla a\u00e7\u0131ld\u0131.","unlock_failed_1":"B\u00f6l\u00fcm\u00fcn kilidi a\u00e7\u0131lamad\u0131.","password_required":"\u015eifre gereklidir.","password_incorrect":"Yanl\u0131\u015f \u015fifre.","processing":"\u0130\u015fleniyor\u2026","unlock_success_2":"A\u00e7ma ba\u015far\u0131l\u0131!","unlock_failed_2":"Bir hata olu\u015ftu. L\u00fctfen tekrar deneyin.","not_enough_balance":"Yetersiz bakiye.","temp_unlock_success":"Ge\u00e7ici kilit a\u00e7ma ba\u015far\u0131l\u0131.","temp_unlock_failed":"Ge\u00e7ici kilit a\u00e7ma ba\u015far\u0131s\u0131z oldu.","password_input_missing":"\u015eifre giri\u015fi bulunamad\u0131.","password_empty":"L\u00fctfen \u015fifreyi girin."},"crowdfund":{"coin_label":"Ruh Ta\u015f\u0131","amount_required":"L\u00fctfen 0'dan b\u00fcy\u00fck bir miktar girin.","amount_exceeds_goal":"Miktar hedefi a\u015famaz.","goal_reached":"Hedefe ula\u015f\u0131ld\u0131! B\u00f6l\u00fcm herkes i\u00e7in a\u00e7\u0131ld\u0131!","contributed":"%1$d %2$s katk\u0131da bulundunuz. Te\u015fekk\u00fcrler!","failed":"Katk\u0131 ba\u015far\u0131s\u0131z oldu."},"series_request":{"coin_label":"Ruh Ta\u015f\u0131","submit_title":"Bir Seri Talebi G\u00f6nder","type_new":"Yeni Bir Seri Talep Et","type_revival":"B\u0131rak\u0131lan Bir Diziyi Geri Getir","title_label":"Seri Ba\u015fl\u0131\u011f\u0131","title_placeholder":"Seri ba\u015fl\u0131\u011f\u0131n\u0131 girin\u2026","description_label":"A\u00e7\u0131klama (iste\u011fe ba\u011fl\u0131)","target_manga_label":"Hangi dizi?","target_manga_search":"B\u0131rak\u0131lan serileri ara\u2026","target_manga_required":"L\u00fctfen bir seri se\u00e7in.","no_results":"Sonu\u00e7 yok.","submit_fee_notice":"Bir talep g\u00f6ndermek %1$s %2$s tutar\u0131ndad\u0131r.","submit_button":"Talep G\u00f6nder","submit_success":"\u0130ste\u011finiz g\u00f6nderildi ve \u015fimdi herkese a\u00e7\u0131k! Bir y\u00f6netici k\u0131sa s\u00fcre i\u00e7inde fonlama hedefini belirleyecek, b\u00f6ylece katk\u0131lar ba\u015flayabilir.","submit_failed":"Talep g\u00f6nderilemedi.","duplicate_found":"Benzer bir istek zaten mevcut. Mevcut kampanyaya y\u00f6nlendiriliyorsunuz\u2026","title_required":"L\u00fctfen bir seri ba\u015fl\u0131\u011f\u0131 girin.","cover_invalid_type":"Kapak resmi JPEG, PNG veya WebP olmal\u0131d\u0131r.","cover_too_large":"Kapak resmi \u00e7ok b\u00fcy\u00fck.","contribute_button":"Katk\u0131da bulunun","contribute_placeholder":"Katk\u0131 miktar\u0131","amount_required":"L\u00fctfen 0'dan b\u00fcy\u00fck bir miktar girin.","anonymous_label":"Anonim olarak katk\u0131da bulun","contributed":"Te\u015fekk\u00fcrler! %1$s %2$s katk\u0131da bulundunuz.","goal_reached":"Hedefe ula\u015f\u0131ld\u0131! Bu seri \u00fcretime ge\u00e7iyor.","contribute_failed":"Katk\u0131 ba\u015far\u0131s\u0131z oldu. L\u00fctfen tekrar deneyin.","server_busy":"Bu kampanya \u015fu anda \u00e7ok fazla katk\u0131 al\u0131yor. L\u00fctfen bir an sonra tekrar deneyin.","supporters_title":"Destek\u00e7iler","sort_recent":"Yak\u0131n zamanda","sort_top":"En \u0130yi Destek\u00e7iler","no_supporters":"Hen\u00fcz destek\u00e7i yok. \u0130lk sen ol!","load_more":"Daha fazla y\u00fckle","anonymous_supporter":"Anonim Destek\u00e7i","login_required":"Katk\u0131da bulunmak i\u00e7in l\u00fctfen giri\u015f yap\u0131n."},"manga":{"create_manga":"Yeni Olu\u015ftur","update_manga":"G\u00fcncelleme"},"chapter":{"number":"B\u00f6l\u00fcm Numaras\u0131","title":"B\u00f6l\u00fcm Ba\u015fl\u0131\u011f\u0131","untitled":"(\u0130simsiz)","no_chapter":"B\u00f6l\u00fcm bulunamad\u0131.","content":"\u0130\u00e7erik","save":"B\u00f6l\u00fcm Kaydet","update":"G\u00fcncelleme B\u00f6l\u00fcm\u00fc","yes":"Evet","cancel":"\u0130ptal","edit":"D\u00fczenle","delete":"Silme","delete_confirm":"Bu b\u00f6l\u00fcm\u00fc silmek istedi\u011finizden emin misiniz?","schedule":"Zaman\u0131 Planla (iste\u011fe ba\u011fl\u0131)","lock_type":"Kilit Tipi","lock_value":"Kilit De\u011feri","lock_value_invalid":"Kilit de\u011feri 0'dan b\u00fcy\u00fck olmal\u0131d\u0131r.","number_required":"B\u00f6l\u00fcm numaras\u0131 gereklidir.","content_required":"B\u00f6l\u00fcm i\u00e7eri\u011fi gereklidir.","chapterSaved":"B\u00f6l\u00fcm ba\u015far\u0131yla kaydedildi.","upload_success":"Resimler y\u00fcklendi.","uploading":"Y\u00fckleniyor...","saving":"Kaydediliyor\u2026","upload_failed":"Resimler y\u00fcklenemedi.","upload_partial_error":"Baz\u0131 g\u00f6rseller y\u00fcklenemedi:","notFound":"B\u00f6l\u00fcm bulunamad\u0131.","types":{"none":"Yok (Kamu)","login":"Giri\u015f Gerektir","vip":"Sadece VIP","coin":"Ruh Ta\u015f\u0131 gereklidir","cash":"Astral Ta\u015f gereklidir","level":"Seviye Gerektirir","coin_label":"Ruh Ta\u015f\u0131","cash_label":"Astral Ta\u015f"}},"stones":{"stones":"Ruh T\u0131ls\u0131m\u0131","stone_left":"Sende %d t\u0131ls\u0131m var","load_more":"Daha fazla y\u00fckle","top_fans":"Ruh T\u0131ls\u0131m\u0131 Ustalar\u0131","no_data":"Veri mevcut de\u011fil.","load_failed":"Liste y\u00fcklenemedi.","retry":"Tekrar deneyin"},"adult_filter":{"title":"18+ Filtresi","desc":"18+ olarak i\u015faretlenmi\u015f mangalar\u0131n ana sayfada ve \u201cEn Son G\u00fcncellemeler\u201d gibi liste sayfalar\u0131nda g\u00f6sterilip g\u00f6sterilmeyece\u011fini se\u00e7in.","toggle_label":"18 ya\u015f ve \u00fcst\u00fc mangalar\u0131 g\u00f6ster","state_on":"Listelerde 18 ya\u015f \u00fcst\u00fc mangalar g\u00f6sterilmektedir.","state_off":"18 ya\u015f \u00fcst\u00fc mangalar listelerde gizlenmi\u015ftir.","note":"S\u0131ralama sayfalar\u0131 ve bir diziye y\u00f6nlendiren do\u011frudan ba\u011flant\u0131lar bundan etkilenmez.","saved":"Kaydedildi. De\u011fi\u015fikliklerin ge\u00e7erli olmas\u0131 i\u00e7in sayfay\u0131 yeniden y\u00fckleyin.","reload":"Sayfay\u0131 yeniden y\u00fckle","load_failed":"Bu ayar y\u00fcklenemedi.","save_failed":"Kaydedilemedi. L\u00fctfen tekrar deneyin.","retry":"Tekrar deneyin"},"top_readers":{"empty_title":"Bu ay hen\u00fcz okuyucu yok.","empty_desc":"Bir b\u00f6l\u00fcm okuyun ve liderlik tablosunda birinci olun!"},"block":{"block_user":"Kullan\u0131c\u0131y\u0131 engelle","user_actions":"Kullan\u0131c\u0131 eylemleri","unblock_user":"Kullan\u0131c\u0131n\u0131n engelini kald\u0131r","confirm":"Bu kullan\u0131c\u0131y\u0131 engellemek ister misiniz? Bu kullan\u0131c\u0131n\u0131n yorumlar\u0131 ve sohbet mesajlar\u0131 sizden gizlenecektir. \u0130stedi\u011finiz zaman bu kullan\u0131c\u0131n\u0131n profilinden engellemeyi kald\u0131rabilirsiniz.","confirm_ok":"Blok","blocked":"Kullan\u0131c\u0131 engellendi.","unblocked":"Kullan\u0131c\u0131n\u0131n engeli kald\u0131r\u0131ld\u0131.","failed":"Engelleme listenizi g\u00fcncelleyemedi. L\u00fctfen tekrar deneyin."},"comment":{"paragraph_comment":"Yorum","paragraph_comment_title":"Paragraf Yorumu","login_to_comment":"Yorum yapmak i\u00e7in giri\u015f yap","write_comment_placeholder":"Yorumunuzu yaz\u0131n...","submit_comment":"Yorum G\u00f6nder","no_comments":"Hen\u00fcz yorum yok.","comment_posted":"Yorum ba\u015far\u0131yla g\u00f6nderildi.","comment_failed":"Yorum g\u00f6nderilemedi. L\u00fctfen tekrar deneyin.","comment_login_required":"Yorum yapabilmek i\u00e7in giri\u015f yapm\u0131\u015f olmal\u0131s\u0131n\u0131z.","comment_error_required":"Yorum i\u00e7eri\u011fi gereklidir.","edit_comment":"Yorum d\u00fczenle","edit_comment_save":"Kaydet","edit_comment_cancel":"\u0130ptal","edit_comment_updated":"Yorum g\u00fcncellendi.","edit_comment_failed":"Yorum g\u00fcncellenemiyor. L\u00fctfen tekrar deneyin.","edit_comment_loading":"Yorum y\u00fckleniyor...","load_more":"Daha fazla y\u00fckle","comment_actions":"Yorum eylemleri","delete_comment":"Yorumu sil","delete_comment_confirm":"Bu yorumu silmek istedi\u011finizden emin misiniz? Bu i\u015flem geri al\u0131namaz.","delete_comment_deleted":"Yorum silindi.","delete_comment_failed":"Yorum silinemiyor. L\u00fctfen tekrar deneyin.","count_singular":"%s yorum","count_plural":"%s yorumlar"},"reader_navbar":{"home":"Ev","manga":"Manga Bilgisi","chapter_menu":"B\u00f6l\u00fcmler","config":"Okuma Konfig\u00fcrasyonu","prev":"\u00d6nceki","next":"Sonraki","auto_scroll":"Otomatik Kayd\u0131rma","start":"Ba\u015flat","pause":"Duraklat","faster":"Daha h\u0131zl\u0131","slower":"Daha Yava\u015f","img_narrower":"Daha dar g\u00f6r\u00fcnt\u00fcler","img_wider":"Daha geni\u015f g\u00f6r\u00fcnt\u00fcler"},"emoji_picker":{"recent":"Yak\u0131n zamanda","smileys":"G\u00fclen Y\u00fczler","people":"\u0130nsanlar","animals":"Hayvanlar","food":"Yemek","activities":"Faaliyetler","travel":"Seyahat","objects":"Nesneler","symbols":"Semboller","flags":"Bayraklar","search_placeholder":"Arama emojisi...","search_result":"Arama Sonu\u00e7lar\u0131","search_no_result":"\"%s\" i\u00e7in emoji bulunamad\u0131","no_recent":"Son zamanlarda kullan\u0131lan emojiler yok.","pick_emoji":"Bir emoji se\u00e7in"},"forum":{"forum_post_create":"G\u00f6nderi Olu\u015ftur","forum_post_title":"G\u00f6nderi Ba\u015fl\u0131\u011f\u0131","forum_post_content":"\u0130\u00e7erik G\u00f6nder","forum_post_title_placeholder":"G\u00f6nderi ba\u015fl\u0131\u011f\u0131n\u0131 girin","forum_post_content_placeholder":"G\u00f6nderi i\u00e7eri\u011fini girin","forum_post_submit":"G\u00f6nderi G\u00f6nder","submitting":"G\u00f6nderiyorum..","forum_post_required":"L\u00fctfen ba\u015fl\u0131\u011f\u0131 ve i\u00e7eri\u011fi doldurun!","forum_post_title_too_long":"Ba\u015fl\u0131k \u00e7ok uzun (maksimum %d karakter).","forum_post_content_too_long":"\u0130\u00e7erik \u00e7ok uzun (maksimum %d karakter).","forum_post_published":"G\u00f6nderi ba\u015far\u0131yla yay\u0131nland\u0131!","forum_post_success":"G\u00f6nderi ba\u015far\u0131yla g\u00f6nderildi! G\u00f6nderiniz onay bekliyor.","forum_post_failed":"G\u00f6nderi g\u00f6nderilemedi. L\u00fctfen daha sonra tekrar deneyin.","forum_post_cover":"Kapak Resmi (\u0130ste\u011fe Ba\u011fl\u0131)","forum_post_cover_drop_hint":"Buraya bir resim b\u0131rak\u0131n veya","forum_post_cover_select":"birini se\u00e7","forum_post_cover_hint":"JPEG, PNG veya WebP. Maksimum 5MB.","forum_post_cover_remove":"G\u00f6rseli kald\u0131r","forum_post_cover_invalid_type":"Kapak resmi JPEG, PNG veya WebP olmal\u0131d\u0131r.","forum_post_cover_too_large":"Kapak resmi \u00e7ok b\u00fcy\u00fck.","forum_mod_pin":"G\u00f6nderiyi Sabitle","forum_mod_unpin":"G\u00f6nderiyi Sabitlemeyi Kald\u0131r","forum_mod_lock":"Yorumlar\u0131 Kilitle","forum_mod_unlock":"Yorumlar\u0131n Kilidini A\u00e7","forum_mod_approve":"G\u00f6nderiyi Onayla","forum_mod_remove":"G\u00f6nderiyi kald\u0131r","forum_mod_ban":"Bu Kullan\u0131c\u0131y\u0131 Yasakla","forum_mod_unban":"Bu Kullan\u0131c\u0131n\u0131n Yasa\u011f\u0131n\u0131 Kald\u0131r","forum_mod_confirm_remove":"Bu g\u00f6nderiyi \u00c7\u00f6p Kutusuna ta\u015f\u0131mak m\u0131 istiyorsunuz? Bu i\u015flem wp-admin'den geri al\u0131nabilir.","forum_mod_confirm_ban":"Bu kullan\u0131c\u0131y\u0131 forum g\u00f6nderisi olu\u015fturmaktan yasakla?","forum_mod_confirm_unban":"Bu kullan\u0131c\u0131n\u0131n forum g\u00f6nderisi olu\u015fturma yasa\u011f\u0131n\u0131 kald\u0131rmak istiyor musunuz?","forum_mod_pinned":"G\u00f6nderi sabitlendi.","forum_mod_unpinned":"G\u00f6nderi sabitlenmedi.","forum_mod_locked":"Yorumlar kilitlendi.","forum_mod_unlocked":"Yorumlar kilidi a\u00e7\u0131ld\u0131.","forum_mod_approved":"G\u00f6nderi onayland\u0131 ve yay\u0131nland\u0131.","forum_mod_removed":"G\u00f6nderi \u00c7\u00f6p Kutusuna ta\u015f\u0131nd\u0131.","forum_mod_banned":"Kullan\u0131c\u0131 forumdan yasakland\u0131.","forum_mod_unbanned":"Kullan\u0131c\u0131n\u0131n forum yasa\u011f\u0131 kald\u0131r\u0131ld\u0131.","forum_mod_action_failed":"Eylem ba\u015far\u0131s\u0131z oldu. L\u00fctfen tekrar deneyin."},"gift":{"select_gift":"Bir hediye se\u00e7in","send_gift":"Hediye G\u00f6nder","sending":"G\u00f6nderiyorum.","insufficient_balance":"Yetersiz bakiye","gift_success":"Hediye ba\u015far\u0131yla g\u00f6nderildi!","gift_failed":"Hediye g\u00f6nderilemedi","gifted":"yetenekli"},"withdraw":{"submitting":"G\u00f6nderiyorum..","success":"\u00c7ekilme talebi g\u00f6nderildi.","failed":"Para \u00e7ekme talebi olu\u015fturulamad\u0131.","out_of_range":"Tutar %1$s ile %2$s aras\u0131nda olmal\u0131d\u0131r.","network_error":"A\u011f hatas\u0131. L\u00fctfen tekrar deneyin.","remove":"Kald\u0131rmak","confirm_remove_method":"Bu kaydedilmi\u015f \u00f6deme y\u00f6ntemini silmek ister misiniz?"},"authorAds":{"submitting":"G\u00f6nderiyorum..","success":"\u0130nceleme i\u00e7in g\u00f6nderildi. Bir y\u00f6netici onaylayana kadar g\u00f6r\u00fcnmeyecek.","failed":"Reklam g\u00f6nderilemedi.","empty":"G\u00f6ndermeden \u00f6nce l\u00fctfen baz\u0131 reklam i\u00e7erikleri girin.","confirm_remove":"Bu reklam\u0131 kald\u0131rmak istiyor musunuz? Hemen g\u00f6sterimden kalkacakt\u0131r.","remove":"Kald\u0131rmak","removed":"Reklam kald\u0131r\u0131ld\u0131.","network_error":"A\u011f hatas\u0131. L\u00fctfen tekrar deneyin."},"bell":{"no_unread":"Hepsini yakalad\u0131n\u0131z!","error":"Y\u00fcklenemedi.","no_search":"Sonu\u00e7 bulunamad\u0131.","search_error":"Arama ba\u015far\u0131s\u0131z oldu."}}};
+//# sourceURL=init-main-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="init-main-js" src="https://ruhmanga.net/wp-content/themes/init-manga/assets/js/main.min.js?ver=4.2.9.1"></script>
+<script id="googlesitekit-events-provider-content-events-js-before">
+window._googlesitekit = window._googlesitekit || {};
+window._googlesitekit.contentEvents = {"postID":0,"isReadableSinglePost":false,"hasVimeoEmbed":false,"wordCount":0,"estimatedReadTimeSeconds":0,"isLastPageOfMultiPagePost":false,"readTimeThresholdPercent":85,"minimumReadTimeSeconds":5};
+//# sourceURL=googlesitekit-events-provider-content-events-js-before
+</script>
+<script id="googlesitekit-events-provider-content-events-js" src="https://ruhmanga.net/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-content-events-90bacb156ab34fa090db.js" defer></script>
+<script id="init-fx-engine-lazy-stub">
+(function(w,d,c){if(typeof w.runEffect==="function"){return;}var q=[],state=0,fx=w.FXEngine=w.FXEngine||{},fx_effects=w.INIT_FX_EFFECTS=w.INIT_FX_EFFECTS||{};function add(src,done){var s=d.createElement("script");s.src=src;s.async=false;s.onload=done;s.onerror=function(){state=0;q.length=0;};(d.body||d.head).appendChild(s);}function flush(){state=2;if(w.runEffect===stub){q.length=0;return;}while(q.length){w.runEffect.apply(w,q.shift());}}function load(){if(state){return;}state=1;w.INIT_FX=w.INIT_FX||{};w.INIT_FX.assets=w.INIT_FX.assets||c.assets;w.FX_KEYWORDS=w.FX_KEYWORDS||c.keywords;var go=function(){add(c.engine,flush);};if(typeof w.confetti==="function"){go();}else{add(c.confetti,go);}}function stub(){if(state===2){return;}q.push([].slice.call(arguments));load();}w.runEffect=stub;fx.trigger=stub;fx.register=fx.register||function(n,f){if(n&&typeof f==="function"){fx_effects[n]=f;}};fx.effects=fx.effects||function(){return Object.keys(fx_effects);};})(window,document,{"confetti":"https:\/\/ruhmanga.net\/wp-content\/plugins\/init-fx-engine\/assets\/js\/canvas-confetti.min.js?ver=1.9.4","engine":"https:\/\/ruhmanga.net\/wp-content\/plugins\/init-fx-engine\/assets\/js\/fx-engine.js?ver=2.0.4","assets":{"fireworks":"https:\/\/ruhmanga.net\/wp-content\/plugins\/init-fx-engine\/assets\/js\/fireworks.min.js?ver=2.0.4"},"keywords":{}});
+</script>
+</body>
+</html>
+<!--
+Performance optimized by Redis Object Cache. Learn more: https://wprediscache.com
+
+Retrieved 2751 objects (837 KB) from Redis using PhpRedis (v6.3.0).
+-->
