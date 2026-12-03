@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -247,5 +248,81 @@ func TestTcbManhvaReaderAPIErrorFallsBackToDOM(t *testing.T) {
 	}
 	if chapter.Pages[0].URL != "https://cdn.example/a-1.jpg" || chapter.Pages[1].URL != "https://cdn.example/a-2.jpg" {
 		t.Fatalf("fallback pages = %v", chapter.Pages)
+	}
+}
+
+// TestTcbFetchChapterRefusesMissingPages pins the fix for the page-swallow hole
+// the MVP2 integrity review found: the reader listed two pages, one of them
+// answers 500, and the old code returned a one-page chapter with success, so the
+// archive silently lost a page. A chapter with a known missing page must fail
+// instead, because nothing downstream can tell it apart from a short chapter.
+func TestTcbFetchChapterRefusesMissingPages(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/manga/z/chapter-1/", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = io.WriteString(w, `<html><body>
+<select id="single-pager">
+  <option data-redirect="http://`+r.Host+`/p1">1</option>
+  <option data-redirect="http://`+r.Host+`/p2">2</option>
+</select>
+</body></html>`)
+	})
+	mux.HandleFunc("/p1", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = io.WriteString(w, `<html><body><div class="reading-content">
+<img data-src="https://cdn.example/page-1.jpg">
+</div></body></html>`)
+	})
+	mux.HandleFunc("/p2", func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "boom", http.StatusInternalServerError)
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+
+	g := &Grabber{URL: srv.URL + "/manga/z/", Settings: &Settings{}}
+	pages, err := NewTcb(g).FetchChapter(&TcbChapter{
+		Chapter: Chapter{Title: "Chapter 1", Number: 1},
+		URL:     srv.URL + "/manga/z/chapter-1/",
+	})
+	if err == nil {
+		t.Fatalf("FetchChapter returned %d page(s) and no error, want a missing-page error", len(pages.Pages))
+	}
+	if !strings.Contains(err.Error(), "1 of 2 reader page(s) could not be read") {
+		t.Fatalf("error = %q, want it to name the lost page count", err)
+	}
+}
+
+// TestTcbFetchChapterReadsEveryPage keeps the success path honest: when every
+// reader page yields an image the chapter is returned with PagesCount equal to
+// the number of pages actually read.
+func TestTcbFetchChapterReadsEveryPage(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/manga/w/chapter-1/", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = io.WriteString(w, `<html><body>
+<select id="single-pager">
+  <option data-redirect="http://`+r.Host+`/q1">1</option>
+  <option data-redirect="http://`+r.Host+`/q2">2</option>
+</select>
+</body></html>`)
+	})
+	for i, name := range []string{"q1", "q2"} {
+		page := i + 1
+		mux.HandleFunc("/"+name, func(w http.ResponseWriter, r *http.Request) {
+			_, _ = io.WriteString(w, `<html><body><div class="reading-content">
+<img data-src="https://cdn.example/page-`+strconv.Itoa(page)+`.jpg">
+</div></body></html>`)
+		})
+	}
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+
+	g := &Grabber{URL: srv.URL + "/manga/w/", Settings: &Settings{}}
+	chapter, err := NewTcb(g).FetchChapter(&TcbChapter{
+		Chapter: Chapter{Title: "Chapter 1", Number: 1},
+		URL:     srv.URL + "/manga/w/chapter-1/",
+	})
+	if err != nil {
+		t.Fatalf("FetchChapter: %s", err)
+	}
+	if len(chapter.Pages) != 2 || chapter.PagesCount != 2 {
+		t.Fatalf("pages = %d, count = %d, want 2/2", len(chapter.Pages), chapter.PagesCount)
 	}
 }

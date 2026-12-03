@@ -221,6 +221,12 @@ func (t Tcb) FetchChapter(f Filterable) (*Chapter, error) {
 	}
 
 	pages := []Page{}
+	// Pages the reader listed but we could not read. Every one of them is a page
+	// the archive will be missing, and the downloader cannot see the loss once
+	// this function returns a smaller PagesCount: it would archive a truncated
+	// chapter and report success (P25.1 residual, found by the MVP2 integrity
+	// review). Report the loss instead and let the run fail loudly.
+	lostPages := 0
 	// Visit each page URL to get its image
 	for pageNum, pageURL := range pageURLs {
 		// Fetch page content
@@ -230,6 +236,7 @@ func (t Tcb) FetchChapter(f Filterable) (*Chapter, error) {
 		})
 		if err != nil {
 			color.Yellow("error fetching page %d: %s", pageNum+1, err.Error())
+			lostPages++
 			continue
 		}
 
@@ -237,10 +244,12 @@ func (t Tcb) FetchChapter(f Filterable) (*Chapter, error) {
 		rbody.Close()
 		if err != nil {
 			color.Yellow("error parsing page %d: %s", pageNum+1, err.Error())
+			lostPages++
 			continue
 		}
 
 		// Collect all images in this page
+		found := 0
 		pageDoc.Find("div.reading-content img").Each(func(i int, s *goquery.Selection) {
 			u := strings.TrimSpace(s.AttrOr("data-src", s.AttrOr("src", "")))
 			if u == "" {
@@ -250,17 +259,31 @@ func (t Tcb) FetchChapter(f Filterable) (*Chapter, error) {
 			if !strings.HasPrefix(u, "http") {
 				u = t.BaseUrl() + u
 			}
+			found++
 			pages = append(pages, Page{
 				Number: int64(pageNum + 1),
 				URL:    u,
 			})
 		})
+		if found == 0 {
+			// A reader page that holds no image is missing content, not a short
+			// chapter: counting it as zero pages would archive the gap silently.
+			color.Yellow("page %d of %s lists no image", pageNum+1, f.GetTitle())
+			lostPages++
+		}
+	}
+
+	if lostPages > 0 {
+		return nil, fmt.Errorf(
+			"chapter %q: %d of %d reader page(s) could not be read; refusing to archive a chapter with missing pages",
+			f.GetTitle(), lostPages, len(pageURLs),
+		)
 	}
 
 	chapter := &Chapter{
 		Title:      f.GetTitle(),
 		Number:     f.GetNumber(),
-		PagesCount: int64(len(pages)), // Use actual number of found pages
+		PagesCount: int64(len(pages)), // every reader page was read; see lostPages above
 		Language:   "en",
 		Pages:      pages,
 	}
