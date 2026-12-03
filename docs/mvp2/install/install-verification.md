@@ -341,6 +341,17 @@ archived sources byte for byte: 108read.com `b90468e0dc1cb17c`, arbxcomix.com
 in the same round the same guards were re-tested against eight Tcb archives and
 mangarama's manhva path (`ac3dbe7a10e53c92`) with no differences.
 
+Windows, same candidate, run natively from PowerShell with a throwaway
+`USERPROFILE` (no repo on `PATH`, no Go toolchain):
+
+| step | command | outcome |
+|---|---|---|
+| version | `manga-downloader-windows-amd64.exe --version` | exit 0, `Version: b3d5541 (v1.9.3-mvp2)` |
+| site directory | `... .exe sites` | exit 0, table printed |
+| download | `... .exe "https://manwauu.cc/comic/94789" 1 -f cbz -o out -x proxy -r 2 --timeout 60s` | exit 0, one CBZ, 9,336,411 B |
+| hash | `Get-FileHash` | `73bb582783d22e6f…` — byte-identical to the Linux run and to the ledger archive |
+| verify | `verify-cbz-windows-amd64.exe <cbz>` | exit 0, `OK` |
+
 Unchanged caveats: the arm64 binary is **build-only** (no arm64 hardware or
 emulator here), and exit codes 3/130 are read from `cmd/root.go` rather than
 observed.
