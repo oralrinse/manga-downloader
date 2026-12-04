@@ -817,3 +817,8 @@ were preserved, which is what the `SanitizeFilenamePath` fix was for.
 2. The shipped `verify-cbz.exe` accepts that archive without flags.
 3. A profile-backed site fails honestly on a fresh install, and the docs, not the
    code, are what needs the fix.
+
+The section above was produced with the binaries of candidate `7b4c1fa`. The
+commit after it (`b070f83`) changes documentation and gate tooling only; no Go
+file differs, so the five artifacts and their hashes remain the shipped ones.
+`git diff --name-only 7b4c1fa b070f83 -- '*.go' 'go.mod' 'go.sum'` is empty.
