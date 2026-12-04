@@ -454,6 +454,15 @@ defects and are fixed:
   fallback). Verified on Windows: `-t '{{.Series}} 😀 :*? {{.Number}}'` now
   writes `女友是触手怪 😀 ;_¿ 1.cbz`, exit 0, one real file.
 
+A second run (`docs/mvp2/agents/codex/win2/`, 23 PASS / 1 FAIL / 0 NOT-TESTED)
+re-checked both fixes on `43417d4` and closed the one item the first run could
+not test: exit code 3 was verified on a real public series (`mundomanhwa.com`,
+range `1-2`: two chapters saved, one failed, exit 3). Its single FAIL exposed
+the last piece: `-t '{{.Series}}/{{.Number}}'` produced a path whose parent
+directory was never created. Both packers now `MkdirAll` it
+(`packer/cbz.go`, `packer/raw.go`), covered by `packer/subdir_test.go`, and
+`../../` in a template is proven to stay inside the output directory.
+
 The third FAIL was input drift in the acceptance brief (it quoted 285/218/211
 while the tree had advanced to 286/219/212), not a product defect; exit code 3
 remains NOT-TESTED because no safe mixed-success range was available.

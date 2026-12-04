@@ -8,17 +8,17 @@ substitute your own.
 
 | target | artifact | size | sha256 |
 |---|---|---:|---|
-| Windows x86-64 | `manga-downloader-windows-amd64.exe` | 28697088 | `76599ec498e393f6fc1cfbfe3a7048a73eb24278e45f537a06b9a4f76e57e4ca` |
-| Linux x86-64 | `manga-downloader-linux-amd64` | 27997804 | `384430e4a5c902a623ddbbd8f4307fe57607ce540c2368eca30b6e425efd7042` |
-| Linux arm64 | `manga-downloader-linux-arm64` | 26477438 | `2767142a7789051c0b272997be81fd3881d2e4841f14a927cbb419dcc2504507` |
-| verify-cbz Linux x86-64 | `verify-cbz-linux-amd64` | 12959993 | `8712db29f2c82aec2f1c2f5c8c72ee1647a11513df8a3d0baa06ef85c02cfed6` |
-| verify-cbz Windows x86-64 | `verify-cbz-windows-amd64.exe` | 13419520 | `42c934e00dfaa1917460b2ae346b3c2650a3e022033da66fda054d6d4b9325b3` |
+| Windows x86-64 | `manga-downloader-windows-amd64.exe` | 28697088 | `03eb283a7cd1ae0701eec0335053de73d814a14c2b857d973535d7e593e8a323` |
+| Linux x86-64 | `manga-downloader-linux-amd64` | 27997836 | `83f85d1ff6d2d8d0d6ed28d782d1dfe413c932753fcfffbd43d81964a798f624` |
+| Linux arm64 | `manga-downloader-linux-arm64` | 26477366 | `54385c25ac8b54cae035bd7b6cd8d0f66197a3c6eb74599ade5f9cca54ace088` |
+| verify-cbz Linux x86-64 | `verify-cbz-linux-amd64` | 12959993 | `8dcda62c69a958a11843378f42fc0d3c6c84ac04e156bad22bfa14d2c0b6cc9e` |
+| verify-cbz Windows x86-64 | `verify-cbz-windows-amd64.exe` | 13419520 | `0fbbd58a41c04c87a5a3913286b8c69396952bdef616465382cf1c63fb823507` |
 
 Archive verification tool built from the same commit:
-`verify-cbz-linux-amd64` (`8712db29f2c82aec2f1c2f5c8c72ee1647a11513df8a3d0baa06ef85c02cfed6`)
-and `verify-cbz-windows-amd64.exe` (`42c934e00dfaa1917460b2ae346b3c2650a3e022033da66fda054d6d4b9325b3`).
+`verify-cbz-linux-amd64` (`8dcda62c69a958a11843378f42fc0d3c6c84ac04e156bad22bfa14d2c0b6cc9e`)
+and `verify-cbz-windows-amd64.exe` (`0fbbd58a41c04c87a5a3913286b8c69396952bdef616465382cf1c63fb823507`).
 
-Build provenance: commit `43417d4` (`43417d4c3f751d2ab38011d3f719182ff0b35cdd`), tag stamp `v1.9.7-mvp2`, Go 1.26.5,
+Build provenance: commit `119734f` (`119734fff082a2871ebb587ac08bd3ae9b8ffb3f`), tag stamp `v1.9.8-mvp2`, Go 1.26.5,
 `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`; all artifacts report
 `vcs.modified=false`. The usage transcripts further down were recorded against
 an earlier candidate; the hash table above is the only description of the

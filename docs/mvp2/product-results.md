@@ -184,7 +184,9 @@ fetch, fail to parse, or parse to zero images and returns
   Windows-native acceptance run found that only the substituted parts used to be
   sanitised, so a literal in the template could reach the filesystem and leave a
   zero-byte residue; the rendered path is now sanitised segment by segment, with
-  `..` refused so a template cannot escape the output directory.
+  `..` refused so a template cannot escape the output directory. A template may name a subdirectory
+  (`-t '{{.Series}}/{{.Number}}'`); the packer now creates it, and a template
+  containing `..` is contained inside the output directory.
 - `-x/--proxy` is a persistent flag: `search` accepts and applies it, instead of
   rejecting it with `unknown shorthand flag: 'x' in -x` while the root help
   promised it was "used for all requests". The config-file proxy remains
