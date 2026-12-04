@@ -6,8 +6,10 @@ goes anywhere public.
 
 ## 1. Non-blocking defects and work for a later round
 
-1. **202 sites are recognised by a series URL but not by any adapter.** This is
-   the honest parser backlog, not a filter artefact. The three clusters with
+1. **194 sites are recognised by a series URL but not by any adapter.** This is
+   the honest parser backlog, not a filter artefact (the count is
+   `CLOSED_UNRECOGNISED` in `docs/mvp2/remaining-ledger.csv`; earlier editions of
+   this page said 202, which predated the canonical-evidence pass). The three clusters with
    evidence are now **closed**, and the restarted subtasks are what closed them
    (`docs/mvp2/agents/{readfairy,plainhtml2,heavy}/`):
    - the `readfairytail` network — **closed**: a new `readfairy` adapter serves
