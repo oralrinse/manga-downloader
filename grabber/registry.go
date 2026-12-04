@@ -218,6 +218,9 @@ var adapters = []Adapter{
 		New: func(g *Grabber) Site { return NewProfileAdapter(g, profile.FamilyMangaThemesia) }},
 	{ID: "profile-foolslide", Name: "Generic FoolSlide profile", Ecosystem: "profile", Mode: "declarative",
 		New: func(g *Grabber) Site { return NewProfileAdapter(g, profile.FamilyFoolSlide) }},
+	{ID: "nextflight", Name: "Next.js Flight", Ecosystem: "native", Mode: "http",
+		Domains: nextFlightDomains,
+		New:     func(g *Grabber) Site { return NewNextFlight(g) }},
 }
 
 // Adapters returns a copy of the registry, in identification order.

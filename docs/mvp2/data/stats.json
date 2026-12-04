@@ -20,8 +20,8 @@
           "GENERAL": 2998
         },
         "path": "docs/mvp2/data/catalog-mvp2.json.gz",
-        "sha256_gzip": "423448b5283d8ec356a750d401510be46beb13917371305abc3275f003b9aa71",
-        "sha256_json": "22f328b81e1028de64964d3ec50e6eece16d15d090669c1f2459bc4445df6b56",
+        "sha256_gzip": "4fcdbc16903056b25612b3a0633794eb4a56a950cb026d1f90d94dea86c89b43",
+        "sha256_json": "8e6b0960915bdc8f5dd9e320a0ea49eed910104a285a813195fc867c3e0912ca",
         "sites": 3627,
         "source_sites": 3627
       },
@@ -105,12 +105,12 @@
         "ALIAS": 0,
         "BLOCKED": 20,
         "HISTORICAL": 20,
-        "LIVE": 205,
+        "LIVE": 211,
         "UNREACHABLE": 17
       },
-      "groups": 262,
-      "matrix_mtime_utc": "2026-12-03T13:46:17.672919+00:00",
-      "matrix_sha256": "eec98e19a9bee17cc981994bd0a3f1e14ff7cef4f546336561daa9ac8a462e49",
+      "groups": 268,
+      "matrix_mtime_utc": "2026-12-04T03:26:49.337537+00:00",
+      "matrix_sha256": "678360c3486bf580016105bf72307784c71f837afc2f31028222df57e73fb753",
       "multi_row_groups": [
         {
           "domains": [
@@ -239,11 +239,11 @@
       "row_status": {
         "ALIAS": 1,
         "BLOCKED": 24,
-        "LIVE_DOWNLOAD_VERIFIED": 212,
+        "LIVE_DOWNLOAD_VERIFIED": 218,
         "LIVE_HISTORICAL_2026-11-29": 22,
         "UNREACHABLE": 20
       },
-      "rows": 279
+      "rows": 285
     },
     "realign": {
       "artifact": "docs/mvp2/data/realign.csv",
@@ -277,13 +277,13 @@
       }
     }
   },
-  "generated_at": "2026-12-03T13:46:17+00:00",
+  "generated_at": "2026-12-04T03:26:49+00:00",
   "generated_by": "tools/mvp2/data/build_stats.py",
   "headline": {
     "adult_live": {
       "derivation": "live_total groups whose content_rating is ADULT",
       "source": "docs/mvp2/data/site-identity.csv + site-test-matrix.csv",
-      "value": 39
+      "value": 40
     },
     "adult_sites": {
       "derivation": "total_sites groups whose content_rating is ADULT under the same ADULT-dominant mirror-group rule",
@@ -301,24 +301,24 @@
       "value": 20
     },
     "distinct_cbz_hashes": {
-      "derivation": "distinct non-empty cbz_sha256 across all 279 matrix rows; a hash on several mirror domains counts once, and a different hash inside one identity group (twmanga vs twbzmg) does not create a new source",
+      "derivation": "distinct non-empty cbz_sha256 across all 285 matrix rows; a hash on several mirror domains counts once, and a different hash inside one identity group (twmanga vs twbzmg) does not create a new source",
       "source": "site-test-matrix.csv",
-      "value": 228
+      "value": 234
     },
     "distinct_l8_cbz_hashes": {
       "derivation": "distinct non-empty cbz_sha256 attached to the l8_sites groups",
       "source": "site-test-matrix.csv + site-identity.csv",
-      "value": 200
+      "value": 206
     },
     "distinct_live_cbz_hashes": {
       "derivation": "distinct non-empty cbz_sha256 attached to identity groups in live_total",
       "source": "site-test-matrix.csv + site-identity.csv",
-      "value": 207
+      "value": 213
     },
     "general_live": {
       "derivation": "live_total groups whose content_rating is GENERAL",
       "source": "docs/mvp2/data/site-identity.csv + site-test-matrix.csv",
-      "value": 161
+      "value": 166
     },
     "general_sites": {
       "derivation": "total_sites groups whose content_rating is GENERAL under the precedence override > upstream ADULT member > ADULT hostname token > upstream nsfw=false > UNKNOWN",
@@ -333,12 +333,12 @@
     "l8_sites": {
       "derivation": "identity groups with at least one matrix row whose l8 column is yes",
       "source": "site-test-matrix.csv + site-identity.csv",
-      "value": 199
+      "value": 205
     },
     "live_total": {
-      "derivation": "identity groups whose aggregated matrix status bucket is LIVE (a LIVE_DOWNLOAD_VERIFIED or LIVE row); 279 matrix rows fold into 262 groups and the group takes the max rank LIVE > HISTORICAL > BLOCKED > UNREACHABLE > ALIAS",
+      "derivation": "identity groups whose aggregated matrix status bucket is LIVE (a LIVE_DOWNLOAD_VERIFIED or LIVE row); 285 matrix rows fold into 268 groups and the group takes the max rank LIVE > HISTORICAL > BLOCKED > UNREACHABLE > ALIAS",
       "source": "docs/site-integration/inventory/site-test-matrix.csv + docs/mvp2/data/site-identity.csv",
-      "value": 205
+      "value": 211
     },
     "total_sites": {
       "derivation": "distinct identity group (site_id M + 8 hex) with is_placeholder != yes: 3428 groups minus 3 bare-public-suffix placeholders; one group is one content source even when it has many domains or different CBZ hashes",
@@ -379,9 +379,9 @@
       "sha256": "1d21b368ddefdc1dc297485ab659d6401a1abd02c5d9be40763df7d395a1b783"
     },
     "matrix": {
-      "mtime": "2026-12-03T13:46:17.672919+00:00",
+      "mtime": "2026-12-04T03:26:49.337537+00:00",
       "path": "docs/site-integration/inventory/site-test-matrix.csv",
-      "sha256": "eec98e19a9bee17cc981994bd0a3f1e14ff7cef4f546336561daa9ac8a462e49"
+      "sha256": "678360c3486bf580016105bf72307784c71f837afc2f31028222df57e73fb753"
     },
     "overrides": {
       "path": "docs/site-integration/inventory/content-overrides.csv",
@@ -389,7 +389,7 @@
     },
     "registry": {
       "path": "grabber/registry.go",
-      "sha256": "1289cd31693ca607a12be5f1448a657da14aefb9785880ca5c7f5ee63142cd5c"
+      "sha256": "99cd353330538ee32910eb16162bdd6176402e8b4b18bdd146c42bd1aae4fce1"
     }
   },
   "schema_version": 1

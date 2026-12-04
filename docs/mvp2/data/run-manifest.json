@@ -3,7 +3,7 @@
     "catalog-mvp2.json.gz": {
       "bytes": 547658,
       "path": "docs/mvp2/data/catalog-mvp2.json.gz",
-      "sha256": "423448b5283d8ec356a750d401510be46beb13917371305abc3275f003b9aa71"
+      "sha256": "4fcdbc16903056b25612b3a0633794eb4a56a950cb026d1f90d94dea86c89b43"
     },
     "rating-diff-inventory.csv": {
       "bytes": 413085,
@@ -18,7 +18,7 @@
     "realign-summary.json": {
       "bytes": 1452,
       "path": "docs/mvp2/data/realign-summary.json",
-      "sha256": "09703dfc94a882189deb7f359459783ebfc6767b595ad0c64ca30c4bbb4c1361"
+      "sha256": "87acbc40fce24484e77412085b52d3e63a046b00a2ce7b619a60c0282884c669"
     },
     "realign.csv": {
       "bytes": 649121,
@@ -26,14 +26,14 @@
       "sha256": "7eb983f073d70f5d21f8d78b48a1efee38ad11244df76a5e311c76ff5fe01f6b"
     },
     "site-identity.csv": {
-      "bytes": 1082127,
+      "bytes": 1082799,
       "path": "docs/mvp2/data/site-identity.csv",
-      "sha256": "3f545222ceca5ce9daca7556902ec44c21f441534065e3e3a2fa720996780cbc"
+      "sha256": "2a1bc5d47c616cfa335d8e3643595bd665334bce964cef95a4cc0d2e986724bb"
     },
     "stats.json": {
       "bytes": 12576,
       "path": "docs/mvp2/data/stats.json",
-      "sha256": "b3ba42d8607bb71492ffec784fa8e04c45ee06ba9b9b7333790f90fbbc2a82bc"
+      "sha256": "0810bc3518613f385195c1477675f7d20c85fc1262edc863e4ed8833545ff99d"
     }
   },
   "attempts": 1,
@@ -55,7 +55,7 @@
       "GENERAL": 3039
     }
   },
-  "generated_at": "2026-12-03T13:46:17+00:00",
+  "generated_at": "2026-12-04T03:26:49+00:00",
   "generated_by": "tools/mvp2/data/build_all.py",
   "identity": {
     "identity_groups": 3428,
@@ -84,7 +84,7 @@
     ],
     "total_sites": 3425,
     "universe_domains": 4047,
-    "with_matrix": 262
+    "with_matrix": 268
   },
   "inputs": {
     "alias-groups.csv": {
@@ -97,7 +97,7 @@
       "sha256": "c848a4412db9ab901fabbf1d9cb40333d21d0d069c0e1ba211a4f2a854cefa8a"
     },
     "grabber/registry.go": {
-      "sha256": "1289cd31693ca607a12be5f1448a657da14aefb9785880ca5c7f5ee63142cd5c"
+      "sha256": "99cd353330538ee32910eb16162bdd6176402e8b4b18bdd146c42bd1aae4fce1"
     },
     "manga.db": {
       "sha256": "ea5d04fb8b78eb08cc1e4d27dbe5b06b5aabad0877f81bd2dff338877b47a17c"
@@ -106,10 +106,10 @@
       "sha256": "1d21b368ddefdc1dc297485ab659d6401a1abd02c5d9be40763df7d395a1b783"
     },
     "site-test-matrix.csv": {
-      "sha256": "eec98e19a9bee17cc981994bd0a3f1e14ff7cef4f546336561daa9ac8a462e49"
+      "sha256": "678360c3486bf580016105bf72307784c71f837afc2f31028222df57e73fb753"
     }
   },
-  "matrix_mtime_utc": "2026-12-03T13:46:17.672919+00:00",
+  "matrix_mtime_utc": "2026-12-04T03:26:49.337537+00:00",
   "realign": {
     "misjoin_metrics": {
       "host_not_in_catalog": 107,
@@ -138,18 +138,18 @@
   },
   "schema_version": 1,
   "stats_headline": {
-    "adult_live": 39,
+    "adult_live": 40,
     "adult_sites": 600,
     "alias_sites": 0,
     "blocked_sites": 20,
-    "distinct_cbz_hashes": 228,
-    "distinct_l8_cbz_hashes": 200,
-    "distinct_live_cbz_hashes": 207,
-    "general_live": 161,
+    "distinct_cbz_hashes": 234,
+    "distinct_l8_cbz_hashes": 206,
+    "distinct_live_cbz_hashes": 213,
+    "general_live": 166,
     "general_sites": 2817,
     "historical_sites": 20,
-    "l8_sites": 199,
-    "live_total": 205,
+    "l8_sites": 205,
+    "live_total": 211,
     "total_sites": 3425,
     "unknown_live": 5,
     "unknown_sites": 8,

@@ -193,12 +193,20 @@ None of these blocks the local delivery. For a public release:
     is named `… - untitled.cbz` because no `SiteSelector` entry supplies a
     chapter-title selector for this host. Cosmetic, and cheaper to fix with the
     generic entry than to guess.
-23. **`grabber/flight.go` has no chapter-list decoder.** It exports
-    `nextFlightStream`, `extractBalancedJSON` and `FlightImages` only, so the
-    Next.js cluster reports "site not recognised" even where the payload is
-    plainly decodable: 20 of 40 sampled hosts carry `chapters` /
-    `initialChapters` / `episodes` / `capitulos` / `hasPart` in a Flight stream.
-    Two of them (`asuratoons.info`, `yaoiflix.fit`) were proved downloadable by a
-    static harness, which is what makes a decoder worth writing — as one shared
-    capability, not as per-site adapters. See
-    `docs/mvp2/agents/nextflight/report.md`.
+23. **Flight chapter decoding and Madara chapter-API paging are verified; the
+    remaining bucket-b hosts need route or reader evidence.**
+    `FlightChapters` handles the five archived list shapes, numeric strings,
+    decimals and id templates, and refuses an explicit truncation flag; one
+    adapter covers the 20 bucket-b domains. Six of them now have two independent
+    verified runs (section 3c of site-results.md), and `Tcb` chapter-API paging
+    unblocked `clanmanhwa.com` with an archive byte-identical to the earlier
+    overlay proof. Still open, per host: `revivalscans.com`, `punkrecordz.com`,
+    `yurinekoz.com` and `astramanga.org` list chapters but expose no reader route
+    or no payload URL, so the adapter aborts instead of archiving a short
+    chapter; `nuviatoon.org`, `kawaiimanga.org`, `platinumlilyscan.com` and
+    `toongrab.com` render readers client-side, and `toongrab.com` also reports an
+    incomplete payload (20 entries against 32 visible anchors);
+    `philiascans.org`, `renascans.net`, `nexusscanlation.com` and the Madara apex
+    hosts answer 403 or reset connections when fetched in a burst, so they stay
+    recorded as walls rather than defects; `yaoflix.fit` has no DNS and the
+    working entry point is `yaoflix.nl`.

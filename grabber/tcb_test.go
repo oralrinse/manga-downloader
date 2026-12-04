@@ -3,6 +3,7 @@
 package grabber
 
 import (
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -10,6 +11,60 @@ import (
 
 	"github.com/PuerkitoBio/goquery"
 )
+
+func TestTcbFetchDeclaredChapterPages(t *testing.T) {
+	for _, failSecond := range []bool{false, true} {
+		t.Run(fmt.Sprintf("failSecond=%t", failSecond), func(t *testing.T) {
+			mux := http.NewServeMux()
+			mux.HandleFunc("/manga/series/", func(w http.ResponseWriter, r *http.Request) {
+				fmt.Fprint(w, `<body class="single-wp-manga"><script>window.getChaptersUrl = '/api/chapters?lang=en';</script></body>`)
+			})
+			mux.HandleFunc("/manga/series/ajax/chapters", http.NotFound)
+			mux.HandleFunc("/api/chapters", func(w http.ResponseWriter, r *http.Request) {
+				if r.Referer() != "http://"+r.Host+"/manga/series/" || r.URL.Query().Get("lang") != "en" {
+					http.Error(w, "missing series Referer or language", http.StatusBadRequest)
+					return
+				}
+				switch r.URL.Query().Get("page") {
+				case "1":
+					var rows []string
+					for n := 11; n >= 2; n-- {
+						rows = append(rows, fmt.Sprintf(`{"chapter_num":%d,"chapter_slug":"chapter-%d"}`, n, n))
+					}
+					fmt.Fprintf(w, `{"success":true,"data":{"current_page":1,"last_page":2,"total":11,"chapters":[%s]}}`, strings.Join(rows, ","))
+				case "2":
+					if failSecond {
+						http.NotFound(w, r)
+						return
+					}
+					fmt.Fprint(w, `{"success":true,"data":{"current_page":2,"last_page":2,"total":11,"chapters":[{"chapter_num":"1.0","chapter_name":"Opening","chapter_slug":"chapter-1"}]}}`)
+				default:
+					http.NotFound(w, r)
+				}
+			})
+			srv := httptest.NewServer(mux)
+			defer srv.Close()
+			tcb := NewTcb(&Grabber{URL: srv.URL + "/manga/series/", Settings: &Settings{}})
+			if ok, err := tcb.Test(); err != nil || !ok {
+				t.Fatalf("Test() = %t, %v", ok, err)
+			}
+			chapters, errs := tcb.FetchChapters()
+			if failSecond {
+				if len(chapters) != 0 || len(errs) != 1 {
+					t.Fatalf("partial list returned: %d chapters, %v", len(chapters), errs)
+				}
+				return
+			}
+			if len(chapters) != 11 || len(errs) != 0 {
+				t.Fatalf("got %d chapters, %v", len(chapters), errs)
+			}
+			last := chapters[10].(*TcbChapter)
+			if last.Number != 1 || last.Title != "Opening" || last.URL != srv.URL+"/manga/series/chapter-1/" {
+				t.Fatalf("last chapter = %+v", last)
+			}
+		})
+	}
+}
 
 // volumeGroupedChaptersHTML mimics the ajax/chapters response of a Madara
 // theme that groups chapters under "Volume N" wrappers (e.g. gdscans.com),

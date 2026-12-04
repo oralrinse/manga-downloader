@@ -18,8 +18,9 @@ import (
 // Tcb is a grabber for Madara-based wordpress sites (i.e. lhtranslation.net)
 type Tcb struct {
 	*Grabber
-	chaps *goquery.Selection
-	title string
+	chaps      *goquery.Selection
+	title      string
+	chapterAPI string
 }
 
 func NewTcb(g *Grabber) *Tcb {
@@ -78,8 +79,7 @@ func (t *Tcb) Test() (bool, error) {
 		}
 	}
 
-	// Fallback: the series page's own chapter list. Only the DOM is read, so
-	// this cannot be gamed into claiming a page that is not Madara-shaped.
+	// Fallback: the series page's own chapter list.
 	rbody, err := http.Get(http.RequestParams{
 		URL:     t.URL,
 		Referer: t.BaseUrl(),
@@ -96,7 +96,11 @@ func (t *Tcb) Test() (bool, error) {
 		return false, err
 	}
 	t.chaps = body.Find("li.wp-manga-chapter, div.wp-manga-chapter")
-	return t.chaps.Length() > 0, nil
+	if t.chaps.Length() > 0 {
+		return true, nil
+	}
+	t.chapterAPI = tcbChapterAPI(body)
+	return t.chapterAPI != "", nil
 }
 
 // GetTitle fetches and returns the manga title
@@ -124,6 +128,13 @@ func (t *Tcb) FetchTitle() (string, error) {
 
 // FetchChapters returns a slice of chapters
 func (t Tcb) FetchChapters() (chapters Filterables, errs []error) {
+	if t.chapterAPI != "" {
+		chapters, err := t.fetchAPIChapters()
+		if err != nil {
+			return nil, []error{err}
+		}
+		return chapters, nil
+	}
 	t.chaps.Each(func(i int, s *goquery.Selection) {
 		// fetch title (usually "Chapter N"). Themes wrap the label in a nested
 		// element next to a thumbnail (e.g. <a><div><img></div><div>Capítulo
@@ -171,6 +182,107 @@ func (t Tcb) FetchChapters() (chapters Filterables, errs []error) {
 	})
 
 	return
+}
+
+var tcbChapterAPIRe = regexp.MustCompile(`\bwindow\.getChaptersUrl\s*=\s*['"]([^'"]+)['"]`)
+
+func tcbChapterAPI(doc *goquery.Document) string {
+	if doc.Find(".single-wp-manga, .wp-manga-template-default, [id^='wp-manga-'], [class~='wp-manga']").Length() == 0 &&
+		!strings.Contains(doc.Find("meta[name='generator']").AttrOr("content", ""), "Powered by Madara") {
+		return ""
+	}
+	var endpoint string
+	doc.Find("script").EachWithBreak(func(_ int, script *goquery.Selection) bool {
+		if match := tcbChapterAPIRe.FindStringSubmatch(script.Text()); match != nil {
+			endpoint = match[1]
+			return false
+		}
+		return true
+	})
+	return endpoint
+}
+
+func (t Tcb) fetchAPIChapters() (Filterables, error) {
+	api, err := url.Parse(resolveTcbChapterURL(t.URL, t.chapterAPI))
+	if err != nil || api.Host == "" || (api.Scheme != "https" && api.Scheme != "http") {
+		return nil, fmt.Errorf("invalid Madara chapter endpoint")
+	}
+	series, err := url.Parse(t.URL)
+	if err != nil {
+		return nil, err
+	}
+	seriesPath := strings.TrimRight(series.Path, "/")
+	if strings.TrimPrefix(series.Hostname(), "www.") == "diamondfansub.com" &&
+		strings.TrimPrefix(api.Hostname(), "www.") == "zinmanga.art" {
+		series.Scheme, series.Host = api.Scheme, api.Host
+	}
+	series.RawQuery, series.Fragment = "", ""
+	query := api.Query()
+	var chapters Filterables
+	seen := make(map[string]bool)
+	lastPage, total := 1, 0
+	for page := 1; page <= lastPage; page++ {
+		query.Set("page", strconv.Itoa(page))
+		api.RawQuery = query.Encode()
+		body, err := http.GetText(http.RequestParams{
+			URL:     api.String(),
+			Referer: t.URL,
+			Headers: map[string]string{"X-Requested-With": "XMLHttpRequest"},
+		})
+		if err != nil {
+			return nil, fmt.Errorf("Madara chapter list page %d: %w", page, err)
+		}
+		var response struct {
+			Success bool `json:"success"`
+			Data    struct {
+				Chapters []struct {
+					Number json.RawMessage `json:"chapter_num"`
+					Title  string          `json:"chapter_name"`
+					Slug   string          `json:"chapter_slug"`
+				} `json:"chapters"`
+				CurrentPage int `json:"current_page"`
+				LastPage    int `json:"last_page"`
+				Total       int `json:"total"`
+			} `json:"data"`
+		}
+		if err := json.Unmarshal([]byte(body), &response); err != nil {
+			return nil, fmt.Errorf("Madara chapter list page %d: %w", page, err)
+		}
+		data := response.Data
+		if page == 1 {
+			lastPage, total = data.LastPage, data.Total
+		}
+		expectedRows := 10
+		if page == lastPage && total > 0 {
+			expectedRows = total - len(chapters)
+		}
+		if !response.Success || lastPage < 1 || lastPage > 10000 || data.LastPage != lastPage ||
+			(data.CurrentPage != 0 && data.CurrentPage != page) || data.Total != total ||
+			len(data.Chapters) == 0 || len(data.Chapters) > 10 ||
+			((page < lastPage || total > 0) && len(data.Chapters) != expectedRows) {
+			return nil, fmt.Errorf("Madara chapter list has inconsistent pagination at page %d", page)
+		}
+		for _, row := range data.Chapters {
+			number := string(row.Number)
+			if len(number) > 0 && number[0] == '"' {
+				if err := json.Unmarshal(row.Number, &number); err != nil {
+					return nil, fmt.Errorf("Madara chapter list page %d: %w", page, err)
+				}
+			}
+			value, err := strconv.ParseFloat(number, 64)
+			if err != nil || row.Slug == "" || row.Slug == "." || row.Slug == ".." || strings.ContainsAny(row.Slug, "/\\?#") || seen[row.Slug] {
+				return nil, fmt.Errorf("Madara chapter list page %d contains an invalid or repeated chapter", page)
+			}
+			seen[row.Slug] = true
+			series.Path, series.RawPath = seriesPath+"/"+row.Slug+"/", ""
+			title := strings.TrimSpace(row.Title)
+			if title == "" {
+				title = "Chapter " + number
+			}
+			chapters = append(chapters, &TcbChapter{Chapter: Chapter{Title: title, Number: value}, URL: series.String()})
+		}
+	}
+	return chapters, nil
 }
 
 // FetchChapter fetches a chapter and its pages

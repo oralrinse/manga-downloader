@@ -112,15 +112,22 @@ const plainHTMLAdapterID = "plain-html"
 // plain-html-browser stays first because it is the only adapter that can render
 // challenge pages. Pass 2 is plain-html alone, tried only when pass 1 matched
 // nothing, so it can no longer preempt a native, tcb or family adapter.
-func adapterPasses() [2][]Adapter {
+func adapterPasses(host string) [2][]Adapter {
 	var passes [2][]Adapter
+	var deferred []Adapter
 	for _, adapter := range adapters {
 		if adapter.ID == plainHTMLAdapterID {
 			passes[1] = append(passes[1], adapter)
 			continue
 		}
+		// Oremanga already has verified archives through PlainHTML.
+		if host == "oremanga.net" && adapter.ID == "nextflight" {
+			deferred = append(deferred, adapter)
+			continue
+		}
 		passes[0] = append(passes[0], adapter)
 	}
+	passes[1] = append(passes[1], deferred...)
 	return passes
 }
 
@@ -130,13 +137,19 @@ func adapterPasses() [2][]Adapter {
 // adapter (see adapterPasses).
 func (g *Grabber) IdentifySite() (Site, []error) {
 	var errs []error
-
-	for _, pass := range adapterPasses() {
+	host := ""
+	if u, err := url.Parse(g.URL); err == nil {
+		host = strings.TrimPrefix(strings.ToLower(u.Hostname()), "www.")
+	}
+	for _, pass := range adapterPasses(host) {
 		for _, adapter := range pass {
 			s := adapter.New(g)
 			ok, err := s.Test()
 			if err != nil {
 				errs = append(errs, err)
+				if errors.Is(err, errFlightTruncated) || errors.Is(err, errIncompleteNextFlightList) {
+					return nil, errs
+				}
 				continue
 			}
 			if ok {

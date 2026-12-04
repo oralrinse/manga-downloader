@@ -1226,6 +1226,20 @@ var siteSelectors = []SiteSelector{
 		Link:         ".chapter a",
 		Image:        "#imgs img",
 	},
+	// hentaimanga.me: its ordered chapter list also matches the Kiru row
+	// selector below, but page images are inside the reader's strip container.
+	{
+		Title: "section.series-hero h1",
+		Rows:  "section.chapter-panel ol#chapter-list > li > a[href]",
+		Image: "div.chapter-content[data-reader] div.reader-pages > img",
+	},
+	// Fliptru renders the reader images directly. Limit this selector to
+	// series whose chapter list has no load-more control.
+	{
+		Title: "h1 a[href^='/comic/']",
+		Rows:  "body:not(:has(#chapters-load-more)) #chapterListContainer .chapter-list-item a[href^='/comic/']",
+		Image: "div.comic_page_image > img",
+	},
 	// rawkuma.net: raw (Japanese) manga, Kiru WordPress theme. The reader
 	// page looks JS-rendered (images load via a "chapter" JS module) but
 	// the page URLs are already plain <img src='...'> tags (single-quoted

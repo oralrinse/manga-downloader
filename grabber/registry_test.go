@@ -79,6 +79,7 @@ var wantAdapterOrder = []struct {
 	{"profile-mangareader", "*grabber.ProfileAdapter", "declarative"},
 	{"profile-mangathemesia", "*grabber.ProfileAdapter", "declarative"},
 	{"profile-foolslide", "*grabber.ProfileAdapter", "declarative"},
+	{"nextflight", "*grabber.NextFlight", "http"},
 }
 
 func TestAdapterRegistryGoldenOrder(t *testing.T) {
@@ -136,7 +137,7 @@ func TestAdaptersReturnsCopy(t *testing.T) {
 // plain-html is the very last adapter ever tried and can no longer preempt a
 // native, tcb or family adapter.
 func TestIdentifySiteTwoPassContract(t *testing.T) {
-	passes := adapterPasses()
+	passes := adapterPasses("")
 
 	var pass1IDs []string
 	for _, a := range passes[0] {

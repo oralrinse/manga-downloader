@@ -22,6 +22,25 @@ Python tooling under `tools/mvp2/` and the `docs/mvp2/` evidence set.
 
 ## 2. Production changes and why
 
+### Flight series and Madara pagination (mvp2d)
+
+- `FlightChapters` reads the first usable list in key order
+  (`chapters`, `initialChapters`, `episodes`, `capitulos`, `hasPart`).
+  It preserves numeric spelling, ignores RSC reference entries, and resolves
+  ID-only entries with templates from the object that supplies the list.
+- `NextFlight` is limited to the 20 bucket-b hosts. It checks chapter lists
+  against deduplicated series links and stops on explicit truncation or a
+  substantial gap. Reader extraction supports ordered page arrays and
+  selected reader images. The older, more specific adapters keep priority
+  and NextFlight runs before the generic PlainHTML fallback. Oremanga
+  gives priority to its verified PlainHTML route.
+- `Tcb` still uses AJAX HTML and series DOM rows first. A Madara series with
+  an empty DOM list and a declared `window.getChaptersUrl` uses the public
+  JSON endpoint, passing the series URL as Referer. It walks `data.last_page`
+  and fails the entire listing if a page or its rows are missing.
+- Go and live CLI verification are pending. See the
+  [mvp2d report](agents/codex/t1/report.md).
+
 ### Download engine (`downloader/`)
 
 - **Validate after the transform, not before** (`fetch.go`). A page whose bytes
@@ -361,3 +380,54 @@ edits, after the release candidate was published.
 - `tools/mvp2/make_sums.py --check` — 532 entries, 0 problems.
 - `git diff --stat af36414 d7db486 -- '*.go'` — empty: the candidate's binaries
   and the shipped tree contain the same Go code.
+
+## 11. Handover round (`mvp2d-20261204`): shared Flight decoder, Madara paging, six sources
+
+The implementation session for this round had no WSL (`wsl.exe` returned
+`Wsl/Service/CreateInstance/E_ACCESSDENIED`), so it could write code and probe
+HTTP but could not run `go`, the downloader or `verify-cbz`. The code was
+reviewed and finished here, and every acceptance step below was executed by the
+Lead on a build of that commit.
+
+**Code.** `grabber/flight.go` gained `FlightChapters` — a chapter-list decoder over
+the Flight payload already joined by `nextFlightStream`, understanding the five
+keys the census found (`chapters`, `initialChapters`, `episodes`, `capitulos`,
+`hasPart`), numeric strings and decimals (`"29.00"`, `128.2`), id templates, and
+RSC references (skipped rather than resolved); an explicit truncation marker
+(`chaptersTruncated`) is an error, not a shorter list. `grabber/nextflight.go` is
+one adapter over the 20 bucket-b hosts: `Test()` requires a known host plus a
+Flight payload plus at least one decodable chapter, `FetchChapter` refuses a
+chapter whose reader returned no pages or fewer pages than the entry declares,
+and `nextFlightReaderPath` holds per-host route cases. `grabber/tcb.go` gained
+`window.getChaptersUrl` paging: when both DOM paths find no rows on a page that
+identifies itself as Madara, it walks the declared JSON endpoint page by page,
+refuses inconsistent pagination (`last_page` bounds, page-number mismatch, row
+counts, duplicate slugs) and rewrites the request host for the
+`diamondfansub.com -> zinmanga.art` alias. Native adapter count 55 -> 59
+(`nextflight` plus the three from section 9). Two PlainHTML selector entries were
+added from the T2 batch (`hentaimanga.me`, `fliptru.com.br`).
+
+**Acceptance actually run here** (binary `/tmp/md-codex`, sha256
+`6990d55013103b69e9ffe68ee54b1e3a67c793d758601e4166c31c5ef3a10e15`, built from
+`db2e784` plus this round of changes):
+
+- `gofmt -l` — only `grabber/nextflight.go`, then formatted; `go vet ./...` —
+  clean; `go build ./...` — OK.
+- `go test ./grabber/ -count=1` — ok 25.081s; `go test ./... -count=1` — all
+  packages ok; `CGO_ENABLED=1 go test -race ./... -count=1` — exit 0.
+- `tools/mvp2/identify` over 23 candidate hosts — the eight planned `nextflight`
+  targets identify as `nextflight` except `yaoflix.fit` (no DNS: the working host
+  is `yaoflix.nl`); `clanmanhwa.com`, `kunmanga.co.uk` and `zinmanga.net` answered
+  403 when probed at the apex and work at `www.`, so that fix is a URL, not code.
+- Six sites double-run into separate directories with separate processes; every
+  pair has identical page names, identical page count and identical whole-archive
+  sha256, and both archives `verify-cbz` exit 0: `asuratoons.info` 14p,
+  `mangamori.dev` 66p, `toon-hub.com` 11p, `monomanga.com.tr` 3p,
+  `clanmanhwa.com` 95p, `hentaimanga.me` 10p. 199 pages / 63,316,530 bytes.
+- Two candidates refused rather than forced: `rocksmanga.com` (a genuinely
+  2-page chapter, below the 3-page floor) and `toongrab.com` (`Flight chapter list
+  is incomplete: 20 payload entries, 32 visible chapter anchors, 12 unmatched`).
+- `gen_matrix.py` — 285 rows / 218 LIVE / 211 L8 / 212 distinct CBZ; `ledger.py` —
+  3,379 rows, 0 unprocessed, 227 live, 66 at L8; `data/build_all.py` plus
+  `verify_claims.py` — `all checks passed`; `report_numbers.py` — round
+  `mvp2d-20261204`, 6 downloads, 6 L8, 199 pages, 63,316,530 bytes.

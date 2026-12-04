@@ -9,6 +9,7 @@ outside the repo on purpose).
 """
 import argparse
 import hashlib
+import os
 import pathlib
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -16,10 +17,10 @@ DOCS = REPO / "docs/mvp2"
 TOOLS = REPO / "tools/mvp2"
 RAW = REPO / "docs/site-integration/raw"
 MATRIX = REPO / "docs/site-integration/inventory"
-ARCHIVE = pathlib.Path(
+ARCHIVE = pathlib.PurePosixPath(
     "/mnt/h/PersonalComputerSoftware/Code/artifacts/manga-downloader-cbz"
 )
-ROUNDS = ("mvp-20261203", "mvp2-20261203")
+ROUNDS = ("mvp-20261203", "mvp2-20261203", "mvp2d-20261204")
 OUT = DOCS / "SHA256SUMS.txt"
 
 
@@ -31,17 +32,23 @@ def sha256(path: pathlib.Path) -> str:
     return h.hexdigest()
 
 
-def collect(archive_root: str) -> list[tuple[str, pathlib.Path]]:
+def local_path(name: str) -> pathlib.Path:
+    if os.name == "nt" and name.startswith("/mnt/h/"):
+        return pathlib.Path("H:/" + name.removeprefix("/mnt/h/"))
+    return REPO / name
+
+
+def collect() -> list[tuple[str, pathlib.Path]]:
     entries: list[tuple[str, pathlib.Path]] = []
 
     for path in sorted(DOCS.rglob("*")):
         if not path.is_file() or path == OUT:
             continue
-        entries.append((str(path.relative_to(REPO)), path))
+        entries.append((path.relative_to(REPO).as_posix(), path))
 
     for path in sorted(TOOLS.rglob("*")):
         if path.is_file() and "__pycache__" not in path.parts:
-            entries.append((str(path.relative_to(REPO)), path))
+            entries.append((path.relative_to(REPO).as_posix(), path))
 
     for name in (
         "site-test-matrix.csv",
@@ -52,7 +59,7 @@ def collect(archive_root: str) -> list[tuple[str, pathlib.Path]]:
     ):
         path = MATRIX / name
         if path.is_file():
-            entries.append((str(path.relative_to(REPO)), path))
+            entries.append((path.relative_to(REPO).as_posix(), path))
 
     for round_name in ROUNDS:
         for name in (
@@ -62,14 +69,14 @@ def collect(archive_root: str) -> list[tuple[str, pathlib.Path]]:
         ):
             path = RAW / name
             if path.is_file():
-                entries.append((str(path.relative_to(REPO)), path))
+                entries.append((path.relative_to(REPO).as_posix(), path))
 
     for round_name in ROUNDS:
-        root = ARCHIVE / round_name
+        root = local_path(str(ARCHIVE / round_name))
         if not root.is_dir():
             continue
         for path in sorted(root.rglob("*.cbz")):
-            entries.append((str(path), path))
+            entries.append((str(ARCHIVE / round_name / path.relative_to(root).as_posix()), path))
 
     return entries
 
@@ -79,14 +86,11 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="verify instead of write")
     args = ap.parse_args()
 
-    entries = collect(str(ARCHIVE))
-    lines = [f"{sha256(p)}  {rel}" for rel, p in entries]
-
     if args.check:
         bad = 0
         for line in OUT.read_text(encoding="utf-8").splitlines():
             digest, _, rel = line.partition("  ")
-            path = pathlib.Path(rel)
+            path = local_path(rel)
             if not path.is_file():
                 print(f"MISSING {rel}")
                 bad += 1
@@ -97,7 +101,8 @@ def main() -> int:
         print(f"checked {len(OUT.read_text(encoding='utf-8').splitlines())} entries, {bad} problem(s)")
         return 1 if bad else 0
 
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    lines = [f"{sha256(p)}  {rel}" for rel, p in collect()]
+    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {len(lines)} entries to {OUT.relative_to(REPO)}")
     return 0
 

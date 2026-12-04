@@ -12,13 +12,22 @@ evidence ledgers (`docs/site-integration/raw/*.jsonl`). Rerun it to refresh.
 
 ## 1. Headline
 
+The `mvp2d-20261204` round added **6** new independent sources, all L8:
+the Flight chapter decoder plus the shared `nextflight` adapter produced four
+(`asuratoons.info`, `mangamori.dev`, `toon-hub.com`, `monomanga.com.tr`), the
+`Tcb` `window.getChaptersUrl` pagination unblocked `clanmanhwa.com`, and one T2
+PlainHTML selector entry unblocked `hentaimanga.me`. The code was written in the
+[mvp2d implementation report](agents/codex/t1/report.md); WSL refused to start
+there, so the Go build, the double runs and `verify-cbz` were executed by the
+Lead and are recorded in [engineering.md](engineering.md) §11.
+
 | metric | value |
 |---|---:|
-| canonical matrix rows | 279 |
-| LIVE_DOWNLOAD_VERIFIED (all rounds) | 212 |
-| ... GENERAL / ADULT / UNKNOWN | 170 / 38 / 4 |
-| L8 (two independent runs, identical archives) | 204 |
-| distinct CBZ sha256 among LIVE rows | 205 |
+| canonical matrix rows | 285 |
+| LIVE_DOWNLOAD_VERIFIED (all rounds) | 218 |
+| ... GENERAL / ADULT / UNKNOWN | 175 / 39 / 4 |
+| L8 (two independent runs, identical archives) | 211 |
+| distinct CBZ sha256 among LIVE rows | 212 |
 | BLOCKED / HISTORICAL / UNREACHABLE / ALIAS | 24 / 22 / 20 / 1 |
 | **new independent sources, `mvp2-20261203`** | **27** |
 | pages / bytes across those sources | 924 / 432,284,813 |
@@ -26,14 +35,17 @@ evidence ledgers (`docs/site-integration/raw/*.jsonl`). Rerun it to refresh.
 | pages / bytes across those 7 | 279 / 54,459,713 |
 | **new independent sources, `mvp2c-20261203`** | **2** |
 | pages / bytes across those 2 | 272 / 35,509,382 |
-| archives written across the three rounds | 36 |
+| **new independent sources, `mvp2d-20261204`** | **6** |
+| pages / bytes across those 6 | 199 / 63,316,530 |
+| archives written across the four rounds | 42 |
 
 The matrix grew from 233 rows / 166 LIVE / 159 L8 (end of the MVP round) to
-279 / 212 / 204. Of the 46 new LIVE rows, 12 are the MVP round finally being
+285 / 218 / 211. Of the 52 new LIVE rows, 12 are the MVP round finally being
 published in the matrix (it had never been merged), 27 are the `mvp2` round's
 own downloads, 7 come from the restarted subtasks (`mvp2b`), which closed the
-two "parser gap" clusters the earlier sweep had only described, and 2 (`mvp2c`)
-are sites the recovery round's parser fixes unlocked.
+two "parser gap" clusters the earlier sweep had only described, 2 (`mvp2c`)
+are sites the recovery round's parser fixes unlocked, and 6 (`mvp2d`) came from
+the shared Flight decoder, the Madara chapter-API paging and one T2 selector.
 
 ## 2. Every site has a closure state
 
@@ -43,12 +55,12 @@ are sites the recovery round's parser fixes unlocked.
 | CLOSED_NO_SERIES | 1057 | homepage answered, no series link found |
 | CLOSED_BLOCKED | 252 | 401/403/429/451 or Cloudflare/WAF; **not bypassed** |
 | BROKEN | 213 | inventory marks the adapter/rule broken |
-| CLOSED_UNRECOGNISED | 203 | a series URL exists, no adapter identifies it |
+| CLOSED_UNRECOGNISED | 197 | a series URL exists, no adapter identifies it |
 | CLOSED_LIVE | 42 | verified download recorded, L7 not claimed |
 | CLOSED_LIVE_L7 | 119 | one verified download recorded this round |
 | CLOSED_UNREACHABLE | 81 | DNS/TLS/connect failure |
-| CLOSED_LIVE_L8 | 58 | verified twice, byte-identical archives |
-| CLOSED_NO_CHAPTERS | 29 | series page parsed, chapter list empty |
+| CLOSED_LIVE_L8 | 66 | verified twice, byte-identical archives |
+| CLOSED_NO_CHAPTERS | 26 | series page parsed, chapter list empty |
 | CLOSED_FAILED | 28 | chapter listed, download failed |
 | HISTORICAL | 22 | was LIVE in 2026-11-29, no current record |
 | NOT_REACHABLE | 21 | pre-check rejected the host |
@@ -151,6 +163,33 @@ Two hosts in the `w-number` network were deliberately **not** claimed:
 `w22.thebeginningaftertheendmanga.com` lists only 102 of 259 chapters (no
 chapter-list pagination exists, so an entry would silently truncate) and
 `w5.theexiledheavyknight.com` uses a different template. Neither was forced.
+
+### 3c. The 6 sources from the shared decoder (`mvp2d-20261204`)
+
+This round's code was written in a session where WSL refused to start
+(`Wsl/Service/CreateInstance/E_ACCESSDENIED`), so the Go build, the double runs
+and `verify-cbz` were executed afterwards by the Lead. Every row below is two
+independent CLI runs (separate processes, separate directories), identical
+whole-archive sha256, both `verify-cbz` exit 0.
+
+| domain | adapter | pages | bytes | sha256 (12) | what unblocked it |
+|---|---|---:|---:|---|---|
+| asuratoons.info | `nextflight` (new) | 14 | 7,004,172 | `0f025824e115` | Flight `chapters` payload |
+| mangamori.dev | `nextflight` | 66 | 19,254,688 | `b1c1b6e66a2f` | Flight `chapters` |
+| toon-hub.com | `nextflight` | 11 | 15,125,276 | `3db89b3ab889` | Flight `episodes` |
+| monomanga.com.tr | `nextflight` | 3 | 1,083,338 | `fdde4fbc70d5` | Flight `initialChapters`; the series lists 107..128.2, so chapter 107 is the first real one and is 3 pages site-side |
+| clanmanhwa.com | `tcb` | 95 | 6,564,629 | `8516573f6bcf` | Madara `window.getChaptersUrl` paging (45 chapters over 5 pages) |
+| hentaimanga.me | plain-html | 10 | 14,284,427 | `c0d173c4e31b` | T2 selector entry (`section.chapter-panel ol#chapter-list`) |
+
+`clanmanhwa.com`'s archive is byte-identical to the squad's earlier overlay-build
+proof (`8516573f6bcf4e19…`), which is the strongest evidence that the chapter-API
+paging reproduces the patched behaviour without a patch.
+
+Two candidates were **refused rather than forced**: `rocksmanga.com` produced a
+genuinely 2-page chapter (below the `verify-cbz` floor of 3 — the same class as
+`toonhunter.com`), and `toongrab.com` reports `Flight chapter list is incomplete:
+20 payload entries, 32 visible chapter anchors, 12 unmatched`, so the adapter
+aborts instead of archiving a truncated list.
 
 ## 4. Mirrors folded, not counted
 

@@ -62,6 +62,8 @@
 | Keyoapp 系（14 域名：4uscans.com、agrcomics.com、anteikuscan.fr、arvencomics.com、astrames.fr、edscanlation.fr、ezmanga.org、kenscans.com、kewnscans.org、laidbackscans.org、necroscans.com、reaper-scans.fr、rezoscans.com、starboundscans.com） | `keyoapp.go` | P11 新增。单页章节 + `#pages > img[uid]`；真实图 host 从脚本 `realUrl` 提取后拼 `/uploads/<uid>`。**注：2026-11-29 探测这 14 个域名全部停站/易主/改版，当前真实站点可用数为 0**，仅有 fixture 证据 |
 | **任意 Madara WordPress 站** | `tcb.go` | 域名无关，自动匹配 `{base}/manga/{slug}/ajax/chapters` + `div.reading-content img`。已知实例：lhtranslation.net、mangalivre.to、mangasushi.org 等 |
 
+| Tcb 章节分页（Madara 声明 JSON 接口） | `tcb.go` | 当两条 DOM 路径都取不到章节、但页面自证是 Madara 时，读取 `window.getChaptersUrl` 并逐页走 JSON 接口（每页 10 行），页数/页码/行数/重复 slug 任一不一致即拒绝。已用 `clanmanhwa.com` 验证：45 章、95 页，归档与早期 overlay 补丁构建逐字节相同（`8516573f6bcf…`） |
+| nextflight 系（20 域名：asuratoons.info、astramanga.org、katamanga.com、kawaiimanga.org、mangamori.dev、monomanga.com.tr、nexusscanlation.com、nuviatoon.org、oremanga.net、philiascans.org、platinumlilyscan.com、punkrecordz.com、renascans.net、revivalscans.com、rocksmanga.com、silentquill.net、toon-hub.com、toongrab.com、yaoflix.fit、yurinekoz.com） | `nextflight.go` | 一适配器覆盖 Next.js Flight 载荷里的五种章节键（`chapters`、`initialChapters`、`episodes`、`capitulos`、`hasPart`），支持数字字符串、小数点与 id 模板，跳过 RSC 引用；显式截断标记直接报错。已验证 6 站 L8；本章节表只覆盖能从载荷里拿到完整列表且读者页可解析的站点 |
 ## PlainHTML（通用 CSS 选择器抓取，纯 HTTP）
 
 来自 `grabber/plainhtml.go` 的 `SiteSelector` 列表：

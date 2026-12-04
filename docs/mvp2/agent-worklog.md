@@ -40,3 +40,17 @@ slug 正则修法值得落地，而不是猜测。
 | C | `heavy-unrecognised` | 新增 `webtoonoku`（3,839 话）与 `tonarinoyj`（prev-chain JSON）两个适配器，均 L8；`dashumanhua`/`manhuagui` 判为需 JS，`pie.co.jp` 外链付费，`matogrosso.jp` 已停更。 |
 
 三个 agent 都只写自己的文件；`grabber/registry.go` 与两个 golden 测试由 Lead 改（原生适配器数 55 → 58）。7 条证据由 Lead 自己用 `/tmp/md11` 跑了两轮（独立目录、独立进程）后经 `tools/mvp2/promote_pair.py` 落盘，未直接采信 agent 的单次结果。
+
+### 交接轮（`mvp2d-20261204`）
+
+实现会话的 PowerShell 无法启动 WSL（`Wsl/Service/CreateInstance/E_ACCESSDENIED`），所以它只写了代码、做了 HTTP 预检，`go build`、双跑下载与 `verify-cbz` 全部由 Lead 接手执行。链路记录如下。
+
+| 环节 | 谁做的 | 证据 |
+|---|---|---|
+| Flight 章节解码 + `nextflight` 适配器 + Tcb 章节分页 + 2 条 PlainHTML 选择器 | 交接方写代码，Lead 审阅并格式化 | `grabber/flight.go`、`grabber/nextflight.go`、`grabber/tcb.go`、`grabber/plainhtml.go`；README 原生适配器数 55 → 59 |
+| SQL/站点识别 | Lead | `tools/mvp2/identify` 跑 23 个候选主机；`clanmanhwa.com`/`kunmanga.co.uk`/`zinmanga.net` 的 403 是 apex 探测假象，`www.` 正常；`yaoflix.fit` 无 DNS，可用入口是 `yaoflix.nl` |
+| 双跑 + 校验 | Lead | 6 站各两轮独立进程/独立目录，页名与页数一致、整包 sha256 一致、`verify-cbz` 双双 exit 0；199 页 / 63,316,530 字节 |
+| 拒绝而非降标 | Lead | `rocksmanga.com` 真实 2 页（低于 3 页门槛）、`toongrab.com` 载荷 20 条对 32 个可见锚点（适配器报"不完整"并中止） |
+| 矩阵/台账/派生数据/文档/校验清单 | Lead | 285 行 / 218 LIVE / 211 L8；台账 3,379 行、0 未处理；`verify_claims` 全过；`make_sums` 重生成 |
+
+该轮的两条自我修正也记在这里：`grabber/nextflight.go` 需要 `gofmt`（当时未格式化）；`docs/mvp2/SHA256SUMS.txt` 原先引用 206 个未纳入 Git 的路径，现由 `make_sums.py` 的 Windows 路径读取逻辑 + 归档目录一并覆盖。
