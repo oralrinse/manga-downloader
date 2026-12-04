@@ -51,7 +51,7 @@ cd "$(dirname "$0")/../.." || exit 1
 # that the family was never archived and therefore cannot be regression-tested.
 DEFAULT="manwauu.cc jjmhw.cc flash-manga.net inu-manga.net asuratoons.info \
 readfairytail.com webtoonoku.org tonarinoyj.jp hentaimanga.me manhwabuddy.com \
-mangadrama.com zazamanga.com"
+mangadrama.com zazamanga.com komiku.org mangaread.org"
 
 TARGETS=${*:-$DEFAULT}
 
@@ -62,6 +62,29 @@ python3 - "$TARGETS" "$FAMILY" <<'PY' >"$PLAN"
 import glob, json, sys
 want = set(sys.argv[1].split())
 family = (sys.argv[2] if len(sys.argv) > 2 else "").lower()
+# Hosts whose ledger rows are ambiguous: several archived series under one host,
+# or an older schema with no chapter field. Pinning them keeps the gate honest -
+# the expected bytes belong to one named chapter instead of "whatever this host
+# was archived with last".
+PINNED = {
+    # MangaReader declarative profile family. komiku.org has four archived
+    # series, so newest-wins would pair one series URL with another's hash.
+    "komiku.org": (
+        "https://komiku.org/manga/kingdom/",
+        "1",
+        "f1c8e8198f9e7861",
+        "profile-mangareader",
+    ),
+    # Declarative Madara profile family. The p14..p18 rows carry no chapter
+    # field, so chapter 1 is pinned with the hash that archive produced.
+    "mangaread.org": (
+        "https://mangaread.org/manga/kukuku-he-is-the-weakest-of-the-four-heavenly-kings-",
+        "1",
+        "24343f730877aa2c",
+        "profile-madara",
+    ),
+}
+
 rows = {}
 for path in sorted(glob.glob("docs/site-integration/raw/downloads-*.jsonl")):
     for line in open(path, encoding="utf-8"):
@@ -78,6 +101,14 @@ for path in sorted(glob.glob("docs/site-integration/raw/downloads-*.jsonl")):
         if rec.get("cbz_sha256"):
             rows[host] = rec  # later files win: newest evidence
 for host in sorted(want):
+    pin = PINNED.get(host)
+    if pin:
+        url, chapter, sha, adapter = pin
+        if family and family not in adapter:
+            print(f"{host}\tFILTERED\t\t\t\t")
+            continue
+        print(f"{host}\t{url}\t{chapter}\t{sha}\t\t{adapter}")
+        continue
     rec = rows.get(host)
     if not rec:
         print(f"{host}\tMISSING\t\t\t\t")

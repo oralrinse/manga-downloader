@@ -500,3 +500,29 @@ Tests: new `downloader/validate_blankpage_test.go` (white and near-white
 accepted, light grey still fatal, transparent refused) and
 `downloader/validate_test.go` updated — its old "solid white page is a
 placeholder" expectation was the behaviour being corrected.
+
+### 14. Regression gate now covers the two declarative profile families
+
+The gate's default set was one site per native/generic adapter family, which left
+`profile-mangareader` and the declarative Madara profile uncovered even though
+they are the adapters behind several LIVE rows. Two rows were added, both
+re-verified this session against the archives the matrix cites:
+
+| host | adapter family | pages | bytes | sha256 |
+|---|---|---:|---:|---|
+| `komiku.org` | `profile-mangareader` | 56 | 3,535,850 | `f1c8e8198f9e7861` |
+| `mangaread.org` | declarative Madara profile | 33 | 19,232,957 | `24343f730877aa2c` |
+
+Both are pinned in `tools/mvp2/regress.sh` (`PINNED`) rather than looked up by
+host, because `komiku.org` has four archived series and the p14..p18 rows for
+`mangaread.org` predate the `chapter` field — a newest-wins lookup would pair a
+series URL with another series' hash. The gate is now 14 sites and still runs in
+about four minutes with `--jobs 4`.
+
+Keyoapp stays outside the gate on purpose: its only archived series
+(`kewnscans.org`, `Bitter Side Cranberries`) is 80 pages / 240 MB in one chapter,
+which would dominate the gate's bandwidth for one adapter. It remains covered by
+`grabber/registry_test.go`, and a manual run is recorded here: with
+`-C 6 -r 3 --timeout 10m` it produced 80 pages / 239,789,431 B /
+`d0034fe5a3599f9d`, i.e. the site grew since its p18 archive (31 pages), so its
+matrix hash is historical rather than a regression baseline.

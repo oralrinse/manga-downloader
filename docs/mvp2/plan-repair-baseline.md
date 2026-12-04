@@ -63,3 +63,20 @@ by whoever remembers to name them.
   than silently assumed healthy.
 - The gate proves byte stability, not site liveness: a `DIFF` needs a human
   verdict (site changed content vs product defect).
+
+## Gate coverage after the first repair round
+
+The default set is 14 sites: one per native/generic adapter family plus the two
+declarative profile families (`komiku.org` for `profile-mangareader`,
+`mangaread.org` for declarative Madara). Every expected hash is pinned in
+`tools/mvp2/regress.sh`; a missing evidence row or a `SKIP` fails the gate.
+
+Not covered, with reasons instead of silence:
+
+- **Keyoapp** — its only archived series is 80 pages / 240 MB in a single
+  chapter; too heavy for a gate. `grabber/registry_test.go` keeps the wiring and
+  the manual run is recorded in `engineering.md` §14.
+- **Profile families that need user state** (`pornhwaz.com` via an enabled
+  `profile-madara`) — enabling a profile mutates `~/.config/manga-downloader/
+  profiles.json`, so it is not something a gate should do implicitly. The
+  command is in `product-results.md`.
