@@ -117,7 +117,12 @@ for host in sorted(want):
     if family and family not in adapter:
         print(f"{host}\tFILTERED\t\t\t\t")
         continue
-    extra = " -r 2 --timeout 60s" if host in ("manwauu.cc", "mangarama.com.ua") else ""
+    # Every row gets the same retry budget: a dropped page is a network fact,
+    # and the comparison is on the archive hash, so retrying cannot hide a real
+    # regression. manwauu.cc needs a longer timeout on top of that.
+    extra = " -r 3 --timeout 3m"
+    if host in ("manwauu.cc", "mangarama.com.ua"):
+        extra = " -r 2 --timeout 60s"
     print(
         f"{host}\t{rec.get('series_url','')}\t{rec.get('chapter','1')}\t"
         f"{rec['cbz_sha256'][:16]}\t{extra}\t{adapter}"

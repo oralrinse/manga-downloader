@@ -1,6 +1,6 @@
 target,goos,artifact,source_path,sha256,bytes
-"Windows x86-64",windows/amd64,manga-downloader-windows-amd64.exe,artifacts/manga-downloader-cbz/mvp2-dist-d186901/windows-amd64/manga-downloader.exe,f41005b0364e3ccd3157cde7147d7b12ef3a43bf09367474d7f45d6d1577b038,28698112
-"Linux x86-64",linux/amd64,manga-downloader-linux-amd64,artifacts/manga-downloader-cbz/mvp2-dist-d186901/linux-amd64/manga-downloader,ce09fae325542e47c1a251e7930054ecb7c6dc2e735bd42577dad0932fd65ce0,27998186
-"Linux arm64",linux/arm64,manga-downloader-linux-arm64,artifacts/manga-downloader-cbz/mvp2-dist-d186901/linux-arm64/manga-downloader,2f2975f97434e5b2c5a4676739ee31bc653681d4ecb4425f8db57b2971428886,26478084
-"verify-cbz Linux x86-64",linux/amd64,verify-cbz,artifacts/manga-downloader-cbz/mvp2-dist-d186901/verify-cbz,838108f510d555a345b89a1f8219585554fc19c8123b5de40dda170107dce961,12959993
-"verify-cbz Windows x86-64",windows/amd64,verify-cbz.exe,artifacts/manga-downloader-cbz/mvp2-dist-d186901/verify-cbz.exe,d4e4fae0f8e94b45e46020efd9e4a85824be9713dc175e2ea5fd55e0659f6577,13419520
+"Windows x86-64",windows/amd64,manga-downloader-windows-amd64.exe,artifacts/manga-downloader-cbz/mvp2-dist-7b4c1fa/windows-amd64/manga-downloader.exe,ea9cc5036c9beacb664ee36ddc0b2e2373d1054b1240b2cc8b36fb253ec6e1d5,28700160
+"Linux x86-64",linux/amd64,manga-downloader-linux-amd64,artifacts/manga-downloader-cbz/mvp2-dist-7b4c1fa/linux-amd64/manga-downloader,ceb850876a01477956d510ba9391ec6410539b507a14fd4051c90217da386c40,27999130
+"Linux arm64",linux/arm64,manga-downloader-linux-arm64,artifacts/manga-downloader-cbz/mvp2-dist-7b4c1fa/linux-arm64/manga-downloader,a13cc5c425d09fb6cf33d428aa6738b9a5a0477b262d38e9bed2430277f750ef,26478492
+"verify-cbz Linux x86-64",linux/amd64,verify-cbz,artifacts/manga-downloader-cbz/mvp2-dist-7b4c1fa/verify-cbz,6b4e631619592395e67b384d12d65474869679837aedc34872a0f058e2d31f03,12959993
+"verify-cbz Windows x86-64",windows/amd64,verify-cbz.exe,artifacts/manga-downloader-cbz/mvp2-dist-7b4c1fa/verify-cbz.exe,5abf172dbbff6cf7c31df50661892949acdf5e5129139388c8dc5da353df7d17,13419520

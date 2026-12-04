@@ -8,17 +8,17 @@ substitute your own.
 
 | target | artifact | size | sha256 |
 |---|---|---:|---|
-| Windows x86-64 | `manga-downloader-windows-amd64.exe` | 28698112 | `f41005b0364e3ccd3157cde7147d7b12ef3a43bf09367474d7f45d6d1577b038` |
-| Linux x86-64 | `manga-downloader-linux-amd64` | 27998186 | `ce09fae325542e47c1a251e7930054ecb7c6dc2e735bd42577dad0932fd65ce0` |
-| Linux arm64 | `manga-downloader-linux-arm64` | 26478084 | `2f2975f97434e5b2c5a4676739ee31bc653681d4ecb4425f8db57b2971428886` |
-| verify-cbz Linux x86-64 | `verify-cbz` | 12959993 | `838108f510d555a345b89a1f8219585554fc19c8123b5de40dda170107dce961` |
-| verify-cbz Windows x86-64 | `verify-cbz.exe` | 13419520 | `d4e4fae0f8e94b45e46020efd9e4a85824be9713dc175e2ea5fd55e0659f6577` |
+| Windows x86-64 | `manga-downloader-windows-amd64.exe` | 28700160 | `ea9cc5036c9beacb664ee36ddc0b2e2373d1054b1240b2cc8b36fb253ec6e1d5` |
+| Linux x86-64 | `manga-downloader-linux-amd64` | 27999130 | `ceb850876a01477956d510ba9391ec6410539b507a14fd4051c90217da386c40` |
+| Linux arm64 | `manga-downloader-linux-arm64` | 26478492 | `a13cc5c425d09fb6cf33d428aa6738b9a5a0477b262d38e9bed2430277f750ef` |
+| verify-cbz Linux x86-64 | `verify-cbz` | 12959993 | `6b4e631619592395e67b384d12d65474869679837aedc34872a0f058e2d31f03` |
+| verify-cbz Windows x86-64 | `verify-cbz.exe` | 13419520 | `5abf172dbbff6cf7c31df50661892949acdf5e5129139388c8dc5da353df7d17` |
 
 Archive verification tool built from the same commit:
-`verify-cbz` (`838108f510d555a345b89a1f8219585554fc19c8123b5de40dda170107dce961`)
-and `verify-cbz.exe` (`d4e4fae0f8e94b45e46020efd9e4a85824be9713dc175e2ea5fd55e0659f6577`).
+`verify-cbz` (`6b4e631619592395e67b384d12d65474869679837aedc34872a0f058e2d31f03`)
+and `verify-cbz.exe` (`5abf172dbbff6cf7c31df50661892949acdf5e5129139388c8dc5da353df7d17`).
 
-Build provenance: commit `d186901` (`d186901a6a7a5e1e3edb20a7237b78233fe64676`), tag stamp `v1.9.9-mvp2`, Go 1.26.5,
+Build provenance: commit `7b4c1fa` (`7b4c1faafa6a6846b953bb8c8b49093c986c6d65`), tag stamp `v1.9.9-mvp2`, Go 1.26.5,
 `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`; all artifacts report
 `vcs.modified=false`. The usage transcripts further down were recorded against
 an earlier candidate; the hash table above is the only description of the
@@ -87,6 +87,23 @@ $out = Join-Path $env:TEMP 'mvp2-out'
 - With the default `-o ./` the archive lands in the current directory.
 - The run writes nothing to `%AppData%`; a freshly bootstrapped profile tree
   stays empty for plain downloads.
+
+**Sites served by a bundled profile need one extra step.** `status` prints
+`profiles 682 total, 1 verified, 1 enabled`: the 682 profiles ship disabled, so a
+fresh install can download from the native adapters and the curated directory
+entries but not from a profile-backed site. Asking for one fails honestly:
+
+```powershell
+& $exe 'https://komiku.org/manga/kingdom/' 1 -o $out
+# Error: site not recognised: no adapter matches "https://komiku.org/manga/kingdom/"
+# Run `manga-downloader sites` to see the recognised domains.
+```
+
+- Check what serves the domain: `& $exe sites | Select-String komiku`.
+- Enable the profile it names, then retry: `& $exe profiles enable <id>`.
+- This is a deliberate default, not a defect: an enabled profile is code-like
+  configuration the user chose, and a fresh binary should not silently run 682 of
+  them.
 
 ### Verify the archive
 
