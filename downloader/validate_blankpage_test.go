@@ -52,3 +52,28 @@ func TestValidateImageKeepsBlankWhitePage(t *testing.T) {
 		t.Fatal("a fully transparent solid was accepted as a page")
 	}
 }
+
+// TestBlankPaperVideoRangeWebP pins the silentquill.net case: golang.org/x/image
+// /webp does not expand the video range (16..235), so a pure-white lossy WebP
+// decodes as 235 and must still count as paper. The looser floor applies to
+// WebP only, and only while the pixel stays neutral, so a tinted card and a
+// darker grey are still refused.
+func TestBlankPaperVideoRangeWebP(t *testing.T) {
+	white := paperImage(t, 640, 960, color.RGBA{0xeb, 0xeb, 0xeb, 0xff})
+	if !blankPaper(white, "webp") {
+		t.Fatal("a video-range white WebP page was not treated as paper")
+	}
+	if blankPaper(white, "png") {
+		t.Fatal("the WebP floor leaked into the PNG path")
+	}
+
+	tinted := paperImage(t, 640, 960, color.RGBA{0xeb, 0xeb, 0xdc, 0xff})
+	if blankPaper(tinted, "webp") {
+		t.Fatal("a tinted solid was treated as paper")
+	}
+
+	darker := paperImage(t, 640, 960, color.RGBA{0xe0, 0xe0, 0xe0, 0xff})
+	if blankPaper(darker, "webp") {
+		t.Fatal("a darker grey solid was treated as paper")
+	}
+}

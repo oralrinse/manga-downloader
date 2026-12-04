@@ -1,9 +1,9 @@
 {
   "artifacts": {
     "catalog-mvp2.json.gz": {
-      "bytes": 547660,
+      "bytes": 547658,
       "path": "docs/mvp2/data/catalog-mvp2.json.gz",
-      "sha256": "44cd9351187cb0d11ae2c6f38391011927bf3c65e68210421f91719a01f35df8"
+      "sha256": "f52943c1902cdc0694b0b382335e76d1a0cd8f289cf2fdd73544a2832ca3e1f4"
     },
     "rating-diff-inventory.csv": {
       "bytes": 413085,
@@ -18,7 +18,7 @@
     "realign-summary.json": {
       "bytes": 1452,
       "path": "docs/mvp2/data/realign-summary.json",
-      "sha256": "3ff8251c608e304b989f3797b7e6fe6898f6cd6bd62a433f66ba08959d2dec21"
+      "sha256": "f70b6e333cdb58301de29d6f3427f95592a26edb2c6db76f058ca4d8b37cfa51"
     },
     "realign.csv": {
       "bytes": 649121,
@@ -26,14 +26,14 @@
       "sha256": "7eb983f073d70f5d21f8d78b48a1efee38ad11244df76a5e311c76ff5fe01f6b"
     },
     "site-identity.csv": {
-      "bytes": 1082912,
+      "bytes": 1083325,
       "path": "docs/mvp2/data/site-identity.csv",
-      "sha256": "7b27c603a1076ecb4a06b577c8daf34ac5ee251164c47bd22547df9b9698d2c0"
+      "sha256": "ce93f5178fe4fb0b96a46ff42a7d8ba4a0684dd368545fe62271855f0b444921"
     },
     "stats.json": {
       "bytes": 12576,
       "path": "docs/mvp2/data/stats.json",
-      "sha256": "982d49e96599e59665c58d1e0f9b6465ce53eb03c55e7e98cd29d3a4f9e026b3"
+      "sha256": "512bc940ba1afd3ca3e2d580958bfe21755cfabb2ba3b8ded9fa5a0da9199163"
     }
   },
   "attempts": 1,
@@ -55,7 +55,7 @@
       "GENERAL": 3039
     }
   },
-  "generated_at": "2026-12-04T04:04:27+00:00",
+  "generated_at": "2026-12-04T05:38:19+00:00",
   "generated_by": "tools/mvp2/data/build_all.py",
   "identity": {
     "identity_groups": 3428,
@@ -84,7 +84,7 @@
     ],
     "total_sites": 3425,
     "universe_domains": 4047,
-    "with_matrix": 269
+    "with_matrix": 272
   },
   "inputs": {
     "alias-groups.csv": {
@@ -106,10 +106,10 @@
       "sha256": "1d21b368ddefdc1dc297485ab659d6401a1abd02c5d9be40763df7d395a1b783"
     },
     "site-test-matrix.csv": {
-      "sha256": "64840cc77116ca5883199c2bca9f0c496a3ecb5b911bfb25b4d17f5ad40b0f7c"
+      "sha256": "86496665f39f0d14f4ffe635ad7eac1573f39bd5633f8808256cc1053495dc66"
     }
   },
-  "matrix_mtime_utc": "2026-12-04T04:04:27.174704+00:00",
+  "matrix_mtime_utc": "2026-12-04T05:38:19.172554+00:00",
   "realign": {
     "misjoin_metrics": {
       "host_not_in_catalog": 107,
@@ -138,18 +138,18 @@
   },
   "schema_version": 1,
   "stats_headline": {
-    "adult_live": 40,
+    "adult_live": 41,
     "adult_sites": 600,
     "alias_sites": 0,
     "blocked_sites": 20,
-    "distinct_cbz_hashes": 235,
-    "distinct_l8_cbz_hashes": 207,
-    "distinct_live_cbz_hashes": 214,
-    "general_live": 167,
+    "distinct_cbz_hashes": 238,
+    "distinct_l8_cbz_hashes": 210,
+    "distinct_live_cbz_hashes": 217,
+    "general_live": 169,
     "general_sites": 2817,
     "historical_sites": 20,
-    "l8_sites": 206,
-    "live_total": 212,
+    "l8_sites": 209,
+    "live_total": 215,
     "total_sites": 3425,
     "unknown_live": 5,
     "unknown_sites": 8,

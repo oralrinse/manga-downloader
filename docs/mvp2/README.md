@@ -16,16 +16,16 @@ with the document that matches your question:
 
 ## Headline
 
-- **286** rows in the canonical matrix, **219 LIVE**, **212 at L8**, **213
+- **289** rows in the canonical matrix, **222 LIVE**, **215 at L8**, **216
   distinct archives** among LIVE rows.
-- **43 new independent sources** across the four evidence rounds of this task,
+- **46 new independent sources** across the five evidence rounds of this task,
   all L8: 27 in `mvp2-20261203`, 7 in `mvp2b-20261203`, 2 in
-  `mvp2c-20261203` and 7 in `mvp2d-20261204`, each proved by two
+  `mvp2c-20261203`, 7 in `mvp2d-20261204` and 3 in `mvp2e-20261204`, each proved by two
   independent CLI runs into separate directories with identical page
   names/counts and identical whole-archive sha256, both `verify-cbz` clean.
 - **3,379 sites closed**, **0 unprocessed**: 1,237 dead, 1,057 no series link,
-  252 blocked, 197 unrecognised, 213 broken rule/adapter,
-  228 LIVE (42 earlier rounds, 119 at L7, 67 at L8), 81 unreachable,
+  252 blocked, 194 unrecognised, 213 broken rule/adapter,
+  231 LIVE (42 earlier rounds, 119 at L7, 70 at L8), 81 unreachable,
   28 no chapters, 28 failed, 22 historical, 21 not reachable,
   11 alias, 5 short chapter, 2 not a site.
 - The 219 LIVE rows are not one round's work: the matrix carries a per-round

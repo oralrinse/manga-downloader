@@ -65,6 +65,20 @@ const (
 	// black. Anything below this floor is still a placeholder.
 	blankPaperColour = 240
 
+	// blankPaperFloorWebP is the floor for lossy WebP. golang.org/x/image/webp
+	// converts YUV with the JPEG formula but does not expand the video range
+	// (16..235), so a page that libwebp renders as pure white decodes as 235
+	// here. Measured on silentquill.net page 3: Pillow reports (255,255,255),
+	// this decoder reports (235,235,235). Keeping the 240 floor would refuse
+	// every legitimate white page on every lossy-WebP site, so WebP gets the
+	// video-range top instead, plus a neutrality check so a tinted card is
+	// still refused.
+	blankPaperFloorWebP = 232
+
+	// blankPaperNeutral is how far the three channels may differ on a WebP
+	// blank page. Only a page with no ink in any channel is legitimately empty.
+	blankPaperNeutral = 8
+
 	// adStripEdge marks a uniform-colour image as an inline advertisement
 	// strip rather than a placeholder page. Some sites (renrensm.com) inject
 	// a thin solid-colour banner between real pages; failing the whole chapter
@@ -321,7 +335,7 @@ func validateImage(data []byte, meta imageContext) error {
 			if float64(cfg.Height) <= placeholderAspect*float64(cfg.Width) {
 				return failPlaceholder(fmt.Sprintf("%s in a %dx%d non-portrait frame, i.e. a site placeholder card", problem, cfg.Width, cfg.Height))
 			}
-			if !blankPaper(img) {
+			if !blankPaper(img, format) {
 				return fail(problem, false)
 			}
 		}
@@ -420,10 +434,15 @@ func uniformImageProblem(img image.Image) string {
 // blankPaper reports whether a uniform image is a plain white page. A scanned
 // empty page is white in every sampled channel, while placeholder cards are
 // grey, coloured or black; transparency never counts as paper.
-func blankPaper(img image.Image) bool {
+func blankPaper(img image.Image, format string) bool {
 	b := img.Bounds()
 	if b.Dx() <= 0 || b.Dy() <= 0 {
 		return false
+	}
+	floor := blankPaperColour
+	neutral := format == "webp"
+	if neutral {
+		floor = blankPaperFloorWebP
 	}
 	for i := 0; i < blankSampleGrid; i++ {
 		x := b.Min.X + (2*i+1)*b.Dx()/(2*blankSampleGrid)
@@ -433,8 +452,23 @@ func blankPaper(img image.Image) bool {
 			if pa < 0xffff {
 				return false
 			}
-			if pr>>8 < blankPaperColour || pg>>8 < blankPaperColour || pb>>8 < blankPaperColour {
+			r8, g8, b8 := int(pr>>8), int(pg>>8), int(pb>>8)
+			if r8 < floor || g8 < floor || b8 < floor {
 				return false
+			}
+			if neutral {
+				lo, hi := r8, r8
+				for _, v := range []int{g8, b8} {
+					if v < lo {
+						lo = v
+					}
+					if v > hi {
+						hi = v
+					}
+				}
+				if hi-lo > blankPaperNeutral {
+					return false
+				}
 			}
 		}
 	}

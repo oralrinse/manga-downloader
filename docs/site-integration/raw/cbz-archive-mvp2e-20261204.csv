@@ -1,0 +1,4 @@
+domain,adapter,cbz_sha256,bytes,archive_name,archive_dir,verify_exit,note
+silentquill.net,nextflight,4066eff0f49ee05b274fdc7f60b641bbd5e50c94dc3942135104be7609147da9,11407272,silentquill.net-4066eff0f49e.cbz,mvp2e-20261204,0,blank-page rule now decodes video-range WebP white as paper
+revivalscans.com,nextflight,6a52541a8ccae6fd0ad0e68197bd962a033db0e639a3a75226e9ff3d4c18d13d,32920438,revivalscans.com-6a52541a8cca.cbz,mvp2e-20261204,0,reader route /read/<series>/<n> added; list starts at 29
+punkrecordz.com,nextflight,a8cbf4f38c4d6c4764aa84e997bcde0878a5368709962930dbbc875ef4a797ca,11573645,punkrecordz.com-a8cbf4f38c4d.cbz,mvp2e-20261204,0,reader drops the /manga prefix; payload slugs are chapter numbers; list starts at 1176

@@ -2503,7 +2503,7 @@ psunicorn.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,psunicor
 pufei.cc,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,pufei.cc,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 pufei.net,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,pufei.net,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 pufei8.com,CLOSED_BLOCKED,lead-sweep,BLOCKED,False,False,0,,pufei8.com,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
-punkrecordz.com,CLOSED_UNRECOGNISED,lead-sweep,UNRECOGNISED,False,False,0,,punkrecordz.com,"Error: site not recognised: no adapter matches ""https://punkrecordz.com/manga/one-piece/"" Run `manga-downloader sites` to see the recognised domains.",QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://punkrecordz.com/manga/one-piece/
+punkrecordz.com,CLOSED_LIVE_L8,canonical,LIVE,True,True,18,a8cbf4f38c4d6c4764aa84e997bcde0878a5368709962930dbbc875ef4a797ca,punkrecordz.com,archived round mvp2e-20261204; raw ledger outranks sweep rows,QUEUED_ELIGIBLE,C2_RULES,GENERAL,nextflight,https://punkrecordz.com/manga/one-piece/
 puremanga.me,DEAD,,,,,,,,,DEAD,-,GENERAL,,
 pururin.to,DEAD,,,,,,,,,DEAD,-,ADULT,,
 pzykosis666hfansub.com,DEAD,,,,,,,,,DEAD,-,ADULT,,
@@ -2627,7 +2627,7 @@ renrensm.org,CLOSED_LIVE,,,,,,,,,CLOSED_LIVE,-,GENERAL,,
 reset-scans.org,DEAD,,,,,,,,,DEAD,-,GENERAL,profile-madara,
 retsu.org,CLOSED_NO_SERIES,sweep-family,NO_SERIES_LINK,False,False,0,,retsu.org,home 200 (5496 bytes) but no /manga|/series|/comic|/webtoon link,QUEUED_ELIGIBLE,C1_FAMILY_PROFILE,GENERAL,,
 revistasequadrinhos.com,DEAD,,,,,,,,,DEAD,-,ADULT,,
-revivalscans.com,CLOSED_UNRECOGNISED,lead-sweep,UNRECOGNISED,False,False,0,,revivalscans.com,"Error: site not recognised: no adapter matches ""https://revivalscans.com/series/beautiful-days/"" Run `manga-downloader sites` to see the recognised domains.",QUEUED_ELIGIBLE,C2_RULES,ADULT,,https://revivalscans.com/series/beautiful-days/
+revivalscans.com,CLOSED_LIVE_L8,canonical,LIVE,True,True,11,6a52541a8ccae6fd0ad0e68197bd962a033db0e639a3a75226e9ff3d4c18d13d,revivalscans.com,archived round mvp2e-20261204; raw ledger outranks sweep rows,QUEUED_ELIGIBLE,C2_RULES,ADULT,nextflight,https://revivalscans.com/series/beautiful-days/
 revolutionscantrad.com,BROKEN,,,,,,,,,BROKEN,-,ADULT,profile-mangareader,
 rewayat.club,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,rewayat.club,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 rezoscan.org,CLOSED_BLOCKED,lead-sweep,BLOCKED,False,False,0,,rezoscan.org,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
@@ -2787,7 +2787,7 @@ siikomik.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,siikomik.
 siikomik.fun,BROKEN,,,,,,,,,BROKEN,-,GENERAL,profile-mangareader,
 siikomik.id,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,discord.com,,QUEUED_ELIGIBLE,C2_RULES,GENERAL,,
 silencescan.com.br,DEAD,,,,,,,,,DEAD,-,ADULT,,
-silentquill.net,CLOSED_UNRECOGNISED,lead-sweep,UNRECOGNISED,False,False,0,,silentquill.net,"Error: site not recognised: no adapter matches ""https://silentquill.net/series/the-slave-reversing-rebel-demon-king-how-a-devil-of-the-weakest-race-builds-a-forbidden-ha/"" Run `manga-downloader sites`",QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://silentquill.net/series/the-slave-reversing-rebel-demon-king-how-a-devil-of-the-weakest-race-builds-a-forbidden-ha/
+silentquill.net,CLOSED_LIVE_L8,canonical,LIVE,True,True,37,4066eff0f49ee05b274fdc7f60b641bbd5e50c94dc3942135104be7609147da9,silentquill.net,archived round mvp2e-20261204; raw ledger outranks sweep rows,QUEUED_ELIGIBLE,C2_RULES,GENERAL,nextflight,https://silentquill.net/series/the-slave-reversing-rebel-demon-king-how-a-devil-of-the-weakest-race-builds-a-forbidden-ha/
 simply-cosplay.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,www.simply-cosplay.com,,QUEUED_ELIGIBLE,C2_RULES,ADULT,,
 simply-hentai.com,CLOSED_UNRECOGNISED,lead-sweep,UNRECOGNISED,False,False,0,,www.simply-hentai.com,"Error: site not recognised: no adapter matches ""https://www.simply-hentai.com/series/sort-commented/"" Run `manga-downloader sites` to see the recognised domains.",QUEUED_ELIGIBLE,C2_RULES,ADULT,,https://www.simply-hentai.com/series/sort-commented/
 sinensisscan.net,DEAD,,,,,,,,,DEAD,-,GENERAL,,

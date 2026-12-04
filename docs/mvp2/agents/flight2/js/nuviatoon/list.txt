@@ -1,0 +1,16 @@
+/_next/static/chunks/133-f2e6c406e3eef32c.js
+/_next/static/chunks/275-d00eda89cc16b6d2.js
+/_next/static/chunks/297-303abe1f163a1dfc.js
+/_next/static/chunks/525-26c629b6cd88c43a.js
+/_next/static/chunks/626-4fec77c37cb04a77.js
+/_next/static/chunks/646-5f24f5a1f31e775a.js
+/_next/static/chunks/726-b2ef17a472809bea.js
+/_next/static/chunks/7f97df1c-1c3c1d922d0f23e7.js
+/_next/static/chunks/980-a73fdd03467b121b.js
+/_next/static/chunks/app/comics/%5Bslug%5D/chapter/%5Bchapter%5D/page-7c4cdcac14ece50e.js
+/_next/static/chunks/app/comics/%5Bslug%5D/page-e5fc7a94f2f2ead7.js
+/_next/static/chunks/app/error-ba60c5f22db36079.js
+/_next/static/chunks/app/layout-034878734f83639e.js
+/_next/static/chunks/main-app-e12546a7228ad27a.js
+/_next/static/chunks/polyfills-42372ed130431b0a.js
+/_next/static/chunks/webpack-ed682566d81365cc.js

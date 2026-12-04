@@ -193,6 +193,24 @@ func nextFlightReaderPath(host, seriesPath string, entry flightChapterEntry) str
 		}
 	case "toongrab.com":
 		return seriesPath + "/chapter-" + url.PathEscape(entry.Number)
+	case "revivalscans.com":
+		// The reader is not under /series/<slug>/: the payload carries only
+		// id+number and the site serves /read/<series-slug>/<number>.
+		if entry.Number != "" {
+			return "/read/" + path.Base(seriesPath) + "/" + url.PathEscape(entry.Number)
+		}
+	case "punkrecordz.com":
+		// The series page lives under /manga/<slug>/ but the reader drops the
+		// /manga prefix; the payload's slug is the chapter number.
+		if entry.slug != "" {
+			return "/" + path.Base(seriesPath) + "/" + url.PathEscape(entry.slug)
+		}
+	case "yurinekoz.com":
+		// Chapter slugs are c-prefixed (cbonus-58-f78ce), so the anchor scan
+		// cannot derive the reader URL and the payload is the only source.
+		if entry.slug != "" {
+			return seriesPath + "/" + url.PathEscape(entry.slug)
+		}
 	}
 	return ""
 }
@@ -235,7 +253,7 @@ func (n *NextFlight) FetchChapter(chapter Filterable) (*Chapter, error) {
 func nextFlightImages(stream, host string) ([]string, error) {
 	key := "images"
 	switch host {
-	case "mangamori.dev", "silentquill.net":
+	case "mangamori.dev", "silentquill.net", "revivalscans.com", "punkrecordz.com", "yurinekoz.com":
 		key = "pages"
 	case "toon-hub.com":
 		key = "panels"

@@ -1,0 +1,14 @@
+host,adapter_if_known,series_url,chapter,expected_sha16,got_sha16,bytes,exit_code,result,note
+manwauu.cc,manwa,https://manwauu.cc/comic/94789,1,73bb582783d22e6f,,,,NOT-RUN,published candidate binary missing
+jjmhw.cc,jjmhw,https://jjmhw.cc/book/1070,1,0c0f369b28845361,,,,NOT-RUN,published candidate binary missing
+flash-manga.net,tcb,https://www.flash-manga.net/manga/genius-archers-streaming/,1,b302db802826ede3,,,,NOT-RUN,published candidate binary missing
+inu-manga.net,tcb,https://www.inu-manga.net/manga/i-became-the-madam-of-the-house/,1,5e58896860e50754,,,,NOT-RUN,published candidate binary missing
+asuratoons.info,nextflight,https://asuratoons.info/manga/my-girlfriend-was-already-fully-trained/,1,0f025824e115d66a,,,,NOT-RUN,published candidate binary missing
+readfairytail.com,readfairy,https://ww9.readfairytail.com/manga/fairy-tail/,545,a045528de5ec0dcd,,,,NOT-RUN,published candidate binary missing
+webtoonoku.org,webtoonoku,https://webtoonoku.org/manhwa/martial-peak/,1,97c5e5b2c0aa3289,,,,NOT-RUN,published candidate binary missing
+tonarinoyj.jp,tonarinoyj,https://tonarinoyj.jp/rss/series/12207421984544055935,1,e5c29cbe155e8bd3,,,,NOT-RUN,published candidate binary missing
+hentaimanga.me,plain-html,https://hentaimanga.me/manga/the-cheat-code-hitter-fucks-them-all/,1,c0d173c4e31bb578,,,,NOT-RUN,published candidate binary missing
+manhwabuddy.com,tcb,https://manhwabuddy.com/manhwa/inside-my-sister-in-law/,1,d1a535b82df0ab92,,,,NOT-RUN,published candidate binary missing
+mangadrama.com,plain-html,https://mangadrama.com/manga/shark/,1,087a79c1c0a2d882,,,,NOT-RUN,published candidate binary missing
+zazamanga.com,tcb,https://www.zazamanga.com/manga/confessional-sex,1,4419cfeb7456e594,,,,NOT-RUN,published candidate binary missing
+
