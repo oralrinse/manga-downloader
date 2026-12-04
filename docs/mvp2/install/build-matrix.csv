@@ -1,6 +1,6 @@
 target,goos,artifact,source_path,sha256,bytes
-"Windows x86-64",windows/amd64,manga-downloader-windows-amd64.exe,artifacts/manga-downloader-cbz/mvp2-dist-9e4a74a/windows-amd64/manga-downloader.exe,ee5b17227163141ea09302b2f9055efb1acc4212b2083d68b0e05aa46bc448c9,28695040
-"Linux x86-64",linux/amd64,manga-downloader-linux-amd64,artifacts/manga-downloader-cbz/mvp2-dist-9e4a74a/linux-amd64/manga-downloader,c393facbe3939b5b63a569ed85aeafe6d4eed36cbcca58260459b8bcb8a34567,27988961
-"Linux arm64",linux/arm64,manga-downloader-linux-arm64,artifacts/manga-downloader-cbz/mvp2-dist-9e4a74a/linux-arm64/manga-downloader,380ab8bb3c04d1d33ebd470404dbef2ab6b479c5c3e0fa8e7573acb4b1d2d2d9,26476875
-"verify-cbz Linux x86-64",linux/amd64,verify-cbz-linux-amd64,artifacts/manga-downloader-cbz/mvp2-dist-9e4a74a/verify-cbz,7d62c4fcab8cf6b52ece70f562c6bda71532a04baf7edd7d27393c781b5f6392,12959993
-"verify-cbz Windows x86-64",windows/amd64,verify-cbz-windows-amd64.exe,artifacts/manga-downloader-cbz/mvp2-dist-9e4a74a/verify-cbz.exe,e1412e3028375cf4b78461e727aa2d99d5e1359a6eae2882530bc34b26501157,13419520
+"Windows x86-64",windows/amd64,manga-downloader-windows-amd64.exe,artifacts/manga-downloader-cbz/mvp2-dist-43417d4/windows-amd64/manga-downloader.exe,76599ec498e393f6fc1cfbfe3a7048a73eb24278e45f537a06b9a4f76e57e4ca,28697088
+"Linux x86-64",linux/amd64,manga-downloader-linux-amd64,artifacts/manga-downloader-cbz/mvp2-dist-43417d4/linux-amd64/manga-downloader,384430e4a5c902a623ddbbd8f4307fe57607ce540c2368eca30b6e425efd7042,27997804
+"Linux arm64",linux/arm64,manga-downloader-linux-arm64,artifacts/manga-downloader-cbz/mvp2-dist-43417d4/linux-arm64/manga-downloader,2767142a7789051c0b272997be81fd3881d2e4841f14a927cbb419dcc2504507,26477438
+"verify-cbz Linux x86-64",linux/amd64,verify-cbz-linux-amd64,artifacts/manga-downloader-cbz/mvp2-dist-43417d4/verify-cbz,8712db29f2c82aec2f1c2f5c8c72ee1647a11513df8a3d0baa06ef85c02cfed6,12959993
+"verify-cbz Windows x86-64",windows/amd64,verify-cbz-windows-amd64.exe,artifacts/manga-downloader-cbz/mvp2-dist-43417d4/verify-cbz.exe,42c934e00dfaa1917460b2ae346b3c2650a3e022033da66fda054d6d4b9325b3,13419520

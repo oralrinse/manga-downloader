@@ -1,53 +1,46 @@
-# Release-candidate acceptance — `9e4a74a`, tag `v1.9.6-mvp2`
+# Release-candidate acceptance — `43417d4`, tag `v1.9.7-mvp2`
 
 Artifacts built from the shipped commit by `tools/mvp2/package/build.sh` from an
-independent clone; every binary reports `vcs.revision=9e4a74a…`,
+independent clone; every binary reports `vcs.revision=43417d4c3f751d2ab38011d3f719182ff0b35cdd`,
 `vcs.modified=false`, `-trimpath`, `-tags=nodynamic`, `CGO_ENABLED=0`.
 
 | target | bytes | sha256 |
 |---|---:|---|
-| linux/amd64 | 27,988,961 | `c393facbe3939b5b63a569ed85aeafe6d4eed36cbcca58260459b8bcb8a34567` |
-| linux/arm64 | 26,476,875 | `380ab8bb3c04d1d33ebd470404dbef2ab6b479c5c3e0fa8e7573acb4b1d2d2d9` |
-| windows/amd64 | 28,695,040 | `ee5b17227163141ea09302b2f9055efb1acc4212b2083d68b0e05aa46bc448c9` |
-| verify-cbz linux/amd64 | 12,959,993 | `7d62c4fcab8cf6b52ece70f562c6bda71532a04baf7edd7d27393c781b5f6392` |
-| verify-cbz windows/amd64 | 13,419,520 | `e1412e3028375cf4b78461e727aa2d99d5e1359a6eae2882530bc34b26501157` |
+| linux/amd64 | 27,997,804 | `384430e4a5c902a623ddbbd8f4307fe57607ce540c2368eca30b6e425efd7042` |
+| linux/arm64 | 26,477,438 | `2767142a7789051c0b272997be81fd3881d2e4841f14a927cbb419dcc2504507` |
+| windows/amd64 | 28,697,088 | `76599ec498e393f6fc1cfbfe3a7048a73eb24278e45f537a06b9a4f76e57e4ca` |
+| verify-cbz linux/amd64 | 12,959,993 | `8712db29f2c82aec2f1c2f5c8c72ee1647a11513df8a3d0baa06ef85c02cfed6` |
+| verify-cbz windows/amd64 | 13,419,520 | `42c934e00dfaa1917460b2ae346b3c2650a3e022033da66fda054d6d4b9325b3` |
 
-Published to `artifacts/manga-downloader-cbz/mvp2-dist-9e4a74a/` with
-`linux-amd64/`, `linux-arm64/`, `windows-amd64/` and the shipped names, so both
-this file's hashes and `build.log` verify in place.
+Published to `artifacts/manga-downloader-cbz/mvp2-dist-43417d4/` as **real
+copies** under both the subdirectory and the shipped name (the previous
+candidate used symlinks, which Windows reads as zero-byte files), so both this
+table and `sha256sums.txt` verify in place.
 
-## Clean environment, Linux/amd64
+## What this candidate fixes
 
-`env -i HOME=/tmp/clean7/home PATH=/usr/bin:/bin`, cwd `/tmp/clean7/work` — no
-repo, no `/tmp` history, no config, no profile store.
+Two defects found by the Windows acceptance run in
+`docs/mvp2/agents/codex/win/defects.md`:
 
-| check | result |
-|---|---|
-| `--version` | exit 0, `Version: 9e4a74a (v1.9.6-mvp2)` (the upstream update check reports 28.0.0; cosmetic) |
-| `sites` | exit 0, table prints (no matrix file → identified sites only) |
-| download `clanmanhwa.com` ch.1 | exit 0, `Selected 1 of 45 listed chapter(s): 1`, saved one CBZ |
-| whole-archive sha256 | `8516573f6bcf4e19…` — identical to the promoted evidence |
-| `verify-cbz` | `OK` |
-| config written into `HOME` | none (`find $HOME -mindepth 1` → 0 entries) |
+- `-x/--proxy` is now a persistent flag and `search` applies it.
+- a rendered `-t` template is sanitised segment by segment, so illegal literal
+  characters can no longer reach the filesystem.
 
-## Clean environment, Windows/amd64 (native, not WSL)
-
-Run from PowerShell with a throwaway `USERPROFILE`:
+## Windows/amd64, native run of the shipped name
 
 | check | result |
 |---|---|
-| `--version` | `Version: 9e4a74a (v1.9.6-mvp2)` |
-| download `clanmanhwa.com` ch.1 | exit 0, one CBZ |
-| whole-archive sha256 | `8516573f6bcf4e19…` — byte-identical to the Linux build |
-| native `verify-cbz.exe` | `OK` |
-
-The only stderr line was the update check (`403 API rate limit exceeded` from
-GitHub), which is the client's own optional version probe, not the download.
+| `manga-downloader-windows-amd64.exe --version` | banner prints (`Version: 43417d4 (v1.9.7-mvp2)` in the version block) |
+| `search "女友是触手怪" --site zaimanhua -n 1 -x http://127.0.0.1:10808` | **exit 0**, hit `https://manhua.zaimanhua.com/details/81759` — the flag the previous candidate rejected |
+| download with `-t '{{.Series}} 😀 :*? {{.Number}}'` | **exit 0**, one file `女友是触手怪 😀 ;_¿ 1.cbz` (7,577,330 B), no residue |
+| download with the default template | exit 0, one CBZ |
 
 ## Not exercised on this candidate
 
-- linux/arm64: built and statically linked, **not executed** — this machine has
-  no aarch64 hardware and no qemu/binfmt handler.
-- Profile activation, BAC browser rendering, `--convert-images`, `--allow-partial`
-  and the interrupt path (exit 130): unchanged by this round and covered by the
-  earlier candidate's acceptance, not re-run here.
+- linux/arm64: built and statically linked, **not executed** — no aarch64
+  hardware and no qemu/binfmt handler on this machine.
+- Profile activation, BAC rendering, `--convert-images`, `--allow-partial` and
+  the interrupt path (exit 130): unchanged by this round, covered by earlier
+  candidates, not re-run here.
+- The full 41-check Windows matrix was run against `9e4a74a`; this candidate
+  re-ran only the checks its changes could affect.

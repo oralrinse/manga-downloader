@@ -19,6 +19,7 @@ import argparse
 import hashlib
 import pathlib
 import re
+import re
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -56,12 +57,26 @@ def main():
 
     rc = pathlib.Path(args.rc)
     archive_name = args.archive_name or f"mvp2-dist-{args.rev}"
+    # build-info.txt is written by the build itself and carries the exact
+    # revision the binaries embed; a stale build log from an earlier candidate
+    # would otherwise be silently accepted (it happened once).
     full_rev = None
-    for line in pathlib.Path(args.build_log).read_text(encoding="utf-8").splitlines():
-        if line.startswith("revision: "):
-            full_rev = line.split(": ", 1)[1].strip()
+    info = rc / "build-info.txt"
+    if info.exists():
+        m = re.search(r"revision ([0-9a-f]{7,40})", info.read_text(encoding="utf-8"))
+        if m:
+            full_rev = m.group(1).strip()
+    if not full_rev:
+        for line in pathlib.Path(args.build_log).read_text(encoding="utf-8").splitlines():
+            if line.startswith("revision: "):
+                full_rev = line.split(": ", 1)[1].strip()
     if not full_rev:
         sys.exit(f"{args.build_log}: no revision line")
+    if not full_rev.startswith(args.rev):
+        sys.exit(
+            "%s: revision %s does not match --rev %s (stale build log?)"
+            % (info if info.exists() else args.build_log, full_rev, args.rev)
+        )
 
     # Every artifact is re-hashed from the directory we are about to document.
     rows = []
