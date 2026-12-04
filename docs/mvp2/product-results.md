@@ -64,7 +64,7 @@ $ manga-downloader <series> 3-5,9 …
 Selected 3 of 25 listed chapter(s): 3, 4, 5
 $ manga-downloader <series> 99 …
 No chapters found for the specified ranges "99": the series lists 25 chapter(s), 1..24
-$ echo $?
+$ $LASTEXITCODE   # PowerShell; echo $? is the POSIX shell equivalent
 1
 ```
 

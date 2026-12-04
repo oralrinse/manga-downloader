@@ -22,18 +22,24 @@ Grab the binary for your system from the [releases section][releases], then
 point it at a manga's index page and tell it which chapters you want:
 
 ~~~bash
+# Linux / macOS
 manga-downloader https://mangadex.org/title/a1c7c817-4e59-43b7-9365-09675a149a6f/one-piece 1-10
 ~~~
 
-That's it — you get `One Piece 0001 - Romance Dawn.cbz` and nine more files in
-the current folder. Everything below is optional refinement.
+~~~powershell
+# Windows (PowerShell): the shipped file name, and `.\` because it is not on PATH
+.\manga-downloader-windows-amd64.exe https://mangadex.org/title/a1c7c817-4e59-43b7-9365-09675a149a6f/one-piece 1-10
+~~~
+
+That's it — the CBZ files land in the current folder (use `-o` to pick another
+directory). Everything below is optional refinement.
 
 ## What you get
 
 - **One self-contained binary.** No runtime, no dependencies, no config file.
-- **[62 adapters](#supported-sites)**: 55 site-specific implementations, three
+- **[63 adapters](#supported-sites)**: 56 site-specific implementations, three
   generic runtimes and four declarative profile families, from big aggregators
-  to small scanlation groups.
+  to small scanlation groups (`status` prints the exact split for a build).
 - **Chapter ranges** like `1,3,5-10` — download exactly what you're missing.
 - **CBZ or plain folders** of images (`--format raw`).
 - **E-reader friendly**: AVIF pages are converted to JPEG automatically, so

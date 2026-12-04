@@ -33,7 +33,7 @@ file. Copy it anywhere (e.g. `%LOCALAPPDATA%\Programs\manga-downloader\`) and
 run it from PowerShell:
 
 ```powershell
-$d   = 'H:\PersonalComputerSoftware\Code\artifacts\manga-downloader-cbz\mvp2-dist'
+$d   = $PWD  # the folder holding the two downloaded executables
 $exe = Join-Path $d 'manga-downloader-windows-amd64.exe'
 & $exe --help
 & $exe --version
@@ -54,13 +54,15 @@ Inspect what the binary can reach before downloading anything:
 
 ```powershell
 & $exe catalog stats     # embedded catalogue: schema, digest, 3627 sites
-& $exe sites             # 57 site adapters compiled into this build
+& $exe sites             # supported-site rows this build can describe
 & $exe search '女友是触手怪' --site zaimanhua -n 5
 ```
 
 `catalog stats` and `sites` describe different things: the catalogue is a
-static index of 3627 known sites, while `sites` lists the 62 adapters this
-binary can actually drive.
+static index of 3627 known sites, while `sites` lists catalog rows and
+`status` names the 63 adapters this binary carries (59 native plus four
+declarative profile families). Without the evidence matrix, the rows are
+identified rather than verified.
 
 ### Proxy
 
@@ -93,8 +95,8 @@ both Linux and Windows (flags: `-min-pages N`, default 3; `-allow-avif`). On
 Windows, run it natively against the produced archive:
 
 ```powershell
-$v   = Join-Path $d 'verify-cbz-windows-amd64.exe'
-$out = Join-Path $d 'clean-run\out'
+$v   = Join-Path $d 'verify-cbz.exe'
+$out = Join-Path $env:TEMP 'mvp2-out'
 $cbz = (Get-ChildItem $out -Filter *.cbz | Select-Object -First 1).FullName
 & $v $cbz
 # OK   H:\...\clean-run\out\女友是触手怪 1 - 第01话 女友的身体裂开了.cbz
