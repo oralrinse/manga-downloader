@@ -41,10 +41,10 @@ with the document that matches your question:
 - Builds: reproducible from independent clones, `-trimpath`, `vcs.modified=false`;
   clean-environment acceptance on Linux/amd64 and Windows/amd64; **arm64 is
   build-only** (no hardware to run it).
-- Release candidate `v1.9.4-mvp2` is built from `af36414` and documented in
-  `install/`; the shipped tree `d7db486` differs from it only in documentation
-  (`git diff --stat af36414 d7db486 -- '*.go'` is empty). Two independent builds
-  produced identical hashes for all five artifacts.
+- The current release candidate is `v1.9.6-mvp2`, built from `9e4a74a` and
+  documented in section 15 of `install/install-verification.md`; it contains this
+  round's Flight decoder, `nextflight` adapter and Madara chapter-API paging.
+  Earlier candidates keep their own sections, so no published hash is replaced.
 
 ## How to reproduce the numbers
 
