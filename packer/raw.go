@@ -38,6 +38,13 @@ func SaveRaw(ctx context.Context, dirname string, files []File, progress func(pa
 		return err
 	}
 
+	// A template may legitimately put chapters in a subdirectory
+	// (`-t '{{.Series}}/{{.Number}}'`), so create the parent of the target
+	// directory before the temp directory is made next to it.
+	if err := os.MkdirAll(filepath.Dir(dirname), 0o755); err != nil {
+		return err
+	}
+
 	tmpDir, err := os.MkdirTemp(filepath.Dir(dirname), "."+filepath.Base(dirname)+".part-*")
 	if err != nil {
 		return err

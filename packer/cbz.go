@@ -57,6 +57,13 @@ func archiveCBZ(ctx context.Context, filename string, files []File, comment stri
 	}
 
 	dir := filepath.Dir(filename)
+	// A template may legitimately put chapters in a subdirectory
+	// (`-t '{{.Series}}/{{.Number}}'`), so create the parent before writing
+	// the temp file; without this the documented template shape fails at
+	// creation time on every platform.
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
 	tmp, err := os.CreateTemp(dir, "."+filepath.Base(filename)+".part-*")
 	if err != nil {
 		return err
