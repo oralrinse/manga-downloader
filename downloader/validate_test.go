@@ -155,6 +155,15 @@ func TestValidateImageRejectsPlaceholders(t *testing.T) {
 		}
 	}
 
+	// A grey solid is the placeholder shape; a white one is a real empty page
+	// (readfairytail.com serves those), so the two are separated here.
+	grey := image.NewNRGBA(image.Rect(0, 0, testPageW, testPageH))
+	for y := 0; y < testPageH; y++ {
+		for x := 0; x < testPageW; x++ {
+			grey.SetNRGBA(x, y, color.NRGBA{R: 0xd0, G: 0xd0, B: 0xd0, A: 0xff})
+		}
+	}
+
 	transparent := image.NewNRGBA(image.Rect(0, 0, testPageW, testPageH))
 
 	cases := []struct {
@@ -166,7 +175,7 @@ func TestValidateImageRejectsPlaceholders(t *testing.T) {
 		{"32x32 icon", encodePNG(t, image.NewNRGBA(image.Rect(0, 0, 32, 32))), "placeholder-sized"},
 		{"64x64 webp fixture", tinyWebP(t), "placeholder-sized"},
 		{"32x32 avif fixture", tinyAVIF(t), "placeholder-sized"},
-		{"solid white page", encodePNG(t, solid), "uniform-colour placeholder"},
+		{"solid grey page", encodePNG(t, grey), "uniform-colour placeholder"},
 		{"fully transparent page", encodePNG(t, transparent), "fully transparent"},
 	}
 	for _, c := range cases {
@@ -179,6 +188,13 @@ func TestValidateImageRejectsPlaceholders(t *testing.T) {
 				t.Errorf("error = %q, want it to contain %q", err, c.want)
 			}
 		})
+	}
+
+	// A pure white page is a legitimate empty page, not a placeholder: the
+	// site cannot be blamed for a chapter that contains one (see
+	// TestValidateImageKeepsBlankWhitePage for the full rule).
+	if err := ValidateImage(encodePNG(t, solid), "image/png"); err != nil {
+		t.Fatalf("a solid white page must be accepted, got %v", err)
 	}
 
 	// The checks must not become a size floor that rejects real pages: a
