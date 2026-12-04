@@ -11,12 +11,12 @@ substitute your own.
 | Windows x86-64 | `manga-downloader-windows-amd64.exe` | 28697088 | `03eb283a7cd1ae0701eec0335053de73d814a14c2b857d973535d7e593e8a323` |
 | Linux x86-64 | `manga-downloader-linux-amd64` | 27997836 | `83f85d1ff6d2d8d0d6ed28d782d1dfe413c932753fcfffbd43d81964a798f624` |
 | Linux arm64 | `manga-downloader-linux-arm64` | 26477366 | `54385c25ac8b54cae035bd7b6cd8d0f66197a3c6eb74599ade5f9cca54ace088` |
-| verify-cbz Linux x86-64 | `verify-cbz-linux-amd64` | 12959993 | `8dcda62c69a958a11843378f42fc0d3c6c84ac04e156bad22bfa14d2c0b6cc9e` |
-| verify-cbz Windows x86-64 | `verify-cbz-windows-amd64.exe` | 13419520 | `0fbbd58a41c04c87a5a3913286b8c69396952bdef616465382cf1c63fb823507` |
+| verify-cbz Linux x86-64 | `verify-cbz` | 12959993 | `8dcda62c69a958a11843378f42fc0d3c6c84ac04e156bad22bfa14d2c0b6cc9e` |
+| verify-cbz Windows x86-64 | `verify-cbz.exe` | 13419520 | `0fbbd58a41c04c87a5a3913286b8c69396952bdef616465382cf1c63fb823507` |
 
 Archive verification tool built from the same commit:
-`verify-cbz-linux-amd64` (`8dcda62c69a958a11843378f42fc0d3c6c84ac04e156bad22bfa14d2c0b6cc9e`)
-and `verify-cbz-windows-amd64.exe` (`0fbbd58a41c04c87a5a3913286b8c69396952bdef616465382cf1c63fb823507`).
+`verify-cbz` (`8dcda62c69a958a11843378f42fc0d3c6c84ac04e156bad22bfa14d2c0b6cc9e`)
+and `verify-cbz.exe` (`0fbbd58a41c04c87a5a3913286b8c69396952bdef616465382cf1c63fb823507`).
 
 Build provenance: commit `119734f` (`119734fff082a2871ebb587ac08bd3ae9b8ffb3f`), tag stamp `v1.9.8-mvp2`, Go 1.26.5,
 `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`; all artifacts report
@@ -177,7 +177,7 @@ profiles, no such file is created; the clean-env run left `$HOME` empty.
 
 | symptom | meaning / fix |
 |---|---|
-| `Site not recognised` and exit 1 | The URL does not match any of the 62 adapters. Check `sites`. |
+| `Site not recognised` and exit 1 | The URL does not match any adapter in this build (`status` prints how many it carries). Check `sites`. |
 | `Errors testing site (a site may be down):` followed by a resolver/`blocked host` message, then `Site not recognised`, exit 1 | The host could not be reached or resolves to a blocked address; the site probe failed before adapter selection. |
 | `Get "…": net/http: TLS handshake timeout` | Network/proxy problem, not an archive problem. Retry, or set `-x`. |
 | `no results (1 providers searched)` and exit 0 | The catalogue has no match for that query on that site; not an error. |
@@ -213,7 +213,7 @@ was re-run the same way; see `install-verification.md` §12):
 | `--help` | 0 | 80-line help |
 | `--version` | 0 | `b6180b0 (v1.9.1-mvp2)` |
 | `catalog stats` | 0 | schema v1, 3627 sites, digest printed |
-| `sites` | 0 | 62 adapters |
+| `sites` | 0 | site rows, not adapters |
 | `search` | 0 | found `https://manhua.zaimanhua.com/details/81759` |
 | download ch. 1 | 0 | 7577330-byte CBZ, 5 pages |
 | `verify-cbz` | 0 | `OK` |

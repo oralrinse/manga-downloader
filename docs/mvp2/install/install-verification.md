@@ -581,6 +581,11 @@ Two defects found by the Windows acceptance run in
 - The full 41-check Windows matrix was run against `9e4a74a`; this candidate
   re-ran only the checks its changes could affect.
 
+> Sections 1–15 are transcripts of earlier candidates and keep the names and
+> directories those candidates shipped (`mvp2-dist/`, `verify-cbz-windows-amd64.exe`,
+> `clean-run/`). The artefacts published from section 16 on use the plain names
+> `verify-cbz` and `verify-cbz.exe`; use the table at the top of `install.md`.
+
 ## 16. Release candidate `119734f`
 
 Built from `119734fff082a2871ebb587ac08bd3ae9b8ffb3f` (tag `v1.9.8-mvp2`) by

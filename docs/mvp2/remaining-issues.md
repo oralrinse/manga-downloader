@@ -210,3 +210,10 @@ None of these blocks the local delivery. For a public release:
     hosts answer 403 or reset connections when fetched in a burst, so they stay
     recorded as walls rather than defects; `yaoflix.fit` has no DNS and the
     working entry point is `yaoflix.nl`.
+
+24. **A white empty page was treated as a placeholder** (fixed in this tree).
+    `readfairytail.com` chapter 1 carries one plain white page; the validator
+    called it a placeholder and the chapter was refused. A fully opaque solid at
+    or above 240 in every channel is now accepted as a blank page; grey,
+    saturated, black and transparent solids are still refused. Re-run
+    `downloader/validate_blankpage_test.go` if the rule changes again.

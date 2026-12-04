@@ -50,7 +50,7 @@ directory). Everything below is optional refinement.
 
 ## Supported sites
 
-Manga Downloader ships **62 adapters** today: 55 site-specific ones, plus
+Manga Downloader ships **63 adapters** today: 56 site-specific ones, plus
 `plain-html` (CSS-selector table), `tcb` (domain-agnostic Madara) and four
 declarative profile families (madara, mangareader, mangathemesia, foolslide).
 The list below is the upstream site list this client grew from, kept because
@@ -427,7 +427,7 @@ downloadable:
 ~~~bash
 manga-downloader status                 # catalog / adapters / profiles / search
 manga-downloader catalog stats          # 3,627 sites / 4,802 rules / 65 repos
-manga-downloader sites                  # 292 catalog rows, 62 adapters
+manga-downloader sites                  # catalog rows (no adapter count)
 manga-downloader sites --content-rating all --status verified
                                         # filters: rating, status, language, adapter
 manga-downloader profiles list          # 682 candidates, 0 enabled by default

@@ -164,6 +164,16 @@ rather than archive what it got. `grabber/tcb.go` now counts pages that fail to
 fetch, fail to parse, or parse to zero images and returns
 `chapter %q: N of M reader page(s) could not be read; refusing to archive a chapter with missing pages`.
 
+### What the validator accepts and refuses
+
+A page is refused as a site-side placeholder only when it cannot be a page:
+a solid grey, coloured or black image, a fully transparent one, a
+"placeholder-sized" one (an edge under 64 px), a banner-shaped strip spliced
+into the page list, or an image whose bytes do not decode. A **plain white
+page is a page** — real chapters contain empty pages between scenes, and
+`readfairytail.com` chapter 1 was refused for exactly that reason before this
+rule was separated out.
+
 ## 8. Site coverage added for real users
 
 - **MANWA** (`manwauu.cc`, `manwadz.cc`, `manwali.cc`, `manwari.cc`, `mwuu.cc`):

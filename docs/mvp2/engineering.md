@@ -476,3 +476,27 @@ name a Windows user is most likely to double-click was unusable while the
 hashes all still verified (they were computed through the link). The three
 friendly names are now real copies, and `sha256sum -c` still passes on the
 subdirectory paths. A future packaging change should create copies, not links.
+
+## 12. A legitimate blank page was being refused (`18b`, in this tree)
+
+`downloader/validate.go` classifies a solid-colour image as a site-side
+placeholder. Until now every portrait solid was fatal, which is correct for a
+grey "not available" card but wrong for a page that is simply empty: Fairy Tail
+chapter 1 on `readfairytail.com` contains one plain white page in the middle of
+46 real ones, and the chapter was refused whole — the page-2 rejection was
+recorded in the recovery round as an external quirk and left there.
+
+The Windows edge-case audit surfaced it again (a white page in a Guya chapter),
+so the rule now separates the two cases: `blankPaper` samples the same 12x12
+grid and treats a fully opaque solid whose every channel is at or above
+`blankPaperColour = 240` as a legitimate blank page; grey, saturated, black and
+any transparent solid stay hard failures. The card and strip rules are
+untouched, so `nyxscans.com` cards and `renrensm.com` strips behave as before.
+
+Verified end to end: `readfairytail.com/manga/fairy-tail` chapter 1 now saves a
+CBZ of 83 entries, `verify-cbz OK`, and two independent runs produce the same
+whole-archive sha256 `d15a6fed932a75a709ccf7ebc61cf5ec3454dd57741e55ddaac1ff0e652f1186`.
+Tests: new `downloader/validate_blankpage_test.go` (white and near-white
+accepted, light grey still fatal, transparent refused) and
+`downloader/validate_test.go` updated — its old "solid white page is a
+placeholder" expectation was the behaviour being corrected.
