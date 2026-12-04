@@ -67,6 +67,11 @@ run the normal download command on the result URL to identify and fetch it.`,
 		if searchTimeout < time.Second || searchTimeout > 5*time.Minute {
 			return errors.New("timeout must be between 1s and 5m")
 		}
+		// The root help promises the proxy is used for all requests; search
+		// makes requests, so it must honour the flag instead of ignoring it.
+		if err := applyProxy(); err != nil {
+			return err
+		}
 		set, err := profile.Active()
 		if err != nil {
 			return err

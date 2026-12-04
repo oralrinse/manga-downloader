@@ -178,6 +178,17 @@ fetch, fail to parse, or parse to zero images and returns
 
 ## 9. What this MVP-2 deliberately did **not** do
 
+- Output names are sanitised for every platform, including the user's
+  template **literal** text: `-t '{{.Series}}: {{.Title}}'` no longer puts a
+  colon (or `* ? < > | "`) into a file name and fail at creation time. A
+  Windows-native acceptance run found that only the substituted parts used to be
+  sanitised, so a literal in the template could reach the filesystem and leave a
+  zero-byte residue; the rendered path is now sanitised segment by segment, with
+  `..` refused so a template cannot escape the output directory.
+- `-x/--proxy` is a persistent flag: `search` accepts and applies it, instead of
+  rejecting it with `unknown shorthand flag: 'x' in -x` while the root help
+  promised it was "used for all requests". The config-file proxy remains
+  download-scoped; on `search` the flag is the only source.
 - No universal search. `SEARCH` says `yes`/`no`/`unknown` per site because only
   some adapters implement it; a fake "search everything" would be worse than an
   honest column.

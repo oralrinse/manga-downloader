@@ -36,8 +36,41 @@ func NewFilenameFromTemplate(templ string, parts FilenameTemplateParts) (string,
 
 	buffer := new(bytes.Buffer)
 	err = tmpl.Execute(buffer, parts)
+	if err != nil {
+		return "", err
+	}
 
-	return buffer.String(), err
+	// The template's *literal* text is user input too: `-t '{{.Series}}: {{.Title}}'`
+	// would otherwise put a colon (or `*`, `?`, `<`, `>`, `|`) straight into a
+	// file name and fail at creation time on Windows only, leaving a
+	// zero-byte residue behind. Sanitising the rendered result - rather than
+	// only the substituted parts - closes that hole while still allowing
+	// templates that create a subdirectory per series.
+	return SanitizeFilenamePath(buffer.String()), nil
+}
+
+// SanitizeFilenamePath sanitises every segment of a rendered file-name
+// template and rejoins them with "/". Each segment goes through
+// SanitizeFilename, so an illegal character anywhere in the template can no
+// longer reach the filesystem; ".." and "." segments are dropped so a template
+// cannot escape the output directory, and empty segments collapse.
+func SanitizeFilenamePath(rendered string) string {
+	normalised := strings.ReplaceAll(rendered, "\\", "/")
+	var segments []string
+	for _, segment := range strings.Split(normalised, "/") {
+		if segment == "" || segment == "." || segment == ".." {
+			continue
+		}
+		segment = strings.TrimSpace(SanitizeFilename(segment))
+		if segment == "" {
+			continue
+		}
+		segments = append(segments, segment)
+	}
+	if len(segments) == 0 {
+		return "untitled"
+	}
+	return strings.Join(segments, "/")
 }
 
 // NewChapterFileTemplateParts returns a new FilenameTemplateParts from a title and a chapter

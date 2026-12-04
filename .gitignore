@@ -35,3 +35,6 @@ docs/mvp2/agents/**/raw/
 docs/mvp2/agents/nextflight/runs/
 docs/mvp2/agents/nextflight/proof/
 docs/mvp2/agents/*/bin/
+
+# local Codex handover prompts and run logs
+.codex-prompts/

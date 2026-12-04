@@ -427,7 +427,43 @@ added from the T2 batch (`hentaimanga.me`, `fliptru.com.br`).
 - Two candidates refused rather than forced: `rocksmanga.com` (a genuinely
   2-page chapter, below the 3-page floor) and `toongrab.com` (`Flight chapter list
   is incomplete: 20 payload entries, 32 visible chapter anchors, 12 unmatched`).
-- `gen_matrix.py` — 285 rows / 218 LIVE / 211 L8 / 212 distinct CBZ; `ledger.py` —
-  3,379 rows, 0 unprocessed, 227 live, 66 at L8; `data/build_all.py` plus
+- `gen_matrix.py` — 286 rows / 219 LIVE / 212 L8 / 213 distinct CBZ; `ledger.py` —
+  3,379 rows, 0 unprocessed, 228 live, 67 at L8; `data/build_all.py` plus
   `verify_claims.py` — `all checks passed`; `report_numbers.py` — round
-  `mvp2d-20261204`, 6 downloads, 6 L8, 199 pages, 63,316,530 bytes.
+  `mvp2d-20261204`, 7 downloads, 7 L8, 260 pages, 75,147,964 bytes.
+
+### The Windows acceptance run's two defects
+
+`docs/mvp2/agents/codex/win/` records a Windows-native walk of the shipped
+candidate (41 PASS / 3 FAIL / 1 NOT-TESTED). Two of the failures were code
+defects and are fixed:
+
+- `cmd/root.go:910` registered `-x/--proxy` with `rootCmd.Flags()`, a *local*
+  flag, so `search` rejected it (`unknown shorthand flag: 'x' in -x`) even
+  though the root help calls it "used for all requests", and `cmd/search.go`
+  never applied a proxy at all. The flag is now persistent, and the apply path
+  is a single `applyProxy()` helper called by both `runRoot` and `search`.
+  Tests: `cmd/search_proxy_test.go` (flag binds from a subcommand, an
+  unsupported scheme is refused, no flag is a no-op).
+- `packer/filename.go` sanitised only the substituted template *parts*, so a
+  literal `:*?` typed into `-t` reached file creation, failed with Windows'
+  `The parameter is incorrect` and left a zero-byte residue. `NewFilenameFromTemplate`
+  now sanitises the rendered path segment by segment (`SanitizeFilenamePath`,
+  which also drops `.`/`..`). Tests: `packer/filename_path_test.go` (literal
+  text sanitised, subdirectories preserved, escapes refused, all-illegal
+  fallback). Verified on Windows: `-t '{{.Series}} 😀 :*? {{.Number}}'` now
+  writes `女友是触手怪 😀 ;_¿ 1.cbz`, exit 0, one real file.
+
+The third FAIL was input drift in the acceptance brief (it quoted 285/218/211
+while the tree had advanced to 286/219/212), not a product defect; exit code 3
+remains NOT-TESTED because no safe mixed-success range was available.
+
+### A packaging defect this round found and fixed
+
+The published candidate directory used WSL symlinks for the friendly file names
+(`manga-downloader-windows-amd64.exe` → `windows-amd64/manga-downloader.exe`).
+Windows sees such a link as a **0-byte file** and cannot follow it, so the one
+name a Windows user is most likely to double-click was unusable while the
+hashes all still verified (they were computed through the link). The three
+friendly names are now real copies, and `sha256sum -c` still passes on the
+subdirectory paths. A future packaging change should create copies, not links.

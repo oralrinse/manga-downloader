@@ -1993,7 +1993,7 @@ manhwa210.com,DEAD,,,,,,,,,DEAD,-,GENERAL,,
 manhwa68.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,manhwa68.com,,QUEUED_ELIGIBLE,C2_RULES,ADULT,,
 manhwablue.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,manhwablue.com,,QUEUED_ELIGIBLE,C2_RULES,ADULT,,
 manhwabreakup.com,CLOSED_LIVE_L7,canonical,LIVE,True,False,26,f3631e6ad85886b59a62a8e0f99b302539830b1e1aa9c402067b26707572540d,manhwabreakup.com,archived round p23-20261203; raw ledger outranks sweep rows,CLOSED_LIVE,-,GENERAL,tcb (madara-shape),https://www.manhwabreakup.com/manga/player-who-returned-10000-years-later/
-manhwabuddy.com,CLOSED_NO_CHAPTERS,lead-sweep,NO_CHAPTERS,False,False,0,,manhwabuddy.com,"0-1f4.jpg (content-type ""text/html"") - error downloading page 68: cancelled - error downloading chapter Chapter 1: site server error (HTTP 500): page 59: received 500 response code from https://img03.",QUEUED_ELIGIBLE,C2_RULES,GENERAL,,https://manhwabuddy.com/manhwa/inside-my-sister-in-law/
+manhwabuddy.com,CLOSED_LIVE_L8,canonical,LIVE,True,True,61,d1a535b82df0ab9255a68d01a54049953855efc97f5884099b11f31ba79b3f5f,manhwabuddy.com,archived round mvp2d-20261204; raw ledger outranks sweep rows,QUEUED_ELIGIBLE,C2_RULES,GENERAL,tcb,https://manhwabuddy.com/manhwa/inside-my-sister-in-law/
 manhwaclan.com,CLOSED_BLOCKED,sweep-family,BLOCKED,False,False,0,,manhwaclan.com,"home HTTP 403, challenge/block text",QUEUED_ELIGIBLE,C1_FAMILY_PROFILE,GENERAL,,
 manhwaclub.net,DEAD,,,,,,,,,DEAD,-,ADULT,,
 manhwacomics.com,CLOSED_NO_SERIES,lead-sweep,NO_SERIES_LINK,False,False,0,,manhwacomics.com,,QUEUED_ELIGIBLE,C2_RULES,ADULT,,

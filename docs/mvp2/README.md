@@ -11,25 +11,26 @@ with the document that matches your question:
 | How do I install and verify it? | [install/install.md](install/install.md), [install/install-verification.md](install/install-verification.md) |
 | What is still broken, blocked or undecided? | [remaining-issues.md](remaining-issues.md) |
 | Did an independent auditor agree? | [audit/final-audit.md](audit/final-audit.md), [audit/disposition.md](audit/disposition.md) |
+| Was the product walked on Windows? | [agents/codex/win/report.md](agents/codex/win/report.md) — 41 PASS / 3 FAIL / 1 NOT-TESTED, both code defects fixed |
 | Where is the raw evidence? | `docs/site-integration/raw/*-mvp2-20261203.jsonl`, `docs/mvp2/agents/*/results.jsonl` |
 
 ## Headline
 
-- **285** rows in the canonical matrix, **218 LIVE**, **211 at L8**, **212
+- **286** rows in the canonical matrix, **219 LIVE**, **212 at L8**, **213
   distinct archives** among LIVE rows.
-- **42 new independent sources** across the four evidence rounds of this task,
+- **43 new independent sources** across the four evidence rounds of this task,
   all L8: 27 in `mvp2-20261203`, 7 in `mvp2b-20261203`, 2 in
-  `mvp2c-20261203` and 6 in `mvp2d-20261204`, each proved by two
+  `mvp2c-20261203` and 7 in `mvp2d-20261204`, each proved by two
   independent CLI runs into separate directories with identical page
   names/counts and identical whole-archive sha256, both `verify-cbz` clean.
 - **3,379 sites closed**, **0 unprocessed**: 1,237 dead, 1,057 no series link,
   252 blocked, 197 unrecognised, 213 broken rule/adapter,
-  227 LIVE (42 earlier rounds, 119 at L7, 66 at L8), 81 unreachable,
+  228 LIVE (42 earlier rounds, 119 at L7, 67 at L8), 81 unreachable,
   28 no chapters, 28 failed, 22 historical, 21 not reachable,
   11 alias, 5 short chapter, 2 not a site.
-- The 218 LIVE rows are not one round's work: the matrix carries a per-round
+- The 219 LIVE rows are not one round's work: the matrix carries a per-round
   split (`p18 … p25`, `mvp`, `mvp2`, `mvp2b`, `mvp2c`, `mvp2d`) so an older download
-  can never be presented as new work. This task contributed 42 of them.
+  can never be presented as new work. This task contributed 43 of them.
 - Three more native adapters (`webtoonoku`, `tonarinoyj`, `readfairy`), one
   `nextflight` adapter over 20 Flight sites, Madara chapter-API paging inside
   `tcb`, and three PlainHTML selector entries (`w-number`, `hentaimanga.me`,

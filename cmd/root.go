@@ -245,12 +245,9 @@ func runRoot(cmd *cobra.Command, args []string) int {
 
 	// route every plain-HTTP request (and the shared browser) through a proxy
 	// before anything is fetched; some sites/CDNs are only reachable through one
-	if settings.Proxy != "" {
-		if err := mangahttp.SetProxy(settings.Proxy); err != nil {
-			errorf("Error: %s", err)
-			return exitFailure
-		}
-		browser.SetProxy(settings.Proxy)
+	if err := applyProxy(); err != nil {
+		errorf("Error: %s", err)
+		return exitFailure
 	}
 
 	if settings.Format != packer.FormatCBZ && settings.Format != packer.FormatRaw {
@@ -907,7 +904,9 @@ func init() {
 	rootCmd.Flags().StringVar(&settings.ConvertImages, "convert-images", grabber.ConvertImagesDefault, `comma-separated source image formats to convert to jpeg for e-reader compatibility: "avif", "webp" or "none"`)
 	rootCmd.Flags().BoolVar(&settings.BrowserVisible, "browser-visible", false, "open the browser window from the start (it opens automatically anyway when a headless attempt hits a challenge)")
 	rootCmd.Flags().DurationVar(&settings.BrowserVisibleTimeout, "browser-visible-timeout", 5*time.Minute, "how long a visible-browser attempt may run; 0 disables the headless→visible escalation so challenges fail fast in unattended runs")
-	rootCmd.Flags().StringVarP(&settings.Proxy, "proxy", "x", "", `HTTP/SOCKS5 proxy used for all requests (and the browser), e.g. "socks5h://127.0.0.1:10808"; socks5h resolves hostnames through the proxy`)
+	// Persistent, so a subcommand that makes requests (search) accepts the same
+	// flag the root help advertises as "used for all requests".
+	rootCmd.PersistentFlags().StringVarP(&settings.Proxy, "proxy", "x", "", `HTTP/SOCKS5 proxy used for all requests (and the browser), e.g. "socks5h://127.0.0.1:10808"; socks5h resolves hostnames through the proxy`)
 	rootCmd.Flags().Uint8VarP(&settings.Retry, "retry", "r", 1, "number of retries for failed page downloads, hard-limited to 3 (0 disables retrying)")
 	rootCmd.Flags().BoolP("version", "v", false, "show version information (alias of the version command)")
 	// Partial results are marked in the output name ("-partial"); the flag only
@@ -968,6 +967,21 @@ func quarantineArchive(path string) (string, error) {
 
 // exit closes the shared browser (if any was started) before exiting,
 // otherwise the Chrome process would be left running in the background
+// applyProxy routes the shared HTTP client (and the browser) through
+// settings.Proxy. The download path and `search` both call it, so the flag
+// described as "used for all requests" really does apply to both instead of
+// being accepted by one command and rejected by the other.
+func applyProxy() error {
+	if settings.Proxy == "" {
+		return nil
+	}
+	if err := mangahttp.SetProxy(settings.Proxy); err != nil {
+		return err
+	}
+	browser.SetProxy(settings.Proxy)
+	return nil
+}
+
 func exit(code int) {
 	browser.Close()
 	os.Exit(code)

@@ -1,9 +1,9 @@
 {
   "artifacts": {
     "catalog-mvp2.json.gz": {
-      "bytes": 547658,
+      "bytes": 547660,
       "path": "docs/mvp2/data/catalog-mvp2.json.gz",
-      "sha256": "4fcdbc16903056b25612b3a0633794eb4a56a950cb026d1f90d94dea86c89b43"
+      "sha256": "44cd9351187cb0d11ae2c6f38391011927bf3c65e68210421f91719a01f35df8"
     },
     "rating-diff-inventory.csv": {
       "bytes": 413085,
@@ -18,7 +18,7 @@
     "realign-summary.json": {
       "bytes": 1452,
       "path": "docs/mvp2/data/realign-summary.json",
-      "sha256": "87acbc40fce24484e77412085b52d3e63a046b00a2ce7b619a60c0282884c669"
+      "sha256": "3ff8251c608e304b989f3797b7e6fe6898f6cd6bd62a433f66ba08959d2dec21"
     },
     "realign.csv": {
       "bytes": 649121,
@@ -26,14 +26,14 @@
       "sha256": "7eb983f073d70f5d21f8d78b48a1efee38ad11244df76a5e311c76ff5fe01f6b"
     },
     "site-identity.csv": {
-      "bytes": 1082799,
+      "bytes": 1082912,
       "path": "docs/mvp2/data/site-identity.csv",
-      "sha256": "2a1bc5d47c616cfa335d8e3643595bd665334bce964cef95a4cc0d2e986724bb"
+      "sha256": "7b27c603a1076ecb4a06b577c8daf34ac5ee251164c47bd22547df9b9698d2c0"
     },
     "stats.json": {
       "bytes": 12576,
       "path": "docs/mvp2/data/stats.json",
-      "sha256": "0810bc3518613f385195c1477675f7d20c85fc1262edc863e4ed8833545ff99d"
+      "sha256": "982d49e96599e59665c58d1e0f9b6465ce53eb03c55e7e98cd29d3a4f9e026b3"
     }
   },
   "attempts": 1,
@@ -55,7 +55,7 @@
       "GENERAL": 3039
     }
   },
-  "generated_at": "2026-12-04T03:26:49+00:00",
+  "generated_at": "2026-12-04T04:04:27+00:00",
   "generated_by": "tools/mvp2/data/build_all.py",
   "identity": {
     "identity_groups": 3428,
@@ -84,7 +84,7 @@
     ],
     "total_sites": 3425,
     "universe_domains": 4047,
-    "with_matrix": 268
+    "with_matrix": 269
   },
   "inputs": {
     "alias-groups.csv": {
@@ -106,10 +106,10 @@
       "sha256": "1d21b368ddefdc1dc297485ab659d6401a1abd02c5d9be40763df7d395a1b783"
     },
     "site-test-matrix.csv": {
-      "sha256": "678360c3486bf580016105bf72307784c71f837afc2f31028222df57e73fb753"
+      "sha256": "64840cc77116ca5883199c2bca9f0c496a3ecb5b911bfb25b4d17f5ad40b0f7c"
     }
   },
-  "matrix_mtime_utc": "2026-12-04T03:26:49.337537+00:00",
+  "matrix_mtime_utc": "2026-12-04T04:04:27.174704+00:00",
   "realign": {
     "misjoin_metrics": {
       "host_not_in_catalog": 107,
@@ -142,14 +142,14 @@
     "adult_sites": 600,
     "alias_sites": 0,
     "blocked_sites": 20,
-    "distinct_cbz_hashes": 234,
-    "distinct_l8_cbz_hashes": 206,
-    "distinct_live_cbz_hashes": 213,
-    "general_live": 166,
+    "distinct_cbz_hashes": 235,
+    "distinct_l8_cbz_hashes": 207,
+    "distinct_live_cbz_hashes": 214,
+    "general_live": 167,
     "general_sites": 2817,
     "historical_sites": 20,
-    "l8_sites": 205,
-    "live_total": 211,
+    "l8_sites": 206,
+    "live_total": 212,
     "total_sites": 3425,
     "unknown_live": 5,
     "unknown_sites": 8,
