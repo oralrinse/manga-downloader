@@ -8,17 +8,17 @@ substitute your own.
 
 | target | artifact | size | sha256 |
 |---|---|---:|---|
-| Windows x86-64 | `manga-downloader-windows-amd64.exe` | 28697088 | `03eb283a7cd1ae0701eec0335053de73d814a14c2b857d973535d7e593e8a323` |
-| Linux x86-64 | `manga-downloader-linux-amd64` | 27997836 | `83f85d1ff6d2d8d0d6ed28d782d1dfe413c932753fcfffbd43d81964a798f624` |
-| Linux arm64 | `manga-downloader-linux-arm64` | 26477366 | `54385c25ac8b54cae035bd7b6cd8d0f66197a3c6eb74599ade5f9cca54ace088` |
-| verify-cbz Linux x86-64 | `verify-cbz` | 12959993 | `8dcda62c69a958a11843378f42fc0d3c6c84ac04e156bad22bfa14d2c0b6cc9e` |
-| verify-cbz Windows x86-64 | `verify-cbz.exe` | 13419520 | `0fbbd58a41c04c87a5a3913286b8c69396952bdef616465382cf1c63fb823507` |
+| Windows x86-64 | `manga-downloader-windows-amd64.exe` | 28698112 | `f41005b0364e3ccd3157cde7147d7b12ef3a43bf09367474d7f45d6d1577b038` |
+| Linux x86-64 | `manga-downloader-linux-amd64` | 27998186 | `ce09fae325542e47c1a251e7930054ecb7c6dc2e735bd42577dad0932fd65ce0` |
+| Linux arm64 | `manga-downloader-linux-arm64` | 26478084 | `2f2975f97434e5b2c5a4676739ee31bc653681d4ecb4425f8db57b2971428886` |
+| verify-cbz Linux x86-64 | `verify-cbz` | 12959993 | `838108f510d555a345b89a1f8219585554fc19c8123b5de40dda170107dce961` |
+| verify-cbz Windows x86-64 | `verify-cbz.exe` | 13419520 | `d4e4fae0f8e94b45e46020efd9e4a85824be9713dc175e2ea5fd55e0659f6577` |
 
 Archive verification tool built from the same commit:
-`verify-cbz` (`8dcda62c69a958a11843378f42fc0d3c6c84ac04e156bad22bfa14d2c0b6cc9e`)
-and `verify-cbz.exe` (`0fbbd58a41c04c87a5a3913286b8c69396952bdef616465382cf1c63fb823507`).
+`verify-cbz` (`838108f510d555a345b89a1f8219585554fc19c8123b5de40dda170107dce961`)
+and `verify-cbz.exe` (`d4e4fae0f8e94b45e46020efd9e4a85824be9713dc175e2ea5fd55e0659f6577`).
 
-Build provenance: commit `119734f` (`119734fff082a2871ebb587ac08bd3ae9b8ffb3f`), tag stamp `v1.9.8-mvp2`, Go 1.26.5,
+Build provenance: commit `d186901` (`d186901a6a7a5e1e3edb20a7237b78233fe64676`), tag stamp `v1.9.9-mvp2`, Go 1.26.5,
 `-trimpath`, `-tags nodynamic`, `CGO_ENABLED=0`; all artifacts report
 `vcs.modified=false`. The usage transcripts further down were recorded against
 an earlier candidate; the hash table above is the only description of the

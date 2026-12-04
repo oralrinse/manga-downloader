@@ -30,9 +30,13 @@ TARGETS = [
     ("Linux x86-64", "linux/amd64", "linux-amd64/manga-downloader", "manga-downloader-linux-amd64"),
     ("Linux arm64", "linux/arm64", "linux-arm64/manga-downloader", "manga-downloader-linux-arm64"),
 ]
+# The verifier ships under its plain name on purpose: on Windows the user
+# double-clicks `verify-cbz.exe`, and a `-windows-amd64` suffix only adds a
+# rename step. The audit's docs pass caught an earlier table promising names the
+# published directory did not contain.
 VERIFIERS = [
-    ("verify-cbz Linux x86-64", "linux/amd64", "verify-cbz", "verify-cbz-linux-amd64"),
-    ("verify-cbz Windows x86-64", "windows/amd64", "verify-cbz.exe", "verify-cbz-windows-amd64.exe"),
+    ("verify-cbz Linux x86-64", "linux/amd64", "verify-cbz", "verify-cbz"),
+    ("verify-cbz Windows x86-64", "windows/amd64", "verify-cbz.exe", "verify-cbz.exe"),
 ]
 
 
@@ -124,11 +128,14 @@ def main():
     # The verify-cbz note and the provenance paragraph duplicate hashes the table
     # already carries, so they are re-derived instead of hand-edited.
     ver_hashes = {ship: h for _, _, _, ship, h, _ in rows}
+    # The verifier is documented by the name it ships under, so the note is
+    # rendered from VERIFIERS instead of hard-coding an older file name.
+    ver_note = "Archive verification tool built from the same commit:\n%s." % "\nand ".join(
+        "`%s` (`%s`)" % (ship, ver_hashes[ship]) for _, _, _, ship, _, _ in rows[-2:]
+    )
     install = re.sub(
-        r"Archive verification tool built from the same commit:\n`verify-cbz-linux-amd64` \(`[0-9a-f]{64}`\)\nand `verify-cbz-windows-amd64\.exe` \(`[0-9a-f]{64}`\)\.",
-        "Archive verification tool built from the same commit:\n"
-        f"`verify-cbz-linux-amd64` (`{ver_hashes['verify-cbz-linux-amd64']}`)\n"
-        f"and `verify-cbz-windows-amd64.exe` (`{ver_hashes['verify-cbz-windows-amd64.exe']}`).",
+        r"Archive verification tool built from the same commit:\n`[^`]+` \(`[0-9a-f]{64}`\)\nand `[^`]+` \(`[0-9a-f]{64}`\)\.",
+        ver_note,
         install,
     )
     provenance = re.compile(r"Build provenance: commit `[^`]+`.*?(?=\n\n)", re.S)

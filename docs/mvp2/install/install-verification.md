@@ -652,3 +652,60 @@ one failed, exit 3), closing the one item the first run could not test.
   unchanged, covered by earlier candidates, not re-run.
 - The full 41-check matrix was run against `9e4a74a`; later candidates re-ran
   only the checks their changes could affect.
+
+## 18. Release candidate `d186901`
+
+Built from `d186901a6a7a5e1e3edb20a7237b78233fe64676` (tag `v1.9.9-mvp2`) by
+`tools/mvp2/package/build.sh` from an independent `git archive` clone,
+not from the worktree.
+
+```bash
+REV=$(git rev-parse HEAD) VERSION=d186901 TAG=v1.9.9-mvp2 \
+  OUT=/tmp/mvp2-rc9 SRC=/tmp/mvp2-src-d186901 bash tools/mvp2/package/build.sh
+```
+
+| target | bytes | sha256 |
+|---|---:|---|
+| Windows x86-64 | 28,698,112 | `f41005b0364e3ccd3157cde7147d7b12ef3a43bf09367474d7f45d6d1577b038` |
+| Linux x86-64 | 27,998,186 | `ce09fae325542e47c1a251e7930054ecb7c6dc2e735bd42577dad0932fd65ce0` |
+| Linux arm64 | 26,478,084 | `2f2975f97434e5b2c5a4676739ee31bc653681d4ecb4425f8db57b2971428886` |
+| verify-cbz Linux x86-64 | 12,959,993 | `838108f510d555a345b89a1f8219585554fc19c8123b5de40dda170107dce961` |
+| verify-cbz Windows x86-64 | 13,419,520 | `d4e4fae0f8e94b45e46020efd9e4a85824be9713dc175e2ea5fd55e0659f6577` |
+
+# This candidate (`d186901`)
+
+## What changed since `119734f`
+
+One behavioural change, in the image validator: a fully opaque solid page whose
+every sampled channel is at or above 240 is kept as a legitimate blank page
+instead of being refused as a site-side placeholder. Everything else is
+documentation.
+
+## Windows/amd64, native run of the shipped name
+
+Fresh folder holding only `manga-downloader-windows-amd64.exe` and
+`verify-cbz.exe`, throwaway `USERPROFILE`, proxy `http://127.0.0.1:10808`:
+
+| step | command | result |
+|---|---|---|
+| version | `.\manga-downloader-windows-amd64.exe --version` | exit 0, `Version: d186901 (v1.9.9-mvp2)` |
+| download | `.\manga-downloader-windows-amd64.exe https://ww9.readfairytail.com/manga/fairy-tail/ 1 -f cbz -o .\out -x http://127.0.0.1:10808` | exit 0, `Selected 1 of 551 listed chapter(s): 1`, saved `Fairy Tail 1 - Fairy Tail Chapter 1.cbz` |
+| verify | `.\verify-cbz.exe .\out\Fairy Tail 1 - Fairy Tail Chapter 1.cbz` | exit 0, `OK` |
+| hash | `Get-FileHash -Algorithm SHA256` | `D15A6FED932A75A709CCF7EBC61CF5EC3454DD57741E55DDAAC1FF0E652F1186` |
+
+That sha256 is the same archive the Linux build produced twice in the evidence
+run, so the shipped Windows binary reproduces the fixed behaviour byte for byte.
+
+This chapter is the whole point of the candidate: before the change it exited 1
+with `page 2: image validation failed … uniform-colour placeholder image`,
+because the chapter contains one plain white page.
+
+## Not exercised on this candidate
+
+- linux/arm64: built and statically linked, **not executed** — no aarch64
+  hardware and no qemu/binfmt handler on this machine.
+- The 41-check Windows matrix and the 13-case edge matrix were run against
+  `9e4a74a` and `119734f`; this candidate differs only in `downloader/validate.go`
+  and documentation, so a spot check of the affected path plus the regression set
+  was judged sufficient. `tools/mvp2/regress.sh` on the six-site default set:
+  6 checked, 0 failures, byte-identical.
